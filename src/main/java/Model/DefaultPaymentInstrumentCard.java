@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DefaultPaymentInstrumentCard
  */
 
-public class DefaultPaymentInstrumentCard {
+public class DefaultPaymentInstrumentCard extends ModelExtensions {
   @SerializedName("expirationMonth")
   private String expirationMonth = null;
 
@@ -228,12 +229,15 @@ public class DefaultPaymentInstrumentCard {
         Objects.equals(this.startYear, defaultPaymentInstrumentCard.startYear) &&
         Objects.equals(this.useAs, defaultPaymentInstrumentCard.useAs) &&
         Objects.equals(this.hash, defaultPaymentInstrumentCard.hash) &&
-        Objects.equals(this.tokenizedInformation, defaultPaymentInstrumentCard.tokenizedInformation);
+        Objects.equals(this.tokenizedInformation, defaultPaymentInstrumentCard.tokenizedInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(expirationMonth, expirationYear, type, issueNumber, startMonth, startYear, useAs, hash, tokenizedInformation);
+    int hashCode = Objects.hash(expirationMonth, expirationYear, type, issueNumber, startMonth, startYear, useAs, hash, tokenizedInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -269,6 +273,7 @@ public class DefaultPaymentInstrumentCard {
     if (useAs != null) sb.append("    useAs: ").append(SENSITIVE_FIELD_PATTERN.matcher("useAs").matches() ? "[REDACTED]" : toIndentedString(useAs)).append("\n");
     if (hash != null) sb.append("    hash: ").append(SENSITIVE_FIELD_PATTERN.matcher("hash").matches() ? "[REDACTED]" : toIndentedString(hash)).append("\n");
     if (tokenizedInformation != null) sb.append("    tokenizedInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedInformation").matches() ? "[REDACTED]" : toIndentedString(tokenizedInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -296,6 +301,7 @@ public class DefaultPaymentInstrumentCard {
     if (useAs != null) sb.append("    useAs: ").append(toIndentedString(useAs)).append("\n");
     if (hash != null) sb.append("    hash: ").append(toIndentedString(hash)).append("\n");
     if (tokenizedInformation != null) sb.append("    tokenizedInformation: ").append(toIndentedString(tokenizedInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

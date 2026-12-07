@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Represents the Issuer LifeCycle Event Simulation for a Tokenized Card. 
  */
 @ApiModel(description = "Represents the Issuer LifeCycle Event Simulation for a Tokenized Card. ")
 
-public class PostIssuerLifeCycleSimulationRequest {
+public class PostIssuerLifeCycleSimulationRequest extends ModelExtensions {
   @SerializedName("state")
   private String state = null;
 
@@ -107,12 +108,15 @@ public class PostIssuerLifeCycleSimulationRequest {
     PostIssuerLifeCycleSimulationRequest postIssuerLifeCycleSimulationRequest = (PostIssuerLifeCycleSimulationRequest) o;
     return Objects.equals(this.state, postIssuerLifeCycleSimulationRequest.state) &&
         Objects.equals(this.card, postIssuerLifeCycleSimulationRequest.card) &&
-        Objects.equals(this.metadata, postIssuerLifeCycleSimulationRequest.metadata);
+        Objects.equals(this.metadata, postIssuerLifeCycleSimulationRequest.metadata) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(state, card, metadata);
+    int hashCode = Objects.hash(state, card, metadata);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class PostIssuerLifeCycleSimulationRequest {
     if (state != null) sb.append("    state: ").append(SENSITIVE_FIELD_PATTERN.matcher("state").matches() ? "[REDACTED]" : toIndentedString(state)).append("\n");
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("metadata").matches() ? "[REDACTED]" : toIndentedString(metadata)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class PostIssuerLifeCycleSimulationRequest {
     if (state != null) sb.append("    state: ").append(toIndentedString(state)).append("\n");
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

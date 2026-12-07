@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreateOrderPost201ResponseProcessorInformation
  */
 
-public class PtsV2CreateOrderPost201ResponseProcessorInformation {
+public class PtsV2CreateOrderPost201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("transactionId")
   private String transactionId = null;
 
@@ -104,12 +105,15 @@ public class PtsV2CreateOrderPost201ResponseProcessorInformation {
     PtsV2CreateOrderPost201ResponseProcessorInformation ptsV2CreateOrderPost201ResponseProcessorInformation = (PtsV2CreateOrderPost201ResponseProcessorInformation) o;
     return Objects.equals(this.transactionId, ptsV2CreateOrderPost201ResponseProcessorInformation.transactionId) &&
         Objects.equals(this.networkTransactionId, ptsV2CreateOrderPost201ResponseProcessorInformation.networkTransactionId) &&
-        Objects.equals(this.paymentUrl, ptsV2CreateOrderPost201ResponseProcessorInformation.paymentUrl);
+        Objects.equals(this.paymentUrl, ptsV2CreateOrderPost201ResponseProcessorInformation.paymentUrl) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, networkTransactionId, paymentUrl);
+    int hashCode = Objects.hash(transactionId, networkTransactionId, paymentUrl);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2CreateOrderPost201ResponseProcessorInformation {
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
     if (networkTransactionId != null) sb.append("    networkTransactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("networkTransactionId").matches() ? "[REDACTED]" : toIndentedString(networkTransactionId)).append("\n");
     if (paymentUrl != null) sb.append("    paymentUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentUrl").matches() ? "[REDACTED]" : toIndentedString(paymentUrl)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2CreateOrderPost201ResponseProcessorInformation {
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
     if (networkTransactionId != null) sb.append("    networkTransactionId: ").append(toIndentedString(networkTransactionId)).append("\n");
     if (paymentUrl != null) sb.append("    paymentUrl: ").append(toIndentedString(paymentUrl)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

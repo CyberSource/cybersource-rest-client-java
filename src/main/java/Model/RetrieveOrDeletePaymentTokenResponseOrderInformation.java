@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RetrieveOrDeletePaymentTokenResponseOrderInformation
  */
 
-public class RetrieveOrDeletePaymentTokenResponseOrderInformation {
+public class RetrieveOrDeletePaymentTokenResponseOrderInformation extends ModelExtensions {
   @SerializedName("shipTo")
   private RetrieveOrDeletePaymentTokenResponseOrderInformationShipTo shipTo = null;
 
@@ -61,12 +62,15 @@ public class RetrieveOrDeletePaymentTokenResponseOrderInformation {
       return false;
     }
     RetrieveOrDeletePaymentTokenResponseOrderInformation retrieveOrDeletePaymentTokenResponseOrderInformation = (RetrieveOrDeletePaymentTokenResponseOrderInformation) o;
-    return Objects.equals(this.shipTo, retrieveOrDeletePaymentTokenResponseOrderInformation.shipTo);
+    return Objects.equals(this.shipTo, retrieveOrDeletePaymentTokenResponseOrderInformation.shipTo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(shipTo);
+    int hashCode = Objects.hash(shipTo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class RetrieveOrDeletePaymentTokenResponseOrderInformation {
     sb.append("class RetrieveOrDeletePaymentTokenResponseOrderInformation {\n");
     
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class RetrieveOrDeletePaymentTokenResponseOrderInformation {
     sb.append("class RetrieveOrDeletePaymentTokenResponseOrderInformation {\n");
     
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

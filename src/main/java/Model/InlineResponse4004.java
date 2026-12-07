@@ -15,7 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import Model.Flex400ErrorResponseDetails;
+import Model.InlineResponse4004Details;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -26,20 +26,18 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponse4004
  */
 
-public class InlineResponse4004 {
-  @SerializedName("correlationId")
-  private String correlationId = null;
+public class InlineResponse4004 extends ModelExtensions {
+  @SerializedName("submitTimeUtc")
+  private String submitTimeUtc = null;
 
-  @SerializedName("details")
-  private List<Flex400ErrorResponseDetails> details = null;
-
-  @SerializedName("informationLink")
-  private String informationLink = null;
+  @SerializedName("status")
+  private String status = null;
 
   @SerializedName("message")
   private String message = null;
@@ -47,66 +45,43 @@ public class InlineResponse4004 {
   @SerializedName("reason")
   private String reason = null;
 
-  public InlineResponse4004 correlationId(String correlationId) {
-    this.correlationId = correlationId;
+  @SerializedName("details")
+  private List<InlineResponse4004Details> details = null;
+
+  public InlineResponse4004 submitTimeUtc(String submitTimeUtc) {
+    this.submitTimeUtc = submitTimeUtc;
     return this;
   }
 
    /**
-   * Get correlationId
-   * @return correlationId
+   * Time verification was requested  Format: &#x60;YYYY-MM-DDThhmmssZ&#x60;, where: - &#x60;T&#x60;:  Separates the date and the time - &#x60;Z&#x60;:  Indicates Coordinated Universal Time (UTC), also known as Greenwich Mean Time (GMT)  Example:  &#x60;2020-01-11T224757Z&#x60; equals January 11, 2020, at 22:47:57 (10:47:57 p.m.) 
+   * @return submitTimeUtc
   **/
-  @ApiModelProperty(value = "")
-  public String getCorrelationId() {
-    return correlationId;
+  @ApiModelProperty(value = "Time verification was requested  Format: `YYYY-MM-DDThhmmssZ`, where: - `T`:  Separates the date and the time - `Z`:  Indicates Coordinated Universal Time (UTC), also known as Greenwich Mean Time (GMT)  Example:  `2020-01-11T224757Z` equals January 11, 2020, at 22:47:57 (10:47:57 p.m.) ")
+  public String getSubmitTimeUtc() {
+    return submitTimeUtc;
   }
 
-  public void setCorrelationId(String correlationId) {
-    this.correlationId = correlationId;
+  public void setSubmitTimeUtc(String submitTimeUtc) {
+    this.submitTimeUtc = submitTimeUtc;
   }
 
-  public InlineResponse4004 details(List<Flex400ErrorResponseDetails> details) {
-    this.details = details;
-    return this;
-  }
-
-  public InlineResponse4004 addDetailsItem(Flex400ErrorResponseDetails detailsItem) {
-    if (this.details == null) {
-      this.details = new ArrayList<Flex400ErrorResponseDetails>();
-    }
-    this.details.add(detailsItem);
+  public InlineResponse4004 status(String status) {
+    this.status = status;
     return this;
   }
 
    /**
-   * Get details
-   * @return details
+   * Possible values:   - &#x60;INVALID_REQUEST&#x60; 
+   * @return status
   **/
-  @ApiModelProperty(value = "")
-  public List<Flex400ErrorResponseDetails> getDetails() {
-    return details;
+  @ApiModelProperty(value = "Possible values:   - `INVALID_REQUEST` ")
+  public String getStatus() {
+    return status;
   }
 
-  public void setDetails(List<Flex400ErrorResponseDetails> details) {
-    this.details = details;
-  }
-
-  public InlineResponse4004 informationLink(String informationLink) {
-    this.informationLink = informationLink;
-    return this;
-  }
-
-   /**
-   * Get informationLink
-   * @return informationLink
-  **/
-  @ApiModelProperty(value = "")
-  public String getInformationLink() {
-    return informationLink;
-  }
-
-  public void setInformationLink(String informationLink) {
-    this.informationLink = informationLink;
+  public void setStatus(String status) {
+    this.status = status;
   }
 
   public InlineResponse4004 message(String message) {
@@ -115,10 +90,10 @@ public class InlineResponse4004 {
   }
 
    /**
-   * Get message
+   * The detail message related to the status and reason
    * @return message
   **/
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(value = "The detail message related to the status and reason")
   public String getMessage() {
     return message;
   }
@@ -133,16 +108,42 @@ public class InlineResponse4004 {
   }
 
    /**
-   * Possible values: - INVALID_APIKEY - INVALID_SHIPPING_INPUT_PARAMS - CAPTURE_CONTEXT_INVALID - CAPTURE_CONTEXT_EXPIRED - SDK_XHR_ERROR - UNIFIEDPAYMENTS_VALIDATION_PARAMS - UNIFIEDPAYMENTS_VALIDATION_FIELDS - UNIFIEDPAYMENT_PAYMENT_PARAMITERS - CREATE_TOKEN_TIMEOUT - CREATE_TOKEN_XHR_ERROR - SHOW_LOAD_CONTAINER_SELECTOR - SHOW_LOAD_INVALID_CONTAINER - SHOW_TOKEN_TIMEOUT - SHOW_TOKEN_XHR_ERROR - SHOW_PAYMENT_TIMEOUT
+   * The reason of the status.  Possible values:   - &#x60;INVALID_REQUEST&#x60; 
    * @return reason
   **/
-  @ApiModelProperty(required = true, value = "Possible values: - INVALID_APIKEY - INVALID_SHIPPING_INPUT_PARAMS - CAPTURE_CONTEXT_INVALID - CAPTURE_CONTEXT_EXPIRED - SDK_XHR_ERROR - UNIFIEDPAYMENTS_VALIDATION_PARAMS - UNIFIEDPAYMENTS_VALIDATION_FIELDS - UNIFIEDPAYMENT_PAYMENT_PARAMITERS - CREATE_TOKEN_TIMEOUT - CREATE_TOKEN_XHR_ERROR - SHOW_LOAD_CONTAINER_SELECTOR - SHOW_LOAD_INVALID_CONTAINER - SHOW_TOKEN_TIMEOUT - SHOW_TOKEN_XHR_ERROR - SHOW_PAYMENT_TIMEOUT")
+  @ApiModelProperty(value = "The reason of the status.  Possible values:   - `INVALID_REQUEST` ")
   public String getReason() {
     return reason;
   }
 
   public void setReason(String reason) {
     this.reason = reason;
+  }
+
+  public InlineResponse4004 details(List<InlineResponse4004Details> details) {
+    this.details = details;
+    return this;
+  }
+
+  public InlineResponse4004 addDetailsItem(InlineResponse4004Details detailsItem) {
+    if (this.details == null) {
+      this.details = new ArrayList<InlineResponse4004Details>();
+    }
+    this.details.add(detailsItem);
+    return this;
+  }
+
+   /**
+   * Get details
+   * @return details
+  **/
+  @ApiModelProperty(value = "")
+  public List<InlineResponse4004Details> getDetails() {
+    return details;
+  }
+
+  public void setDetails(List<InlineResponse4004Details> details) {
+    this.details = details;
   }
 
 
@@ -155,16 +156,19 @@ public class InlineResponse4004 {
       return false;
     }
     InlineResponse4004 inlineResponse4004 = (InlineResponse4004) o;
-    return Objects.equals(this.correlationId, inlineResponse4004.correlationId) &&
-        Objects.equals(this.details, inlineResponse4004.details) &&
-        Objects.equals(this.informationLink, inlineResponse4004.informationLink) &&
+    return Objects.equals(this.submitTimeUtc, inlineResponse4004.submitTimeUtc) &&
+        Objects.equals(this.status, inlineResponse4004.status) &&
         Objects.equals(this.message, inlineResponse4004.message) &&
-        Objects.equals(this.reason, inlineResponse4004.reason);
+        Objects.equals(this.reason, inlineResponse4004.reason) &&
+        Objects.equals(this.details, inlineResponse4004.details) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(correlationId, details, informationLink, message, reason);
+    int hashCode = Objects.hash(submitTimeUtc, status, message, reason, details);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -191,11 +195,12 @@ public class InlineResponse4004 {
     StringBuilder sb = new StringBuilder();
     sb.append("class InlineResponse4004 {\n");
     
-    if (correlationId != null) sb.append("    correlationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("correlationId").matches() ? "[REDACTED]" : toIndentedString(correlationId)).append("\n");
-    if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
-    if (informationLink != null) sb.append("    informationLink: ").append(SENSITIVE_FIELD_PATTERN.matcher("informationLink").matches() ? "[REDACTED]" : toIndentedString(informationLink)).append("\n");
+    if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
+    if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
+    if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -214,11 +219,12 @@ public class InlineResponse4004 {
     StringBuilder sb = new StringBuilder();
     sb.append("class InlineResponse4004 {\n");
     
-    if (correlationId != null) sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
-    if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
-    if (informationLink != null) sb.append("    informationLink: ").append(toIndentedString(informationLink)).append("\n");
+    if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
+    if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

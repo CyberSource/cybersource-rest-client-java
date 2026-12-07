@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsProductInformation
  */
 
-public class Boardingv1registrationsProductInformation {
+public class Boardingv1registrationsProductInformation extends ModelExtensions {
   @SerializedName("selectedProducts")
   private Boardingv1registrationsProductInformationSelectedProducts selectedProducts = null;
 
@@ -61,12 +62,15 @@ public class Boardingv1registrationsProductInformation {
       return false;
     }
     Boardingv1registrationsProductInformation boardingv1registrationsProductInformation = (Boardingv1registrationsProductInformation) o;
-    return Objects.equals(this.selectedProducts, boardingv1registrationsProductInformation.selectedProducts);
+    return Objects.equals(this.selectedProducts, boardingv1registrationsProductInformation.selectedProducts) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(selectedProducts);
+    int hashCode = Objects.hash(selectedProducts);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Boardingv1registrationsProductInformation {
     sb.append("class Boardingv1registrationsProductInformation {\n");
     
     if (selectedProducts != null) sb.append("    selectedProducts: ").append(SENSITIVE_FIELD_PATTERN.matcher("selectedProducts").matches() ? "[REDACTED]" : toIndentedString(selectedProducts)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Boardingv1registrationsProductInformation {
     sb.append("class Boardingv1registrationsProductInformation {\n");
     
     if (selectedProducts != null) sb.append("    selectedProducts: ").append(toIndentedString(selectedProducts)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

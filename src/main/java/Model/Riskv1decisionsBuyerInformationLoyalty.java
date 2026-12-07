@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsBuyerInformationLoyalty
  */
 
-public class Riskv1decisionsBuyerInformationLoyalty {
+public class Riskv1decisionsBuyerInformationLoyalty extends ModelExtensions {
   @SerializedName("accountNumber")
   private String accountNumber = null;
 
@@ -82,12 +83,15 @@ public class Riskv1decisionsBuyerInformationLoyalty {
     }
     Riskv1decisionsBuyerInformationLoyalty riskv1decisionsBuyerInformationLoyalty = (Riskv1decisionsBuyerInformationLoyalty) o;
     return Objects.equals(this.accountNumber, riskv1decisionsBuyerInformationLoyalty.accountNumber) &&
-        Objects.equals(this.level, riskv1decisionsBuyerInformationLoyalty.level);
+        Objects.equals(this.level, riskv1decisionsBuyerInformationLoyalty.level) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountNumber, level);
+    int hashCode = Objects.hash(accountNumber, level);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Riskv1decisionsBuyerInformationLoyalty {
     
     if (accountNumber != null) sb.append("    accountNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountNumber").matches() ? "[REDACTED]" : toIndentedString(accountNumber)).append("\n");
     if (level != null) sb.append("    level: ").append(SENSITIVE_FIELD_PATTERN.matcher("level").matches() ? "[REDACTED]" : toIndentedString(level)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Riskv1decisionsBuyerInformationLoyalty {
     
     if (accountNumber != null) sb.append("    accountNumber: ").append(toIndentedString(accountNumber)).append("\n");
     if (level != null) sb.append("    level: ").append(toIndentedString(level)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

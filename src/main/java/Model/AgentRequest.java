@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Request object for registering a new AI agent in the VARS.
  */
 @ApiModel(description = "Request object for registering a new AI agent in the VARS.")
 
-public class AgentRequest {
+public class AgentRequest extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -204,12 +205,15 @@ public class AgentRequest {
         Objects.equals(this.contactEmail, agentRequest.contactEmail) &&
         Objects.equals(this.tokenRequestorId, agentRequest.tokenRequestorId) &&
         Objects.equals(this.agentMetadata, agentRequest.agentMetadata) &&
-        Objects.equals(this.keys, agentRequest.keys);
+        Objects.equals(this.keys, agentRequest.keys) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, domain, description, contactEmail, tokenRequestorId, agentMetadata, keys);
+    int hashCode = Objects.hash(name, domain, description, contactEmail, tokenRequestorId, agentMetadata, keys);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -243,6 +247,7 @@ public class AgentRequest {
     if (tokenRequestorId != null) sb.append("    tokenRequestorId: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenRequestorId").matches() ? "[REDACTED]" : toIndentedString(tokenRequestorId)).append("\n");
     if (agentMetadata != null) sb.append("    agentMetadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("agentMetadata").matches() ? "[REDACTED]" : toIndentedString(agentMetadata)).append("\n");
     if (keys != null) sb.append("    keys: ").append(SENSITIVE_FIELD_PATTERN.matcher("keys").matches() ? "[REDACTED]" : toIndentedString(keys)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -268,6 +273,7 @@ public class AgentRequest {
     if (tokenRequestorId != null) sb.append("    tokenRequestorId: ").append(toIndentedString(tokenRequestorId)).append("\n");
     if (agentMetadata != null) sb.append("    agentMetadata: ").append(toIndentedString(agentMetadata)).append("\n");
     if (keys != null) sb.append("    keys: ").append(toIndentedString(keys)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AcpCreateCheckoutSessionRequest
  */
 
-public class AcpCreateCheckoutSessionRequest {
+public class AcpCreateCheckoutSessionRequest extends ModelExtensions {
   @SerializedName("items")
   private List<Iccv1checkoutSessionsItems> items = new ArrayList<Iccv1checkoutSessionsItems>();
 
@@ -114,12 +115,15 @@ public class AcpCreateCheckoutSessionRequest {
     AcpCreateCheckoutSessionRequest acpCreateCheckoutSessionRequest = (AcpCreateCheckoutSessionRequest) o;
     return Objects.equals(this.items, acpCreateCheckoutSessionRequest.items) &&
         Objects.equals(this.buyer, acpCreateCheckoutSessionRequest.buyer) &&
-        Objects.equals(this.fulfillmentAddress, acpCreateCheckoutSessionRequest.fulfillmentAddress);
+        Objects.equals(this.fulfillmentAddress, acpCreateCheckoutSessionRequest.fulfillmentAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(items, buyer, fulfillmentAddress);
+    int hashCode = Objects.hash(items, buyer, fulfillmentAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -149,6 +153,7 @@ public class AcpCreateCheckoutSessionRequest {
     if (items != null) sb.append("    items: ").append(SENSITIVE_FIELD_PATTERN.matcher("items").matches() ? "[REDACTED]" : toIndentedString(items)).append("\n");
     if (buyer != null) sb.append("    buyer: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyer").matches() ? "[REDACTED]" : toIndentedString(buyer)).append("\n");
     if (fulfillmentAddress != null) sb.append("    fulfillmentAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("fulfillmentAddress").matches() ? "[REDACTED]" : toIndentedString(fulfillmentAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -170,6 +175,7 @@ public class AcpCreateCheckoutSessionRequest {
     if (items != null) sb.append("    items: ").append(toIndentedString(items)).append("\n");
     if (buyer != null) sb.append("    buyer: ").append(toIndentedString(buyer)).append("\n");
     if (fulfillmentAddress != null) sb.append("    fulfillmentAddress: ").append(toIndentedString(fulfillmentAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

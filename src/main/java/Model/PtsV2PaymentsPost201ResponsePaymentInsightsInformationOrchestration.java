@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration {
+public class PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration extends ModelExtensions {
   @SerializedName("infoCodes")
   private List<String> infoCodes = null;
 
@@ -70,12 +71,15 @@ public class PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration
       return false;
     }
     PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration ptsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration = (PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration) o;
-    return Objects.equals(this.infoCodes, ptsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration.infoCodes);
+    return Objects.equals(this.infoCodes, ptsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration.infoCodes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(infoCodes);
+    int hashCode = Objects.hash(infoCodes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -103,6 +107,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration
     sb.append("class PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration {\n");
     
     if (infoCodes != null) sb.append("    infoCodes: ").append(SENSITIVE_FIELD_PATTERN.matcher("infoCodes").matches() ? "[REDACTED]" : toIndentedString(infoCodes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -122,6 +127,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration
     sb.append("class PtsV2PaymentsPost201ResponsePaymentInsightsInformationOrchestration {\n");
     
     if (infoCodes != null) sb.append("    infoCodes: ").append(toIndentedString(infoCodes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

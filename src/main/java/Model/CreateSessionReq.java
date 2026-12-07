@@ -37,12 +37,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateSessionReq
  */
 
-public class CreateSessionReq {
+public class CreateSessionReq extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv2refreshpaymentstatusidClientReferenceInformation clientReferenceInformation = null;
 
@@ -332,12 +333,15 @@ public class CreateSessionReq {
         Objects.equals(this.userInterface, createSessionReq.userInterface) &&
         Objects.equals(this.merchantDefinedInformation, createSessionReq.merchantDefinedInformation) &&
         Objects.equals(this.agreementInformation, createSessionReq.agreementInformation) &&
-        Objects.equals(this.travelInformation, createSessionReq.travelInformation);
+        Objects.equals(this.travelInformation, createSessionReq.travelInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, paymentInformation, orderInformation, orderHistory, buyerInformation, deviceInformation, merchantInformation, userInterface, merchantDefinedInformation, agreementInformation, travelInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, paymentInformation, orderInformation, orderHistory, buyerInformation, deviceInformation, merchantInformation, userInterface, merchantDefinedInformation, agreementInformation, travelInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -376,6 +380,7 @@ public class CreateSessionReq {
     if (merchantDefinedInformation != null) sb.append("    merchantDefinedInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedInformation").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedInformation)).append("\n");
     if (agreementInformation != null) sb.append("    agreementInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("agreementInformation").matches() ? "[REDACTED]" : toIndentedString(agreementInformation)).append("\n");
     if (travelInformation != null) sb.append("    travelInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("travelInformation").matches() ? "[REDACTED]" : toIndentedString(travelInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -406,6 +411,7 @@ public class CreateSessionReq {
     if (merchantDefinedInformation != null) sb.append("    merchantDefinedInformation: ").append(toIndentedString(merchantDefinedInformation)).append("\n");
     if (agreementInformation != null) sb.append("    agreementInformation: ").append(toIndentedString(agreementInformation)).append("\n");
     if (travelInformation != null) sb.append("    travelInformation: ").append(toIndentedString(travelInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

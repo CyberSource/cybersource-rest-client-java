@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateOfferResponseOrderInformationCurrencyConversion
  */
 
-public class CreateOfferResponseOrderInformationCurrencyConversion {
+public class CreateOfferResponseOrderInformationCurrencyConversion extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -137,12 +138,15 @@ public class CreateOfferResponseOrderInformationCurrencyConversion {
     return Objects.equals(this.type, createOfferResponseOrderInformationCurrencyConversion.type) &&
         Objects.equals(this.reconciliationId, createOfferResponseOrderInformationCurrencyConversion.reconciliationId) &&
         Objects.equals(this.offer, createOfferResponseOrderInformationCurrencyConversion.offer) &&
-        Objects.equals(this.disclaimer, createOfferResponseOrderInformationCurrencyConversion.disclaimer);
+        Objects.equals(this.disclaimer, createOfferResponseOrderInformationCurrencyConversion.disclaimer) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, reconciliationId, offer, disclaimer);
+    int hashCode = Objects.hash(type, reconciliationId, offer, disclaimer);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -173,6 +177,7 @@ public class CreateOfferResponseOrderInformationCurrencyConversion {
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
     if (offer != null) sb.append("    offer: ").append(SENSITIVE_FIELD_PATTERN.matcher("offer").matches() ? "[REDACTED]" : toIndentedString(offer)).append("\n");
     if (disclaimer != null) sb.append("    disclaimer: ").append(SENSITIVE_FIELD_PATTERN.matcher("disclaimer").matches() ? "[REDACTED]" : toIndentedString(disclaimer)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -195,6 +200,7 @@ public class CreateOfferResponseOrderInformationCurrencyConversion {
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
     if (offer != null) sb.append("    offer: ").append(toIndentedString(offer)).append("\n");
     if (disclaimer != null) sb.append("    disclaimer: ").append(toIndentedString(disclaimer)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

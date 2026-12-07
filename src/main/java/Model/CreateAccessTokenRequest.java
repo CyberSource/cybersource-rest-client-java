@@ -22,12 +22,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateAccessTokenRequest
  */
 
-public class CreateAccessTokenRequest {
+public class CreateAccessTokenRequest extends ModelExtensions {
     @SerializedName("grant_type")
     private String grantType = null;
 
@@ -148,12 +149,15 @@ public class CreateAccessTokenRequest {
                 Objects.equals(this.code, createAccessTokenRequest.code) &&
                 Objects.equals(this.refreshToken, createAccessTokenRequest.refreshToken) &&
                 Objects.equals(this.grantType, createAccessTokenRequest.grantType) &&
-                Objects.equals(this.clientSecret, createAccessTokenRequest.clientSecret);
+                Objects.equals(this.clientSecret, createAccessTokenRequest.clientSecret) &&
+                super.equals(o);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(clientId, code, refreshToken, grantType, clientSecret);
+        int hashCode = Objects.hash(clientId, code, refreshToken, grantType, clientSecret);
+        int extraFieldsHashCode = super.hashCode();
+        return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
     }
 
     private static final java.util.regex.Pattern SENSITIVE_FIELD_PATTERN =
@@ -181,6 +185,7 @@ public class CreateAccessTokenRequest {
         if (grantType != null) sb.append("    grantType: ").append(SENSITIVE_FIELD_PATTERN.matcher("grantType").matches() ? "[REDACTED]" : toIndentedString(grantType)).append("\n");
         if (refreshToken != null) sb.append("    refreshToken: ").append(SENSITIVE_FIELD_PATTERN.matcher("refreshToken").matches() ? "[REDACTED]" : toIndentedString(refreshToken)).append("\n");
         if (clientSecret != null) sb.append("    clientSecret: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientSecret").matches() ? "[REDACTED]" : toIndentedString(clientSecret)).append("\n");
+        sb.append(toStringExtraFields());
         sb.append("}");
         return sb.toString();
     }
@@ -204,6 +209,7 @@ public class CreateAccessTokenRequest {
         if (grantType != null) sb.append("    grantType: ").append(toIndentedString(grantType)).append("\n");
         if (refreshToken != null) sb.append("    refreshToken: ").append(toIndentedString(refreshToken)).append("\n");
         if (clientSecret != null) sb.append("    clientSecret: ").append(toIndentedString(clientSecret)).append("\n");
+        sb.append(toDebugStringExtraFields());
         sb.append("}");
         return sb.toString();
     }
@@ -214,7 +220,7 @@ public class CreateAccessTokenRequest {
      */
     private String toIndentedString(java.lang.Object o) {
         if (o == null) {
-            return "null";
+           // return "null";
         }
         return o.toString().replace("\n", "\n    ");
     }

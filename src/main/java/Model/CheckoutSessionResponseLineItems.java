@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single line item in an ACP session response. All amounts in minor units (cents).
  */
 @ApiModel(description = "A single line item in an ACP session response. All amounts in minor units (cents).")
 
-public class CheckoutSessionResponseLineItems {
+public class CheckoutSessionResponseLineItems extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -194,12 +195,15 @@ public class CheckoutSessionResponseLineItems {
         Objects.equals(this.discount, checkoutSessionResponseLineItems.discount) &&
         Objects.equals(this.subtotal, checkoutSessionResponseLineItems.subtotal) &&
         Objects.equals(this.tax, checkoutSessionResponseLineItems.tax) &&
-        Objects.equals(this.total, checkoutSessionResponseLineItems.total);
+        Objects.equals(this.total, checkoutSessionResponseLineItems.total) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, item, baseAmount, discount, subtotal, tax, total);
+    int hashCode = Objects.hash(id, item, baseAmount, discount, subtotal, tax, total);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -233,6 +237,7 @@ public class CheckoutSessionResponseLineItems {
     if (subtotal != null) sb.append("    subtotal: ").append(SENSITIVE_FIELD_PATTERN.matcher("subtotal").matches() ? "[REDACTED]" : toIndentedString(subtotal)).append("\n");
     if (tax != null) sb.append("    tax: ").append(SENSITIVE_FIELD_PATTERN.matcher("tax").matches() ? "[REDACTED]" : toIndentedString(tax)).append("\n");
     if (total != null) sb.append("    total: ").append(SENSITIVE_FIELD_PATTERN.matcher("total").matches() ? "[REDACTED]" : toIndentedString(total)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -258,6 +263,7 @@ public class CheckoutSessionResponseLineItems {
     if (subtotal != null) sb.append("    subtotal: ").append(toIndentedString(subtotal)).append("\n");
     if (tax != null) sb.append("    tax: ").append(toIndentedString(tax)).append("\n");
     if (total != null) sb.append("    total: ").append(toIndentedString(total)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

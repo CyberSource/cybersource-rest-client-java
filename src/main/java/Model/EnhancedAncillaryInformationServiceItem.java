@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * EnhancedAncillaryInformationServiceItem
  */
 
-public class EnhancedAncillaryInformationServiceItem {
+public class EnhancedAncillaryInformationServiceItem extends ModelExtensions {
   @SerializedName("categoryCode")
   private String categoryCode = null;
 
@@ -126,12 +127,15 @@ public class EnhancedAncillaryInformationServiceItem {
     return Objects.equals(this.categoryCode, enhancedAncillaryInformationServiceItem.categoryCode) &&
         Objects.equals(this.subCategoryCode, enhancedAncillaryInformationServiceItem.subCategoryCode) &&
         Objects.equals(this.feeAmount, enhancedAncillaryInformationServiceItem.feeAmount) &&
-        Objects.equals(this.feeCode, enhancedAncillaryInformationServiceItem.feeCode);
+        Objects.equals(this.feeCode, enhancedAncillaryInformationServiceItem.feeCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(categoryCode, subCategoryCode, feeAmount, feeCode);
+    int hashCode = Objects.hash(categoryCode, subCategoryCode, feeAmount, feeCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class EnhancedAncillaryInformationServiceItem {
     if (subCategoryCode != null) sb.append("    subCategoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("subCategoryCode").matches() ? "[REDACTED]" : toIndentedString(subCategoryCode)).append("\n");
     if (feeAmount != null) sb.append("    feeAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("feeAmount").matches() ? "[REDACTED]" : toIndentedString(feeAmount)).append("\n");
     if (feeCode != null) sb.append("    feeCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("feeCode").matches() ? "[REDACTED]" : toIndentedString(feeCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class EnhancedAncillaryInformationServiceItem {
     if (subCategoryCode != null) sb.append("    subCategoryCode: ").append(toIndentedString(subCategoryCode)).append("\n");
     if (feeAmount != null) sb.append("    feeAmount: ").append(toIndentedString(feeAmount)).append("\n");
     if (feeCode != null) sb.append("    feeCode: ").append(toIndentedString(feeCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

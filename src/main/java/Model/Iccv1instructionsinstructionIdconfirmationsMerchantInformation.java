@@ -15,6 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import Model.Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -23,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Merchant Information data
+ * (Optional) Merchant Information data
  */
-@ApiModel(description = "Merchant Information data")
+@ApiModel(description = "(Optional) Merchant Information data")
 
-public class Iccv1instructionsinstructionIdconfirmationsMerchantInformation {
+public class Iccv1instructionsinstructionIdconfirmationsMerchantInformation extends ModelExtensions {
   @SerializedName("merchantId")
   private String merchantId = null;
 
@@ -39,16 +41,19 @@ public class Iccv1instructionsinstructionIdconfirmationsMerchantInformation {
   @SerializedName("categoryCode")
   private String categoryCode = null;
 
+  @SerializedName("merchantDescriptor")
+  private Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor merchantDescriptor = null;
+
   public Iccv1instructionsinstructionIdconfirmationsMerchantInformation merchantId(String merchantId) {
     this.merchantId = merchantId;
     return this;
   }
 
    /**
-   * Reference identifier of the Merchant
+   * (Optional) Reference identifier of the Merchant
    * @return merchantId
   **/
-  @ApiModelProperty(value = "Reference identifier of the Merchant")
+  @ApiModelProperty(value = "(Optional) Reference identifier of the Merchant")
   public String getMerchantId() {
     return merchantId;
   }
@@ -63,10 +68,10 @@ public class Iccv1instructionsinstructionIdconfirmationsMerchantInformation {
   }
 
    /**
-   * Merchant name
+   * (Optional) Merchant name
    * @return merchantName
   **/
-  @ApiModelProperty(value = "Merchant name")
+  @ApiModelProperty(value = "(Optional) Merchant name")
   public String getMerchantName() {
     return merchantName;
   }
@@ -81,16 +86,34 @@ public class Iccv1instructionsinstructionIdconfirmationsMerchantInformation {
   }
 
    /**
-   * Merchant Category Code (MCC). Describes the merchant&#39;s type of business, product or service
+   * (Optional) Merchant Category Code (MCC). Describes the merchant&#39;s type of business, product or service. Ignored for purchase intents created with Credentials for instruction.
    * @return categoryCode
   **/
-  @ApiModelProperty(value = "Merchant Category Code (MCC). Describes the merchant's type of business, product or service")
+  @ApiModelProperty(value = "(Optional) Merchant Category Code (MCC). Describes the merchant's type of business, product or service. Ignored for purchase intents created with Credentials for instruction.")
   public String getCategoryCode() {
     return categoryCode;
   }
 
   public void setCategoryCode(String categoryCode) {
     this.categoryCode = categoryCode;
+  }
+
+  public Iccv1instructionsinstructionIdconfirmationsMerchantInformation merchantDescriptor(Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor merchantDescriptor) {
+    this.merchantDescriptor = merchantDescriptor;
+    return this;
+  }
+
+   /**
+   * Get merchantDescriptor
+   * @return merchantDescriptor
+  **/
+  @ApiModelProperty(value = "")
+  public Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor getMerchantDescriptor() {
+    return merchantDescriptor;
+  }
+
+  public void setMerchantDescriptor(Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor merchantDescriptor) {
+    this.merchantDescriptor = merchantDescriptor;
   }
 
 
@@ -105,12 +128,16 @@ public class Iccv1instructionsinstructionIdconfirmationsMerchantInformation {
     Iccv1instructionsinstructionIdconfirmationsMerchantInformation iccv1instructionsinstructionIdconfirmationsMerchantInformation = (Iccv1instructionsinstructionIdconfirmationsMerchantInformation) o;
     return Objects.equals(this.merchantId, iccv1instructionsinstructionIdconfirmationsMerchantInformation.merchantId) &&
         Objects.equals(this.merchantName, iccv1instructionsinstructionIdconfirmationsMerchantInformation.merchantName) &&
-        Objects.equals(this.categoryCode, iccv1instructionsinstructionIdconfirmationsMerchantInformation.categoryCode);
+        Objects.equals(this.categoryCode, iccv1instructionsinstructionIdconfirmationsMerchantInformation.categoryCode) &&
+        Objects.equals(this.merchantDescriptor, iccv1instructionsinstructionIdconfirmationsMerchantInformation.merchantDescriptor) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantId, merchantName, categoryCode);
+    int hashCode = Objects.hash(merchantId, merchantName, categoryCode, merchantDescriptor);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +167,8 @@ public class Iccv1instructionsinstructionIdconfirmationsMerchantInformation {
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantName").matches() ? "[REDACTED]" : toIndentedString(merchantName)).append("\n");
     if (categoryCode != null) sb.append("    categoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("categoryCode").matches() ? "[REDACTED]" : toIndentedString(categoryCode)).append("\n");
+    if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +190,8 @@ public class Iccv1instructionsinstructionIdconfirmationsMerchantInformation {
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(toIndentedString(merchantName)).append("\n");
     if (categoryCode != null) sb.append("    categoryCode: ").append(toIndentedString(categoryCode)).append("\n");
+    if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

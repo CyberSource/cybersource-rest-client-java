@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedLinks
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedLinks {
+public class TssV2TransactionsPost201ResponseEmbeddedLinks extends ModelExtensions {
   @SerializedName("transactionDetail")
   private PtsV2PaymentsPost201ResponseLinksSelf transactionDetail = null;
 
@@ -61,12 +62,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedLinks {
       return false;
     }
     TssV2TransactionsPost201ResponseEmbeddedLinks tssV2TransactionsPost201ResponseEmbeddedLinks = (TssV2TransactionsPost201ResponseEmbeddedLinks) o;
-    return Objects.equals(this.transactionDetail, tssV2TransactionsPost201ResponseEmbeddedLinks.transactionDetail);
+    return Objects.equals(this.transactionDetail, tssV2TransactionsPost201ResponseEmbeddedLinks.transactionDetail) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionDetail);
+    int hashCode = Objects.hash(transactionDetail);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedLinks {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedLinks {\n");
     
     if (transactionDetail != null) sb.append("    transactionDetail: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionDetail").matches() ? "[REDACTED]" : toIndentedString(transactionDetail)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedLinks {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedLinks {\n");
     
     if (transactionDetail != null) sb.append("    transactionDetail: ").append(toIndentedString(transactionDetail)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

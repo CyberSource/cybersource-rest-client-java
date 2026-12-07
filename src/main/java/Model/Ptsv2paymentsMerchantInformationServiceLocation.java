@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsMerchantInformationServiceLocation
  */
 
-public class Ptsv2paymentsMerchantInformationServiceLocation {
+public class Ptsv2paymentsMerchantInformationServiceLocation extends ModelExtensions {
   @SerializedName("locality")
   private String locality = null;
 
@@ -126,12 +127,15 @@ public class Ptsv2paymentsMerchantInformationServiceLocation {
     return Objects.equals(this.locality, ptsv2paymentsMerchantInformationServiceLocation.locality) &&
         Objects.equals(this.countrySubdivisionCode, ptsv2paymentsMerchantInformationServiceLocation.countrySubdivisionCode) &&
         Objects.equals(this.countryCode, ptsv2paymentsMerchantInformationServiceLocation.countryCode) &&
-        Objects.equals(this.postalCode, ptsv2paymentsMerchantInformationServiceLocation.postalCode);
+        Objects.equals(this.postalCode, ptsv2paymentsMerchantInformationServiceLocation.postalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(locality, countrySubdivisionCode, countryCode, postalCode);
+    int hashCode = Objects.hash(locality, countrySubdivisionCode, countryCode, postalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv2paymentsMerchantInformationServiceLocation {
     if (countrySubdivisionCode != null) sb.append("    countrySubdivisionCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("countrySubdivisionCode").matches() ? "[REDACTED]" : toIndentedString(countrySubdivisionCode)).append("\n");
     if (countryCode != null) sb.append("    countryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("countryCode").matches() ? "[REDACTED]" : toIndentedString(countryCode)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv2paymentsMerchantInformationServiceLocation {
     if (countrySubdivisionCode != null) sb.append("    countrySubdivisionCode: ").append(toIndentedString(countrySubdivisionCode)).append("\n");
     if (countryCode != null) sb.append("    countryCode: ").append(toIndentedString(countryCode)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

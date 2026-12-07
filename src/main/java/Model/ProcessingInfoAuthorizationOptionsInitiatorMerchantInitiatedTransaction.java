@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ProcessingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransaction
  */
 
-public class ProcessingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransaction {
+public class ProcessingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransaction extends ModelExtensions {
   @SerializedName("reason")
   private String reason = null;
 
@@ -126,12 +127,15 @@ public class ProcessingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransac
     return Objects.equals(this.reason, processingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransaction.reason) &&
         Objects.equals(this.previousTransactionId, processingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransaction.previousTransactionId) &&
         Objects.equals(this.originalAuthorizedAmount, processingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransaction.originalAuthorizedAmount) &&
-        Objects.equals(this.agreementId, processingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransaction.agreementId);
+        Objects.equals(this.agreementId, processingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransaction.agreementId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason, previousTransactionId, originalAuthorizedAmount, agreementId);
+    int hashCode = Objects.hash(reason, previousTransactionId, originalAuthorizedAmount, agreementId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class ProcessingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransac
     if (previousTransactionId != null) sb.append("    previousTransactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("previousTransactionId").matches() ? "[REDACTED]" : toIndentedString(previousTransactionId)).append("\n");
     if (originalAuthorizedAmount != null) sb.append("    originalAuthorizedAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalAuthorizedAmount").matches() ? "[REDACTED]" : toIndentedString(originalAuthorizedAmount)).append("\n");
     if (agreementId != null) sb.append("    agreementId: ").append(SENSITIVE_FIELD_PATTERN.matcher("agreementId").matches() ? "[REDACTED]" : toIndentedString(agreementId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class ProcessingInfoAuthorizationOptionsInitiatorMerchantInitiatedTransac
     if (previousTransactionId != null) sb.append("    previousTransactionId: ").append(toIndentedString(previousTransactionId)).append("\n");
     if (originalAuthorizedAmount != null) sb.append("    originalAuthorizedAmount: ").append(toIndentedString(originalAuthorizedAmount)).append("\n");
     if (agreementId != null) sb.append("    agreementId: ").append(toIndentedString(agreementId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

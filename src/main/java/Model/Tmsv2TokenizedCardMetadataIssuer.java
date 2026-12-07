@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Issuer associated with the tokenized card. 
  */
 @ApiModel(description = "Issuer associated with the tokenized card. ")
 
-public class Tmsv2TokenizedCardMetadataIssuer {
+public class Tmsv2TokenizedCardMetadataIssuer extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -169,12 +170,15 @@ public class Tmsv2TokenizedCardMetadataIssuer {
         Objects.equals(this.url, tmsv2TokenizedCardMetadataIssuer.url) &&
         Objects.equals(this.privacyPolicyUrl, tmsv2TokenizedCardMetadataIssuer.privacyPolicyUrl) &&
         Objects.equals(this.capabilities, tmsv2TokenizedCardMetadataIssuer.capabilities) &&
-        Objects.equals(this.bankApplications, tmsv2TokenizedCardMetadataIssuer.bankApplications);
+        Objects.equals(this.bankApplications, tmsv2TokenizedCardMetadataIssuer.bankApplications) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, shortDescription, longDescription, email, phoneNumber, url, privacyPolicyUrl, capabilities, bankApplications);
+    int hashCode = Objects.hash(name, shortDescription, longDescription, email, phoneNumber, url, privacyPolicyUrl, capabilities, bankApplications);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -210,6 +214,7 @@ public class Tmsv2TokenizedCardMetadataIssuer {
     if (privacyPolicyUrl != null) sb.append("    privacyPolicyUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("privacyPolicyUrl").matches() ? "[REDACTED]" : toIndentedString(privacyPolicyUrl)).append("\n");
     if (capabilities != null) sb.append("    capabilities: ").append(SENSITIVE_FIELD_PATTERN.matcher("capabilities").matches() ? "[REDACTED]" : toIndentedString(capabilities)).append("\n");
     if (bankApplications != null) sb.append("    bankApplications: ").append(SENSITIVE_FIELD_PATTERN.matcher("bankApplications").matches() ? "[REDACTED]" : toIndentedString(bankApplications)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -237,6 +242,7 @@ public class Tmsv2TokenizedCardMetadataIssuer {
     if (privacyPolicyUrl != null) sb.append("    privacyPolicyUrl: ").append(toIndentedString(privacyPolicyUrl)).append("\n");
     if (capabilities != null) sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
     if (bankApplications != null) sb.append("    bankApplications: ").append(toIndentedString(bankApplications)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

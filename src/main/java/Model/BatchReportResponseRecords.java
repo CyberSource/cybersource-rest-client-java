@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchReportResponseRecords
  */
 
-public class BatchReportResponseRecords {
+public class BatchReportResponseRecords extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -106,12 +107,15 @@ public class BatchReportResponseRecords {
     BatchReportResponseRecords batchReportResponseRecords = (BatchReportResponseRecords) o;
     return Objects.equals(this.id, batchReportResponseRecords.id) &&
         Objects.equals(this.sourceRecord, batchReportResponseRecords.sourceRecord) &&
-        Objects.equals(this.responseRecord, batchReportResponseRecords.responseRecord);
+        Objects.equals(this.responseRecord, batchReportResponseRecords.responseRecord) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, sourceRecord, responseRecord);
+    int hashCode = Objects.hash(id, sourceRecord, responseRecord);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -141,6 +145,7 @@ public class BatchReportResponseRecords {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (sourceRecord != null) sb.append("    sourceRecord: ").append(SENSITIVE_FIELD_PATTERN.matcher("sourceRecord").matches() ? "[REDACTED]" : toIndentedString(sourceRecord)).append("\n");
     if (responseRecord != null) sb.append("    responseRecord: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseRecord").matches() ? "[REDACTED]" : toIndentedString(responseRecord)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -162,6 +167,7 @@ public class BatchReportResponseRecords {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (sourceRecord != null) sb.append("    sourceRecord: ").append(toIndentedString(sourceRecord)).append("\n");
     if (responseRecord != null) sb.append("    responseRecord: ").append(toIndentedString(responseRecord)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

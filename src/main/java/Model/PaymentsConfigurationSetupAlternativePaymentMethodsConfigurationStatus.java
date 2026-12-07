@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus
  */
 
-public class PaymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus {
+public class PaymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus extends ModelExtensions {
   @SerializedName("status")
   private String status = null;
 
@@ -82,12 +83,15 @@ public class PaymentsConfigurationSetupAlternativePaymentMethodsConfigurationSta
     }
     PaymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus paymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus = (PaymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus) o;
     return Objects.equals(this.status, paymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus.status) &&
-        Objects.equals(this.message, paymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus.message);
+        Objects.equals(this.message, paymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, message);
+    int hashCode = Objects.hash(status, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PaymentsConfigurationSetupAlternativePaymentMethodsConfigurationSta
     
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PaymentsConfigurationSetupAlternativePaymentMethodsConfigurationSta
     
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

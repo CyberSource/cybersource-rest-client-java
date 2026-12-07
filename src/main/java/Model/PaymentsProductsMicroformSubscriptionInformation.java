@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsMicroformSubscriptionInformation
  */
 
-public class PaymentsProductsMicroformSubscriptionInformation {
+public class PaymentsProductsMicroformSubscriptionInformation extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -138,12 +139,15 @@ public class PaymentsProductsMicroformSubscriptionInformation {
     return Objects.equals(this.enabled, paymentsProductsMicroformSubscriptionInformation.enabled) &&
         Objects.equals(this.enablementStatus, paymentsProductsMicroformSubscriptionInformation.enablementStatus) &&
         Objects.equals(this.selfServiceability, paymentsProductsMicroformSubscriptionInformation.selfServiceability) &&
-        Objects.equals(this.features, paymentsProductsMicroformSubscriptionInformation.features);
+        Objects.equals(this.features, paymentsProductsMicroformSubscriptionInformation.features) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, enablementStatus, selfServiceability, features);
+    int hashCode = Objects.hash(enabled, enablementStatus, selfServiceability, features);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class PaymentsProductsMicroformSubscriptionInformation {
     if (enablementStatus != null) sb.append("    enablementStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("enablementStatus").matches() ? "[REDACTED]" : toIndentedString(enablementStatus)).append("\n");
     if (selfServiceability != null) sb.append("    selfServiceability: ").append(SENSITIVE_FIELD_PATTERN.matcher("selfServiceability").matches() ? "[REDACTED]" : toIndentedString(selfServiceability)).append("\n");
     if (features != null) sb.append("    features: ").append(SENSITIVE_FIELD_PATTERN.matcher("features").matches() ? "[REDACTED]" : toIndentedString(features)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +201,7 @@ public class PaymentsProductsMicroformSubscriptionInformation {
     if (enablementStatus != null) sb.append("    enablementStatus: ").append(toIndentedString(enablementStatus)).append("\n");
     if (selfServiceability != null) sb.append("    selfServiceability: ").append(toIndentedString(selfServiceability)).append("\n");
     if (features != null) sb.append("    features: ").append(toIndentedString(features)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

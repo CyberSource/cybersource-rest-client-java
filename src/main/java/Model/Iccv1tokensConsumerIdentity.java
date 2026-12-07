@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Consumer Identity data. Identifies the consumer using an email address or phone number.
+ * Consumer Identity data. Identifies the consumer by email address, phone number, or user name when enrolling a card (Enroll a card, inline enrollment in Autofill transaction, or Credentials for instruction). Not accepted on Initiate, Update, or Cancel a purchase intent.
  */
-@ApiModel(description = "Consumer Identity data. Identifies the consumer using an email address or phone number.")
+@ApiModel(description = "Consumer Identity data. Identifies the consumer by email address, phone number, or user name when enrolling a card (Enroll a card, inline enrollment in Autofill transaction, or Credentials for instruction). Not accepted on Initiate, Update, or Cancel a purchase intent.")
 
-public class Iccv1tokensConsumerIdentity {
+public class Iccv1tokensConsumerIdentity extends ModelExtensions {
   @SerializedName("identityType")
   private String identityType = null;
 
@@ -48,10 +49,10 @@ public class Iccv1tokensConsumerIdentity {
   }
 
    /**
-   * Type of Consumer Identity transmitted or collected.   Possible values:     - &#x60;EMAIL_ADDRESS&#x60;   - &#x60;MOBILE_PHONE_NUMBER&#x60; 
+   * (Required) Type of Consumer Identity transmitted or collected.   Possible values:     - &#x60;EMAIL_ADDRESS&#x60;   - &#x60;MOBILE_PHONE_NUMBER&#x60;   - &#x60;USER_NAME&#x60; 
    * @return identityType
   **/
-  @ApiModelProperty(required = true, value = "Type of Consumer Identity transmitted or collected.   Possible values:     - `EMAIL_ADDRESS`   - `MOBILE_PHONE_NUMBER` ")
+  @ApiModelProperty(required = true, value = "(Required) Type of Consumer Identity transmitted or collected.   Possible values:     - `EMAIL_ADDRESS`   - `MOBILE_PHONE_NUMBER`   - `USER_NAME` ")
   public String getIdentityType() {
     return identityType;
   }
@@ -66,10 +67,10 @@ public class Iccv1tokensConsumerIdentity {
   }
 
    /**
-   * Consumer Identity value that corresponds to the Consumer Identity Type.
+   * (Required) Consumer Identity value that corresponds to the Consumer Identity Type.
    * @return identityValue
   **/
-  @ApiModelProperty(required = true, value = "Consumer Identity value that corresponds to the Consumer Identity Type.")
+  @ApiModelProperty(required = true, value = "(Required) Consumer Identity value that corresponds to the Consumer Identity Type.")
   public String getIdentityValue() {
     return identityValue;
   }
@@ -84,10 +85,10 @@ public class Iccv1tokensConsumerIdentity {
   }
 
    /**
-   * Identity provider of the Consumer Identity.   Possible values:     - &#x60;VISA&#x60;   - &#x60;PARTNER&#x60; (Default) 
+   * (Optional) Identity provider of the Consumer Identity.   Possible values:     - &#x60;VISA&#x60;   - &#x60;PARTNER&#x60; (Default) 
    * @return identityProvider
   **/
-  @ApiModelProperty(value = "Identity provider of the Consumer Identity.   Possible values:     - `VISA`   - `PARTNER` (Default) ")
+  @ApiModelProperty(value = "(Optional) Identity provider of the Consumer Identity.   Possible values:     - `VISA`   - `PARTNER` (Default) ")
   public String getIdentityProvider() {
     return identityProvider;
   }
@@ -102,10 +103,10 @@ public class Iccv1tokensConsumerIdentity {
   }
 
    /**
-   * Domain Name/URL(iss) of the Identity provider of the Consumer Identity.
+   * (Optional) Domain Name/URL(iss) of the Identity provider of the Consumer Identity.
    * @return identityProviderUrl
   **/
-  @ApiModelProperty(value = "Domain Name/URL(iss) of the Identity provider of the Consumer Identity.")
+  @ApiModelProperty(value = "(Optional) Domain Name/URL(iss) of the Identity provider of the Consumer Identity.")
   public String getIdentityProviderUrl() {
     return identityProviderUrl;
   }
@@ -127,12 +128,15 @@ public class Iccv1tokensConsumerIdentity {
     return Objects.equals(this.identityType, iccv1tokensConsumerIdentity.identityType) &&
         Objects.equals(this.identityValue, iccv1tokensConsumerIdentity.identityValue) &&
         Objects.equals(this.identityProvider, iccv1tokensConsumerIdentity.identityProvider) &&
-        Objects.equals(this.identityProviderUrl, iccv1tokensConsumerIdentity.identityProviderUrl);
+        Objects.equals(this.identityProviderUrl, iccv1tokensConsumerIdentity.identityProviderUrl) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(identityType, identityValue, identityProvider, identityProviderUrl);
+    int hashCode = Objects.hash(identityType, identityValue, identityProvider, identityProviderUrl);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Iccv1tokensConsumerIdentity {
     if (identityValue != null) sb.append("    identityValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("identityValue").matches() ? "[REDACTED]" : toIndentedString(identityValue)).append("\n");
     if (identityProvider != null) sb.append("    identityProvider: ").append(SENSITIVE_FIELD_PATTERN.matcher("identityProvider").matches() ? "[REDACTED]" : toIndentedString(identityProvider)).append("\n");
     if (identityProviderUrl != null) sb.append("    identityProviderUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("identityProviderUrl").matches() ? "[REDACTED]" : toIndentedString(identityProviderUrl)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Iccv1tokensConsumerIdentity {
     if (identityValue != null) sb.append("    identityValue: ").append(toIndentedString(identityValue)).append("\n");
     if (identityProvider != null) sb.append("    identityProvider: ").append(toIndentedString(identityProvider)).append("\n");
     if (identityProviderUrl != null) sb.append("    identityProviderUrl: ").append(toIndentedString(identityProviderUrl)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

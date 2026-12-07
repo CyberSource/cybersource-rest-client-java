@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsOrganizationInformationOwners
  */
 
-public class Boardingv1registrationsOrganizationInformationOwners {
+public class Boardingv1registrationsOrganizationInformationOwners extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -349,12 +350,15 @@ public class Boardingv1registrationsOrganizationInformationOwners {
         Objects.equals(this.ownershipPercentage, boardingv1registrationsOrganizationInformationOwners.ownershipPercentage) &&
         Objects.equals(this.phoneNumber, boardingv1registrationsOrganizationInformationOwners.phoneNumber) &&
         Objects.equals(this.email, boardingv1registrationsOrganizationInformationOwners.email) &&
-        Objects.equals(this.address, boardingv1registrationsOrganizationInformationOwners.address);
+        Objects.equals(this.address, boardingv1registrationsOrganizationInformationOwners.address) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, middleName, lastName, birthDate, isPrimary, ssn, passportNumber, passportCountry, jobTitle, hasSignificantResponsability, ownershipPercentage, phoneNumber, email, address);
+    int hashCode = Objects.hash(firstName, middleName, lastName, birthDate, isPrimary, ssn, passportNumber, passportCountry, jobTitle, hasSignificantResponsability, ownershipPercentage, phoneNumber, email, address);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -395,6 +399,7 @@ public class Boardingv1registrationsOrganizationInformationOwners {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (address != null) sb.append("    address: ").append(SENSITIVE_FIELD_PATTERN.matcher("address").matches() ? "[REDACTED]" : toIndentedString(address)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -427,6 +432,7 @@ public class Boardingv1registrationsOrganizationInformationOwners {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (address != null) sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

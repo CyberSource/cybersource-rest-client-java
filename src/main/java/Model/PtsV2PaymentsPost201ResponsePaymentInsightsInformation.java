@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentInsightsInformation
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentInsightsInformation {
+public class PtsV2PaymentsPost201ResponsePaymentInsightsInformation extends ModelExtensions {
   @SerializedName("responseInsights")
   private PtsV2PaymentsPost201ResponsePaymentInsightsInformationResponseInsights responseInsights = null;
 
@@ -84,12 +85,15 @@ public class PtsV2PaymentsPost201ResponsePaymentInsightsInformation {
     }
     PtsV2PaymentsPost201ResponsePaymentInsightsInformation ptsV2PaymentsPost201ResponsePaymentInsightsInformation = (PtsV2PaymentsPost201ResponsePaymentInsightsInformation) o;
     return Objects.equals(this.responseInsights, ptsV2PaymentsPost201ResponsePaymentInsightsInformation.responseInsights) &&
-        Objects.equals(this.orchestration, ptsV2PaymentsPost201ResponsePaymentInsightsInformation.orchestration);
+        Objects.equals(this.orchestration, ptsV2PaymentsPost201ResponsePaymentInsightsInformation.orchestration) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(responseInsights, orchestration);
+    int hashCode = Objects.hash(responseInsights, orchestration);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInsightsInformation {
     
     if (responseInsights != null) sb.append("    responseInsights: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseInsights").matches() ? "[REDACTED]" : toIndentedString(responseInsights)).append("\n");
     if (orchestration != null) sb.append("    orchestration: ").append(SENSITIVE_FIELD_PATTERN.matcher("orchestration").matches() ? "[REDACTED]" : toIndentedString(orchestration)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInsightsInformation {
     
     if (responseInsights != null) sb.append("    responseInsights: ").append(toIndentedString(responseInsights)).append("\n");
     if (orchestration != null) sb.append("    orchestration: ").append(toIndentedString(orchestration)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

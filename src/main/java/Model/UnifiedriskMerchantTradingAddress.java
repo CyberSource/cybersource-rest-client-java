@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The merchant&#39;s trading or operating address where business activities take place, which may differ from the registered legal address
  */
 @ApiModel(description = "The merchant's trading or operating address where business activities take place, which may differ from the registered legal address")
 
-public class UnifiedriskMerchantTradingAddress {
+public class UnifiedriskMerchantTradingAddress extends ModelExtensions {
   @SerializedName("addressLine1")
   private String addressLine1 = null;
 
@@ -281,12 +282,15 @@ public class UnifiedriskMerchantTradingAddress {
         Objects.equals(this.latitude, unifiedriskMerchantTradingAddress.latitude) &&
         Objects.equals(this.longitude, unifiedriskMerchantTradingAddress.longitude) &&
         Objects.equals(this.postalCode, unifiedriskMerchantTradingAddress.postalCode) &&
-        Objects.equals(this.locality, unifiedriskMerchantTradingAddress.locality);
+        Objects.equals(this.locality, unifiedriskMerchantTradingAddress.locality) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressLine1, addressLine2, addressLine3, addressType, country, countrySubDivision, fullAddress, latitude, longitude, postalCode, locality);
+    int hashCode = Objects.hash(addressLine1, addressLine2, addressLine3, addressType, country, countrySubDivision, fullAddress, latitude, longitude, postalCode, locality);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -324,6 +328,7 @@ public class UnifiedriskMerchantTradingAddress {
     if (longitude != null) sb.append("    longitude: ").append(SENSITIVE_FIELD_PATTERN.matcher("longitude").matches() ? "[REDACTED]" : toIndentedString(longitude)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -353,6 +358,7 @@ public class UnifiedriskMerchantTradingAddress {
     if (longitude != null) sb.append("    longitude: ").append(toIndentedString(longitude)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

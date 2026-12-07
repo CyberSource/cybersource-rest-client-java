@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsMerchantInformation
  */
 
-public class Ptsv2billingagreementsMerchantInformation {
+public class Ptsv2billingagreementsMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private Ptsv2billingagreementsMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -194,12 +195,15 @@ public class Ptsv2billingagreementsMerchantInformation {
         Objects.equals(this.transactionLocalDateTime, ptsv2billingagreementsMerchantInformation.transactionLocalDateTime) &&
         Objects.equals(this.cancelUrl, ptsv2billingagreementsMerchantInformation.cancelUrl) &&
         Objects.equals(this.successUrl, ptsv2billingagreementsMerchantInformation.successUrl) &&
-        Objects.equals(this.failureUrl, ptsv2billingagreementsMerchantInformation.failureUrl);
+        Objects.equals(this.failureUrl, ptsv2billingagreementsMerchantInformation.failureUrl) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor, categoryCode, administrativeArea, transactionLocalDateTime, cancelUrl, successUrl, failureUrl);
+    int hashCode = Objects.hash(merchantDescriptor, categoryCode, administrativeArea, transactionLocalDateTime, cancelUrl, successUrl, failureUrl);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -233,6 +237,7 @@ public class Ptsv2billingagreementsMerchantInformation {
     if (cancelUrl != null) sb.append("    cancelUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("cancelUrl").matches() ? "[REDACTED]" : toIndentedString(cancelUrl)).append("\n");
     if (successUrl != null) sb.append("    successUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("successUrl").matches() ? "[REDACTED]" : toIndentedString(successUrl)).append("\n");
     if (failureUrl != null) sb.append("    failureUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("failureUrl").matches() ? "[REDACTED]" : toIndentedString(failureUrl)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -258,6 +263,7 @@ public class Ptsv2billingagreementsMerchantInformation {
     if (cancelUrl != null) sb.append("    cancelUrl: ").append(toIndentedString(cancelUrl)).append("\n");
     if (successUrl != null) sb.append("    successUrl: ").append(toIndentedString(successUrl)).append("\n");
     if (failureUrl != null) sb.append("    failureUrl: ").append(toIndentedString(failureUrl)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

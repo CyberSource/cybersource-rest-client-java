@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UpdateSubscriptionsPaymentsResponse
  */
 
-public class UpdateSubscriptionsPaymentsResponse {
+public class UpdateSubscriptionsPaymentsResponse extends ModelExtensions {
   @SerializedName("_links")
   private UpdateSubscriptionsPaymentsResponseLinks links = null;
 
@@ -137,12 +138,15 @@ public class UpdateSubscriptionsPaymentsResponse {
     return Objects.equals(this.links, updateSubscriptionsPaymentsResponse.links) &&
         Objects.equals(this.submitTimeUtc, updateSubscriptionsPaymentsResponse.submitTimeUtc) &&
         Objects.equals(this.status, updateSubscriptionsPaymentsResponse.status) &&
-        Objects.equals(this.billingCyclesToSkip, updateSubscriptionsPaymentsResponse.billingCyclesToSkip);
+        Objects.equals(this.billingCyclesToSkip, updateSubscriptionsPaymentsResponse.billingCyclesToSkip) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, submitTimeUtc, status, billingCyclesToSkip);
+    int hashCode = Objects.hash(links, submitTimeUtc, status, billingCyclesToSkip);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -173,6 +177,7 @@ public class UpdateSubscriptionsPaymentsResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (billingCyclesToSkip != null) sb.append("    billingCyclesToSkip: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingCyclesToSkip").matches() ? "[REDACTED]" : toIndentedString(billingCyclesToSkip)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -195,6 +200,7 @@ public class UpdateSubscriptionsPaymentsResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (billingCyclesToSkip != null) sb.append("    billingCyclesToSkip: ").append(toIndentedString(billingCyclesToSkip)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

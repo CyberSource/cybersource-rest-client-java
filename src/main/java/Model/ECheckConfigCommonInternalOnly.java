@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ECheckConfigCommonInternalOnly
  */
 
-public class ECheckConfigCommonInternalOnly {
+public class ECheckConfigCommonInternalOnly extends ModelExtensions {
   @SerializedName("displayEcheckInfo")
   private Boolean displayEcheckInfo = true;
 
@@ -94,12 +95,15 @@ public class ECheckConfigCommonInternalOnly {
     }
     ECheckConfigCommonInternalOnly echeckConfigCommonInternalOnly = (ECheckConfigCommonInternalOnly) o;
     return Objects.equals(this.displayEcheckInfo, echeckConfigCommonInternalOnly.displayEcheckInfo) &&
-        Objects.equals(this.processors, echeckConfigCommonInternalOnly.processors);
+        Objects.equals(this.processors, echeckConfigCommonInternalOnly.processors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(displayEcheckInfo, processors);
+    int hashCode = Objects.hash(displayEcheckInfo, processors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -128,6 +132,7 @@ public class ECheckConfigCommonInternalOnly {
     
     if (displayEcheckInfo != null) sb.append("    displayEcheckInfo: ").append(SENSITIVE_FIELD_PATTERN.matcher("displayEcheckInfo").matches() ? "[REDACTED]" : toIndentedString(displayEcheckInfo)).append("\n");
     if (processors != null) sb.append("    processors: ").append(SENSITIVE_FIELD_PATTERN.matcher("processors").matches() ? "[REDACTED]" : toIndentedString(processors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -148,6 +153,7 @@ public class ECheckConfigCommonInternalOnly {
     
     if (displayEcheckInfo != null) sb.append("    displayEcheckInfo: ").append(toIndentedString(displayEcheckInfo)).append("\n");
     if (processors != null) sb.append("    processors: ").append(toIndentedString(processors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

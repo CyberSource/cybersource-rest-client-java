@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Identifies the financial institution acting as the acquirer of this customer transaction. The acquirer is the member or system user that signed the merchant.
  */
 @ApiModel(description = "Identifies the financial institution acting as the acquirer of this customer transaction. The acquirer is the member or system user that signed the merchant.")
 
-public class CardProcessingConfigCommonAcquirer {
+public class CardProcessingConfigCommonAcquirer extends ModelExtensions {
   @SerializedName("institutionId")
   private String institutionId = null;
 
@@ -193,12 +194,15 @@ public class CardProcessingConfigCommonAcquirer {
         Objects.equals(this.unionPayInstitutionId, cardProcessingConfigCommonAcquirer.unionPayInstitutionId) &&
         Objects.equals(this.dinersClubInstitutionId, cardProcessingConfigCommonAcquirer.dinersClubInstitutionId) &&
         Objects.equals(this.countryCode, cardProcessingConfigCommonAcquirer.countryCode) &&
-        Objects.equals(this.fileDestinationBin, cardProcessingConfigCommonAcquirer.fileDestinationBin);
+        Objects.equals(this.fileDestinationBin, cardProcessingConfigCommonAcquirer.fileDestinationBin) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(institutionId, interbankCardAssociationId, discoverInstitutionId, unionPayInstitutionId, dinersClubInstitutionId, countryCode, fileDestinationBin);
+    int hashCode = Objects.hash(institutionId, interbankCardAssociationId, discoverInstitutionId, unionPayInstitutionId, dinersClubInstitutionId, countryCode, fileDestinationBin);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class CardProcessingConfigCommonAcquirer {
     if (dinersClubInstitutionId != null) sb.append("    dinersClubInstitutionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("dinersClubInstitutionId").matches() ? "[REDACTED]" : toIndentedString(dinersClubInstitutionId)).append("\n");
     if (countryCode != null) sb.append("    countryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("countryCode").matches() ? "[REDACTED]" : toIndentedString(countryCode)).append("\n");
     if (fileDestinationBin != null) sb.append("    fileDestinationBin: ").append(SENSITIVE_FIELD_PATTERN.matcher("fileDestinationBin").matches() ? "[REDACTED]" : toIndentedString(fileDestinationBin)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class CardProcessingConfigCommonAcquirer {
     if (dinersClubInstitutionId != null) sb.append("    dinersClubInstitutionId: ").append(toIndentedString(dinersClubInstitutionId)).append("\n");
     if (countryCode != null) sb.append("    countryCode: ").append(toIndentedString(countryCode)).append("\n");
     if (fileDestinationBin != null) sb.append("    fileDestinationBin: ").append(toIndentedString(fileDestinationBin)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

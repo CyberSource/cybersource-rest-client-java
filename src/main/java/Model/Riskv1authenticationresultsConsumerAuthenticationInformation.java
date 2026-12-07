@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationresultsConsumerAuthenticationInformation
  */
 
-public class Riskv1authenticationresultsConsumerAuthenticationInformation {
+public class Riskv1authenticationresultsConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("authenticationTransactionId")
   private String authenticationTransactionId = null;
 
@@ -214,12 +215,15 @@ public class Riskv1authenticationresultsConsumerAuthenticationInformation {
         Objects.equals(this.signedParesStatusReason, riskv1authenticationresultsConsumerAuthenticationInformation.signedParesStatusReason) &&
         Objects.equals(this.signedPares, riskv1authenticationresultsConsumerAuthenticationInformation.signedPares) &&
         Objects.equals(this.whiteListStatus, riskv1authenticationresultsConsumerAuthenticationInformation.whiteListStatus) &&
-        Objects.equals(this.credentialEncrypted, riskv1authenticationresultsConsumerAuthenticationInformation.credentialEncrypted);
+        Objects.equals(this.credentialEncrypted, riskv1authenticationresultsConsumerAuthenticationInformation.credentialEncrypted) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authenticationTransactionId, authenticationTransactionContext, otpToken, responseAccessToken, signedParesStatusReason, signedPares, whiteListStatus, credentialEncrypted);
+    int hashCode = Objects.hash(authenticationTransactionId, authenticationTransactionContext, otpToken, responseAccessToken, signedParesStatusReason, signedPares, whiteListStatus, credentialEncrypted);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class Riskv1authenticationresultsConsumerAuthenticationInformation {
     if (signedPares != null) sb.append("    signedPares: ").append(SENSITIVE_FIELD_PATTERN.matcher("signedPares").matches() ? "[REDACTED]" : toIndentedString(signedPares)).append("\n");
     if (whiteListStatus != null) sb.append("    whiteListStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("whiteListStatus").matches() ? "[REDACTED]" : toIndentedString(whiteListStatus)).append("\n");
     if (credentialEncrypted != null) sb.append("    credentialEncrypted: ").append(SENSITIVE_FIELD_PATTERN.matcher("credentialEncrypted").matches() ? "[REDACTED]" : toIndentedString(credentialEncrypted)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class Riskv1authenticationresultsConsumerAuthenticationInformation {
     if (signedPares != null) sb.append("    signedPares: ").append(toIndentedString(signedPares)).append("\n");
     if (whiteListStatus != null) sb.append("    whiteListStatus: ").append(toIndentedString(whiteListStatus)).append("\n");
     if (credentialEncrypted != null) sb.append("    credentialEncrypted: ").append(toIndentedString(credentialEncrypted)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

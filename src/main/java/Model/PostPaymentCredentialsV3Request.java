@@ -29,12 +29,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostPaymentCredentialsV3Request
  */
 
-public class PostPaymentCredentialsV3Request {
+public class PostPaymentCredentialsV3Request extends ModelExtensions {
   @SerializedName("paymentCredentialType")
   private String paymentCredentialType = null;
 
@@ -206,12 +207,15 @@ public class PostPaymentCredentialsV3Request {
         Objects.equals(this.orderInformation, postPaymentCredentialsV3Request.orderInformation) &&
         Objects.equals(this.merchantInformation, postPaymentCredentialsV3Request.merchantInformation) &&
         Objects.equals(this.deviceInformation, postPaymentCredentialsV3Request.deviceInformation) &&
-        Objects.equals(this.authenticatedIdentities, postPaymentCredentialsV3Request.authenticatedIdentities);
+        Objects.equals(this.authenticatedIdentities, postPaymentCredentialsV3Request.authenticatedIdentities) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentCredentialType, transactionType, clientCorrelationId, orderInformation, merchantInformation, deviceInformation, authenticatedIdentities);
+    int hashCode = Objects.hash(paymentCredentialType, transactionType, clientCorrelationId, orderInformation, merchantInformation, deviceInformation, authenticatedIdentities);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -245,6 +249,7 @@ public class PostPaymentCredentialsV3Request {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceInformation").matches() ? "[REDACTED]" : toIndentedString(deviceInformation)).append("\n");
     if (authenticatedIdentities != null) sb.append("    authenticatedIdentities: ").append(SENSITIVE_FIELD_PATTERN.matcher("authenticatedIdentities").matches() ? "[REDACTED]" : toIndentedString(authenticatedIdentities)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -270,6 +275,7 @@ public class PostPaymentCredentialsV3Request {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(toIndentedString(deviceInformation)).append("\n");
     if (authenticatedIdentities != null) sb.append("    authenticatedIdentities: ").append(toIndentedString(authenticatedIdentities)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

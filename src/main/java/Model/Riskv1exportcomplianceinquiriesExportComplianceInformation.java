@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1exportcomplianceinquiriesExportComplianceInformation
  */
 
-public class Riskv1exportcomplianceinquiriesExportComplianceInformation {
+public class Riskv1exportcomplianceinquiriesExportComplianceInformation extends ModelExtensions {
   @SerializedName("addressOperator")
   private String addressOperator = null;
 
@@ -115,12 +116,15 @@ public class Riskv1exportcomplianceinquiriesExportComplianceInformation {
     Riskv1exportcomplianceinquiriesExportComplianceInformation riskv1exportcomplianceinquiriesExportComplianceInformation = (Riskv1exportcomplianceinquiriesExportComplianceInformation) o;
     return Objects.equals(this.addressOperator, riskv1exportcomplianceinquiriesExportComplianceInformation.addressOperator) &&
         Objects.equals(this.weights, riskv1exportcomplianceinquiriesExportComplianceInformation.weights) &&
-        Objects.equals(this.sanctionLists, riskv1exportcomplianceinquiriesExportComplianceInformation.sanctionLists);
+        Objects.equals(this.sanctionLists, riskv1exportcomplianceinquiriesExportComplianceInformation.sanctionLists) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressOperator, weights, sanctionLists);
+    int hashCode = Objects.hash(addressOperator, weights, sanctionLists);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -150,6 +154,7 @@ public class Riskv1exportcomplianceinquiriesExportComplianceInformation {
     if (addressOperator != null) sb.append("    addressOperator: ").append(SENSITIVE_FIELD_PATTERN.matcher("addressOperator").matches() ? "[REDACTED]" : toIndentedString(addressOperator)).append("\n");
     if (weights != null) sb.append("    weights: ").append(SENSITIVE_FIELD_PATTERN.matcher("weights").matches() ? "[REDACTED]" : toIndentedString(weights)).append("\n");
     if (sanctionLists != null) sb.append("    sanctionLists: ").append(SENSITIVE_FIELD_PATTERN.matcher("sanctionLists").matches() ? "[REDACTED]" : toIndentedString(sanctionLists)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -171,6 +176,7 @@ public class Riskv1exportcomplianceinquiriesExportComplianceInformation {
     if (addressOperator != null) sb.append("    addressOperator: ").append(toIndentedString(addressOperator)).append("\n");
     if (weights != null) sb.append("    weights: ").append(toIndentedString(weights)).append("\n");
     if (sanctionLists != null) sb.append("    sanctionLists: ").append(toIndentedString(sanctionLists)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

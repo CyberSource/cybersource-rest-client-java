@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains all of the shipping-related fields for the order.
  */
 @ApiModel(description = "Contains all of the shipping-related fields for the order.")
 
-public class Invoicingv2invoicesOrderInformationAmountDetailsFreight {
+public class Invoicingv2invoicesOrderInformationAmountDetailsFreight extends ModelExtensions {
   @SerializedName("amount")
   private String amount = null;
 
@@ -105,12 +106,15 @@ public class Invoicingv2invoicesOrderInformationAmountDetailsFreight {
     Invoicingv2invoicesOrderInformationAmountDetailsFreight invoicingv2invoicesOrderInformationAmountDetailsFreight = (Invoicingv2invoicesOrderInformationAmountDetailsFreight) o;
     return Objects.equals(this.amount, invoicingv2invoicesOrderInformationAmountDetailsFreight.amount) &&
         Objects.equals(this.taxable, invoicingv2invoicesOrderInformationAmountDetailsFreight.taxable) &&
-        Objects.equals(this.taxRate, invoicingv2invoicesOrderInformationAmountDetailsFreight.taxRate);
+        Objects.equals(this.taxRate, invoicingv2invoicesOrderInformationAmountDetailsFreight.taxRate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, taxable, taxRate);
+    int hashCode = Objects.hash(amount, taxable, taxRate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Invoicingv2invoicesOrderInformationAmountDetailsFreight {
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
     if (taxable != null) sb.append("    taxable: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxable").matches() ? "[REDACTED]" : toIndentedString(taxable)).append("\n");
     if (taxRate != null) sb.append("    taxRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxRate").matches() ? "[REDACTED]" : toIndentedString(taxRate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Invoicingv2invoicesOrderInformationAmountDetailsFreight {
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     if (taxable != null) sb.append("    taxable: ").append(toIndentedString(taxable)).append("\n");
     if (taxRate != null) sb.append("    taxRate: ").append(toIndentedString(taxRate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

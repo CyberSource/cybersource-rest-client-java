@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * IccTransactionResponsePendingEvents
  */
 
-public class IccTransactionResponsePendingEvents {
+public class IccTransactionResponsePendingEvents extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
@@ -85,10 +86,10 @@ public class IccTransactionResponsePendingEvents {
   }
 
    /**
-   * Status of the Retrieve Payment Credentials request.
+   * Status of the Retrieve Payment Credentials request. No signedPayload is included for any of these values. When pendingEvents is present, it lists what is outstanding; a DECLINED response may contain only clientCorrelationId, instructionId, and status.   Possible values:   - &#x60;PENDING&#x60; - complete the listed pendingEvents, or re-validate the credential and authentication data (for example, a stale or invalid FIDO value), then call this operation again.   - &#x60;EXPIRED&#x60; - the purchase intent can no longer be used to retrieve credentials. Create a new purchase intent.   - &#x60;CANCELLED&#x60; - the purchase intent can no longer be used to retrieve credentials. Create a new purchase intent.   - &#x60;DECLINED&#x60; - the credential request was declined. If the requested amount exceeds the mandate&#39;s declineThreshold, reduce the amount below the threshold or create a new purchase intent with a higher threshold. If the mandate&#39;s effectiveUntilTime has passed, create a new purchase intent. A DECLINED outcome may alternatively be returned as an error response whose error.reason indicates the decline. 
    * @return status
   **/
-  @ApiModelProperty(value = "Status of the Retrieve Payment Credentials request.")
+  @ApiModelProperty(value = "Status of the Retrieve Payment Credentials request. No signedPayload is included for any of these values. When pendingEvents is present, it lists what is outstanding; a DECLINED response may contain only clientCorrelationId, instructionId, and status.   Possible values:   - `PENDING` - complete the listed pendingEvents, or re-validate the credential and authentication data (for example, a stale or invalid FIDO value), then call this operation again.   - `EXPIRED` - the purchase intent can no longer be used to retrieve credentials. Create a new purchase intent.   - `CANCELLED` - the purchase intent can no longer be used to retrieve credentials. Create a new purchase intent.   - `DECLINED` - the credential request was declined. If the requested amount exceeds the mandate's declineThreshold, reduce the amount below the threshold or create a new purchase intent with a higher threshold. If the mandate's effectiveUntilTime has passed, create a new purchase intent. A DECLINED outcome may alternatively be returned as an error response whose error.reason indicates the decline. ")
   public String getStatus() {
     return status;
   }
@@ -136,12 +137,15 @@ public class IccTransactionResponsePendingEvents {
     return Objects.equals(this.clientCorrelationId, iccTransactionResponsePendingEvents.clientCorrelationId) &&
         Objects.equals(this.instructionId, iccTransactionResponsePendingEvents.instructionId) &&
         Objects.equals(this.status, iccTransactionResponsePendingEvents.status) &&
-        Objects.equals(this.pendingEvents, iccTransactionResponsePendingEvents.pendingEvents);
+        Objects.equals(this.pendingEvents, iccTransactionResponsePendingEvents.pendingEvents) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, instructionId, status, pendingEvents);
+    int hashCode = Objects.hash(clientCorrelationId, instructionId, status, pendingEvents);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -172,6 +176,7 @@ public class IccTransactionResponsePendingEvents {
     if (instructionId != null) sb.append("    instructionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("instructionId").matches() ? "[REDACTED]" : toIndentedString(instructionId)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (pendingEvents != null) sb.append("    pendingEvents: ").append(SENSITIVE_FIELD_PATTERN.matcher("pendingEvents").matches() ? "[REDACTED]" : toIndentedString(pendingEvents)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -194,6 +199,7 @@ public class IccTransactionResponsePendingEvents {
     if (instructionId != null) sb.append("    instructionId: ").append(toIndentedString(instructionId)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (pendingEvents != null) sb.append("    pendingEvents: ").append(toIndentedString(pendingEvents)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

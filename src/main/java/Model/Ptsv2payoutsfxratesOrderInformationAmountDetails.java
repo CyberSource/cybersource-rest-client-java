@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsfxratesOrderInformationAmountDetails
  */
 
-public class Ptsv2payoutsfxratesOrderInformationAmountDetails {
+public class Ptsv2payoutsfxratesOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("markupRate")
   private String markupRate = null;
 
@@ -170,12 +171,15 @@ public class Ptsv2payoutsfxratesOrderInformationAmountDetails {
         Objects.equals(this.originalAmount, ptsv2payoutsfxratesOrderInformationAmountDetails.originalAmount) &&
         Objects.equals(this.originalCurrency, ptsv2payoutsfxratesOrderInformationAmountDetails.originalCurrency) &&
         Objects.equals(this.destinationAmount, ptsv2payoutsfxratesOrderInformationAmountDetails.destinationAmount) &&
-        Objects.equals(this.destinationCurrency, ptsv2payoutsfxratesOrderInformationAmountDetails.destinationCurrency);
+        Objects.equals(this.destinationCurrency, ptsv2payoutsfxratesOrderInformationAmountDetails.destinationCurrency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(markupRate, settlementCurrency, originalAmount, originalCurrency, destinationAmount, destinationCurrency);
+    int hashCode = Objects.hash(markupRate, settlementCurrency, originalAmount, originalCurrency, destinationAmount, destinationCurrency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class Ptsv2payoutsfxratesOrderInformationAmountDetails {
     if (originalCurrency != null) sb.append("    originalCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalCurrency").matches() ? "[REDACTED]" : toIndentedString(originalCurrency)).append("\n");
     if (destinationAmount != null) sb.append("    destinationAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("destinationAmount").matches() ? "[REDACTED]" : toIndentedString(destinationAmount)).append("\n");
     if (destinationCurrency != null) sb.append("    destinationCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("destinationCurrency").matches() ? "[REDACTED]" : toIndentedString(destinationCurrency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class Ptsv2payoutsfxratesOrderInformationAmountDetails {
     if (originalCurrency != null) sb.append("    originalCurrency: ").append(toIndentedString(originalCurrency)).append("\n");
     if (destinationAmount != null) sb.append("    destinationAmount: ").append(toIndentedString(destinationAmount)).append("\n");
     if (destinationCurrency != null) sb.append("    destinationCurrency: ").append(toIndentedString(destinationCurrency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsPaymentInformationPaymentType
  */
 
-public class Ptsv2billingagreementsPaymentInformationPaymentType {
+public class Ptsv2billingagreementsPaymentInformationPaymentType extends ModelExtensions {
   @SerializedName("method")
   private Ptsv2billingagreementsPaymentInformationPaymentTypeMethod method = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2billingagreementsPaymentInformationPaymentType {
     }
     Ptsv2billingagreementsPaymentInformationPaymentType ptsv2billingagreementsPaymentInformationPaymentType = (Ptsv2billingagreementsPaymentInformationPaymentType) o;
     return Objects.equals(this.method, ptsv2billingagreementsPaymentInformationPaymentType.method) &&
-        Objects.equals(this.name, ptsv2billingagreementsPaymentInformationPaymentType.name);
+        Objects.equals(this.name, ptsv2billingagreementsPaymentInformationPaymentType.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(method, name);
+    int hashCode = Objects.hash(method, name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2billingagreementsPaymentInformationPaymentType {
     
     if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2billingagreementsPaymentInformationPaymentType {
     
     if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

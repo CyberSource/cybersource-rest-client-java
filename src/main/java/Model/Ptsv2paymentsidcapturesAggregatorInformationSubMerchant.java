@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesAggregatorInformationSubMerchant
  */
 
-public class Ptsv2paymentsidcapturesAggregatorInformationSubMerchant {
+public class Ptsv2paymentsidcapturesAggregatorInformationSubMerchant extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -259,12 +260,15 @@ public class Ptsv2paymentsidcapturesAggregatorInformationSubMerchant {
         Objects.equals(this.email, ptsv2paymentsidcapturesAggregatorInformationSubMerchant.email) &&
         Objects.equals(this.phoneNumber, ptsv2paymentsidcapturesAggregatorInformationSubMerchant.phoneNumber) &&
         Objects.equals(this.id, ptsv2paymentsidcapturesAggregatorInformationSubMerchant.id) &&
-        Objects.equals(this.merchantCategoryCode, ptsv2paymentsidcapturesAggregatorInformationSubMerchant.merchantCategoryCode);
+        Objects.equals(this.merchantCategoryCode, ptsv2paymentsidcapturesAggregatorInformationSubMerchant.merchantCategoryCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, address1, locality, administrativeArea, postalCode, country, email, phoneNumber, id, merchantCategoryCode);
+    int hashCode = Objects.hash(name, address1, locality, administrativeArea, postalCode, country, email, phoneNumber, id, merchantCategoryCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -301,6 +305,7 @@ public class Ptsv2paymentsidcapturesAggregatorInformationSubMerchant {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (merchantCategoryCode != null) sb.append("    merchantCategoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCategoryCode").matches() ? "[REDACTED]" : toIndentedString(merchantCategoryCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -329,6 +334,7 @@ public class Ptsv2paymentsidcapturesAggregatorInformationSubMerchant {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (merchantCategoryCode != null) sb.append("    merchantCategoryCode: ").append(toIndentedString(merchantCategoryCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

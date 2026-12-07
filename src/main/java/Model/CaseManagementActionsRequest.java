@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CaseManagementActionsRequest
  */
 
-public class CaseManagementActionsRequest {
+public class CaseManagementActionsRequest extends ModelExtensions {
   @SerializedName("decisionInformation")
   private Riskv1decisionsidactionsDecisionInformation decisionInformation = null;
 
@@ -84,12 +85,15 @@ public class CaseManagementActionsRequest {
     }
     CaseManagementActionsRequest caseManagementActionsRequest = (CaseManagementActionsRequest) o;
     return Objects.equals(this.decisionInformation, caseManagementActionsRequest.decisionInformation) &&
-        Objects.equals(this.processingInformation, caseManagementActionsRequest.processingInformation);
+        Objects.equals(this.processingInformation, caseManagementActionsRequest.processingInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(decisionInformation, processingInformation);
+    int hashCode = Objects.hash(decisionInformation, processingInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class CaseManagementActionsRequest {
     
     if (decisionInformation != null) sb.append("    decisionInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("decisionInformation").matches() ? "[REDACTED]" : toIndentedString(decisionInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class CaseManagementActionsRequest {
     
     if (decisionInformation != null) sb.append("    decisionInformation: ").append(toIndentedString(decisionInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

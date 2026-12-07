@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigThirdpartyProviderSignifyd
  */
 
-public class DmConfigThirdpartyProviderSignifyd {
+public class DmConfigThirdpartyProviderSignifyd extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -83,12 +84,15 @@ public class DmConfigThirdpartyProviderSignifyd {
     }
     DmConfigThirdpartyProviderSignifyd dmConfigThirdpartyProviderSignifyd = (DmConfigThirdpartyProviderSignifyd) o;
     return Objects.equals(this.enabled, dmConfigThirdpartyProviderSignifyd.enabled) &&
-        Objects.equals(this.credentials, dmConfigThirdpartyProviderSignifyd.credentials);
+        Objects.equals(this.credentials, dmConfigThirdpartyProviderSignifyd.credentials) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, credentials);
+    int hashCode = Objects.hash(enabled, credentials);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class DmConfigThirdpartyProviderSignifyd {
     
     if (enabled != null) sb.append("    enabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabled").matches() ? "[REDACTED]" : toIndentedString(enabled)).append("\n");
     if (credentials != null) sb.append("    credentials: ").append(SENSITIVE_FIELD_PATTERN.matcher("credentials").matches() ? "[REDACTED]" : toIndentedString(credentials)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class DmConfigThirdpartyProviderSignifyd {
     
     if (enabled != null) sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     if (credentials != null) sb.append("    credentials: ").append(toIndentedString(credentials)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

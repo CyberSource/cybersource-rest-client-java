@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsSenderInformation
  */
 
-public class Riskv1decisionsSenderInformation {
+public class Riskv1decisionsSenderInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -435,12 +436,15 @@ public class Riskv1decisionsSenderInformation {
         Objects.equals(this.personalIdType, riskv1decisionsSenderInformation.personalIdType) &&
         Objects.equals(this.type, riskv1decisionsSenderInformation.type) &&
         Objects.equals(this.identificationNumber, riskv1decisionsSenderInformation.identificationNumber) &&
-        Objects.equals(this.account, riskv1decisionsSenderInformation.account);
+        Objects.equals(this.account, riskv1decisionsSenderInformation.account) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, firstName, middleName, lastName, email, postalCode, administrativeArea, address1, countryCode, locality, referenceNumber, phoneNumber, dateOfBirth, vatRegistrationNumber, personalIdType, type, identificationNumber, account);
+    int hashCode = Objects.hash(name, firstName, middleName, lastName, email, postalCode, administrativeArea, address1, countryCode, locality, referenceNumber, phoneNumber, dateOfBirth, vatRegistrationNumber, personalIdType, type, identificationNumber, account);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -485,6 +489,7 @@ public class Riskv1decisionsSenderInformation {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (identificationNumber != null) sb.append("    identificationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("identificationNumber").matches() ? "[REDACTED]" : toIndentedString(identificationNumber)).append("\n");
     if (account != null) sb.append("    account: ").append(SENSITIVE_FIELD_PATTERN.matcher("account").matches() ? "[REDACTED]" : toIndentedString(account)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -521,6 +526,7 @@ public class Riskv1decisionsSenderInformation {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (identificationNumber != null) sb.append("    identificationNumber: ").append(toIndentedString(identificationNumber)).append("\n");
     if (account != null) sb.append("    account: ").append(toIndentedString(account)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

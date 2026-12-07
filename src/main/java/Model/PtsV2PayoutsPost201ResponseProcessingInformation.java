@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PayoutsPost201ResponseProcessingInformation
  */
 
-public class PtsV2PayoutsPost201ResponseProcessingInformation {
+public class PtsV2PayoutsPost201ResponseProcessingInformation extends ModelExtensions {
   @SerializedName("purchaseOptions")
   private Ptsv2payoutsProcessingInformationPurchaseOptions purchaseOptions = null;
 
@@ -61,12 +62,15 @@ public class PtsV2PayoutsPost201ResponseProcessingInformation {
       return false;
     }
     PtsV2PayoutsPost201ResponseProcessingInformation ptsV2PayoutsPost201ResponseProcessingInformation = (PtsV2PayoutsPost201ResponseProcessingInformation) o;
-    return Objects.equals(this.purchaseOptions, ptsV2PayoutsPost201ResponseProcessingInformation.purchaseOptions);
+    return Objects.equals(this.purchaseOptions, ptsV2PayoutsPost201ResponseProcessingInformation.purchaseOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(purchaseOptions);
+    int hashCode = Objects.hash(purchaseOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PtsV2PayoutsPost201ResponseProcessingInformation {
     sb.append("class PtsV2PayoutsPost201ResponseProcessingInformation {\n");
     
     if (purchaseOptions != null) sb.append("    purchaseOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("purchaseOptions").matches() ? "[REDACTED]" : toIndentedString(purchaseOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PtsV2PayoutsPost201ResponseProcessingInformation {
     sb.append("class PtsV2PayoutsPost201ResponseProcessingInformation {\n");
     
     if (purchaseOptions != null) sb.append("    purchaseOptions: ").append(toIndentedString(purchaseOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV1TransactionBatchesIdGet200Response
  */
 
-public class PtsV1TransactionBatchesIdGet200Response {
+public class PtsV1TransactionBatchesIdGet200Response extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -215,12 +216,15 @@ public class PtsV1TransactionBatchesIdGet200Response {
         Objects.equals(this.acceptedTransactionCount, ptsV1TransactionBatchesIdGet200Response.acceptedTransactionCount) &&
         Objects.equals(this.rejectedTransactionCount, ptsV1TransactionBatchesIdGet200Response.rejectedTransactionCount) &&
         Objects.equals(this.status, ptsV1TransactionBatchesIdGet200Response.status) &&
-        Objects.equals(this.links, ptsV1TransactionBatchesIdGet200Response.links);
+        Objects.equals(this.links, ptsV1TransactionBatchesIdGet200Response.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, uploadDate, completionDate, transactionCount, acceptedTransactionCount, rejectedTransactionCount, status, links);
+    int hashCode = Objects.hash(id, uploadDate, completionDate, transactionCount, acceptedTransactionCount, rejectedTransactionCount, status, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -255,6 +259,7 @@ public class PtsV1TransactionBatchesIdGet200Response {
     if (rejectedTransactionCount != null) sb.append("    rejectedTransactionCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("rejectedTransactionCount").matches() ? "[REDACTED]" : toIndentedString(rejectedTransactionCount)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -281,6 +286,7 @@ public class PtsV1TransactionBatchesIdGet200Response {
     if (rejectedTransactionCount != null) sb.append("    rejectedTransactionCount: ").append(toIndentedString(rejectedTransactionCount)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

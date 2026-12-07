@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DefaultPaymentInstrumentBillTo
  */
 
-public class DefaultPaymentInstrumentBillTo {
+public class DefaultPaymentInstrumentBillTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -280,12 +281,15 @@ public class DefaultPaymentInstrumentBillTo {
         Objects.equals(this.postalCode, defaultPaymentInstrumentBillTo.postalCode) &&
         Objects.equals(this.country, defaultPaymentInstrumentBillTo.country) &&
         Objects.equals(this.email, defaultPaymentInstrumentBillTo.email) &&
-        Objects.equals(this.phoneNumber, defaultPaymentInstrumentBillTo.phoneNumber);
+        Objects.equals(this.phoneNumber, defaultPaymentInstrumentBillTo.phoneNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, company, address1, address2, locality, administrativeArea, postalCode, country, email, phoneNumber);
+    int hashCode = Objects.hash(firstName, lastName, company, address1, address2, locality, administrativeArea, postalCode, country, email, phoneNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -323,6 +327,7 @@ public class DefaultPaymentInstrumentBillTo {
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class DefaultPaymentInstrumentBillTo {
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

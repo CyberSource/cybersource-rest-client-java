@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsBusinessInformationAddress
  */
 
-public class TmsBusinessInformationAddress {
+public class TmsBusinessInformationAddress extends ModelExtensions {
   @SerializedName("country")
   private String country = null;
 
@@ -82,12 +83,15 @@ public class TmsBusinessInformationAddress {
     }
     TmsBusinessInformationAddress tmsBusinessInformationAddress = (TmsBusinessInformationAddress) o;
     return Objects.equals(this.country, tmsBusinessInformationAddress.country) &&
-        Objects.equals(this.locality, tmsBusinessInformationAddress.locality);
+        Objects.equals(this.locality, tmsBusinessInformationAddress.locality) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(country, locality);
+    int hashCode = Objects.hash(country, locality);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TmsBusinessInformationAddress {
     
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TmsBusinessInformationAddress {
     
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1exportcomplianceinquiriesOrderInformation
  */
 
-public class Riskv1exportcomplianceinquiriesOrderInformation {
+public class Riskv1exportcomplianceinquiriesOrderInformation extends ModelExtensions {
   @SerializedName("billTo")
   private Riskv1exportcomplianceinquiriesOrderInformationBillTo billTo = null;
 
@@ -117,12 +118,15 @@ public class Riskv1exportcomplianceinquiriesOrderInformation {
     Riskv1exportcomplianceinquiriesOrderInformation riskv1exportcomplianceinquiriesOrderInformation = (Riskv1exportcomplianceinquiriesOrderInformation) o;
     return Objects.equals(this.billTo, riskv1exportcomplianceinquiriesOrderInformation.billTo) &&
         Objects.equals(this.shipTo, riskv1exportcomplianceinquiriesOrderInformation.shipTo) &&
-        Objects.equals(this.lineItems, riskv1exportcomplianceinquiriesOrderInformation.lineItems);
+        Objects.equals(this.lineItems, riskv1exportcomplianceinquiriesOrderInformation.lineItems) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billTo, shipTo, lineItems);
+    int hashCode = Objects.hash(billTo, shipTo, lineItems);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -152,6 +156,7 @@ public class Riskv1exportcomplianceinquiriesOrderInformation {
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItems").matches() ? "[REDACTED]" : toIndentedString(lineItems)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -173,6 +178,7 @@ public class Riskv1exportcomplianceinquiriesOrderInformation {
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

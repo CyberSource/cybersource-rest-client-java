@@ -31,12 +31,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Iccv1instructionsinstructionIdcredentialsTransactionData
  */
 
-public class Iccv1instructionsinstructionIdcredentialsTransactionData {
+public class Iccv1instructionsinstructionIdcredentialsTransactionData extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Iccv1instructionsinstructionIdcredentialsClientReferenceInformation clientReferenceInformation = null;
 
@@ -99,10 +100,10 @@ public class Iccv1instructionsinstructionIdcredentialsTransactionData {
   }
 
    /**
-   * Mandate Reference Data.
+   * (Conditional) Mandate Reference Data.   Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. 
    * @return mandateReferenceData
   **/
-  @ApiModelProperty(value = "Mandate Reference Data.")
+  @ApiModelProperty(value = "(Conditional) Mandate Reference Data.   Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. ")
   public List<Iccv1instructionsinstructionIdcredentialsMandateReferenceData> getMandateReferenceData() {
     return mandateReferenceData;
   }
@@ -117,10 +118,10 @@ public class Iccv1instructionsinstructionIdcredentialsTransactionData {
   }
 
    /**
-   * (Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - &#x60;PURCHASE&#x60; (Default)   - &#x60;BILL_PAYMENT&#x60;   - &#x60;MONEY_TRANSFER&#x60;   - &#x60;DISBURSEMENT&#x60;   - &#x60;P2P&#x60; 
+   * (Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - &#x60;PURCHASE&#x60; (Default)   - &#x60;BILL_PAYMENT&#x60;   - &#x60;MONEY_TRANSFER&#x60;   - &#x60;DISBURSEMENT&#x60;   - &#x60;P2P&#x60;    Ignored for purchase intents created with Credentials for instruction. 
    * @return type
   **/
-  @ApiModelProperty(value = "(Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - `PURCHASE` (Default)   - `BILL_PAYMENT`   - `MONEY_TRANSFER`   - `DISBURSEMENT`   - `P2P` ")
+  @ApiModelProperty(value = "(Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - `PURCHASE` (Default)   - `BILL_PAYMENT`   - `MONEY_TRANSFER`   - `DISBURSEMENT`   - `P2P`    Ignored for purchase intents created with Credentials for instruction. ")
   public String getType() {
     return type;
   }
@@ -153,10 +154,10 @@ public class Iccv1instructionsinstructionIdcredentialsTransactionData {
   }
 
    /**
-   * (Conditional) URL of the payment service provider.
+   * (Conditional) URL of the payment service provider. Ignored for purchase intents created with Credentials for instruction.
    * @return paymentServiceProviderUrl
   **/
-  @ApiModelProperty(value = "(Conditional) URL of the payment service provider.")
+  @ApiModelProperty(value = "(Conditional) URL of the payment service provider. Ignored for purchase intents created with Credentials for instruction.")
   public String getPaymentServiceProviderUrl() {
     return paymentServiceProviderUrl;
   }
@@ -171,10 +172,10 @@ public class Iccv1instructionsinstructionIdcredentialsTransactionData {
   }
 
    /**
-   * (Conditional) Name of the payment service provider.
+   * (Conditional) Name of the payment service provider. Ignored for purchase intents created with Credentials for instruction.
    * @return paymentServiceProviderName
   **/
-  @ApiModelProperty(value = "(Conditional) Name of the payment service provider.")
+  @ApiModelProperty(value = "(Conditional) Name of the payment service provider. Ignored for purchase intents created with Credentials for instruction.")
   public String getPaymentServiceProviderName() {
     return paymentServiceProviderName;
   }
@@ -189,10 +190,10 @@ public class Iccv1instructionsinstructionIdcredentialsTransactionData {
   }
 
    /**
-   * (Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase.
+   * (Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase. Ignored for purchase intents created with Credentials for instruction.
    * @return merchantOrderId
   **/
-  @ApiModelProperty(value = "(Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase.")
+  @ApiModelProperty(value = "(Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase. Ignored for purchase intents created with Credentials for instruction.")
   public String getMerchantOrderId() {
     return merchantOrderId;
   }
@@ -251,10 +252,10 @@ public class Iccv1instructionsinstructionIdcredentialsTransactionData {
   }
 
    /**
-   * Get attachments
+   * (Optional) Ignored for purchase intents created with Credentials for instruction.
    * @return attachments
   **/
-  @ApiModelProperty(value = "")
+  @ApiModelProperty(value = "(Optional) Ignored for purchase intents created with Credentials for instruction.")
   public List<Iccv1instructionsinstructionIdcredentialsAttachments> getAttachments() {
     return attachments;
   }
@@ -282,12 +283,15 @@ public class Iccv1instructionsinstructionIdcredentialsTransactionData {
         Objects.equals(this.merchantOrderId, iccv1instructionsinstructionIdcredentialsTransactionData.merchantOrderId) &&
         Objects.equals(this.merchantInformation, iccv1instructionsinstructionIdcredentialsTransactionData.merchantInformation) &&
         Objects.equals(this.paymentOptions, iccv1instructionsinstructionIdcredentialsTransactionData.paymentOptions) &&
-        Objects.equals(this.attachments, iccv1instructionsinstructionIdcredentialsTransactionData.attachments);
+        Objects.equals(this.attachments, iccv1instructionsinstructionIdcredentialsTransactionData.attachments) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, mandateReferenceData, type, orderInformation, paymentServiceProviderUrl, paymentServiceProviderName, merchantOrderId, merchantInformation, paymentOptions, attachments);
+    int hashCode = Objects.hash(clientReferenceInformation, mandateReferenceData, type, orderInformation, paymentServiceProviderUrl, paymentServiceProviderName, merchantOrderId, merchantInformation, paymentOptions, attachments);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -324,6 +328,7 @@ public class Iccv1instructionsinstructionIdcredentialsTransactionData {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
     if (paymentOptions != null) sb.append("    paymentOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentOptions").matches() ? "[REDACTED]" : toIndentedString(paymentOptions)).append("\n");
     if (attachments != null) sb.append("    attachments: ").append(SENSITIVE_FIELD_PATTERN.matcher("attachments").matches() ? "[REDACTED]" : toIndentedString(attachments)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class Iccv1instructionsinstructionIdcredentialsTransactionData {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
     if (paymentOptions != null) sb.append("    paymentOptions: ").append(toIndentedString(paymentOptions)).append("\n");
     if (attachments != null) sb.append("    attachments: ").append(toIndentedString(attachments)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

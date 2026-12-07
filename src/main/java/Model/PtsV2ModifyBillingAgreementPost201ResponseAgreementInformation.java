@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2ModifyBillingAgreementPost201ResponseAgreementInformation
  */
 
-public class PtsV2ModifyBillingAgreementPost201ResponseAgreementInformation {
+public class PtsV2ModifyBillingAgreementPost201ResponseAgreementInformation extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -258,12 +259,15 @@ public class PtsV2ModifyBillingAgreementPost201ResponseAgreementInformation {
         Objects.equals(this.encodedHtml, ptsV2ModifyBillingAgreementPost201ResponseAgreementInformation.encodedHtml) &&
         Objects.equals(this.encodedHtmlPopup, ptsV2ModifyBillingAgreementPost201ResponseAgreementInformation.encodedHtmlPopup) &&
         Objects.equals(this.url, ptsV2ModifyBillingAgreementPost201ResponseAgreementInformation.url) &&
-        Objects.equals(this.transactionId, ptsV2ModifyBillingAgreementPost201ResponseAgreementInformation.transactionId);
+        Objects.equals(this.transactionId, ptsV2ModifyBillingAgreementPost201ResponseAgreementInformation.transactionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, dateSigned, dateCreated, dateRevoked, type, frequency, encodedHtml, encodedHtmlPopup, url, transactionId);
+    int hashCode = Objects.hash(id, dateSigned, dateCreated, dateRevoked, type, frequency, encodedHtml, encodedHtmlPopup, url, transactionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -300,6 +304,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponseAgreementInformation {
     if (encodedHtmlPopup != null) sb.append("    encodedHtmlPopup: ").append(SENSITIVE_FIELD_PATTERN.matcher("encodedHtmlPopup").matches() ? "[REDACTED]" : toIndentedString(encodedHtmlPopup)).append("\n");
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -328,6 +333,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponseAgreementInformation {
     if (encodedHtmlPopup != null) sb.append("    encodedHtmlPopup: ").append(toIndentedString(encodedHtmlPopup)).append("\n");
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

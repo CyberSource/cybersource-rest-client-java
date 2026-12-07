@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsTokenInformation
  */
 
-public class Riskv1decisionsTokenInformation {
+public class Riskv1decisionsTokenInformation extends ModelExtensions {
   @SerializedName("jti")
   private String jti = null;
 
@@ -60,12 +61,15 @@ public class Riskv1decisionsTokenInformation {
       return false;
     }
     Riskv1decisionsTokenInformation riskv1decisionsTokenInformation = (Riskv1decisionsTokenInformation) o;
-    return Objects.equals(this.jti, riskv1decisionsTokenInformation.jti);
+    return Objects.equals(this.jti, riskv1decisionsTokenInformation.jti) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(jti);
+    int hashCode = Objects.hash(jti);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Riskv1decisionsTokenInformation {
     sb.append("class Riskv1decisionsTokenInformation {\n");
     
     if (jti != null) sb.append("    jti: ").append(SENSITIVE_FIELD_PATTERN.matcher("jti").matches() ? "[REDACTED]" : toIndentedString(jti)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Riskv1decisionsTokenInformation {
     sb.append("class Riskv1decisionsTokenInformation {\n");
     
     if (jti != null) sb.append("    jti: ").append(toIndentedString(jti)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

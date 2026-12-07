@@ -37,14 +37,11 @@ public class HttpClientFactoryAdditionalSettingsTest {
     public void copyProducesAnIndependentInstance() {
         HttpClientFactoryAdditionalSettings original = new HttpClientFactoryAdditionalSettings();
         original.setCustomRetryOnConnectionFailure(true);
-        NetworkEventListener listener = new NetworkEventListener(1L, System.nanoTime());
-        original.setCustomNetworkEventListener(listener);
 
         HttpClientFactoryAdditionalSettings copy = original.copy();
 
         assertNotSame("copy() must return a new instance", original, copy);
         assertEquals("Field values are carried over", Boolean.TRUE, copy.getCustomRetryOnConnectionFailure());
-        assertSame("Shared collaborators are reused, not cloned", listener, copy.getCustomNetworkEventListener());
     }
 
     @Test

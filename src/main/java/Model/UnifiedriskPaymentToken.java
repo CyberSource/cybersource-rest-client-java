@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Container for payment token data used in tokenized or 3DS SDK flows where a transient token replaces direct payment credentials
  */
 @ApiModel(description = "Container for payment token data used in tokenized or 3DS SDK flows where a transient token replaces direct payment credentials")
 
-public class UnifiedriskPaymentToken {
+public class UnifiedriskPaymentToken extends ModelExtensions {
   @SerializedName("value")
   private String value = null;
 
@@ -105,12 +106,15 @@ public class UnifiedriskPaymentToken {
     UnifiedriskPaymentToken unifiedriskPaymentToken = (UnifiedriskPaymentToken) o;
     return Objects.equals(this.value, unifiedriskPaymentToken.value) &&
         Objects.equals(this.expiryDate, unifiedriskPaymentToken.expiryDate) &&
-        Objects.equals(this.jti, unifiedriskPaymentToken.jti);
+        Objects.equals(this.jti, unifiedriskPaymentToken.jti) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, expiryDate, jti);
+    int hashCode = Objects.hash(value, expiryDate, jti);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class UnifiedriskPaymentToken {
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
     if (expiryDate != null) sb.append("    expiryDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("expiryDate").matches() ? "[REDACTED]" : toIndentedString(expiryDate)).append("\n");
     if (jti != null) sb.append("    jti: ").append(SENSITIVE_FIELD_PATTERN.matcher("jti").matches() ? "[REDACTED]" : toIndentedString(jti)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class UnifiedriskPaymentToken {
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
     if (expiryDate != null) sb.append("    expiryDate: ").append(toIndentedString(expiryDate)).append("\n");
     if (jti != null) sb.append("    jti: ").append(toIndentedString(jti)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

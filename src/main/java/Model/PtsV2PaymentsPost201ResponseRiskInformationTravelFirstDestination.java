@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination
  */
 
-public class PtsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination {
+public class PtsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination extends ModelExtensions {
   @SerializedName("country")
   private String country = null;
 
@@ -126,12 +127,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination {
     return Objects.equals(this.country, ptsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination.country) &&
         Objects.equals(this.locality, ptsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination.locality) &&
         Objects.equals(this.latitude, ptsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination.latitude) &&
-        Objects.equals(this.longitude, ptsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination.longitude);
+        Objects.equals(this.longitude, ptsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination.longitude) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(country, locality, latitude, longitude);
+    int hashCode = Objects.hash(country, locality, latitude, longitude);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination {
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (latitude != null) sb.append("    latitude: ").append(SENSITIVE_FIELD_PATTERN.matcher("latitude").matches() ? "[REDACTED]" : toIndentedString(latitude)).append("\n");
     if (longitude != null) sb.append("    longitude: ").append(SENSITIVE_FIELD_PATTERN.matcher("longitude").matches() ? "[REDACTED]" : toIndentedString(longitude)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationTravelFirstDestination {
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (latitude != null) sb.append("    latitude: ").append(toIndentedString(latitude)).append("\n");
     if (longitude != null) sb.append("    longitude: ").append(toIndentedString(longitude)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

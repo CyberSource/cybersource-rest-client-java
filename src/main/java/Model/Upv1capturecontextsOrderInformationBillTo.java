@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsOrderInformationBillTo
  */
 
-public class Upv1capturecontextsOrderInformationBillTo {
+public class Upv1capturecontextsOrderInformationBillTo extends ModelExtensions {
   @SerializedName("address1")
   private String address1 = null;
 
@@ -457,12 +458,15 @@ public class Upv1capturecontextsOrderInformationBillTo {
         Objects.equals(this.nameSuffix, upv1capturecontextsOrderInformationBillTo.nameSuffix) &&
         Objects.equals(this.title, upv1capturecontextsOrderInformationBillTo.title) &&
         Objects.equals(this.phoneNumber, upv1capturecontextsOrderInformationBillTo.phoneNumber) &&
-        Objects.equals(this.phoneType, upv1capturecontextsOrderInformationBillTo.phoneType);
+        Objects.equals(this.phoneType, upv1capturecontextsOrderInformationBillTo.phoneType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address1, address2, address3, address4, administrativeArea, buildingNumber, country, district, locality, postalCode, company, email, firstName, lastName, middleName, nameSuffix, title, phoneNumber, phoneType);
+    int hashCode = Objects.hash(address1, address2, address3, address4, administrativeArea, buildingNumber, country, district, locality, postalCode, company, email, firstName, lastName, middleName, nameSuffix, title, phoneNumber, phoneType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -508,6 +512,7 @@ public class Upv1capturecontextsOrderInformationBillTo {
     if (title != null) sb.append("    title: ").append(SENSITIVE_FIELD_PATTERN.matcher("title").matches() ? "[REDACTED]" : toIndentedString(title)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (phoneType != null) sb.append("    phoneType: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneType").matches() ? "[REDACTED]" : toIndentedString(phoneType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -545,6 +550,7 @@ public class Upv1capturecontextsOrderInformationBillTo {
     if (title != null) sb.append("    title: ").append(toIndentedString(title)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (phoneType != null) sb.append("    phoneType: ").append(toIndentedString(phoneType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

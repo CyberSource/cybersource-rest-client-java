@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentCounterparty
  */
 
-public class UnifiedriskPaymentCounterparty {
+public class UnifiedriskPaymentCounterparty extends ModelExtensions {
   @SerializedName("accountId")
   private String accountId = null;
 
@@ -260,12 +261,15 @@ public class UnifiedriskPaymentCounterparty {
         Objects.equals(this.agentName, unifiedriskPaymentCounterparty.agentName) &&
         Objects.equals(this.branchAddress, unifiedriskPaymentCounterparty.branchAddress) &&
         Objects.equals(this.address, unifiedriskPaymentCounterparty.address) &&
-        Objects.equals(this.creationTime, unifiedriskPaymentCounterparty.creationTime);
+        Objects.equals(this.creationTime, unifiedriskPaymentCounterparty.creationTime) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, accountFormat, branchId, name, type, agentId, agentName, branchAddress, address, creationTime);
+    int hashCode = Objects.hash(accountId, accountFormat, branchId, name, type, agentId, agentName, branchAddress, address, creationTime);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -302,6 +306,7 @@ public class UnifiedriskPaymentCounterparty {
     if (branchAddress != null) sb.append("    branchAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("branchAddress").matches() ? "[REDACTED]" : toIndentedString(branchAddress)).append("\n");
     if (address != null) sb.append("    address: ").append(SENSITIVE_FIELD_PATTERN.matcher("address").matches() ? "[REDACTED]" : toIndentedString(address)).append("\n");
     if (creationTime != null) sb.append("    creationTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("creationTime").matches() ? "[REDACTED]" : toIndentedString(creationTime)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -330,6 +335,7 @@ public class UnifiedriskPaymentCounterparty {
     if (branchAddress != null) sb.append("    branchAddress: ").append(toIndentedString(branchAddress)).append("\n");
     if (address != null) sb.append("    address: ").append(toIndentedString(address)).append("\n");
     if (creationTime != null) sb.append("    creationTime: ").append(toIndentedString(creationTime)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataOrderInformationBillToCompany
  */
 
-public class Ucv1sessionsDataOrderInformationBillToCompany {
+public class Ucv1sessionsDataOrderInformationBillToCompany extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -192,12 +193,15 @@ public class Ucv1sessionsDataOrderInformationBillToCompany {
         Objects.equals(this.administrativeArea, ucv1sessionsDataOrderInformationBillToCompany.administrativeArea) &&
         Objects.equals(this.country, ucv1sessionsDataOrderInformationBillToCompany.country) &&
         Objects.equals(this.locality, ucv1sessionsDataOrderInformationBillToCompany.locality) &&
-        Objects.equals(this.postalCode, ucv1sessionsDataOrderInformationBillToCompany.postalCode);
+        Objects.equals(this.postalCode, ucv1sessionsDataOrderInformationBillToCompany.postalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, address1, address2, administrativeArea, country, locality, postalCode);
+    int hashCode = Objects.hash(name, address1, address2, administrativeArea, country, locality, postalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class Ucv1sessionsDataOrderInformationBillToCompany {
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class Ucv1sessionsDataOrderInformationBillToCompany {
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains information about the buyer.
  */
 @ApiModel(description = "Contains information about the buyer.")
 
-public class Riskv1decisionsBuyerInformation {
+public class Riskv1decisionsBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
 
@@ -183,12 +184,15 @@ public class Riskv1decisionsBuyerInformation {
         Objects.equals(this.hashedPassword, riskv1decisionsBuyerInformation.hashedPassword) &&
         Objects.equals(this.dateOfBirth, riskv1decisionsBuyerInformation.dateOfBirth) &&
         Objects.equals(this.personalIdentification, riskv1decisionsBuyerInformation.personalIdentification) &&
-        Objects.equals(this.loyalty, riskv1decisionsBuyerInformation.loyalty);
+        Objects.equals(this.loyalty, riskv1decisionsBuyerInformation.loyalty) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId, username, hashedPassword, dateOfBirth, personalIdentification, loyalty);
+    int hashCode = Objects.hash(merchantCustomerId, username, hashedPassword, dateOfBirth, personalIdentification, loyalty);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -221,6 +225,7 @@ public class Riskv1decisionsBuyerInformation {
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(SENSITIVE_FIELD_PATTERN.matcher("dateOfBirth").matches() ? "[REDACTED]" : toIndentedString(dateOfBirth)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
     if (loyalty != null) sb.append("    loyalty: ").append(SENSITIVE_FIELD_PATTERN.matcher("loyalty").matches() ? "[REDACTED]" : toIndentedString(loyalty)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -245,6 +250,7 @@ public class Riskv1decisionsBuyerInformation {
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(toIndentedString(dateOfBirth)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
     if (loyalty != null) sb.append("    loyalty: ").append(toIndentedString(loyalty)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,14 +24,18 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseMerchantInformation
  */
 
-public class TssV2TransactionsGet200ResponseMerchantInformation {
+public class TssV2TransactionsGet200ResponseMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor merchantDescriptor = null;
+
+  @SerializedName("acquirerId")
+  private String acquirerId = null;
 
   public TssV2TransactionsGet200ResponseMerchantInformation merchantDescriptor(TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor merchantDescriptor) {
     this.merchantDescriptor = merchantDescriptor;
@@ -51,6 +55,24 @@ public class TssV2TransactionsGet200ResponseMerchantInformation {
     this.merchantDescriptor = merchantDescriptor;
   }
 
+  public TssV2TransactionsGet200ResponseMerchantInformation acquirerId(String acquirerId) {
+    this.acquirerId = acquirerId;
+    return this;
+  }
+
+   /**
+   * Identifier for the Acquirer Organization 
+   * @return acquirerId
+  **/
+  @ApiModelProperty(value = "Identifier for the Acquirer Organization ")
+  public String getAcquirerId() {
+    return acquirerId;
+  }
+
+  public void setAcquirerId(String acquirerId) {
+    this.acquirerId = acquirerId;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -61,12 +83,16 @@ public class TssV2TransactionsGet200ResponseMerchantInformation {
       return false;
     }
     TssV2TransactionsGet200ResponseMerchantInformation tssV2TransactionsGet200ResponseMerchantInformation = (TssV2TransactionsGet200ResponseMerchantInformation) o;
-    return Objects.equals(this.merchantDescriptor, tssV2TransactionsGet200ResponseMerchantInformation.merchantDescriptor);
+    return Objects.equals(this.merchantDescriptor, tssV2TransactionsGet200ResponseMerchantInformation.merchantDescriptor) &&
+        Objects.equals(this.acquirerId, tssV2TransactionsGet200ResponseMerchantInformation.acquirerId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor);
+    int hashCode = Objects.hash(merchantDescriptor, acquirerId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +120,8 @@ public class TssV2TransactionsGet200ResponseMerchantInformation {
     sb.append("class TssV2TransactionsGet200ResponseMerchantInformation {\n");
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
+    if (acquirerId != null) sb.append("    acquirerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerId").matches() ? "[REDACTED]" : toIndentedString(acquirerId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +141,8 @@ public class TssV2TransactionsGet200ResponseMerchantInformation {
     sb.append("class TssV2TransactionsGet200ResponseMerchantInformation {\n");
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
+    if (acquirerId != null) sb.append("    acquirerId: ").append(toIndentedString(acquirerId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

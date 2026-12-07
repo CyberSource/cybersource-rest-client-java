@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PayoutsPost201ResponseProcessorInformationElectronicVerificationResults
  */
 
-public class PtsV2PayoutsPost201ResponseProcessorInformationElectronicVerificationResults {
+public class PtsV2PayoutsPost201ResponseProcessorInformationElectronicVerificationResults extends ModelExtensions {
   @SerializedName("emailRaw")
   private String emailRaw = null;
 
@@ -170,12 +171,15 @@ public class PtsV2PayoutsPost201ResponseProcessorInformationElectronicVerificati
         Objects.equals(this.lastNameRaw, ptsV2PayoutsPost201ResponseProcessorInformationElectronicVerificationResults.lastNameRaw) &&
         Objects.equals(this.middleNameRaw, ptsV2PayoutsPost201ResponseProcessorInformationElectronicVerificationResults.middleNameRaw) &&
         Objects.equals(this.nameRaw, ptsV2PayoutsPost201ResponseProcessorInformationElectronicVerificationResults.nameRaw) &&
-        Objects.equals(this.phoneNumberRaw, ptsV2PayoutsPost201ResponseProcessorInformationElectronicVerificationResults.phoneNumberRaw);
+        Objects.equals(this.phoneNumberRaw, ptsV2PayoutsPost201ResponseProcessorInformationElectronicVerificationResults.phoneNumberRaw) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(emailRaw, firstNameRaw, lastNameRaw, middleNameRaw, nameRaw, phoneNumberRaw);
+    int hashCode = Objects.hash(emailRaw, firstNameRaw, lastNameRaw, middleNameRaw, nameRaw, phoneNumberRaw);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class PtsV2PayoutsPost201ResponseProcessorInformationElectronicVerificati
     if (middleNameRaw != null) sb.append("    middleNameRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("middleNameRaw").matches() ? "[REDACTED]" : toIndentedString(middleNameRaw)).append("\n");
     if (nameRaw != null) sb.append("    nameRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("nameRaw").matches() ? "[REDACTED]" : toIndentedString(nameRaw)).append("\n");
     if (phoneNumberRaw != null) sb.append("    phoneNumberRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumberRaw").matches() ? "[REDACTED]" : toIndentedString(phoneNumberRaw)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class PtsV2PayoutsPost201ResponseProcessorInformationElectronicVerificati
     if (middleNameRaw != null) sb.append("    middleNameRaw: ").append(toIndentedString(middleNameRaw)).append("\n");
     if (nameRaw != null) sb.append("    nameRaw: ").append(toIndentedString(nameRaw)).append("\n");
     if (phoneNumberRaw != null) sb.append("    phoneNumberRaw: ").append(toIndentedString(phoneNumberRaw)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

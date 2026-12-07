@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingRegistrationCreateResponseSetupsValueAddedServices
  */
 
-public class BoardingRegistrationCreateResponseSetupsValueAddedServices {
+public class BoardingRegistrationCreateResponseSetupsValueAddedServices extends ModelExtensions {
   @SerializedName("reporting")
   private PaymentsConfigurationSetupDigitalPayments reporting = null;
 
@@ -171,12 +172,15 @@ public class BoardingRegistrationCreateResponseSetupsValueAddedServices {
         Objects.equals(this.bankAccountValidation, boardingRegistrationCreateResponseSetupsValueAddedServices.bankAccountValidation) &&
         Objects.equals(this.flexapi, boardingRegistrationCreateResponseSetupsValueAddedServices.flexapi) &&
         Objects.equals(this.webhooks, boardingRegistrationCreateResponseSetupsValueAddedServices.webhooks) &&
-        Objects.equals(this.smarterRetry, boardingRegistrationCreateResponseSetupsValueAddedServices.smarterRetry);
+        Objects.equals(this.smarterRetry, boardingRegistrationCreateResponseSetupsValueAddedServices.smarterRetry) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reporting, transactionSearch, bankAccountValidation, flexapi, webhooks, smarterRetry);
+    int hashCode = Objects.hash(reporting, transactionSearch, bankAccountValidation, flexapi, webhooks, smarterRetry);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class BoardingRegistrationCreateResponseSetupsValueAddedServices {
     if (flexapi != null) sb.append("    flexapi: ").append(SENSITIVE_FIELD_PATTERN.matcher("flexapi").matches() ? "[REDACTED]" : toIndentedString(flexapi)).append("\n");
     if (webhooks != null) sb.append("    webhooks: ").append(SENSITIVE_FIELD_PATTERN.matcher("webhooks").matches() ? "[REDACTED]" : toIndentedString(webhooks)).append("\n");
     if (smarterRetry != null) sb.append("    smarterRetry: ").append(SENSITIVE_FIELD_PATTERN.matcher("smarterRetry").matches() ? "[REDACTED]" : toIndentedString(smarterRetry)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class BoardingRegistrationCreateResponseSetupsValueAddedServices {
     if (flexapi != null) sb.append("    flexapi: ").append(toIndentedString(flexapi)).append("\n");
     if (webhooks != null) sb.append("    webhooks: ").append(toIndentedString(webhooks)).append("\n");
     if (smarterRetry != null) sb.append("    smarterRetry: ").append(toIndentedString(smarterRetry)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

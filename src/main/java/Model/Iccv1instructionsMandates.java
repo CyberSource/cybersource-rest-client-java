@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Mandate data. Defines the consumer&#39;s spending authorization for a purchase intent, including merchant preferences, amount limits, and product details.
  */
 @ApiModel(description = "Mandate data. Defines the consumer's spending authorization for a purchase intent, including merchant preferences, amount limits, and product details.")
 
-public class Iccv1instructionsMandates {
+public class Iccv1instructionsMandates extends ModelExtensions {
   @SerializedName("mandateId")
   private String mandateId = null;
 
@@ -65,10 +66,10 @@ public class Iccv1instructionsMandates {
   }
 
    /**
-   * Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted. 
+   * (Required) Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.   The service does not check for reuse, so your integration must generate a new mandateId for each new or changed mandate. 
    * @return mandateId
   **/
-  @ApiModelProperty(required = true, value = "Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted. ")
+  @ApiModelProperty(required = true, value = "(Required) Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.   The service does not check for reuse, so your integration must generate a new mandateId for each new or changed mandate. ")
   public String getMandateId() {
     return mandateId;
   }
@@ -83,10 +84,10 @@ public class Iccv1instructionsMandates {
   }
 
    /**
-   * User merchant preference.
+   * (Optional) User merchant preference.
    * @return preferredMerchantName
   **/
-  @ApiModelProperty(example = "Best Buy", value = "User merchant preference.")
+  @ApiModelProperty(example = "Best Buy", value = "(Optional) User merchant preference.")
   public String getPreferredMerchantName() {
     return preferredMerchantName;
   }
@@ -101,10 +102,10 @@ public class Iccv1instructionsMandates {
   }
 
    /**
-   * Merchant category Description.
+   * (Optional) Merchant category Description.
    * @return merchantCategory
   **/
-  @ApiModelProperty(value = "Merchant category Description.")
+  @ApiModelProperty(value = "(Optional) Merchant category Description.")
   public String getMerchantCategory() {
     return merchantCategory;
   }
@@ -119,10 +120,10 @@ public class Iccv1instructionsMandates {
   }
 
    /**
-   * Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot;
+   * (Optional) Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\&quot; 5311\&quot;
    * @return merchantCategoryCode
   **/
-  @ApiModelProperty(value = "Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\" 5311\"")
+  @ApiModelProperty(value = "(Optional) Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\" 5311\"")
   public String getMerchantCategoryCode() {
     return merchantCategoryCode;
   }
@@ -173,10 +174,10 @@ public class Iccv1instructionsMandates {
   }
 
    /**
-   * UTC time in Unix epoch format.
+   * (Required) UTC time in Unix epoch seconds, maximum 12 characters. The maximum allowed duration varies by region.   Must be a future time when you initiate or update a purchase intent. If it is in the past, the request is rejected with HTTP 400 and the message \&quot;effectiveUntilTime must be a future time\&quot;; send a future value and retry.   Once this time passes, retrieving payment credentials for the purchase intent returns a DECLINED status; create a new purchase intent. 
    * @return effectiveUntilTime
   **/
-  @ApiModelProperty(required = true, value = "UTC time in Unix epoch format.")
+  @ApiModelProperty(required = true, value = "(Required) UTC time in Unix epoch seconds, maximum 12 characters. The maximum allowed duration varies by region.   Must be a future time when you initiate or update a purchase intent. If it is in the past, the request is rejected with HTTP 400 and the message \"effectiveUntilTime must be a future time\"; send a future value and retry.   Once this time passes, retrieving payment credentials for the purchase intent returns a DECLINED status; create a new purchase intent. ")
   public String getEffectiveUntilTime() {
     return effectiveUntilTime;
   }
@@ -191,10 +192,10 @@ public class Iccv1instructionsMandates {
   }
 
    /**
-   * Quantity of the product.
+   * (Optional) Quantity of the product.
    * @return quantity
   **/
-  @ApiModelProperty(example = "10", value = "Quantity of the product.")
+  @ApiModelProperty(example = "10", value = "(Optional) Quantity of the product.")
   public String getQuantity() {
     return quantity;
   }
@@ -209,10 +210,10 @@ public class Iccv1instructionsMandates {
   }
 
    /**
-   * Description of the product.
+   * (Required) Description of the product.
    * @return description
   **/
-  @ApiModelProperty(example = "50 Blue Balloons", required = true, value = "Description of the product.")
+  @ApiModelProperty(example = "50 Blue Balloons", required = true, value = "(Required) Description of the product.")
   public String getDescription() {
     return description;
   }
@@ -239,12 +240,15 @@ public class Iccv1instructionsMandates {
         Objects.equals(this.recurringPaymentInformation, iccv1instructionsMandates.recurringPaymentInformation) &&
         Objects.equals(this.effectiveUntilTime, iccv1instructionsMandates.effectiveUntilTime) &&
         Objects.equals(this.quantity, iccv1instructionsMandates.quantity) &&
-        Objects.equals(this.description, iccv1instructionsMandates.description);
+        Objects.equals(this.description, iccv1instructionsMandates.description) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(mandateId, preferredMerchantName, merchantCategory, merchantCategoryCode, declineThreshold, recurringPaymentInformation, effectiveUntilTime, quantity, description);
+    int hashCode = Objects.hash(mandateId, preferredMerchantName, merchantCategory, merchantCategoryCode, declineThreshold, recurringPaymentInformation, effectiveUntilTime, quantity, description);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -280,6 +284,7 @@ public class Iccv1instructionsMandates {
     if (effectiveUntilTime != null) sb.append("    effectiveUntilTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("effectiveUntilTime").matches() ? "[REDACTED]" : toIndentedString(effectiveUntilTime)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(SENSITIVE_FIELD_PATTERN.matcher("quantity").matches() ? "[REDACTED]" : toIndentedString(quantity)).append("\n");
     if (description != null) sb.append("    description: ").append(SENSITIVE_FIELD_PATTERN.matcher("description").matches() ? "[REDACTED]" : toIndentedString(description)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -307,6 +312,7 @@ public class Iccv1instructionsMandates {
     if (effectiveUntilTime != null) sb.append("    effectiveUntilTime: ").append(toIndentedString(effectiveUntilTime)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     if (description != null) sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

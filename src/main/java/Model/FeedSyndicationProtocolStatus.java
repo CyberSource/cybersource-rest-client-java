@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Syndication outcome for a single protocol backend.
  */
 @ApiModel(description = "Syndication outcome for a single protocol backend.")
 
-public class FeedSyndicationProtocolStatus {
+public class FeedSyndicationProtocolStatus extends ModelExtensions {
   @SerializedName("status")
   private String status = null;
 
@@ -128,12 +129,15 @@ public class FeedSyndicationProtocolStatus {
     return Objects.equals(this.status, feedSyndicationProtocolStatus.status) &&
         Objects.equals(this.completedAt, feedSyndicationProtocolStatus.completedAt) &&
         Objects.equals(this.error, feedSyndicationProtocolStatus.error) &&
-        Objects.equals(this.retries, feedSyndicationProtocolStatus.retries);
+        Objects.equals(this.retries, feedSyndicationProtocolStatus.retries) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, completedAt, error, retries);
+    int hashCode = Objects.hash(status, completedAt, error, retries);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class FeedSyndicationProtocolStatus {
     if (completedAt != null) sb.append("    completedAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("completedAt").matches() ? "[REDACTED]" : toIndentedString(completedAt)).append("\n");
     if (error != null) sb.append("    error: ").append(SENSITIVE_FIELD_PATTERN.matcher("error").matches() ? "[REDACTED]" : toIndentedString(error)).append("\n");
     if (retries != null) sb.append("    retries: ").append(SENSITIVE_FIELD_PATTERN.matcher("retries").matches() ? "[REDACTED]" : toIndentedString(retries)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class FeedSyndicationProtocolStatus {
     if (completedAt != null) sb.append("    completedAt: ").append(toIndentedString(completedAt)).append("\n");
     if (error != null) sb.append("    error: ").append(toIndentedString(error)).append("\n");
     if (retries != null) sb.append("    retries: ").append(toIndentedString(retries)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

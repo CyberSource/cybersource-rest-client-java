@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesidintentsPaymentInformation
  */
 
-public class Ptsv2paymentreferencesidintentsPaymentInformation {
+public class Ptsv2paymentreferencesidintentsPaymentInformation extends ModelExtensions {
   @SerializedName("paymentType")
   private Ptsv2paymentsidreversalsPaymentInformationPaymentType paymentType = null;
 
@@ -84,12 +85,15 @@ public class Ptsv2paymentreferencesidintentsPaymentInformation {
     }
     Ptsv2paymentreferencesidintentsPaymentInformation ptsv2paymentreferencesidintentsPaymentInformation = (Ptsv2paymentreferencesidintentsPaymentInformation) o;
     return Objects.equals(this.paymentType, ptsv2paymentreferencesidintentsPaymentInformation.paymentType) &&
-        Objects.equals(this.eWallet, ptsv2paymentreferencesidintentsPaymentInformation.eWallet);
+        Objects.equals(this.eWallet, ptsv2paymentreferencesidintentsPaymentInformation.eWallet) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentType, eWallet);
+    int hashCode = Objects.hash(paymentType, eWallet);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Ptsv2paymentreferencesidintentsPaymentInformation {
     
     if (paymentType != null) sb.append("    paymentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentType").matches() ? "[REDACTED]" : toIndentedString(paymentType)).append("\n");
     if (eWallet != null) sb.append("    eWallet: ").append(SENSITIVE_FIELD_PATTERN.matcher("eWallet").matches() ? "[REDACTED]" : toIndentedString(eWallet)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Ptsv2paymentreferencesidintentsPaymentInformation {
     
     if (paymentType != null) sb.append("    paymentType: ").append(toIndentedString(paymentType)).append("\n");
     if (eWallet != null) sb.append("    eWallet: ").append(toIndentedString(eWallet)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,13 +26,14 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Protocol interaction configuration defining a merchant&#39;s endpoint for a given protocol.
  */
 @ApiModel(description = "Protocol interaction configuration defining a merchant's endpoint for a given protocol.")
 
-public class Iccv1merchantsProtocolInteractions {
+public class Iccv1merchantsProtocolInteractions extends ModelExtensions {
   @SerializedName("protocol")
   private String protocol = null;
 
@@ -138,12 +139,15 @@ public class Iccv1merchantsProtocolInteractions {
     return Objects.equals(this.protocol, iccv1merchantsProtocolInteractions.protocol) &&
         Objects.equals(this.url, iccv1merchantsProtocolInteractions.url) &&
         Objects.equals(this.documentationUrl, iccv1merchantsProtocolInteractions.documentationUrl) &&
-        Objects.equals(this.metadata, iccv1merchantsProtocolInteractions.metadata);
+        Objects.equals(this.metadata, iccv1merchantsProtocolInteractions.metadata) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(protocol, url, documentationUrl, metadata);
+    int hashCode = Objects.hash(protocol, url, documentationUrl, metadata);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class Iccv1merchantsProtocolInteractions {
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
     if (documentationUrl != null) sb.append("    documentationUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("documentationUrl").matches() ? "[REDACTED]" : toIndentedString(documentationUrl)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("metadata").matches() ? "[REDACTED]" : toIndentedString(metadata)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +201,7 @@ public class Iccv1merchantsProtocolInteractions {
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
     if (documentationUrl != null) sb.append("    documentationUrl: ").append(toIndentedString(documentationUrl)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

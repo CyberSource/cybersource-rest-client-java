@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner {
+public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner extends ModelExtensions {
   @SerializedName("originalTransactionId")
   private String originalTransactionId = null;
 
@@ -60,12 +61,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartn
       return false;
     }
     TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner tssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner = (TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner) o;
-    return Objects.equals(this.originalTransactionId, tssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner.originalTransactionId);
+    return Objects.equals(this.originalTransactionId, tssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner.originalTransactionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(originalTransactionId);
+    int hashCode = Objects.hash(originalTransactionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartn
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner {\n");
     
     if (originalTransactionId != null) sb.append("    originalTransactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalTransactionId").matches() ? "[REDACTED]" : toIndentedString(originalTransactionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartn
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformationPartner {\n");
     
     if (originalTransactionId != null) sb.append("    originalTransactionId: ").append(toIndentedString(originalTransactionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

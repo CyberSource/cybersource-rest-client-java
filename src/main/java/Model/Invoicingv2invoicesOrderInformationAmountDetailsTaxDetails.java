@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains all of the tax-related fields for the order.
  */
 @ApiModel(description = "Contains all of the tax-related fields for the order.")
 
-public class Invoicingv2invoicesOrderInformationAmountDetailsTaxDetails {
+public class Invoicingv2invoicesOrderInformationAmountDetailsTaxDetails extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -105,12 +106,15 @@ public class Invoicingv2invoicesOrderInformationAmountDetailsTaxDetails {
     Invoicingv2invoicesOrderInformationAmountDetailsTaxDetails invoicingv2invoicesOrderInformationAmountDetailsTaxDetails = (Invoicingv2invoicesOrderInformationAmountDetailsTaxDetails) o;
     return Objects.equals(this.type, invoicingv2invoicesOrderInformationAmountDetailsTaxDetails.type) &&
         Objects.equals(this.amount, invoicingv2invoicesOrderInformationAmountDetailsTaxDetails.amount) &&
-        Objects.equals(this.rate, invoicingv2invoicesOrderInformationAmountDetailsTaxDetails.rate);
+        Objects.equals(this.rate, invoicingv2invoicesOrderInformationAmountDetailsTaxDetails.rate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, amount, rate);
+    int hashCode = Objects.hash(type, amount, rate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Invoicingv2invoicesOrderInformationAmountDetailsTaxDetails {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
     if (rate != null) sb.append("    rate: ").append(SENSITIVE_FIELD_PATTERN.matcher("rate").matches() ? "[REDACTED]" : toIndentedString(rate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Invoicingv2invoicesOrderInformationAmountDetailsTaxDetails {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     if (rate != null) sb.append("    rate: ").append(toIndentedString(rate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

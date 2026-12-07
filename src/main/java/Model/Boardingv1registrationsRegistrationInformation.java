@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsRegistrationInformation
  */
 
-public class Boardingv1registrationsRegistrationInformation {
+public class Boardingv1registrationsRegistrationInformation extends ModelExtensions {
   @SerializedName("boardingRegistrationId")
   private String boardingRegistrationId = null;
 
@@ -166,12 +167,15 @@ public class Boardingv1registrationsRegistrationInformation {
         Objects.equals(this.boardingPackageId, boardingv1registrationsRegistrationInformation.boardingPackageId) &&
         Objects.equals(this.boardingFlow, boardingv1registrationsRegistrationInformation.boardingFlow) &&
         Objects.equals(this.mode, boardingv1registrationsRegistrationInformation.mode) &&
-        Objects.equals(this.salesRepId, boardingv1registrationsRegistrationInformation.salesRepId);
+        Objects.equals(this.salesRepId, boardingv1registrationsRegistrationInformation.salesRepId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(boardingRegistrationId, submitTimeUtc, status, boardingPackageId, boardingFlow, mode, salesRepId);
+    int hashCode = Objects.hash(boardingRegistrationId, submitTimeUtc, status, boardingPackageId, boardingFlow, mode, salesRepId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -205,6 +209,7 @@ public class Boardingv1registrationsRegistrationInformation {
     if (boardingFlow != null) sb.append("    boardingFlow: ").append(SENSITIVE_FIELD_PATTERN.matcher("boardingFlow").matches() ? "[REDACTED]" : toIndentedString(boardingFlow)).append("\n");
     if (mode != null) sb.append("    mode: ").append(SENSITIVE_FIELD_PATTERN.matcher("mode").matches() ? "[REDACTED]" : toIndentedString(mode)).append("\n");
     if (salesRepId != null) sb.append("    salesRepId: ").append(SENSITIVE_FIELD_PATTERN.matcher("salesRepId").matches() ? "[REDACTED]" : toIndentedString(salesRepId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -230,6 +235,7 @@ public class Boardingv1registrationsRegistrationInformation {
     if (boardingFlow != null) sb.append("    boardingFlow: ").append(toIndentedString(boardingFlow)).append("\n");
     if (mode != null) sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     if (salesRepId != null) sb.append("    salesRepId: ").append(toIndentedString(salesRepId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

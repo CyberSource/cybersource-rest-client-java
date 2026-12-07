@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Consumer billing information.  Required during card enrollment to identify the cardholder.
+ * Consumer billing information.  Required during card enrollment to identify the cardholder. Only accepted on Enroll a card; the purchase-intent operations do not accept billTo.
  */
-@ApiModel(description = "Consumer billing information.  Required during card enrollment to identify the cardholder.")
+@ApiModel(description = "Consumer billing information.  Required during card enrollment to identify the cardholder. Only accepted on Enroll a card; the purchase-intent operations do not accept billTo.")
 
-public class Iccv1tokensBillTo {
+public class Iccv1tokensBillTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -60,10 +61,10 @@ public class Iccv1tokensBillTo {
   }
 
    /**
-   * Consumer-provided first name.
+   * (Optional) Consumer-provided first name.
    * @return firstName
   **/
-  @ApiModelProperty(value = "Consumer-provided first name.")
+  @ApiModelProperty(value = "(Optional) Consumer-provided first name.")
   public String getFirstName() {
     return firstName;
   }
@@ -78,10 +79,10 @@ public class Iccv1tokensBillTo {
   }
 
    /**
-   * Consumer-provided last name.
+   * (Optional) Consumer-provided last name.
    * @return lastName
   **/
-  @ApiModelProperty(value = "Consumer-provided last name.")
+  @ApiModelProperty(value = "(Optional) Consumer-provided last name.")
   public String getLastName() {
     return lastName;
   }
@@ -96,10 +97,10 @@ public class Iccv1tokensBillTo {
   }
 
    /**
-   * Consumer-provided full name.
+   * (Optional) Consumer-provided full name.
    * @return fullName
   **/
-  @ApiModelProperty(value = "Consumer-provided full name.")
+  @ApiModelProperty(value = "(Optional) Consumer-provided full name.")
   public String getFullName() {
     return fullName;
   }
@@ -114,10 +115,10 @@ public class Iccv1tokensBillTo {
   }
 
    /**
-   * Consumer-provided email address.
+   * (Optional) Consumer-provided email address.
    * @return email
   **/
-  @ApiModelProperty(value = "Consumer-provided email address.")
+  @ApiModelProperty(value = "(Optional) Consumer-provided email address.")
   public String getEmail() {
     return email;
   }
@@ -132,10 +133,10 @@ public class Iccv1tokensBillTo {
   }
 
    /**
-   * Phone number country code as defined by the International Telecommunication Union.
+   * (Required) Phone number country code as defined by the International Telecommunication Union.
    * @return countryCallingCode
   **/
-  @ApiModelProperty(required = true, value = "Phone number country code as defined by the International Telecommunication Union.")
+  @ApiModelProperty(required = true, value = "(Required) Phone number country code as defined by the International Telecommunication Union.")
   public String getCountryCallingCode() {
     return countryCallingCode;
   }
@@ -150,10 +151,10 @@ public class Iccv1tokensBillTo {
   }
 
    /**
-   * Phone number without country code.
+   * (Required) Phone number without country code.
    * @return phoneNumber
   **/
-  @ApiModelProperty(required = true, value = "Phone number without country code.")
+  @ApiModelProperty(required = true, value = "(Required) Phone number without country code.")
   public String getPhoneNumber() {
     return phoneNumber;
   }
@@ -168,10 +169,10 @@ public class Iccv1tokensBillTo {
   }
 
    /**
-   * Indicates that the phone number provided is not capable of receiving text messages.
+   * (Optional) Indicates that the phone number provided is not capable of receiving text messages.
    * @return numberIsVoiceOnly
   **/
-  @ApiModelProperty(value = "Indicates that the phone number provided is not capable of receiving text messages.")
+  @ApiModelProperty(value = "(Optional) Indicates that the phone number provided is not capable of receiving text messages.")
   public Boolean NumberIsVoiceOnly() {
     return numberIsVoiceOnly;
   }
@@ -186,10 +187,10 @@ public class Iccv1tokensBillTo {
   }
 
    /**
-   * Consumer-provided country code. ISO 3166-1 alpha-2 country code.
+   * (Required) Consumer-provided country code. ISO 3166-1 alpha-2 country code.
    * @return country
   **/
-  @ApiModelProperty(required = true, value = "Consumer-provided country code. ISO 3166-1 alpha-2 country code.")
+  @ApiModelProperty(required = true, value = "(Required) Consumer-provided country code. ISO 3166-1 alpha-2 country code.")
   public String getCountry() {
     return country;
   }
@@ -215,12 +216,15 @@ public class Iccv1tokensBillTo {
         Objects.equals(this.countryCallingCode, iccv1tokensBillTo.countryCallingCode) &&
         Objects.equals(this.phoneNumber, iccv1tokensBillTo.phoneNumber) &&
         Objects.equals(this.numberIsVoiceOnly, iccv1tokensBillTo.numberIsVoiceOnly) &&
-        Objects.equals(this.country, iccv1tokensBillTo.country);
+        Objects.equals(this.country, iccv1tokensBillTo.country) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, fullName, email, countryCallingCode, phoneNumber, numberIsVoiceOnly, country);
+    int hashCode = Objects.hash(firstName, lastName, fullName, email, countryCallingCode, phoneNumber, numberIsVoiceOnly, country);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -255,6 +259,7 @@ public class Iccv1tokensBillTo {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (numberIsVoiceOnly != null) sb.append("    numberIsVoiceOnly: ").append(SENSITIVE_FIELD_PATTERN.matcher("numberIsVoiceOnly").matches() ? "[REDACTED]" : toIndentedString(numberIsVoiceOnly)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -281,6 +286,7 @@ public class Iccv1tokensBillTo {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (numberIsVoiceOnly != null) sb.append("    numberIsVoiceOnly: ").append(toIndentedString(numberIsVoiceOnly)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

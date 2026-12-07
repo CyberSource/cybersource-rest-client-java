@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UcConfigurationsFeaturesClickToPay
  */
 
-public class UcConfigurationsFeaturesClickToPay {
+public class UcConfigurationsFeaturesClickToPay extends ModelExtensions {
   @SerializedName("enrollmentData")
   private UcConfigurationsFeaturesClickToPayEnrollmentData enrollmentData = null;
 
@@ -61,12 +62,15 @@ public class UcConfigurationsFeaturesClickToPay {
       return false;
     }
     UcConfigurationsFeaturesClickToPay ucConfigurationsFeaturesClickToPay = (UcConfigurationsFeaturesClickToPay) o;
-    return Objects.equals(this.enrollmentData, ucConfigurationsFeaturesClickToPay.enrollmentData);
+    return Objects.equals(this.enrollmentData, ucConfigurationsFeaturesClickToPay.enrollmentData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enrollmentData);
+    int hashCode = Objects.hash(enrollmentData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class UcConfigurationsFeaturesClickToPay {
     sb.append("class UcConfigurationsFeaturesClickToPay {\n");
     
     if (enrollmentData != null) sb.append("    enrollmentData: ").append(SENSITIVE_FIELD_PATTERN.matcher("enrollmentData").matches() ? "[REDACTED]" : toIndentedString(enrollmentData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class UcConfigurationsFeaturesClickToPay {
     sb.append("class UcConfigurationsFeaturesClickToPay {\n");
     
     if (enrollmentData != null) sb.append("    enrollmentData: ").append(toIndentedString(enrollmentData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

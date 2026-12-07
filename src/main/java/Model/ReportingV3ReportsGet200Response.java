@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3ReportsGet200Response
  */
 
-public class ReportingV3ReportsGet200Response {
+public class ReportingV3ReportsGet200Response extends ModelExtensions {
   @SerializedName("reportSearchResults")
   private List<ReportingV3ReportsGet200ResponseReportSearchResults> reportSearchResults = null;
 
@@ -71,12 +72,15 @@ public class ReportingV3ReportsGet200Response {
       return false;
     }
     ReportingV3ReportsGet200Response reportingV3ReportsGet200Response = (ReportingV3ReportsGet200Response) o;
-    return Objects.equals(this.reportSearchResults, reportingV3ReportsGet200Response.reportSearchResults);
+    return Objects.equals(this.reportSearchResults, reportingV3ReportsGet200Response.reportSearchResults) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reportSearchResults);
+    int hashCode = Objects.hash(reportSearchResults);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class ReportingV3ReportsGet200Response {
     sb.append("class ReportingV3ReportsGet200Response {\n");
     
     if (reportSearchResults != null) sb.append("    reportSearchResults: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportSearchResults").matches() ? "[REDACTED]" : toIndentedString(reportSearchResults)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class ReportingV3ReportsGet200Response {
     sb.append("class ReportingV3ReportsGet200Response {\n");
     
     if (reportSearchResults != null) sb.append("    reportSearchResults: ").append(toIndentedString(reportSearchResults)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

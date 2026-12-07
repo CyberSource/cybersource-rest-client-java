@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchReportResponseSourceRecord
  */
 
-public class BatchReportResponseSourceRecord {
+public class BatchReportResponseSourceRecord extends ModelExtensions {
   @SerializedName("token")
   private String token = null;
 
@@ -214,12 +215,15 @@ public class BatchReportResponseSourceRecord {
         Objects.equals(this.cardNumber, batchReportResponseSourceRecord.cardNumber) &&
         Objects.equals(this.cardExpiryMonth, batchReportResponseSourceRecord.cardExpiryMonth) &&
         Objects.equals(this.cardExpiryYear, batchReportResponseSourceRecord.cardExpiryYear) &&
-        Objects.equals(this.cardType, batchReportResponseSourceRecord.cardType);
+        Objects.equals(this.cardType, batchReportResponseSourceRecord.cardType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(token, customerId, paymentInstrumentId, instrumentIdentifierId, cardNumber, cardExpiryMonth, cardExpiryYear, cardType);
+    int hashCode = Objects.hash(token, customerId, paymentInstrumentId, instrumentIdentifierId, cardNumber, cardExpiryMonth, cardExpiryYear, cardType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class BatchReportResponseSourceRecord {
     if (cardExpiryMonth != null) sb.append("    cardExpiryMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardExpiryMonth").matches() ? "[REDACTED]" : toIndentedString(cardExpiryMonth)).append("\n");
     if (cardExpiryYear != null) sb.append("    cardExpiryYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardExpiryYear").matches() ? "[REDACTED]" : toIndentedString(cardExpiryYear)).append("\n");
     if (cardType != null) sb.append("    cardType: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardType").matches() ? "[REDACTED]" : toIndentedString(cardType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class BatchReportResponseSourceRecord {
     if (cardExpiryMonth != null) sb.append("    cardExpiryMonth: ").append(toIndentedString(cardExpiryMonth)).append("\n");
     if (cardExpiryYear != null) sb.append("    cardExpiryYear: ").append(toIndentedString(cardExpiryYear)).append("\n");
     if (cardType != null) sb.append("    cardType: ").append(toIndentedString(cardType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferMerchantInformationMerchantDescriptor
  */
 
-public class Ptsv1pushfundstransferMerchantInformationMerchantDescriptor {
+public class Ptsv1pushfundstransferMerchantInformationMerchantDescriptor extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -192,12 +193,15 @@ public class Ptsv1pushfundstransferMerchantInformationMerchantDescriptor {
         Objects.equals(this.administrativeArea, ptsv1pushfundstransferMerchantInformationMerchantDescriptor.administrativeArea) &&
         Objects.equals(this.postalCode, ptsv1pushfundstransferMerchantInformationMerchantDescriptor.postalCode) &&
         Objects.equals(this.contact, ptsv1pushfundstransferMerchantInformationMerchantDescriptor.contact) &&
-        Objects.equals(this.address1, ptsv1pushfundstransferMerchantInformationMerchantDescriptor.address1);
+        Objects.equals(this.address1, ptsv1pushfundstransferMerchantInformationMerchantDescriptor.address1) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, locality, country, administrativeArea, postalCode, contact, address1);
+    int hashCode = Objects.hash(name, locality, country, administrativeArea, postalCode, contact, address1);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class Ptsv1pushfundstransferMerchantInformationMerchantDescriptor {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (contact != null) sb.append("    contact: ").append(SENSITIVE_FIELD_PATTERN.matcher("contact").matches() ? "[REDACTED]" : toIndentedString(contact)).append("\n");
     if (address1 != null) sb.append("    address1: ").append(SENSITIVE_FIELD_PATTERN.matcher("address1").matches() ? "[REDACTED]" : toIndentedString(address1)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class Ptsv1pushfundstransferMerchantInformationMerchantDescriptor {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (contact != null) sb.append("    contact: ").append(toIndentedString(contact)).append("\n");
     if (address1 != null) sb.append("    address1: ").append(toIndentedString(address1)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

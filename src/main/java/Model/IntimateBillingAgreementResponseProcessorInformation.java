@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * IntimateBillingAgreementResponseProcessorInformation
  */
 
-public class IntimateBillingAgreementResponseProcessorInformation {
+public class IntimateBillingAgreementResponseProcessorInformation extends ModelExtensions {
   @SerializedName("approvalCode")
   private String approvalCode = null;
 
@@ -82,12 +83,15 @@ public class IntimateBillingAgreementResponseProcessorInformation {
     }
     IntimateBillingAgreementResponseProcessorInformation intimateBillingAgreementResponseProcessorInformation = (IntimateBillingAgreementResponseProcessorInformation) o;
     return Objects.equals(this.approvalCode, intimateBillingAgreementResponseProcessorInformation.approvalCode) &&
-        Objects.equals(this.responseCode, intimateBillingAgreementResponseProcessorInformation.responseCode);
+        Objects.equals(this.responseCode, intimateBillingAgreementResponseProcessorInformation.responseCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(approvalCode, responseCode);
+    int hashCode = Objects.hash(approvalCode, responseCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class IntimateBillingAgreementResponseProcessorInformation {
     
     if (approvalCode != null) sb.append("    approvalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("approvalCode").matches() ? "[REDACTED]" : toIndentedString(approvalCode)).append("\n");
     if (responseCode != null) sb.append("    responseCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseCode").matches() ? "[REDACTED]" : toIndentedString(responseCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class IntimateBillingAgreementResponseProcessorInformation {
     
     if (approvalCode != null) sb.append("    approvalCode: ").append(toIndentedString(approvalCode)).append("\n");
     if (responseCode != null) sb.append("    responseCode: ").append(toIndentedString(responseCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferRecipientInformation
  */
 
-public class Ptsv1pushfundstransferRecipientInformation {
+public class Ptsv1pushfundstransferRecipientInformation extends ModelExtensions {
   @SerializedName("paymentInformation")
   private PushFundsTransferPaymentInformation paymentInformation = null;
 
@@ -392,12 +393,15 @@ public class Ptsv1pushfundstransferRecipientInformation {
         Objects.equals(this.personalIdentification, ptsv1pushfundstransferRecipientInformation.personalIdentification) &&
         Objects.equals(this.buildingNumber, ptsv1pushfundstransferRecipientInformation.buildingNumber) &&
         Objects.equals(this.streetName, ptsv1pushfundstransferRecipientInformation.streetName) &&
-        Objects.equals(this.type, ptsv1pushfundstransferRecipientInformation.type);
+        Objects.equals(this.type, ptsv1pushfundstransferRecipientInformation.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentInformation, address1, address2, locality, postalCode, administrativeArea, country, firstName, middleName, lastName, phoneNumber, email, personalIdentification, buildingNumber, streetName, type);
+    int hashCode = Objects.hash(paymentInformation, address1, address2, locality, postalCode, administrativeArea, country, firstName, middleName, lastName, phoneNumber, email, personalIdentification, buildingNumber, streetName, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -440,6 +444,7 @@ public class Ptsv1pushfundstransferRecipientInformation {
     if (buildingNumber != null) sb.append("    buildingNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("buildingNumber").matches() ? "[REDACTED]" : toIndentedString(buildingNumber)).append("\n");
     if (streetName != null) sb.append("    streetName: ").append(SENSITIVE_FIELD_PATTERN.matcher("streetName").matches() ? "[REDACTED]" : toIndentedString(streetName)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -474,6 +479,7 @@ public class Ptsv1pushfundstransferRecipientInformation {
     if (buildingNumber != null) sb.append("    buildingNumber: ").append(toIndentedString(buildingNumber)).append("\n");
     if (streetName != null) sb.append("    streetName: ").append(toIndentedString(streetName)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

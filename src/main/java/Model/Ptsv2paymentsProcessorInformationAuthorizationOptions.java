@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessorInformationAuthorizationOptions
  */
 
-public class Ptsv2paymentsProcessorInformationAuthorizationOptions {
+public class Ptsv2paymentsProcessorInformationAuthorizationOptions extends ModelExtensions {
   @SerializedName("panReturnIndicator")
   private String panReturnIndicator = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsProcessorInformationAuthorizationOptions {
       return false;
     }
     Ptsv2paymentsProcessorInformationAuthorizationOptions ptsv2paymentsProcessorInformationAuthorizationOptions = (Ptsv2paymentsProcessorInformationAuthorizationOptions) o;
-    return Objects.equals(this.panReturnIndicator, ptsv2paymentsProcessorInformationAuthorizationOptions.panReturnIndicator);
+    return Objects.equals(this.panReturnIndicator, ptsv2paymentsProcessorInformationAuthorizationOptions.panReturnIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(panReturnIndicator);
+    int hashCode = Objects.hash(panReturnIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsProcessorInformationAuthorizationOptions {
     sb.append("class Ptsv2paymentsProcessorInformationAuthorizationOptions {\n");
     
     if (panReturnIndicator != null) sb.append("    panReturnIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("panReturnIndicator").matches() ? "[REDACTED]" : toIndentedString(panReturnIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsProcessorInformationAuthorizationOptions {
     sb.append("class Ptsv2paymentsProcessorInformationAuthorizationOptions {\n");
     
     if (panReturnIndicator != null) sb.append("    panReturnIndicator: ").append(toIndentedString(panReturnIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

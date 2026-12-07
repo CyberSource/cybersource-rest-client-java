@@ -40,12 +40,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformation
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformation {
+public class TssV2TransactionsGet200ResponsePaymentInformation extends ModelExtensions {
   @SerializedName("paymentType")
   private TssV2TransactionsGet200ResponsePaymentInformationPaymentType paymentType = null;
 
@@ -393,12 +394,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformation {
         Objects.equals(this.paymentInstrument, tssV2TransactionsGet200ResponsePaymentInformation.paymentInstrument) &&
         Objects.equals(this.instrumentIdentifier, tssV2TransactionsGet200ResponsePaymentInformation.instrumentIdentifier) &&
         Objects.equals(this.shippingAddress, tssV2TransactionsGet200ResponsePaymentInformation.shippingAddress) &&
-        Objects.equals(this.fluidData, tssV2TransactionsGet200ResponsePaymentInformation.fluidData);
+        Objects.equals(this.fluidData, tssV2TransactionsGet200ResponsePaymentInformation.fluidData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentType, eWallet, customer, card, brands, features, invoice, network, issuerInformation, bank, accountFeatures, paymentInstrument, instrumentIdentifier, shippingAddress, fluidData);
+    int hashCode = Objects.hash(paymentType, eWallet, customer, card, brands, features, invoice, network, issuerInformation, bank, accountFeatures, paymentInstrument, instrumentIdentifier, shippingAddress, fluidData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -440,6 +444,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformation {
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingAddress").matches() ? "[REDACTED]" : toIndentedString(shippingAddress)).append("\n");
     if (fluidData != null) sb.append("    fluidData: ").append(SENSITIVE_FIELD_PATTERN.matcher("fluidData").matches() ? "[REDACTED]" : toIndentedString(fluidData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -473,6 +478,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformation {
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(toIndentedString(shippingAddress)).append("\n");
     if (fluidData != null) sb.append("    fluidData: ").append(toIndentedString(fluidData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

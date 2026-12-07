@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TenantInformation
  */
 
-public class TenantInformation {
+public class TenantInformation extends ModelExtensions {
   @SerializedName("tenantId")
   private String tenantId = null;
 
@@ -60,12 +61,15 @@ public class TenantInformation {
       return false;
     }
     TenantInformation tenantInformation = (TenantInformation) o;
-    return Objects.equals(this.tenantId, tenantInformation.tenantId);
+    return Objects.equals(this.tenantId, tenantInformation.tenantId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tenantId);
+    int hashCode = Objects.hash(tenantId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TenantInformation {
     sb.append("class TenantInformation {\n");
     
     if (tenantId != null) sb.append("    tenantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("tenantId").matches() ? "[REDACTED]" : toIndentedString(tenantId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TenantInformation {
     sb.append("class TenantInformation {\n");
     
     if (tenantId != null) sb.append("    tenantId: ").append(toIndentedString(tenantId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

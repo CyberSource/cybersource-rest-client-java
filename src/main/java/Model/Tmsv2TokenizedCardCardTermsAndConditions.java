@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2TokenizedCardCardTermsAndConditions
  */
 
-public class Tmsv2TokenizedCardCardTermsAndConditions {
+public class Tmsv2TokenizedCardCardTermsAndConditions extends ModelExtensions {
   @SerializedName("url")
   private String url = null;
 
@@ -51,12 +52,15 @@ public class Tmsv2TokenizedCardCardTermsAndConditions {
       return false;
     }
     Tmsv2TokenizedCardCardTermsAndConditions tmsv2TokenizedCardCardTermsAndConditions = (Tmsv2TokenizedCardCardTermsAndConditions) o;
-    return Objects.equals(this.url, tmsv2TokenizedCardCardTermsAndConditions.url);
+    return Objects.equals(this.url, tmsv2TokenizedCardCardTermsAndConditions.url) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(url);
+    int hashCode = Objects.hash(url);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -84,6 +88,7 @@ public class Tmsv2TokenizedCardCardTermsAndConditions {
     sb.append("class Tmsv2TokenizedCardCardTermsAndConditions {\n");
     
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -103,6 +108,7 @@ public class Tmsv2TokenizedCardCardTermsAndConditions {
     sb.append("class Tmsv2TokenizedCardCardTermsAndConditions {\n");
     
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

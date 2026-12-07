@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsHostedPaymentInformation
  */
 
-public class Ptsv2paymentsHostedPaymentInformation {
+public class Ptsv2paymentsHostedPaymentInformation extends ModelExtensions {
   @SerializedName("hostName")
   private String hostName = null;
 
@@ -105,12 +106,15 @@ public class Ptsv2paymentsHostedPaymentInformation {
     Ptsv2paymentsHostedPaymentInformation ptsv2paymentsHostedPaymentInformation = (Ptsv2paymentsHostedPaymentInformation) o;
     return Objects.equals(this.hostName, ptsv2paymentsHostedPaymentInformation.hostName) &&
         Objects.equals(this.ipAddress, ptsv2paymentsHostedPaymentInformation.ipAddress) &&
-        Objects.equals(this.userAgent, ptsv2paymentsHostedPaymentInformation.userAgent);
+        Objects.equals(this.userAgent, ptsv2paymentsHostedPaymentInformation.userAgent) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(hostName, ipAddress, userAgent);
+    int hashCode = Objects.hash(hostName, ipAddress, userAgent);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Ptsv2paymentsHostedPaymentInformation {
     if (hostName != null) sb.append("    hostName: ").append(SENSITIVE_FIELD_PATTERN.matcher("hostName").matches() ? "[REDACTED]" : toIndentedString(hostName)).append("\n");
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
     if (userAgent != null) sb.append("    userAgent: ").append(SENSITIVE_FIELD_PATTERN.matcher("userAgent").matches() ? "[REDACTED]" : toIndentedString(userAgent)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Ptsv2paymentsHostedPaymentInformation {
     if (hostName != null) sb.append("    hostName: ").append(toIndentedString(hostName)).append("\n");
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     if (userAgent != null) sb.append("    userAgent: ").append(toIndentedString(userAgent)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

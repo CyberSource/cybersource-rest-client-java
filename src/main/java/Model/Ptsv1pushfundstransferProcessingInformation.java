@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferProcessingInformation
  */
 
-public class Ptsv1pushfundstransferProcessingInformation {
+public class Ptsv1pushfundstransferProcessingInformation extends ModelExtensions {
   @SerializedName("businessApplicationId")
   private String businessApplicationId = null;
 
@@ -291,12 +292,15 @@ public class Ptsv1pushfundstransferProcessingInformation {
         Objects.equals(this.sharingGroupCode, ptsv1pushfundstransferProcessingInformation.sharingGroupCode) &&
         Objects.equals(this.purposeOfPayment, ptsv1pushfundstransferProcessingInformation.purposeOfPayment) &&
         Objects.equals(this.reconciliationId, ptsv1pushfundstransferProcessingInformation.reconciliationId) &&
-        Objects.equals(this.accountVerificationCode, ptsv1pushfundstransferProcessingInformation.accountVerificationCode);
+        Objects.equals(this.accountVerificationCode, ptsv1pushfundstransferProcessingInformation.accountVerificationCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(businessApplicationId, payoutsOptions, feeProgramId, networkPartnerId, transactionTypeIndicator, interchangeRateDesignator, processingCode, sharingGroupCode, purposeOfPayment, reconciliationId, accountVerificationCode);
+    int hashCode = Objects.hash(businessApplicationId, payoutsOptions, feeProgramId, networkPartnerId, transactionTypeIndicator, interchangeRateDesignator, processingCode, sharingGroupCode, purposeOfPayment, reconciliationId, accountVerificationCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -334,6 +338,7 @@ public class Ptsv1pushfundstransferProcessingInformation {
     if (purposeOfPayment != null) sb.append("    purposeOfPayment: ").append(SENSITIVE_FIELD_PATTERN.matcher("purposeOfPayment").matches() ? "[REDACTED]" : toIndentedString(purposeOfPayment)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
     if (accountVerificationCode != null) sb.append("    accountVerificationCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountVerificationCode").matches() ? "[REDACTED]" : toIndentedString(accountVerificationCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -363,6 +368,7 @@ public class Ptsv1pushfundstransferProcessingInformation {
     if (purposeOfPayment != null) sb.append("    purposeOfPayment: ").append(toIndentedString(purposeOfPayment)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
     if (accountVerificationCode != null) sb.append("    accountVerificationCode: ").append(toIndentedString(accountVerificationCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

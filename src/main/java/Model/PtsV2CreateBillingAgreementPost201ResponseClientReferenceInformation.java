@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformation
  */
 
-public class PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformation {
+public class PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -60,12 +61,15 @@ public class PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformatio
       return false;
     }
     PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformation ptsV2CreateBillingAgreementPost201ResponseClientReferenceInformation = (PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformation) o;
-    return Objects.equals(this.code, ptsV2CreateBillingAgreementPost201ResponseClientReferenceInformation.code);
+    return Objects.equals(this.code, ptsV2CreateBillingAgreementPost201ResponseClientReferenceInformation.code) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code);
+    int hashCode = Objects.hash(code);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformatio
     sb.append("class PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformation {\n");
     
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformatio
     sb.append("class PtsV2CreateBillingAgreementPost201ResponseClientReferenceInformation {\n");
     
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

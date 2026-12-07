@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PatchCustomerShippingAddressRequest
  */
 
-public class PatchCustomerShippingAddressRequest {
+public class PatchCustomerShippingAddressRequest extends ModelExtensions {
   @SerializedName("_links")
   private DefaultShippingAddressLinks links = null;
 
@@ -151,12 +152,15 @@ public class PatchCustomerShippingAddressRequest {
         Objects.equals(this.id, patchCustomerShippingAddressRequest.id) &&
         Objects.equals(this._default, patchCustomerShippingAddressRequest._default) &&
         Objects.equals(this.shipTo, patchCustomerShippingAddressRequest.shipTo) &&
-        Objects.equals(this.metadata, patchCustomerShippingAddressRequest.metadata);
+        Objects.equals(this.metadata, patchCustomerShippingAddressRequest.metadata) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, _default, shipTo, metadata);
+    int hashCode = Objects.hash(links, id, _default, shipTo, metadata);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -188,6 +192,7 @@ public class PatchCustomerShippingAddressRequest {
     if (_default != null) sb.append("    _default: ").append(SENSITIVE_FIELD_PATTERN.matcher("_default").matches() ? "[REDACTED]" : toIndentedString(_default)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("metadata").matches() ? "[REDACTED]" : toIndentedString(metadata)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -211,6 +216,7 @@ public class PatchCustomerShippingAddressRequest {
     if (_default != null) sb.append("    _default: ").append(toIndentedString(_default)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

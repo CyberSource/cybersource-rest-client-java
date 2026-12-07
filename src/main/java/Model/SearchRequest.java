@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SearchRequest
  */
 
-public class SearchRequest {
+public class SearchRequest extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -126,12 +127,15 @@ public class SearchRequest {
     return Objects.equals(this.organizationId, searchRequest.organizationId) &&
         Objects.equals(this.userName, searchRequest.userName) &&
         Objects.equals(this.roleId, searchRequest.roleId) &&
-        Objects.equals(this.permissionId, searchRequest.permissionId);
+        Objects.equals(this.permissionId, searchRequest.permissionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId, userName, roleId, permissionId);
+    int hashCode = Objects.hash(organizationId, userName, roleId, permissionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class SearchRequest {
     if (userName != null) sb.append("    userName: ").append(SENSITIVE_FIELD_PATTERN.matcher("userName").matches() ? "[REDACTED]" : toIndentedString(userName)).append("\n");
     if (roleId != null) sb.append("    roleId: ").append(SENSITIVE_FIELD_PATTERN.matcher("roleId").matches() ? "[REDACTED]" : toIndentedString(roleId)).append("\n");
     if (permissionId != null) sb.append("    permissionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("permissionId").matches() ? "[REDACTED]" : toIndentedString(permissionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class SearchRequest {
     if (userName != null) sb.append("    userName: ").append(toIndentedString(userName)).append("\n");
     if (roleId != null) sb.append("    roleId: ").append(toIndentedString(roleId)).append("\n");
     if (permissionId != null) sb.append("    permissionId: ").append(toIndentedString(permissionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

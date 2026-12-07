@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Merchant RSA public encryption key as a JSON Web Key (JWK,  RFC 7517). Must be RSA (kty&#x3D;RSA), alg&#x3D;RSA-OAEP-256, use&#x3D;enc. Used to encrypt the token payload using RSA-OAEP with SHA-256 per MPP spec Section 7.4.
  */
 @ApiModel(description = "Merchant RSA public encryption key as a JSON Web Key (JWK,  RFC 7517). Must be RSA (kty=RSA), alg=RSA-OAEP-256, use=enc. Used to encrypt the token payload using RSA-OAEP with SHA-256 per MPP spec Section 7.4.")
 
-public class Iccv1mppcredentialsChallengeEncryptionJwk {
+public class Iccv1mppcredentialsChallengeEncryptionJwk extends ModelExtensions {
   @SerializedName("kty")
   private String kty = null;
 
@@ -171,12 +172,15 @@ public class Iccv1mppcredentialsChallengeEncryptionJwk {
         Objects.equals(this.use, iccv1mppcredentialsChallengeEncryptionJwk.use) &&
         Objects.equals(this.alg, iccv1mppcredentialsChallengeEncryptionJwk.alg) &&
         Objects.equals(this.n, iccv1mppcredentialsChallengeEncryptionJwk.n) &&
-        Objects.equals(this.e, iccv1mppcredentialsChallengeEncryptionJwk.e);
+        Objects.equals(this.e, iccv1mppcredentialsChallengeEncryptionJwk.e) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(kty, kid, use, alg, n, e);
+    int hashCode = Objects.hash(kty, kid, use, alg, n, e);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class Iccv1mppcredentialsChallengeEncryptionJwk {
     if (alg != null) sb.append("    alg: ").append(SENSITIVE_FIELD_PATTERN.matcher("alg").matches() ? "[REDACTED]" : toIndentedString(alg)).append("\n");
     if (n != null) sb.append("    n: ").append(SENSITIVE_FIELD_PATTERN.matcher("n").matches() ? "[REDACTED]" : toIndentedString(n)).append("\n");
     if (e != null) sb.append("    e: ").append(SENSITIVE_FIELD_PATTERN.matcher("e").matches() ? "[REDACTED]" : toIndentedString(e)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class Iccv1mppcredentialsChallengeEncryptionJwk {
     if (alg != null) sb.append("    alg: ").append(toIndentedString(alg)).append("\n");
     if (n != null) sb.append("    n: ").append(toIndentedString(n)).append("\n");
     if (e != null) sb.append("    e: ").append(toIndentedString(e)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -28,8 +28,10 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.Map.Entry;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.concurrent.TimeUnit;
 import javax.net.ssl.*;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -74,8 +76,6 @@ import Invokers.auth.Authentication;
 import Invokers.auth.HttpBasicAuth;
 import Invokers.auth.OAuth;
 
-import utilities.listeners.NetworkEventListener;
-
 public class ApiClient {
 	public static final double JAVA_VERSION;
 	public static final boolean IS_ANDROID;
@@ -113,6 +113,8 @@ public class ApiClient {
 	private String tempFolderPath = null;
 
 	private Map<String, Authentication> authentications;
+	private final Set<String> reportedClientCertificateExpiries = Collections
+			.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
 
 	private DateFormat dateFormat;
 	private DateFormat datetimeFormat;
@@ -160,7 +162,6 @@ public class ApiClient {
 		// retryOnConnectionFailure is left unset here: HttpClientFactory falls back to OkHttp's own
 		// default (true) unless the merchant explicitly overrides it via getAdditionalSettings(),
 		// or buildCall() forces it off for non-idempotent money-movement POSTs (see HttpClientFactory.isRetryUnsafePost()).
-		additionalSettings.setCustomNetworkEventListener(new NetworkEventListener(this.getNewRandomId(), System.nanoTime()));
 
 		verifyingSsl = true;
 
@@ -232,8 +233,6 @@ public class ApiClient {
 			additionalSettings.setCustomProxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(proxyHost, proxyPort)));
 			additionalSettings.setCustomProxyAuthenticator(proxyAuthenticator);
 		}
-
-		additionalSettings.setCustomNetworkEventListener(new NetworkEventListener(this.getNewRandomId(), System.nanoTime()));
 
 		this.merchantConfig = merchantConfig;
 	}
@@ -1121,6 +1120,7 @@ public class ApiClient {
 		Response response = null;
 		boolean streamingResponse = false;
 		try {
+			disableTotalTimeoutForStreamingResponse(call, returnType);
 			response = call.execute();
 			String responseCode = String.valueOf(response.code());
 			this.status = response.message();
@@ -1175,6 +1175,7 @@ public class ApiClient {
 	 */
 	@SuppressWarnings("unchecked")
 	public <T> void executeAsync(Call call, final Type returnType, final ApiCallback<T> callback) {
+		disableTotalTimeoutForStreamingResponse(call, returnType);
 		call.enqueue(new Callback() {
 			@Override
 			public void onFailure(Call call0, IOException e) {
@@ -1193,6 +1194,13 @@ public class ApiClient {
 				callback.onSuccess(result, response.code(), response.headers().toMultimap());
 			}
 		});
+	}
+
+	private static void disableTotalTimeoutForStreamingResponse(Call call, Type returnType) {
+		if (returnType == null || "byte[]".equals(returnType.toString())) {
+			// The body is consumed after headers return; keep the call alive until the stream is closed.
+			call.timeout().timeout(0, TimeUnit.MILLISECONDS);
+		}
 	}
 
 	/**
@@ -1684,20 +1692,24 @@ public class ApiClient {
 	/**
 	 * Adding Client Cert (.p12) to KeyStore for mTLS client authentication.
 	 * Server certificate validation is performed by the JVM default trust store.
+	 *
+	 * <p>The PKCS#12 keystore is parsed once per distinct certificate and memoised in
+	 * {@link ClientCertificateCache}, so this runs cheaply on every
+	 * call instead of re-reading and re-decoding the file each time. The dependent SSL material
+	 * (SSLContext/socket factory and trust manager) is only rebuilt when the certificate actually
+	 * changed - detected by reference identity of the cached {@code KeyManager[]} - or has not been
+	 * built yet, which also means a rotated certificate is picked up rather than silently ignored.
 	 */
 	private void addClientCertToKeyStore() {
 		try {
-			KeyStore merchantKeyStore = KeyStore.getInstance("PKCS12", new BouncyCastleProvider());
-			try (FileInputStream file = new FileInputStream(
-					new File(merchantConfig.getClientCertDirectory(), merchantConfig.getClientCertFile()))) {
-				merchantKeyStore.load(file, merchantConfig.getClientCertPassword().toCharArray());
+			KeyManager[] cachedKeyManagers = ClientCertificateCache.getKeyManagers(merchantConfig);
+			boolean certChanged = this.keyManagers != cachedKeyManagers;
+			this.keyManagers = cachedKeyManagers;
+
+			if (!certChanged && additionalSettings.getCustomSSLSocketFactory() != null) {
+				return;
 			}
 
-			KeyManagerFactory keyManagerFactory = KeyManagerFactory
-					.getInstance(KeyManagerFactory.getDefaultAlgorithm());
-			keyManagerFactory.init(merchantKeyStore, merchantConfig.getClientCertPassword().toCharArray());
-
-			this.keyManagers = keyManagerFactory.getKeyManagers();
 			applySslSettings();
 
 			if (verifyingSsl) {
@@ -1738,6 +1750,63 @@ public class ApiClient {
 			logger.error("Invalid certificate in the client keystore. Please ensure the .p12 file contains a valid certificate.");
 		} catch (KeyStoreException | NoSuchAlgorithmException ex) {
 			logger.error("Failed to initialize client certificate keystore. Please check the JVM security configuration.");
+		} catch (GeneralSecurityException ex) {
+			logger.error("Failed to initialize client certificate keystore. Please check the JVM security configuration.");
+		}
+	}
+
+	enum CertificateExpiryStatus {
+		VALID, EXPIRING_SOON, EXPIRED
+	}
+
+	static CertificateExpiryStatus classifyCertificateExpiry(Date expirationDate, long currentTimeMillis) {
+		if (expirationDate.getTime() < currentTimeMillis) {
+			return CertificateExpiryStatus.EXPIRED;
+		}
+
+		long warningWindowMillis = GlobalLabelParameters.CERTIFICATE_EXPIRY_DATE_WARNING_DAYS
+				* 24L * 60L * 60L * 1000L;
+		return expirationDate.getTime() - currentTimeMillis < warningWindowMillis
+				? CertificateExpiryStatus.EXPIRING_SOON
+				: CertificateExpiryStatus.VALID;
+	}
+
+	private void logClientCertificateExpiry(KeyStore merchantKeyStore) throws KeyStoreException {
+		long currentTimeMillis = System.currentTimeMillis();
+		Enumeration<String> aliases = merchantKeyStore.aliases();
+		while (aliases.hasMoreElements()) {
+			String alias = aliases.nextElement();
+			if (!merchantKeyStore.isKeyEntry(alias)) {
+				continue;
+			}
+
+			Certificate certificate = merchantKeyStore.getCertificate(alias);
+			if (!(certificate instanceof X509Certificate)) {
+				continue;
+			}
+
+			X509Certificate clientCertificate = (X509Certificate) certificate;
+			Date expirationDate = clientCertificate.getNotAfter();
+			CertificateExpiryStatus status = classifyCertificateExpiry(expirationDate, currentTimeMillis);
+			if (status == CertificateExpiryStatus.VALID) {
+				continue;
+			}
+
+			String logKey = alias + ":" + clientCertificate.getSerialNumber() + ":"
+					+ expirationDate.getTime() + ":" + status;
+			if (!reportedClientCertificateExpiries.add(logKey)) {
+				continue;
+			}
+
+			if (status == CertificateExpiryStatus.EXPIRED) {
+				logger.error(
+						"Client certificate with alias '{}' expired on {}. Please update the client certificate.",
+						alias, expirationDate);
+			} else {
+				logger.warn(
+						"Client certificate with alias '{}' will expire on {}. Please update the client certificate.",
+						alias, expirationDate);
+			}
 		}
 	}
 
@@ -1817,21 +1886,6 @@ public class ApiClient {
 			logger.error("AssertionError : " + e);
 			throw new AssertionError(e);
 		}
-	}
-
-	private long getNewRandomId() {
-		SecureRandom random = new SecureRandom();
-
-		byte sessBytes[] = new byte[32];
-
-		random.nextBytes(sessBytes);
-
-		long randomId = 0;
-		for (int i = 0; i < sessBytes.length; i++) {
-			randomId += ((long) sessBytes[i] & 0xffL) << (8 * i);
-		}
-
-		return randomId;
 	}
 
 	/**

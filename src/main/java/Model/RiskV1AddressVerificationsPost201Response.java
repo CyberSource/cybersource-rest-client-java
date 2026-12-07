@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskV1AddressVerificationsPost201Response
  */
 
-public class RiskV1AddressVerificationsPost201Response {
+public class RiskV1AddressVerificationsPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -240,12 +241,15 @@ public class RiskV1AddressVerificationsPost201Response {
         Objects.equals(this.message, riskV1AddressVerificationsPost201Response.message) &&
         Objects.equals(this.clientReferenceInformation, riskV1AddressVerificationsPost201Response.clientReferenceInformation) &&
         Objects.equals(this.addressVerificationInformation, riskV1AddressVerificationsPost201Response.addressVerificationInformation) &&
-        Objects.equals(this.errorInformation, riskV1AddressVerificationsPost201Response.errorInformation);
+        Objects.equals(this.errorInformation, riskV1AddressVerificationsPost201Response.errorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, submitTimeLocal, status, message, clientReferenceInformation, addressVerificationInformation, errorInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, submitTimeLocal, status, message, clientReferenceInformation, addressVerificationInformation, errorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -281,6 +285,7 @@ public class RiskV1AddressVerificationsPost201Response {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (addressVerificationInformation != null) sb.append("    addressVerificationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("addressVerificationInformation").matches() ? "[REDACTED]" : toIndentedString(addressVerificationInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -308,6 +313,7 @@ public class RiskV1AddressVerificationsPost201Response {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (addressVerificationInformation != null) sb.append("    addressVerificationInformation: ").append(toIndentedString(addressVerificationInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

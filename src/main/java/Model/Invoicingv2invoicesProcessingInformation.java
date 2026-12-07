@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains processing information, such as collection details.
  */
 @ApiModel(description = "Contains processing information, such as collection details.")
 
-public class Invoicingv2invoicesProcessingInformation {
+public class Invoicingv2invoicesProcessingInformation extends ModelExtensions {
   @SerializedName("requestPhone")
   private Boolean requestPhone = false;
 
@@ -83,12 +84,15 @@ public class Invoicingv2invoicesProcessingInformation {
     }
     Invoicingv2invoicesProcessingInformation invoicingv2invoicesProcessingInformation = (Invoicingv2invoicesProcessingInformation) o;
     return Objects.equals(this.requestPhone, invoicingv2invoicesProcessingInformation.requestPhone) &&
-        Objects.equals(this.requestShipping, invoicingv2invoicesProcessingInformation.requestShipping);
+        Objects.equals(this.requestShipping, invoicingv2invoicesProcessingInformation.requestShipping) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestPhone, requestShipping);
+    int hashCode = Objects.hash(requestPhone, requestShipping);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Invoicingv2invoicesProcessingInformation {
     
     if (requestPhone != null) sb.append("    requestPhone: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestPhone").matches() ? "[REDACTED]" : toIndentedString(requestPhone)).append("\n");
     if (requestShipping != null) sb.append("    requestShipping: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestShipping").matches() ? "[REDACTED]" : toIndentedString(requestShipping)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Invoicingv2invoicesProcessingInformation {
     
     if (requestPhone != null) sb.append("    requestPhone: ").append(toIndentedString(requestPhone)).append("\n");
     if (requestShipping != null) sb.append("    requestShipping: ").append(toIndentedString(requestShipping)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

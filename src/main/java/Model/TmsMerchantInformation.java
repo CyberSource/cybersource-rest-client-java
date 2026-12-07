@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsMerchantInformation
  */
 
-public class TmsMerchantInformation {
+public class TmsMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private TmsMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -61,12 +62,15 @@ public class TmsMerchantInformation {
       return false;
     }
     TmsMerchantInformation tmsMerchantInformation = (TmsMerchantInformation) o;
-    return Objects.equals(this.merchantDescriptor, tmsMerchantInformation.merchantDescriptor);
+    return Objects.equals(this.merchantDescriptor, tmsMerchantInformation.merchantDescriptor) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor);
+    int hashCode = Objects.hash(merchantDescriptor);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TmsMerchantInformation {
     sb.append("class TmsMerchantInformation {\n");
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TmsMerchantInformation {
     sb.append("class TmsMerchantInformation {\n");
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

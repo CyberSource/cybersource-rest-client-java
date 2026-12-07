@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPaymentInformationTokenizedCard
  */
 
-public class Ptsv2paymentsPaymentInformationTokenizedCard {
+public class Ptsv2paymentsPaymentInformationTokenizedCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -302,12 +303,15 @@ public class Ptsv2paymentsPaymentInformationTokenizedCard {
         Objects.equals(this.storageMethod, ptsv2paymentsPaymentInformationTokenizedCard.storageMethod) &&
         Objects.equals(this.securityCode, ptsv2paymentsPaymentInformationTokenizedCard.securityCode) &&
         Objects.equals(this.securityCodeIndicator, ptsv2paymentsPaymentInformationTokenizedCard.securityCodeIndicator) &&
-        Objects.equals(this.assuranceMethod, ptsv2paymentsPaymentInformationTokenizedCard.assuranceMethod);
+        Objects.equals(this.assuranceMethod, ptsv2paymentsPaymentInformationTokenizedCard.assuranceMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, expirationMonth, expirationYear, type, cryptogram, requestorId, transactionType, assuranceLevel, storageMethod, securityCode, securityCodeIndicator, assuranceMethod);
+    int hashCode = Objects.hash(number, expirationMonth, expirationYear, type, cryptogram, requestorId, transactionType, assuranceLevel, storageMethod, securityCode, securityCodeIndicator, assuranceMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -346,6 +350,7 @@ public class Ptsv2paymentsPaymentInformationTokenizedCard {
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
     if (securityCodeIndicator != null) sb.append("    securityCodeIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCodeIndicator").matches() ? "[REDACTED]" : toIndentedString(securityCodeIndicator)).append("\n");
     if (assuranceMethod != null) sb.append("    assuranceMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("assuranceMethod").matches() ? "[REDACTED]" : toIndentedString(assuranceMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -376,6 +381,7 @@ public class Ptsv2paymentsPaymentInformationTokenizedCard {
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
     if (securityCodeIndicator != null) sb.append("    securityCodeIndicator: ").append(toIndentedString(securityCodeIndicator)).append("\n");
     if (assuranceMethod != null) sb.append("    assuranceMethod: ").append(toIndentedString(assuranceMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

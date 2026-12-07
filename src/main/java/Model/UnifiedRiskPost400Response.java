@@ -27,13 +27,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Error response envelope returned for HTTP 400 and HTTP 500. Contains a root-level errors array describing what failed and why. There is no results object on pure error responses.
  */
 @ApiModel(description = "Error response envelope returned for HTTP 400 and HTTP 500. Contains a root-level errors array describing what failed and why. There is no results object on pure error responses.")
 
-public class UnifiedRiskPost400Response {
+public class UnifiedRiskPost400Response extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -114,12 +115,15 @@ public class UnifiedRiskPost400Response {
     UnifiedRiskPost400Response unifiedRiskPost400Response = (UnifiedRiskPost400Response) o;
     return Objects.equals(this.requestId, unifiedRiskPost400Response.requestId) &&
         Objects.equals(this.submitTimeUtc, unifiedRiskPost400Response.submitTimeUtc) &&
-        Objects.equals(this.errors, unifiedRiskPost400Response.errors);
+        Objects.equals(this.errors, unifiedRiskPost400Response.errors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, submitTimeUtc, errors);
+    int hashCode = Objects.hash(requestId, submitTimeUtc, errors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -149,6 +153,7 @@ public class UnifiedRiskPost400Response {
     if (requestId != null) sb.append("    requestId: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestId").matches() ? "[REDACTED]" : toIndentedString(requestId)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (errors != null) sb.append("    errors: ").append(SENSITIVE_FIELD_PATTERN.matcher("errors").matches() ? "[REDACTED]" : toIndentedString(errors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -170,6 +175,7 @@ public class UnifiedRiskPost400Response {
     if (requestId != null) sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (errors != null) sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

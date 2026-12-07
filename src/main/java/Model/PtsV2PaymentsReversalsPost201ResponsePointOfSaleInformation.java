@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation
  */
 
-public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation {
+public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation extends ModelExtensions {
   @SerializedName("emv")
   private PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv emv = null;
 
@@ -61,12 +62,15 @@ public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation {
       return false;
     }
     PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation ptsV2PaymentsReversalsPost201ResponsePointOfSaleInformation = (PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation) o;
-    return Objects.equals(this.emv, ptsV2PaymentsReversalsPost201ResponsePointOfSaleInformation.emv);
+    return Objects.equals(this.emv, ptsV2PaymentsReversalsPost201ResponsePointOfSaleInformation.emv) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(emv);
+    int hashCode = Objects.hash(emv);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation {
     sb.append("class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation {\n");
     
     if (emv != null) sb.append("    emv: ").append(SENSITIVE_FIELD_PATTERN.matcher("emv").matches() ? "[REDACTED]" : toIndentedString(emv)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation {
     sb.append("class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformation {\n");
     
     if (emv != null) sb.append("    emv: ").append(toIndentedString(emv)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

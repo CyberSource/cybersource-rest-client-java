@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PayerAuthConfigCardTypesVerifiedByVisa
  */
 
-public class PayerAuthConfigCardTypesVerifiedByVisa {
+public class PayerAuthConfigCardTypesVerifiedByVisa extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = true;
 
@@ -93,12 +94,15 @@ public class PayerAuthConfigCardTypesVerifiedByVisa {
     }
     PayerAuthConfigCardTypesVerifiedByVisa payerAuthConfigCardTypesVerifiedByVisa = (PayerAuthConfigCardTypesVerifiedByVisa) o;
     return Objects.equals(this.enabled, payerAuthConfigCardTypesVerifiedByVisa.enabled) &&
-        Objects.equals(this.currencies, payerAuthConfigCardTypesVerifiedByVisa.currencies);
+        Objects.equals(this.currencies, payerAuthConfigCardTypesVerifiedByVisa.currencies) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, currencies);
+    int hashCode = Objects.hash(enabled, currencies);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -127,6 +131,7 @@ public class PayerAuthConfigCardTypesVerifiedByVisa {
     
     if (enabled != null) sb.append("    enabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabled").matches() ? "[REDACTED]" : toIndentedString(enabled)).append("\n");
     if (currencies != null) sb.append("    currencies: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencies").matches() ? "[REDACTED]" : toIndentedString(currencies)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -147,6 +152,7 @@ public class PayerAuthConfigCardTypesVerifiedByVisa {
     
     if (enabled != null) sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     if (currencies != null) sb.append("    currencies: ").append(toIndentedString(currencies)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

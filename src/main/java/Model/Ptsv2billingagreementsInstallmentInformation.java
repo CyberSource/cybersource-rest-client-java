@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsInstallmentInformation
  */
 
-public class Ptsv2billingagreementsInstallmentInformation {
+public class Ptsv2billingagreementsInstallmentInformation extends ModelExtensions {
   @SerializedName("alertPreference")
   private String alertPreference = null;
 
@@ -237,12 +238,15 @@ public class Ptsv2billingagreementsInstallmentInformation {
         Objects.equals(this.minAmount, ptsv2billingagreementsInstallmentInformation.minAmount) &&
         Objects.equals(this.paymentType, ptsv2billingagreementsInstallmentInformation.paymentType) &&
         Objects.equals(this.preferredDay, ptsv2billingagreementsInstallmentInformation.preferredDay) &&
-        Objects.equals(this.sequence, ptsv2billingagreementsInstallmentInformation.sequence);
+        Objects.equals(this.sequence, ptsv2billingagreementsInstallmentInformation.sequence) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(alertPreference, firstInstallmentDate, identifier, lastInstallmentDate, maxAmount, minAmount, paymentType, preferredDay, sequence);
+    int hashCode = Objects.hash(alertPreference, firstInstallmentDate, identifier, lastInstallmentDate, maxAmount, minAmount, paymentType, preferredDay, sequence);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class Ptsv2billingagreementsInstallmentInformation {
     if (paymentType != null) sb.append("    paymentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentType").matches() ? "[REDACTED]" : toIndentedString(paymentType)).append("\n");
     if (preferredDay != null) sb.append("    preferredDay: ").append(SENSITIVE_FIELD_PATTERN.matcher("preferredDay").matches() ? "[REDACTED]" : toIndentedString(preferredDay)).append("\n");
     if (sequence != null) sb.append("    sequence: ").append(SENSITIVE_FIELD_PATTERN.matcher("sequence").matches() ? "[REDACTED]" : toIndentedString(sequence)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class Ptsv2billingagreementsInstallmentInformation {
     if (paymentType != null) sb.append("    paymentType: ").append(toIndentedString(paymentType)).append("\n");
     if (preferredDay != null) sb.append("    preferredDay: ").append(toIndentedString(preferredDay)).append("\n");
     if (sequence != null) sb.append("    sequence: ").append(toIndentedString(sequence)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

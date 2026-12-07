@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsEmbeddedInstrumentIdentifierProcessingInformation
  */
 
-public class TmsEmbeddedInstrumentIdentifierProcessingInformation {
+public class TmsEmbeddedInstrumentIdentifierProcessingInformation extends ModelExtensions {
   @SerializedName("authorizationOptions")
   private TmsAuthorizationOptions authorizationOptions = null;
 
@@ -61,12 +62,15 @@ public class TmsEmbeddedInstrumentIdentifierProcessingInformation {
       return false;
     }
     TmsEmbeddedInstrumentIdentifierProcessingInformation tmsEmbeddedInstrumentIdentifierProcessingInformation = (TmsEmbeddedInstrumentIdentifierProcessingInformation) o;
-    return Objects.equals(this.authorizationOptions, tmsEmbeddedInstrumentIdentifierProcessingInformation.authorizationOptions);
+    return Objects.equals(this.authorizationOptions, tmsEmbeddedInstrumentIdentifierProcessingInformation.authorizationOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authorizationOptions);
+    int hashCode = Objects.hash(authorizationOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TmsEmbeddedInstrumentIdentifierProcessingInformation {
     sb.append("class TmsEmbeddedInstrumentIdentifierProcessingInformation {\n");
     
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("authorizationOptions").matches() ? "[REDACTED]" : toIndentedString(authorizationOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TmsEmbeddedInstrumentIdentifierProcessingInformation {
     sb.append("class TmsEmbeddedInstrumentIdentifierProcessingInformation {\n");
     
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(toIndentedString(authorizationOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

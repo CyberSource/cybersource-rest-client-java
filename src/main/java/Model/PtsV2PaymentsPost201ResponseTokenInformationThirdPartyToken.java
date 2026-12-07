@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseTokenInformationThirdPartyToken
  */
 
-public class PtsV2PaymentsPost201ResponseTokenInformationThirdPartyToken {
+public class PtsV2PaymentsPost201ResponseTokenInformationThirdPartyToken extends ModelExtensions {
   @SerializedName("source")
   private String source = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsPost201ResponseTokenInformationThirdPartyToken {
     }
     PtsV2PaymentsPost201ResponseTokenInformationThirdPartyToken ptsV2PaymentsPost201ResponseTokenInformationThirdPartyToken = (PtsV2PaymentsPost201ResponseTokenInformationThirdPartyToken) o;
     return Objects.equals(this.source, ptsV2PaymentsPost201ResponseTokenInformationThirdPartyToken.source) &&
-        Objects.equals(this.id, ptsV2PaymentsPost201ResponseTokenInformationThirdPartyToken.id);
+        Objects.equals(this.id, ptsV2PaymentsPost201ResponseTokenInformationThirdPartyToken.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(source, id);
+    int hashCode = Objects.hash(source, id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsPost201ResponseTokenInformationThirdPartyToken {
     
     if (source != null) sb.append("    source: ").append(SENSITIVE_FIELD_PATTERN.matcher("source").matches() ? "[REDACTED]" : toIndentedString(source)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsPost201ResponseTokenInformationThirdPartyToken {
     
     if (source != null) sb.append("    source: ").append(toIndentedString(source)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

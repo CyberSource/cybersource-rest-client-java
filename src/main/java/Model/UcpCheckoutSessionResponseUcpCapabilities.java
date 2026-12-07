@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A UCP capability reference included in the version info wrapper.
  */
 @ApiModel(description = "A UCP capability reference included in the version info wrapper.")
 
-public class UcpCheckoutSessionResponseUcpCapabilities {
+public class UcpCheckoutSessionResponseUcpCapabilities extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -83,12 +84,15 @@ public class UcpCheckoutSessionResponseUcpCapabilities {
     }
     UcpCheckoutSessionResponseUcpCapabilities ucpCheckoutSessionResponseUcpCapabilities = (UcpCheckoutSessionResponseUcpCapabilities) o;
     return Objects.equals(this.name, ucpCheckoutSessionResponseUcpCapabilities.name) &&
-        Objects.equals(this.version, ucpCheckoutSessionResponseUcpCapabilities.version);
+        Objects.equals(this.version, ucpCheckoutSessionResponseUcpCapabilities.version) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, version);
+    int hashCode = Objects.hash(name, version);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class UcpCheckoutSessionResponseUcpCapabilities {
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (version != null) sb.append("    version: ").append(SENSITIVE_FIELD_PATTERN.matcher("version").matches() ? "[REDACTED]" : toIndentedString(version)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class UcpCheckoutSessionResponseUcpCapabilities {
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (version != null) sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

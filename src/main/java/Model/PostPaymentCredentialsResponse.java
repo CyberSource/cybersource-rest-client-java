@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostPaymentCredentialsResponse
  */
 
-public class PostPaymentCredentialsResponse {
+public class PostPaymentCredentialsResponse extends ModelExtensions {
   @SerializedName("_links")
   private PostPaymentCredentialsResponseLinks links = null;
 
@@ -107,12 +108,15 @@ public class PostPaymentCredentialsResponse {
     PostPaymentCredentialsResponse postPaymentCredentialsResponse = (PostPaymentCredentialsResponse) o;
     return Objects.equals(this.links, postPaymentCredentialsResponse.links) &&
         Objects.equals(this.card, postPaymentCredentialsResponse.card) &&
-        Objects.equals(this.tokenizedCard, postPaymentCredentialsResponse.tokenizedCard);
+        Objects.equals(this.tokenizedCard, postPaymentCredentialsResponse.tokenizedCard) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, card, tokenizedCard);
+    int hashCode = Objects.hash(links, card, tokenizedCard);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class PostPaymentCredentialsResponse {
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCard").matches() ? "[REDACTED]" : toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class PostPaymentCredentialsResponse {
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

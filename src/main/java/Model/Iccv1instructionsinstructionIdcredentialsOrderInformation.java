@@ -16,8 +16,8 @@ package Model;
 import java.util.Objects;
 import java.util.Arrays;
 import Model.IccAmountDetail;
-import Model.Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems;
 import Model.Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo;
+import Model.Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -28,13 +28,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Order information.
+ * (Required) Order information for this transaction.
  */
-@ApiModel(description = "Order information.")
+@ApiModel(description = "(Required) Order information for this transaction.")
 
-public class Iccv1instructionsinstructionIdcredentialsOrderInformation {
+public class Iccv1instructionsinstructionIdcredentialsOrderInformation extends ModelExtensions {
   @SerializedName("amountDetail")
   private IccAmountDetail amountDetail = null;
 
@@ -42,7 +43,7 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformation {
   private Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo shipTo = null;
 
   @SerializedName("lineItems")
-  private List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems> lineItems = null;
+  private List<Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems> lineItems = null;
 
   @SerializedName("deliveryMethod")
   private String deliveryMethod = null;
@@ -83,29 +84,29 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformation {
     this.shipTo = shipTo;
   }
 
-  public Iccv1instructionsinstructionIdcredentialsOrderInformation lineItems(List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems> lineItems) {
+  public Iccv1instructionsinstructionIdcredentialsOrderInformation lineItems(List<Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems> lineItems) {
     this.lineItems = lineItems;
     return this;
   }
 
-  public Iccv1instructionsinstructionIdcredentialsOrderInformation addLineItemsItem(Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems lineItemsItem) {
+  public Iccv1instructionsinstructionIdcredentialsOrderInformation addLineItemsItem(Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems lineItemsItem) {
     if (this.lineItems == null) {
-      this.lineItems = new ArrayList<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems>();
+      this.lineItems = new ArrayList<Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems>();
     }
     this.lineItems.add(lineItemsItem);
     return this;
   }
 
    /**
-   * Get lineItems
+   * (Optional) Ignored for purchase intents created with Credentials for instruction.
    * @return lineItems
   **/
-  @ApiModelProperty(value = "")
-  public List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems> getLineItems() {
+  @ApiModelProperty(value = "(Optional) Ignored for purchase intents created with Credentials for instruction.")
+  public List<Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems> getLineItems() {
     return lineItems;
   }
 
-  public void setLineItems(List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems> lineItems) {
+  public void setLineItems(List<Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems> lineItems) {
     this.lineItems = lineItems;
   }
 
@@ -140,12 +141,15 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformation {
     return Objects.equals(this.amountDetail, iccv1instructionsinstructionIdcredentialsOrderInformation.amountDetail) &&
         Objects.equals(this.shipTo, iccv1instructionsinstructionIdcredentialsOrderInformation.shipTo) &&
         Objects.equals(this.lineItems, iccv1instructionsinstructionIdcredentialsOrderInformation.lineItems) &&
-        Objects.equals(this.deliveryMethod, iccv1instructionsinstructionIdcredentialsOrderInformation.deliveryMethod);
+        Objects.equals(this.deliveryMethod, iccv1instructionsinstructionIdcredentialsOrderInformation.deliveryMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetail, shipTo, lineItems, deliveryMethod);
+    int hashCode = Objects.hash(amountDetail, shipTo, lineItems, deliveryMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -176,6 +180,7 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformation {
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItems").matches() ? "[REDACTED]" : toIndentedString(lineItems)).append("\n");
     if (deliveryMethod != null) sb.append("    deliveryMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("deliveryMethod").matches() ? "[REDACTED]" : toIndentedString(deliveryMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -198,6 +203,7 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformation {
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
     if (deliveryMethod != null) sb.append("    deliveryMethod: ").append(toIndentedString(deliveryMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

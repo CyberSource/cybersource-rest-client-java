@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigFeaturesCardNotPresentInstallment
  */
 
-public class CardProcessingConfigFeaturesCardNotPresentInstallment {
+public class CardProcessingConfigFeaturesCardNotPresentInstallment extends ModelExtensions {
   @SerializedName("enableInstallment")
   private Boolean enableInstallment = null;
 
@@ -82,12 +83,15 @@ public class CardProcessingConfigFeaturesCardNotPresentInstallment {
     }
     CardProcessingConfigFeaturesCardNotPresentInstallment cardProcessingConfigFeaturesCardNotPresentInstallment = (CardProcessingConfigFeaturesCardNotPresentInstallment) o;
     return Objects.equals(this.enableInstallment, cardProcessingConfigFeaturesCardNotPresentInstallment.enableInstallment) &&
-        Objects.equals(this.installmentPlan, cardProcessingConfigFeaturesCardNotPresentInstallment.installmentPlan);
+        Objects.equals(this.installmentPlan, cardProcessingConfigFeaturesCardNotPresentInstallment.installmentPlan) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enableInstallment, installmentPlan);
+    int hashCode = Objects.hash(enableInstallment, installmentPlan);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class CardProcessingConfigFeaturesCardNotPresentInstallment {
     
     if (enableInstallment != null) sb.append("    enableInstallment: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableInstallment").matches() ? "[REDACTED]" : toIndentedString(enableInstallment)).append("\n");
     if (installmentPlan != null) sb.append("    installmentPlan: ").append(SENSITIVE_FIELD_PATTERN.matcher("installmentPlan").matches() ? "[REDACTED]" : toIndentedString(installmentPlan)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class CardProcessingConfigFeaturesCardNotPresentInstallment {
     
     if (enableInstallment != null) sb.append("    enableInstallment: ").append(toIndentedString(enableInstallment)).append("\n");
     if (installmentPlan != null) sb.append("    installmentPlan: ").append(toIndentedString(installmentPlan)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

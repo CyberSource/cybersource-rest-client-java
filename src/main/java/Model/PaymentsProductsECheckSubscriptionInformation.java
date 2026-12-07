@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsECheckSubscriptionInformation
  */
 
-public class PaymentsProductsECheckSubscriptionInformation {
+public class PaymentsProductsECheckSubscriptionInformation extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -114,12 +115,15 @@ public class PaymentsProductsECheckSubscriptionInformation {
     PaymentsProductsECheckSubscriptionInformation paymentsProductsECheckSubscriptionInformation = (PaymentsProductsECheckSubscriptionInformation) o;
     return Objects.equals(this.enabled, paymentsProductsECheckSubscriptionInformation.enabled) &&
         Objects.equals(this.selfServiceability, paymentsProductsECheckSubscriptionInformation.selfServiceability) &&
-        Objects.equals(this.mode, paymentsProductsECheckSubscriptionInformation.mode);
+        Objects.equals(this.mode, paymentsProductsECheckSubscriptionInformation.mode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, selfServiceability, mode);
+    int hashCode = Objects.hash(enabled, selfServiceability, mode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -149,6 +153,7 @@ public class PaymentsProductsECheckSubscriptionInformation {
     if (enabled != null) sb.append("    enabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabled").matches() ? "[REDACTED]" : toIndentedString(enabled)).append("\n");
     if (selfServiceability != null) sb.append("    selfServiceability: ").append(SENSITIVE_FIELD_PATTERN.matcher("selfServiceability").matches() ? "[REDACTED]" : toIndentedString(selfServiceability)).append("\n");
     if (mode != null) sb.append("    mode: ").append(SENSITIVE_FIELD_PATTERN.matcher("mode").matches() ? "[REDACTED]" : toIndentedString(mode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -170,6 +175,7 @@ public class PaymentsProductsECheckSubscriptionInformation {
     if (enabled != null) sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     if (selfServiceability != null) sb.append("    selfServiceability: ").append(toIndentedString(selfServiceability)).append("\n");
     if (mode != null) sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

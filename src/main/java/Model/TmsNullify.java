@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsNullify
  */
 
-public class TmsNullify {
+public class TmsNullify extends ModelExtensions {
   @SerializedName("instrumentIdentifierCardNumber")
   private Boolean instrumentIdentifierCardNumber = null;
 
@@ -104,12 +105,15 @@ public class TmsNullify {
     TmsNullify tmsNullify = (TmsNullify) o;
     return Objects.equals(this.instrumentIdentifierCardNumber, tmsNullify.instrumentIdentifierCardNumber) &&
         Objects.equals(this.instrumentIdentifierCardExpiration, tmsNullify.instrumentIdentifierCardExpiration) &&
-        Objects.equals(this.paymentInstrumentCardDetails, tmsNullify.paymentInstrumentCardDetails);
+        Objects.equals(this.paymentInstrumentCardDetails, tmsNullify.paymentInstrumentCardDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(instrumentIdentifierCardNumber, instrumentIdentifierCardExpiration, paymentInstrumentCardDetails);
+    int hashCode = Objects.hash(instrumentIdentifierCardNumber, instrumentIdentifierCardExpiration, paymentInstrumentCardDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TmsNullify {
     if (instrumentIdentifierCardNumber != null) sb.append("    instrumentIdentifierCardNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifierCardNumber").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifierCardNumber)).append("\n");
     if (instrumentIdentifierCardExpiration != null) sb.append("    instrumentIdentifierCardExpiration: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifierCardExpiration").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifierCardExpiration)).append("\n");
     if (paymentInstrumentCardDetails != null) sb.append("    paymentInstrumentCardDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrumentCardDetails").matches() ? "[REDACTED]" : toIndentedString(paymentInstrumentCardDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TmsNullify {
     if (instrumentIdentifierCardNumber != null) sb.append("    instrumentIdentifierCardNumber: ").append(toIndentedString(instrumentIdentifierCardNumber)).append("\n");
     if (instrumentIdentifierCardExpiration != null) sb.append("    instrumentIdentifierCardExpiration: ").append(toIndentedString(instrumentIdentifierCardExpiration)).append("\n");
     if (paymentInstrumentCardDetails != null) sb.append("    paymentInstrumentCardDetails: ").append(toIndentedString(paymentInstrumentCardDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

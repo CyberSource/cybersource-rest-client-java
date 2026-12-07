@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizeTokenInformationCustomerObjectInformation
  */
 
-public class Tmsv2tokenizeTokenInformationCustomerObjectInformation {
+public class Tmsv2tokenizeTokenInformationCustomerObjectInformation extends ModelExtensions {
   @SerializedName("title")
   private String title = null;
 
@@ -82,12 +83,15 @@ public class Tmsv2tokenizeTokenInformationCustomerObjectInformation {
     }
     Tmsv2tokenizeTokenInformationCustomerObjectInformation tmsv2tokenizeTokenInformationCustomerObjectInformation = (Tmsv2tokenizeTokenInformationCustomerObjectInformation) o;
     return Objects.equals(this.title, tmsv2tokenizeTokenInformationCustomerObjectInformation.title) &&
-        Objects.equals(this.comment, tmsv2tokenizeTokenInformationCustomerObjectInformation.comment);
+        Objects.equals(this.comment, tmsv2tokenizeTokenInformationCustomerObjectInformation.comment) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(title, comment);
+    int hashCode = Objects.hash(title, comment);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Tmsv2tokenizeTokenInformationCustomerObjectInformation {
     
     if (title != null) sb.append("    title: ").append(SENSITIVE_FIELD_PATTERN.matcher("title").matches() ? "[REDACTED]" : toIndentedString(title)).append("\n");
     if (comment != null) sb.append("    comment: ").append(SENSITIVE_FIELD_PATTERN.matcher("comment").matches() ? "[REDACTED]" : toIndentedString(comment)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Tmsv2tokenizeTokenInformationCustomerObjectInformation {
     
     if (title != null) sb.append("    title: ").append(toIndentedString(title)).append("\n");
     if (comment != null) sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

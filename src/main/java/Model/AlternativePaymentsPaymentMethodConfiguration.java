@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment method configuration for the product. 
  */
 @ApiModel(description = "Payment method configuration for the product. ")
 
-public class AlternativePaymentsPaymentMethodConfiguration {
+public class AlternativePaymentsPaymentMethodConfiguration extends ModelExtensions {
   @SerializedName("merchantId")
   private String merchantId = null;
 
@@ -205,12 +206,15 @@ public class AlternativePaymentsPaymentMethodConfiguration {
         Objects.equals(this.redirectCancelUrl, alternativePaymentsPaymentMethodConfiguration.redirectCancelUrl) &&
         Objects.equals(this.redirectFailureUrl, alternativePaymentsPaymentMethodConfiguration.redirectFailureUrl) &&
         Objects.equals(this.underwriting, alternativePaymentsPaymentMethodConfiguration.underwriting) &&
-        Objects.equals(this.additionalConfigurations, alternativePaymentsPaymentMethodConfiguration.additionalConfigurations);
+        Objects.equals(this.additionalConfigurations, alternativePaymentsPaymentMethodConfiguration.additionalConfigurations) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantId, logoUrl, redirectSuccessUrl, redirectCancelUrl, redirectFailureUrl, underwriting, additionalConfigurations);
+    int hashCode = Objects.hash(merchantId, logoUrl, redirectSuccessUrl, redirectCancelUrl, redirectFailureUrl, underwriting, additionalConfigurations);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -244,6 +248,7 @@ public class AlternativePaymentsPaymentMethodConfiguration {
     if (redirectFailureUrl != null) sb.append("    redirectFailureUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("redirectFailureUrl").matches() ? "[REDACTED]" : toIndentedString(redirectFailureUrl)).append("\n");
     if (underwriting != null) sb.append("    underwriting: ").append(SENSITIVE_FIELD_PATTERN.matcher("underwriting").matches() ? "[REDACTED]" : toIndentedString(underwriting)).append("\n");
     if (additionalConfigurations != null) sb.append("    additionalConfigurations: ").append(SENSITIVE_FIELD_PATTERN.matcher("additionalConfigurations").matches() ? "[REDACTED]" : toIndentedString(additionalConfigurations)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -269,6 +274,7 @@ public class AlternativePaymentsPaymentMethodConfiguration {
     if (redirectFailureUrl != null) sb.append("    redirectFailureUrl: ").append(toIndentedString(redirectFailureUrl)).append("\n");
     if (underwriting != null) sb.append("    underwriting: ").append(toIndentedString(underwriting)).append("\n");
     if (additionalConfigurations != null) sb.append("    additionalConfigurations: ").append(toIndentedString(additionalConfigurations)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

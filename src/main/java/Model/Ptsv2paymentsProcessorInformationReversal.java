@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessorInformationReversal
  */
 
-public class Ptsv2paymentsProcessorInformationReversal {
+public class Ptsv2paymentsProcessorInformationReversal extends ModelExtensions {
   @SerializedName("preApprovalToken")
   private String preApprovalToken = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2paymentsProcessorInformationReversal {
     }
     Ptsv2paymentsProcessorInformationReversal ptsv2paymentsProcessorInformationReversal = (Ptsv2paymentsProcessorInformationReversal) o;
     return Objects.equals(this.preApprovalToken, ptsv2paymentsProcessorInformationReversal.preApprovalToken) &&
-        Objects.equals(this.network, ptsv2paymentsProcessorInformationReversal.network);
+        Objects.equals(this.network, ptsv2paymentsProcessorInformationReversal.network) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(preApprovalToken, network);
+    int hashCode = Objects.hash(preApprovalToken, network);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2paymentsProcessorInformationReversal {
     
     if (preApprovalToken != null) sb.append("    preApprovalToken: ").append(SENSITIVE_FIELD_PATTERN.matcher("preApprovalToken").matches() ? "[REDACTED]" : toIndentedString(preApprovalToken)).append("\n");
     if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2paymentsProcessorInformationReversal {
     
     if (preApprovalToken != null) sb.append("    preApprovalToken: ").append(toIndentedString(preApprovalToken)).append("\n");
     if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

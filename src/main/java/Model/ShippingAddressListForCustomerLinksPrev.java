@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ShippingAddressListForCustomerLinksPrev
  */
 
-public class ShippingAddressListForCustomerLinksPrev {
+public class ShippingAddressListForCustomerLinksPrev extends ModelExtensions {
   @SerializedName("href")
   private String href = null;
 
@@ -51,12 +52,15 @@ public class ShippingAddressListForCustomerLinksPrev {
       return false;
     }
     ShippingAddressListForCustomerLinksPrev shippingAddressListForCustomerLinksPrev = (ShippingAddressListForCustomerLinksPrev) o;
-    return Objects.equals(this.href, shippingAddressListForCustomerLinksPrev.href);
+    return Objects.equals(this.href, shippingAddressListForCustomerLinksPrev.href) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(href);
+    int hashCode = Objects.hash(href);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -84,6 +88,7 @@ public class ShippingAddressListForCustomerLinksPrev {
     sb.append("class ShippingAddressListForCustomerLinksPrev {\n");
     
     if (href != null) sb.append("    href: ").append(SENSITIVE_FIELD_PATTERN.matcher("href").matches() ? "[REDACTED]" : toIndentedString(href)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -103,6 +108,7 @@ public class ShippingAddressListForCustomerLinksPrev {
     sb.append("class ShippingAddressListForCustomerLinksPrev {\n");
     
     if (href != null) sb.append("    href: ").append(toIndentedString(href)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

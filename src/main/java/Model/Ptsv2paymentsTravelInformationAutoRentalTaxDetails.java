@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationAutoRentalTaxDetails
  */
 
-public class Ptsv2paymentsTravelInformationAutoRentalTaxDetails {
+public class Ptsv2paymentsTravelInformationAutoRentalTaxDetails extends ModelExtensions {
   @SerializedName("amount")
   private String amount = null;
 
@@ -170,12 +171,15 @@ public class Ptsv2paymentsTravelInformationAutoRentalTaxDetails {
         Objects.equals(this.applied, ptsv2paymentsTravelInformationAutoRentalTaxDetails.applied) &&
         Objects.equals(this.exemptionCode, ptsv2paymentsTravelInformationAutoRentalTaxDetails.exemptionCode) &&
         Objects.equals(this.taxType, ptsv2paymentsTravelInformationAutoRentalTaxDetails.taxType) &&
-        Objects.equals(this.taxSummary, ptsv2paymentsTravelInformationAutoRentalTaxDetails.taxSummary);
+        Objects.equals(this.taxSummary, ptsv2paymentsTravelInformationAutoRentalTaxDetails.taxSummary) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, rate, applied, exemptionCode, taxType, taxSummary);
+    int hashCode = Objects.hash(amount, rate, applied, exemptionCode, taxType, taxSummary);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class Ptsv2paymentsTravelInformationAutoRentalTaxDetails {
     if (exemptionCode != null) sb.append("    exemptionCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("exemptionCode").matches() ? "[REDACTED]" : toIndentedString(exemptionCode)).append("\n");
     if (taxType != null) sb.append("    taxType: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxType").matches() ? "[REDACTED]" : toIndentedString(taxType)).append("\n");
     if (taxSummary != null) sb.append("    taxSummary: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxSummary").matches() ? "[REDACTED]" : toIndentedString(taxSummary)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class Ptsv2paymentsTravelInformationAutoRentalTaxDetails {
     if (exemptionCode != null) sb.append("    exemptionCode: ").append(toIndentedString(exemptionCode)).append("\n");
     if (taxType != null) sb.append("    taxType: ").append(toIndentedString(taxType)).append("\n");
     if (taxSummary != null) sb.append("    taxSummary: ").append(toIndentedString(taxSummary)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -30,12 +30,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UpdateInvoiceRequest
  */
 
-public class UpdateInvoiceRequest {
+public class UpdateInvoiceRequest extends ModelExtensions {
   @SerializedName("customerInformation")
   private Invoicingv2invoicesCustomerInformation customerInformation = null;
 
@@ -163,12 +164,15 @@ public class UpdateInvoiceRequest {
         Objects.equals(this.processingInformation, updateInvoiceRequest.processingInformation) &&
         Objects.equals(this.invoiceInformation, updateInvoiceRequest.invoiceInformation) &&
         Objects.equals(this.orderInformation, updateInvoiceRequest.orderInformation) &&
-        Objects.equals(this.merchantDefinedFieldValues, updateInvoiceRequest.merchantDefinedFieldValues);
+        Objects.equals(this.merchantDefinedFieldValues, updateInvoiceRequest.merchantDefinedFieldValues) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerInformation, processingInformation, invoiceInformation, orderInformation, merchantDefinedFieldValues);
+    int hashCode = Objects.hash(customerInformation, processingInformation, invoiceInformation, orderInformation, merchantDefinedFieldValues);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -200,6 +204,7 @@ public class UpdateInvoiceRequest {
     if (invoiceInformation != null) sb.append("    invoiceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceInformation").matches() ? "[REDACTED]" : toIndentedString(invoiceInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (merchantDefinedFieldValues != null) sb.append("    merchantDefinedFieldValues: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedFieldValues").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedFieldValues)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -223,6 +228,7 @@ public class UpdateInvoiceRequest {
     if (invoiceInformation != null) sb.append("    invoiceInformation: ").append(toIndentedString(invoiceInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (merchantDefinedFieldValues != null) sb.append("    merchantDefinedFieldValues: ").append(toIndentedString(merchantDefinedFieldValues)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

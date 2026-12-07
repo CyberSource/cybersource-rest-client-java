@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The response maybe in one of two formats: - TransactionResponseComplete - TransactionResponsePendingEvents Only one of the response will be populated in the response 
  */
 @ApiModel(description = "The response maybe in one of two formats: - TransactionResponseComplete - TransactionResponsePendingEvents Only one of the response will be populated in the response ")
 
-public class AgenticRetrievePaymentCredentialsResponse200 {
+public class AgenticRetrievePaymentCredentialsResponse200 extends ModelExtensions {
   @SerializedName("TransactionResponseComplete")
   private AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete transactionResponseComplete = null;
 
@@ -85,12 +86,15 @@ public class AgenticRetrievePaymentCredentialsResponse200 {
     }
     AgenticRetrievePaymentCredentialsResponse200 agenticRetrievePaymentCredentialsResponse200 = (AgenticRetrievePaymentCredentialsResponse200) o;
     return Objects.equals(this.transactionResponseComplete, agenticRetrievePaymentCredentialsResponse200.transactionResponseComplete) &&
-        Objects.equals(this.transactionResponseWithPendingEvents, agenticRetrievePaymentCredentialsResponse200.transactionResponseWithPendingEvents);
+        Objects.equals(this.transactionResponseWithPendingEvents, agenticRetrievePaymentCredentialsResponse200.transactionResponseWithPendingEvents) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionResponseComplete, transactionResponseWithPendingEvents);
+    int hashCode = Objects.hash(transactionResponseComplete, transactionResponseWithPendingEvents);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -119,6 +123,7 @@ public class AgenticRetrievePaymentCredentialsResponse200 {
     
     if (transactionResponseComplete != null) sb.append("    transactionResponseComplete: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionResponseComplete").matches() ? "[REDACTED]" : toIndentedString(transactionResponseComplete)).append("\n");
     if (transactionResponseWithPendingEvents != null) sb.append("    transactionResponseWithPendingEvents: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionResponseWithPendingEvents").matches() ? "[REDACTED]" : toIndentedString(transactionResponseWithPendingEvents)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -139,6 +144,7 @@ public class AgenticRetrievePaymentCredentialsResponse200 {
     
     if (transactionResponseComplete != null) sb.append("    transactionResponseComplete: ").append(toIndentedString(transactionResponseComplete)).append("\n");
     if (transactionResponseWithPendingEvents != null) sb.append("    transactionResponseWithPendingEvents: ").append(toIndentedString(transactionResponseWithPendingEvents)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

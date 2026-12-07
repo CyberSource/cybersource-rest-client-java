@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskOrderShippingStore
  */
 
-public class UnifiedriskOrderShippingStore {
+public class UnifiedriskOrderShippingStore extends ModelExtensions {
   @SerializedName("storeId")
   private String storeId = null;
 
@@ -149,12 +150,15 @@ public class UnifiedriskOrderShippingStore {
         Objects.equals(this.storeName, unifiedriskOrderShippingStore.storeName) &&
         Objects.equals(this.storePhone, unifiedriskOrderShippingStore.storePhone) &&
         Objects.equals(this.storeAddress, unifiedriskOrderShippingStore.storeAddress) &&
-        Objects.equals(this.administrativeArea, unifiedriskOrderShippingStore.administrativeArea);
+        Objects.equals(this.administrativeArea, unifiedriskOrderShippingStore.administrativeArea) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(storeId, storeName, storePhone, storeAddress, administrativeArea);
+    int hashCode = Objects.hash(storeId, storeName, storePhone, storeAddress, administrativeArea);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class UnifiedriskOrderShippingStore {
     if (storePhone != null) sb.append("    storePhone: ").append(SENSITIVE_FIELD_PATTERN.matcher("storePhone").matches() ? "[REDACTED]" : toIndentedString(storePhone)).append("\n");
     if (storeAddress != null) sb.append("    storeAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("storeAddress").matches() ? "[REDACTED]" : toIndentedString(storeAddress)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("administrativeArea").matches() ? "[REDACTED]" : toIndentedString(administrativeArea)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class UnifiedriskOrderShippingStore {
     if (storePhone != null) sb.append("    storePhone: ").append(toIndentedString(storePhone)).append("\n");
     if (storeAddress != null) sb.append("    storeAddress: ").append(toIndentedString(storeAddress)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(toIndentedString(administrativeArea)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

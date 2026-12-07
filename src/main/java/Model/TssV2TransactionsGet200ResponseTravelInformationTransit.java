@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseTravelInformationTransit
  */
 
-public class TssV2TransactionsGet200ResponseTravelInformationTransit {
+public class TssV2TransactionsGet200ResponseTravelInformationTransit extends ModelExtensions {
   @SerializedName("airline")
   private TssV2TransactionsGet200ResponseTravelInformationTransitAirline airline = null;
 
@@ -61,12 +62,15 @@ public class TssV2TransactionsGet200ResponseTravelInformationTransit {
       return false;
     }
     TssV2TransactionsGet200ResponseTravelInformationTransit tssV2TransactionsGet200ResponseTravelInformationTransit = (TssV2TransactionsGet200ResponseTravelInformationTransit) o;
-    return Objects.equals(this.airline, tssV2TransactionsGet200ResponseTravelInformationTransit.airline);
+    return Objects.equals(this.airline, tssV2TransactionsGet200ResponseTravelInformationTransit.airline) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(airline);
+    int hashCode = Objects.hash(airline);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TssV2TransactionsGet200ResponseTravelInformationTransit {
     sb.append("class TssV2TransactionsGet200ResponseTravelInformationTransit {\n");
     
     if (airline != null) sb.append("    airline: ").append(SENSITIVE_FIELD_PATTERN.matcher("airline").matches() ? "[REDACTED]" : toIndentedString(airline)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TssV2TransactionsGet200ResponseTravelInformationTransit {
     sb.append("class TssV2TransactionsGet200ResponseTravelInformationTransit {\n");
     
     if (airline != null) sb.append("    airline: ").append(toIndentedString(airline)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

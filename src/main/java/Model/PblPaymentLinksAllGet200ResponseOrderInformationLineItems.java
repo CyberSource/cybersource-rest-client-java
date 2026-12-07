@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Line item from the order.
  */
 @ApiModel(description = "Line item from the order.")
 
-public class PblPaymentLinksAllGet200ResponseOrderInformationLineItems {
+public class PblPaymentLinksAllGet200ResponseOrderInformationLineItems extends ModelExtensions {
   @SerializedName("productName")
   private String productName = null;
 
@@ -105,12 +106,15 @@ public class PblPaymentLinksAllGet200ResponseOrderInformationLineItems {
     PblPaymentLinksAllGet200ResponseOrderInformationLineItems pblPaymentLinksAllGet200ResponseOrderInformationLineItems = (PblPaymentLinksAllGet200ResponseOrderInformationLineItems) o;
     return Objects.equals(this.productName, pblPaymentLinksAllGet200ResponseOrderInformationLineItems.productName) &&
         Objects.equals(this.unitPrice, pblPaymentLinksAllGet200ResponseOrderInformationLineItems.unitPrice) &&
-        Objects.equals(this.productDescription, pblPaymentLinksAllGet200ResponseOrderInformationLineItems.productDescription);
+        Objects.equals(this.productDescription, pblPaymentLinksAllGet200ResponseOrderInformationLineItems.productDescription) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productName, unitPrice, productDescription);
+    int hashCode = Objects.hash(productName, unitPrice, productDescription);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class PblPaymentLinksAllGet200ResponseOrderInformationLineItems {
     if (productName != null) sb.append("    productName: ").append(SENSITIVE_FIELD_PATTERN.matcher("productName").matches() ? "[REDACTED]" : toIndentedString(productName)).append("\n");
     if (unitPrice != null) sb.append("    unitPrice: ").append(SENSITIVE_FIELD_PATTERN.matcher("unitPrice").matches() ? "[REDACTED]" : toIndentedString(unitPrice)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("productDescription").matches() ? "[REDACTED]" : toIndentedString(productDescription)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class PblPaymentLinksAllGet200ResponseOrderInformationLineItems {
     if (productName != null) sb.append("    productName: ").append(toIndentedString(productName)).append("\n");
     if (unitPrice != null) sb.append("    unitPrice: ").append(toIndentedString(unitPrice)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(toIndentedString(productDescription)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

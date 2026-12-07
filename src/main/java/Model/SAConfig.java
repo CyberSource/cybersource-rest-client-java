@@ -29,12 +29,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SAConfig
  */
 
-public class SAConfig {
+public class SAConfig extends ModelExtensions {
   @SerializedName("parentProfileId")
   private String parentProfileId = null;
 
@@ -198,12 +199,15 @@ public class SAConfig {
         Objects.equals(this.service, saConfig.service) &&
         Objects.equals(this.paymentMethods, saConfig.paymentMethods) &&
         Objects.equals(this.checkout, saConfig.checkout) &&
-        Objects.equals(this.paymentTypes, saConfig.paymentTypes);
+        Objects.equals(this.paymentTypes, saConfig.paymentTypes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(parentProfileId, contactInformation, notifications, service, paymentMethods, checkout, paymentTypes);
+    int hashCode = Objects.hash(parentProfileId, contactInformation, notifications, service, paymentMethods, checkout, paymentTypes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -237,6 +241,7 @@ public class SAConfig {
     if (paymentMethods != null) sb.append("    paymentMethods: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentMethods").matches() ? "[REDACTED]" : toIndentedString(paymentMethods)).append("\n");
     if (checkout != null) sb.append("    checkout: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkout").matches() ? "[REDACTED]" : toIndentedString(checkout)).append("\n");
     if (paymentTypes != null) sb.append("    paymentTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentTypes").matches() ? "[REDACTED]" : toIndentedString(paymentTypes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -262,6 +267,7 @@ public class SAConfig {
     if (paymentMethods != null) sb.append("    paymentMethods: ").append(toIndentedString(paymentMethods)).append("\n");
     if (checkout != null) sb.append("    checkout: ").append(toIndentedString(checkout)).append("\n");
     if (paymentTypes != null) sb.append("    paymentTypes: ").append(toIndentedString(paymentTypes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

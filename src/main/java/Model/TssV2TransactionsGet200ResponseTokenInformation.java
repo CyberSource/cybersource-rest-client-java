@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseTokenInformation
  */
 
-public class TssV2TransactionsGet200ResponseTokenInformation {
+public class TssV2TransactionsGet200ResponseTokenInformation extends ModelExtensions {
   @SerializedName("customer")
   private PtsV2PaymentsPost201ResponseTokenInformationCustomer customer = null;
 
@@ -174,12 +175,15 @@ public class TssV2TransactionsGet200ResponseTokenInformation {
         Objects.equals(this.shippingAddress, tssV2TransactionsGet200ResponseTokenInformation.shippingAddress) &&
         Objects.equals(this.instrumentIdentifier, tssV2TransactionsGet200ResponseTokenInformation.instrumentIdentifier) &&
         Objects.equals(this.jti, tssV2TransactionsGet200ResponseTokenInformation.jti) &&
-        Objects.equals(this.transientTokenJwt, tssV2TransactionsGet200ResponseTokenInformation.transientTokenJwt);
+        Objects.equals(this.transientTokenJwt, tssV2TransactionsGet200ResponseTokenInformation.transientTokenJwt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customer, paymentInstrument, shippingAddress, instrumentIdentifier, jti, transientTokenJwt);
+    int hashCode = Objects.hash(customer, paymentInstrument, shippingAddress, instrumentIdentifier, jti, transientTokenJwt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -212,6 +216,7 @@ public class TssV2TransactionsGet200ResponseTokenInformation {
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
     if (jti != null) sb.append("    jti: ").append(SENSITIVE_FIELD_PATTERN.matcher("jti").matches() ? "[REDACTED]" : toIndentedString(jti)).append("\n");
     if (transientTokenJwt != null) sb.append("    transientTokenJwt: ").append(SENSITIVE_FIELD_PATTERN.matcher("transientTokenJwt").matches() ? "[REDACTED]" : toIndentedString(transientTokenJwt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -236,6 +241,7 @@ public class TssV2TransactionsGet200ResponseTokenInformation {
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
     if (jti != null) sb.append("    jti: ").append(toIndentedString(jti)).append("\n");
     if (transientTokenJwt != null) sb.append("    transientTokenJwt: ").append(toIndentedString(transientTokenJwt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Billing address associated with this instrument.
  */
 @ApiModel(description = "Billing address associated with this instrument.")
 
-public class Iccv1checkoutsessionsPaymentBillingAddress {
+public class Iccv1checkoutsessionsPaymentBillingAddress extends ModelExtensions {
   @SerializedName("street_address")
   private String streetAddress = null;
 
@@ -149,12 +150,15 @@ public class Iccv1checkoutsessionsPaymentBillingAddress {
         Objects.equals(this.addressLocality, iccv1checkoutsessionsPaymentBillingAddress.addressLocality) &&
         Objects.equals(this.addressRegion, iccv1checkoutsessionsPaymentBillingAddress.addressRegion) &&
         Objects.equals(this.addressCountry, iccv1checkoutsessionsPaymentBillingAddress.addressCountry) &&
-        Objects.equals(this.postalCode, iccv1checkoutsessionsPaymentBillingAddress.postalCode);
+        Objects.equals(this.postalCode, iccv1checkoutsessionsPaymentBillingAddress.postalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(streetAddress, addressLocality, addressRegion, addressCountry, postalCode);
+    int hashCode = Objects.hash(streetAddress, addressLocality, addressRegion, addressCountry, postalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Iccv1checkoutsessionsPaymentBillingAddress {
     if (addressRegion != null) sb.append("    addressRegion: ").append(SENSITIVE_FIELD_PATTERN.matcher("addressRegion").matches() ? "[REDACTED]" : toIndentedString(addressRegion)).append("\n");
     if (addressCountry != null) sb.append("    addressCountry: ").append(SENSITIVE_FIELD_PATTERN.matcher("addressCountry").matches() ? "[REDACTED]" : toIndentedString(addressCountry)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Iccv1checkoutsessionsPaymentBillingAddress {
     if (addressRegion != null) sb.append("    addressRegion: ").append(toIndentedString(addressRegion)).append("\n");
     if (addressCountry != null) sb.append("    addressCountry: ").append(toIndentedString(addressCountry)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

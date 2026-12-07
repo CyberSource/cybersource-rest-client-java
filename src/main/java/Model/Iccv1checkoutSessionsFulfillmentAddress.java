@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Delivery address for the order.
  */
 @ApiModel(description = "Delivery address for the order.")
 
-public class Iccv1checkoutSessionsFulfillmentAddress {
+public class Iccv1checkoutSessionsFulfillmentAddress extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -215,12 +216,15 @@ public class Iccv1checkoutSessionsFulfillmentAddress {
         Objects.equals(this.state, iccv1checkoutSessionsFulfillmentAddress.state) &&
         Objects.equals(this.country, iccv1checkoutSessionsFulfillmentAddress.country) &&
         Objects.equals(this.postalCode, iccv1checkoutSessionsFulfillmentAddress.postalCode) &&
-        Objects.equals(this.phoneNumber, iccv1checkoutSessionsFulfillmentAddress.phoneNumber);
+        Objects.equals(this.phoneNumber, iccv1checkoutSessionsFulfillmentAddress.phoneNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, lineOne, lineTwo, city, state, country, postalCode, phoneNumber);
+    int hashCode = Objects.hash(name, lineOne, lineTwo, city, state, country, postalCode, phoneNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -255,6 +259,7 @@ public class Iccv1checkoutSessionsFulfillmentAddress {
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -281,6 +286,7 @@ public class Iccv1checkoutSessionsFulfillmentAddress {
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

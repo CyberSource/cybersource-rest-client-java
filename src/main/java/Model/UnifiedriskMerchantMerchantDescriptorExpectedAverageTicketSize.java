@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The merchant&#39;s expected average transaction value, used during underwriting to establish baseline risk thresholds and detect anomalous transaction sizes
  */
 @ApiModel(description = "The merchant's expected average transaction value, used during underwriting to establish baseline risk thresholds and detect anomalous transaction sizes")
 
-public class UnifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize {
+public class UnifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize extends ModelExtensions {
   @SerializedName("baseCurrency")
   private String baseCurrency = null;
 
@@ -171,12 +172,15 @@ public class UnifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize {
         Objects.equals(this.currency, unifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize.currency) &&
         Objects.equals(this.merchantCurrency, unifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize.merchantCurrency) &&
         Objects.equals(this.merchantValue, unifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize.merchantValue) &&
-        Objects.equals(this.value, unifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize.value);
+        Objects.equals(this.value, unifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize.value) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseCurrency, baseValue, currency, merchantCurrency, merchantValue, value);
+    int hashCode = Objects.hash(baseCurrency, baseValue, currency, merchantCurrency, merchantValue, value);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class UnifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize {
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCurrency").matches() ? "[REDACTED]" : toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantValue").matches() ? "[REDACTED]" : toIndentedString(merchantValue)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class UnifiedriskMerchantMerchantDescriptorExpectedAverageTicketSize {
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(toIndentedString(merchantValue)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

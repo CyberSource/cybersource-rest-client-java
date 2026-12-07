@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Optional token information for BAVS detokenization. Only one token type may be provided.
  */
 @ApiModel(description = "Optional token information for BAVS detokenization. Only one token type may be provided.")
 
-public class Bavsv1accountvalidationsTokenInformation {
+public class Bavsv1accountvalidationsTokenInformation extends ModelExtensions {
   @SerializedName("jti")
   private String jti = null;
 
@@ -83,12 +84,15 @@ public class Bavsv1accountvalidationsTokenInformation {
     }
     Bavsv1accountvalidationsTokenInformation bavsv1accountvalidationsTokenInformation = (Bavsv1accountvalidationsTokenInformation) o;
     return Objects.equals(this.jti, bavsv1accountvalidationsTokenInformation.jti) &&
-        Objects.equals(this.transientTokenJwt, bavsv1accountvalidationsTokenInformation.transientTokenJwt);
+        Objects.equals(this.transientTokenJwt, bavsv1accountvalidationsTokenInformation.transientTokenJwt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(jti, transientTokenJwt);
+    int hashCode = Objects.hash(jti, transientTokenJwt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Bavsv1accountvalidationsTokenInformation {
     
     if (jti != null) sb.append("    jti: ").append(SENSITIVE_FIELD_PATTERN.matcher("jti").matches() ? "[REDACTED]" : toIndentedString(jti)).append("\n");
     if (transientTokenJwt != null) sb.append("    transientTokenJwt: ").append(SENSITIVE_FIELD_PATTERN.matcher("transientTokenJwt").matches() ? "[REDACTED]" : toIndentedString(transientTokenJwt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Bavsv1accountvalidationsTokenInformation {
     
     if (jti != null) sb.append("    jti: ").append(toIndentedString(jti)).append("\n");
     if (transientTokenJwt != null) sb.append("    transientTokenJwt: ").append(toIndentedString(transientTokenJwt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

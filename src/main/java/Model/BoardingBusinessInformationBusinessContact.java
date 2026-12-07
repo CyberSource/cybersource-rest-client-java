@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingBusinessInformationBusinessContact
  */
 
-public class BoardingBusinessInformationBusinessContact {
+public class BoardingBusinessInformationBusinessContact extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -148,12 +149,15 @@ public class BoardingBusinessInformationBusinessContact {
         Objects.equals(this.middleName, boardingBusinessInformationBusinessContact.middleName) &&
         Objects.equals(this.lastName, boardingBusinessInformationBusinessContact.lastName) &&
         Objects.equals(this.phoneNumber, boardingBusinessInformationBusinessContact.phoneNumber) &&
-        Objects.equals(this.email, boardingBusinessInformationBusinessContact.email);
+        Objects.equals(this.email, boardingBusinessInformationBusinessContact.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, middleName, lastName, phoneNumber, email);
+    int hashCode = Objects.hash(firstName, middleName, lastName, phoneNumber, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class BoardingBusinessInformationBusinessContact {
     if (lastName != null) sb.append("    lastName: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastName").matches() ? "[REDACTED]" : toIndentedString(lastName)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class BoardingBusinessInformationBusinessContact {
     if (lastName != null) sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

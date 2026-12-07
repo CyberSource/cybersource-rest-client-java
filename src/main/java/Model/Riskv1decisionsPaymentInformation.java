@@ -29,13 +29,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains the payment data for this transaction.
  */
 @ApiModel(description = "Contains the payment data for this transaction.")
 
-public class Riskv1decisionsPaymentInformation {
+public class Riskv1decisionsPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Riskv1decisionsPaymentInformationCard card = null;
 
@@ -199,12 +200,15 @@ public class Riskv1decisionsPaymentInformation {
         Objects.equals(this.bank, riskv1decisionsPaymentInformation.bank) &&
         Objects.equals(this.method, riskv1decisionsPaymentInformation.method) &&
         Objects.equals(this.paymentType, riskv1decisionsPaymentInformation.paymentType) &&
-        Objects.equals(this.paymentAccountReference, riskv1decisionsPaymentInformation.paymentAccountReference);
+        Objects.equals(this.paymentAccountReference, riskv1decisionsPaymentInformation.paymentAccountReference) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, tokenizedCard, customer, bank, method, paymentType, paymentAccountReference);
+    int hashCode = Objects.hash(card, tokenizedCard, customer, bank, method, paymentType, paymentAccountReference);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -238,6 +242,7 @@ public class Riskv1decisionsPaymentInformation {
     if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
     if (paymentType != null) sb.append("    paymentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentType").matches() ? "[REDACTED]" : toIndentedString(paymentType)).append("\n");
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountReference").matches() ? "[REDACTED]" : toIndentedString(paymentAccountReference)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -263,6 +268,7 @@ public class Riskv1decisionsPaymentInformation {
     if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
     if (paymentType != null) sb.append("    paymentType: ").append(toIndentedString(paymentType)).append("\n");
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(toIndentedString(paymentAccountReference)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

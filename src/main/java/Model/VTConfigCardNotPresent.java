@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VTConfigCardNotPresent
  */
 
-public class VTConfigCardNotPresent {
+public class VTConfigCardNotPresent extends ModelExtensions {
   @SerializedName("globalPaymentInformation")
   private VirtualTerminalGlobalPaymentSettings globalPaymentInformation = null;
 
@@ -84,12 +85,15 @@ public class VTConfigCardNotPresent {
     }
     VTConfigCardNotPresent vtConfigCardNotPresent = (VTConfigCardNotPresent) o;
     return Objects.equals(this.globalPaymentInformation, vtConfigCardNotPresent.globalPaymentInformation) &&
-        Objects.equals(this.receiptInformation, vtConfigCardNotPresent.receiptInformation);
+        Objects.equals(this.receiptInformation, vtConfigCardNotPresent.receiptInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(globalPaymentInformation, receiptInformation);
+    int hashCode = Objects.hash(globalPaymentInformation, receiptInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class VTConfigCardNotPresent {
     
     if (globalPaymentInformation != null) sb.append("    globalPaymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("globalPaymentInformation").matches() ? "[REDACTED]" : toIndentedString(globalPaymentInformation)).append("\n");
     if (receiptInformation != null) sb.append("    receiptInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("receiptInformation").matches() ? "[REDACTED]" : toIndentedString(receiptInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class VTConfigCardNotPresent {
     
     if (globalPaymentInformation != null) sb.append("    globalPaymentInformation: ").append(toIndentedString(globalPaymentInformation)).append("\n");
     if (receiptInformation != null) sb.append("    receiptInformation: ").append(toIndentedString(receiptInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

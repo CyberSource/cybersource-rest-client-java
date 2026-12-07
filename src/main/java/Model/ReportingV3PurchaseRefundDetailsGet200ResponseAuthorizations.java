@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Authorization Info Values
  */
 @ApiModel(description = "Authorization Info Values")
 
-public class ReportingV3PurchaseRefundDetailsGet200ResponseAuthorizations {
+public class ReportingV3PurchaseRefundDetailsGet200ResponseAuthorizations extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -216,12 +217,15 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseAuthorizations {
         Objects.equals(this.amount, reportingV3PurchaseRefundDetailsGet200ResponseAuthorizations.amount) &&
         Objects.equals(this.currencyCode, reportingV3PurchaseRefundDetailsGet200ResponseAuthorizations.currencyCode) &&
         Objects.equals(this.code, reportingV3PurchaseRefundDetailsGet200ResponseAuthorizations.code) &&
-        Objects.equals(this.rcode, reportingV3PurchaseRefundDetailsGet200ResponseAuthorizations.rcode);
+        Objects.equals(this.rcode, reportingV3PurchaseRefundDetailsGet200ResponseAuthorizations.rcode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, transactionReferenceNumber, time, authorizationRequestId, amount, currencyCode, code, rcode);
+    int hashCode = Objects.hash(requestId, transactionReferenceNumber, time, authorizationRequestId, amount, currencyCode, code, rcode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -256,6 +260,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseAuthorizations {
     if (currencyCode != null) sb.append("    currencyCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencyCode").matches() ? "[REDACTED]" : toIndentedString(currencyCode)).append("\n");
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (rcode != null) sb.append("    rcode: ").append(SENSITIVE_FIELD_PATTERN.matcher("rcode").matches() ? "[REDACTED]" : toIndentedString(rcode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -282,6 +287,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseAuthorizations {
     if (currencyCode != null) sb.append("    currencyCode: ").append(toIndentedString(currencyCode)).append("\n");
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (rcode != null) sb.append("    rcode: ").append(toIndentedString(rcode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

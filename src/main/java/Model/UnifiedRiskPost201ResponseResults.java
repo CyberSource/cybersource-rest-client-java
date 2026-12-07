@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Results for each action executed, keyed by action name. Only RISK_INSIGHTS is present for VPRI requests.
  */
 @ApiModel(description = "Results for each action executed, keyed by action name. Only RISK_INSIGHTS is present for VPRI requests.")
 
-public class UnifiedRiskPost201ResponseResults {
+public class UnifiedRiskPost201ResponseResults extends ModelExtensions {
   @SerializedName("RISK_INSIGHTS")
   private UnifiedRiskPost201ResponseResultsRISKINSIGHTS RISK_INSIGHTS = null;
 
@@ -62,12 +63,15 @@ public class UnifiedRiskPost201ResponseResults {
       return false;
     }
     UnifiedRiskPost201ResponseResults unifiedRiskPost201ResponseResults = (UnifiedRiskPost201ResponseResults) o;
-    return Objects.equals(this.RISK_INSIGHTS, unifiedRiskPost201ResponseResults.RISK_INSIGHTS);
+    return Objects.equals(this.RISK_INSIGHTS, unifiedRiskPost201ResponseResults.RISK_INSIGHTS) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(RISK_INSIGHTS);
+    int hashCode = Objects.hash(RISK_INSIGHTS);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -95,6 +99,7 @@ public class UnifiedRiskPost201ResponseResults {
     sb.append("class UnifiedRiskPost201ResponseResults {\n");
     
     if (RISK_INSIGHTS != null) sb.append("    RISK_INSIGHTS: ").append(SENSITIVE_FIELD_PATTERN.matcher("RISK_INSIGHTS").matches() ? "[REDACTED]" : toIndentedString(RISK_INSIGHTS)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -114,6 +119,7 @@ public class UnifiedRiskPost201ResponseResults {
     sb.append("class UnifiedRiskPost201ResponseResults {\n");
     
     if (RISK_INSIGHTS != null) sb.append("    RISK_INSIGHTS: ").append(toIndentedString(RISK_INSIGHTS)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

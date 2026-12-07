@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Device and Application instance data. Identifies the device and application from which the consumer is making the payment request.
  */
 @ApiModel(description = "Device and Application instance data. Identifies the device and application from which the consumer is making the payment request.")
 
-public class Iccv1tokensDeviceInformation {
+public class Iccv1tokensDeviceInformation extends ModelExtensions {
   @SerializedName("userAgent")
   private String userAgent = null;
 
@@ -58,10 +59,10 @@ public class Iccv1tokensDeviceInformation {
   }
 
    /**
-   * Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Conditionality:   - Required for browsers - Optional for non-browsers 
+   * (Conditional) Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Maximum length: 2048 characters.   Conditionality:   - Required for browsers - Optional for non-browsers 
    * @return userAgent
   **/
-  @ApiModelProperty(value = "Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Conditionality:   - Required for browsers - Optional for non-browsers ")
+  @ApiModelProperty(value = "(Conditional) Base64 Encoded userAgent string of the connecting client application, with no padding.   User agent string of the connecting client application.   Maximum length: 2048 characters.   Conditionality:   - Required for browsers - Optional for non-browsers ")
   public String getUserAgent() {
     return userAgent;
   }
@@ -76,10 +77,10 @@ public class Iccv1tokensDeviceInformation {
   }
 
    /**
-   * Name of the connecting client application.
+   * (Required) Name of the calling client or integration application — not necessarily the merchant name.
    * @return applicationName
   **/
-  @ApiModelProperty(required = true, value = "Name of the connecting client application.")
+  @ApiModelProperty(required = true, value = "(Required) Name of the calling client or integration application — not necessarily the merchant name.")
   public String getApplicationName() {
     return applicationName;
   }
@@ -94,10 +95,10 @@ public class Iccv1tokensDeviceInformation {
   }
 
    /**
-   * Device Fingerprinting Session identifier.
+   * (Required) Device Fingerprinting Session identifier.
    * @return fingerprintSessionId
   **/
-  @ApiModelProperty(required = true, value = "Device Fingerprinting Session identifier.")
+  @ApiModelProperty(required = true, value = "(Required) Device Fingerprinting Session identifier.")
   public String getFingerprintSessionId() {
     return fingerprintSessionId;
   }
@@ -112,10 +113,10 @@ public class Iccv1tokensDeviceInformation {
   }
 
    /**
-   * ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.
+   * (Optional) ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.
    * @return country
   **/
-  @ApiModelProperty(value = "ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.")
+  @ApiModelProperty(value = "(Optional) ISO 3166-1 alpha-2 country code. The country where the Consumer is accessing the service from.")
   public String getCountry() {
     return country;
   }
@@ -148,10 +149,10 @@ public class Iccv1tokensDeviceInformation {
   }
 
    /**
-   * IP address of the consumer&#39;s device.
+   * (Required) IP address of the consumer&#39;s device. Both IPv4 (for example, 192.168.0.100) and IPv6 (for example, 2001:db8::1) addresses are supported.
    * @return ipAddress
   **/
-  @ApiModelProperty(required = true, value = "IP address of the consumer's device.")
+  @ApiModelProperty(required = true, value = "(Required) IP address of the consumer's device. Both IPv4 (for example, 192.168.0.100) and IPv6 (for example, 2001:db8::1) addresses are supported.")
   public String getIpAddress() {
     return ipAddress;
   }
@@ -166,10 +167,10 @@ public class Iccv1tokensDeviceInformation {
   }
 
    /**
-   * Unique identifier of the consumer&#39;s device.
+   * (Optional) Unique identifier of the consumer&#39;s device.
    * @return clientDeviceId
   **/
-  @ApiModelProperty(value = "Unique identifier of the consumer's device.")
+  @ApiModelProperty(value = "(Optional) Unique identifier of the consumer's device.")
   public String getClientDeviceId() {
     return clientDeviceId;
   }
@@ -194,12 +195,15 @@ public class Iccv1tokensDeviceInformation {
         Objects.equals(this.country, iccv1tokensDeviceInformation.country) &&
         Objects.equals(this.deviceData, iccv1tokensDeviceInformation.deviceData) &&
         Objects.equals(this.ipAddress, iccv1tokensDeviceInformation.ipAddress) &&
-        Objects.equals(this.clientDeviceId, iccv1tokensDeviceInformation.clientDeviceId);
+        Objects.equals(this.clientDeviceId, iccv1tokensDeviceInformation.clientDeviceId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(userAgent, applicationName, fingerprintSessionId, country, deviceData, ipAddress, clientDeviceId);
+    int hashCode = Objects.hash(userAgent, applicationName, fingerprintSessionId, country, deviceData, ipAddress, clientDeviceId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -233,6 +237,7 @@ public class Iccv1tokensDeviceInformation {
     if (deviceData != null) sb.append("    deviceData: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceData").matches() ? "[REDACTED]" : toIndentedString(deviceData)).append("\n");
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
     if (clientDeviceId != null) sb.append("    clientDeviceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientDeviceId").matches() ? "[REDACTED]" : toIndentedString(clientDeviceId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -258,6 +263,7 @@ public class Iccv1tokensDeviceInformation {
     if (deviceData != null) sb.append("    deviceData: ").append(toIndentedString(deviceData)).append("\n");
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     if (clientDeviceId != null) sb.append("    clientDeviceId: ").append(toIndentedString(clientDeviceId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

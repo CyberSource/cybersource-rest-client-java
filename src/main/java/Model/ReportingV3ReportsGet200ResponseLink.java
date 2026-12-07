@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3ReportsGet200ResponseLink
  */
 
-public class ReportingV3ReportsGet200ResponseLink {
+public class ReportingV3ReportsGet200ResponseLink extends ModelExtensions {
   @SerializedName("reportDownload")
   private ReportingV3ReportsGet200ResponseLinkReportDownload reportDownload = null;
 
@@ -61,12 +62,15 @@ public class ReportingV3ReportsGet200ResponseLink {
       return false;
     }
     ReportingV3ReportsGet200ResponseLink reportingV3ReportsGet200ResponseLink = (ReportingV3ReportsGet200ResponseLink) o;
-    return Objects.equals(this.reportDownload, reportingV3ReportsGet200ResponseLink.reportDownload);
+    return Objects.equals(this.reportDownload, reportingV3ReportsGet200ResponseLink.reportDownload) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reportDownload);
+    int hashCode = Objects.hash(reportDownload);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class ReportingV3ReportsGet200ResponseLink {
     sb.append("class ReportingV3ReportsGet200ResponseLink {\n");
     
     if (reportDownload != null) sb.append("    reportDownload: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportDownload").matches() ? "[REDACTED]" : toIndentedString(reportDownload)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class ReportingV3ReportsGet200ResponseLink {
     sb.append("class ReportingV3ReportsGet200ResponseLink {\n");
     
     if (reportDownload != null) sb.append("    reportDownload: ").append(toIndentedString(reportDownload)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

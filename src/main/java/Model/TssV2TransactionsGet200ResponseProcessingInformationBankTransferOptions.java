@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions
  */
 
-public class TssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions {
+public class TssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions extends ModelExtensions {
   @SerializedName("secCode")
   private String secCode = null;
 
@@ -60,12 +61,15 @@ public class TssV2TransactionsGet200ResponseProcessingInformationBankTransferOpt
       return false;
     }
     TssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions tssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions = (TssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions) o;
-    return Objects.equals(this.secCode, tssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions.secCode);
+    return Objects.equals(this.secCode, tssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions.secCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(secCode);
+    int hashCode = Objects.hash(secCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformationBankTransferOpt
     sb.append("class TssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions {\n");
     
     if (secCode != null) sb.append("    secCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("secCode").matches() ? "[REDACTED]" : toIndentedString(secCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformationBankTransferOpt
     sb.append("class TssV2TransactionsGet200ResponseProcessingInformationBankTransferOptions {\n");
     
     if (secCode != null) sb.append("    secCode: ").append(toIndentedString(secCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

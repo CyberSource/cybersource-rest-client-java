@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentInformationBankAccount
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentInformationBankAccount {
+public class PtsV2PaymentsPost201ResponsePaymentInformationBankAccount extends ModelExtensions {
   @SerializedName("correctedAccountNumber")
   private String correctedAccountNumber = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationBankAccount {
       return false;
     }
     PtsV2PaymentsPost201ResponsePaymentInformationBankAccount ptsV2PaymentsPost201ResponsePaymentInformationBankAccount = (PtsV2PaymentsPost201ResponsePaymentInformationBankAccount) o;
-    return Objects.equals(this.correctedAccountNumber, ptsV2PaymentsPost201ResponsePaymentInformationBankAccount.correctedAccountNumber);
+    return Objects.equals(this.correctedAccountNumber, ptsV2PaymentsPost201ResponsePaymentInformationBankAccount.correctedAccountNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(correctedAccountNumber);
+    int hashCode = Objects.hash(correctedAccountNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationBankAccount {
     sb.append("class PtsV2PaymentsPost201ResponsePaymentInformationBankAccount {\n");
     
     if (correctedAccountNumber != null) sb.append("    correctedAccountNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("correctedAccountNumber").matches() ? "[REDACTED]" : toIndentedString(correctedAccountNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationBankAccount {
     sb.append("class PtsV2PaymentsPost201ResponsePaymentInformationBankAccount {\n");
     
     if (correctedAccountNumber != null) sb.append("    correctedAccountNumber: ").append(toIndentedString(correctedAccountNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

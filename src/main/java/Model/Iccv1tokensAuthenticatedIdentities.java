@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Authenticated Identities data. Contains the identity assertion from the authentication provider.
  */
 @ApiModel(description = "Authenticated Identities data. Contains the identity assertion from the authentication provider.")
 
-public class Iccv1tokensAuthenticatedIdentities {
+public class Iccv1tokensAuthenticatedIdentities extends ModelExtensions {
   @SerializedName("data")
   private String data = null;
 
@@ -45,10 +46,10 @@ public class Iccv1tokensAuthenticatedIdentities {
   }
 
    /**
-   * Data related to the authenticated identity.
+   * (Optional) Data related to the authenticated identity.
    * @return data
   **/
-  @ApiModelProperty(value = "Data related to the authenticated identity.")
+  @ApiModelProperty(value = "(Optional) Data related to the authenticated identity.")
   public String getData() {
     return data;
   }
@@ -63,10 +64,10 @@ public class Iccv1tokensAuthenticatedIdentities {
   }
 
    /**
-   * Provider of the authenticated identity.
+   * (Optional) Provider of the authenticated identity.
    * @return provider
   **/
-  @ApiModelProperty(value = "Provider of the authenticated identity.")
+  @ApiModelProperty(value = "(Optional) Provider of the authenticated identity.")
   public String getProvider() {
     return provider;
   }
@@ -81,10 +82,10 @@ public class Iccv1tokensAuthenticatedIdentities {
   }
 
    /**
-   * This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is &#39;FIDO2&#39;:     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
+   * (Required) This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is &#39;FIDO2&#39;:     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
    * @return id
   **/
-  @ApiModelProperty(required = true, value = "This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is 'FIDO2':     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier ")
+  @ApiModelProperty(required = true, value = "(Required) This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is 'FIDO2':     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier ")
   public String getId() {
     return id;
   }
@@ -105,12 +106,15 @@ public class Iccv1tokensAuthenticatedIdentities {
     Iccv1tokensAuthenticatedIdentities iccv1tokensAuthenticatedIdentities = (Iccv1tokensAuthenticatedIdentities) o;
     return Objects.equals(this.data, iccv1tokensAuthenticatedIdentities.data) &&
         Objects.equals(this.provider, iccv1tokensAuthenticatedIdentities.provider) &&
-        Objects.equals(this.id, iccv1tokensAuthenticatedIdentities.id);
+        Objects.equals(this.id, iccv1tokensAuthenticatedIdentities.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, provider, id);
+    int hashCode = Objects.hash(data, provider, id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Iccv1tokensAuthenticatedIdentities {
     if (data != null) sb.append("    data: ").append(SENSITIVE_FIELD_PATTERN.matcher("data").matches() ? "[REDACTED]" : toIndentedString(data)).append("\n");
     if (provider != null) sb.append("    provider: ").append(SENSITIVE_FIELD_PATTERN.matcher("provider").matches() ? "[REDACTED]" : toIndentedString(provider)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Iccv1tokensAuthenticatedIdentities {
     if (data != null) sb.append("    data: ").append(toIndentedString(data)).append("\n");
     if (provider != null) sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

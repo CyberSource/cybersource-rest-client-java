@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponsePaymentInformationCard
  */
 
-public class CreateQueryApiResponsePaymentInformationCard {
+public class CreateQueryApiResponsePaymentInformationCard extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -82,12 +83,15 @@ public class CreateQueryApiResponsePaymentInformationCard {
     }
     CreateQueryApiResponsePaymentInformationCard createQueryApiResponsePaymentInformationCard = (CreateQueryApiResponsePaymentInformationCard) o;
     return Objects.equals(this.type, createQueryApiResponsePaymentInformationCard.type) &&
-        Objects.equals(this.productType, createQueryApiResponsePaymentInformationCard.productType);
+        Objects.equals(this.productType, createQueryApiResponsePaymentInformationCard.productType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, productType);
+    int hashCode = Objects.hash(type, productType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class CreateQueryApiResponsePaymentInformationCard {
     
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (productType != null) sb.append("    productType: ").append(SENSITIVE_FIELD_PATTERN.matcher("productType").matches() ? "[REDACTED]" : toIndentedString(productType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class CreateQueryApiResponsePaymentInformationCard {
     
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (productType != null) sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A message per the ACP specification. Returned in the &#x60;messages&#x60; array of ACP session responses. Carries informational notices or actionable errors from the merchant backend. 
  */
 @ApiModel(description = "A message per the ACP specification. Returned in the `messages` array of ACP session responses. Carries informational notices or actionable errors from the merchant backend. ")
 
-public class CheckoutSessionResponseMessages {
+public class CheckoutSessionResponseMessages extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -149,12 +150,15 @@ public class CheckoutSessionResponseMessages {
         Objects.equals(this.code, checkoutSessionResponseMessages.code) &&
         Objects.equals(this.param, checkoutSessionResponseMessages.param) &&
         Objects.equals(this.contentType, checkoutSessionResponseMessages.contentType) &&
-        Objects.equals(this.content, checkoutSessionResponseMessages.content);
+        Objects.equals(this.content, checkoutSessionResponseMessages.content) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, code, param, contentType, content);
+    int hashCode = Objects.hash(type, code, param, contentType, content);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class CheckoutSessionResponseMessages {
     if (param != null) sb.append("    param: ").append(SENSITIVE_FIELD_PATTERN.matcher("param").matches() ? "[REDACTED]" : toIndentedString(param)).append("\n");
     if (contentType != null) sb.append("    contentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("contentType").matches() ? "[REDACTED]" : toIndentedString(contentType)).append("\n");
     if (content != null) sb.append("    content: ").append(SENSITIVE_FIELD_PATTERN.matcher("content").matches() ? "[REDACTED]" : toIndentedString(content)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class CheckoutSessionResponseMessages {
     if (param != null) sb.append("    param: ").append(toIndentedString(param)).append("\n");
     if (contentType != null) sb.append("    contentType: ").append(toIndentedString(contentType)).append("\n");
     if (content != null) sb.append("    content: ").append(toIndentedString(content)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

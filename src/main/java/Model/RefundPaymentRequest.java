@@ -38,12 +38,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefundPaymentRequest
  */
 
-public class RefundPaymentRequest {
+public class RefundPaymentRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv2paymentsidrefundsClientReferenceInformation clientReferenceInformation = null;
 
@@ -347,12 +348,15 @@ public class RefundPaymentRequest {
         Objects.equals(this.merchantDefinedInformation, refundPaymentRequest.merchantDefinedInformation) &&
         Objects.equals(this.travelInformation, refundPaymentRequest.travelInformation) &&
         Objects.equals(this.promotionInformation, refundPaymentRequest.promotionInformation) &&
-        Objects.equals(this.processorInformation, refundPaymentRequest.processorInformation);
+        Objects.equals(this.processorInformation, refundPaymentRequest.processorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, paymentInformation, orderInformation, buyerInformation, deviceInformation, merchantInformation, aggregatorInformation, pointOfSaleInformation, merchantDefinedInformation, travelInformation, promotionInformation, processorInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, paymentInformation, orderInformation, buyerInformation, deviceInformation, merchantInformation, aggregatorInformation, pointOfSaleInformation, merchantDefinedInformation, travelInformation, promotionInformation, processorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -392,6 +396,7 @@ public class RefundPaymentRequest {
     if (travelInformation != null) sb.append("    travelInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("travelInformation").matches() ? "[REDACTED]" : toIndentedString(travelInformation)).append("\n");
     if (promotionInformation != null) sb.append("    promotionInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("promotionInformation").matches() ? "[REDACTED]" : toIndentedString(promotionInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -423,6 +428,7 @@ public class RefundPaymentRequest {
     if (travelInformation != null) sb.append("    travelInformation: ").append(toIndentedString(travelInformation)).append("\n");
     if (promotionInformation != null) sb.append("    promotionInformation: ").append(toIndentedString(promotionInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

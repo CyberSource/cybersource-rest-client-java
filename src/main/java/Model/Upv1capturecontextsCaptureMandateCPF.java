@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsCaptureMandateCPF
  */
 
-public class Upv1capturecontextsCaptureMandateCPF {
+public class Upv1capturecontextsCaptureMandateCPF extends ModelExtensions {
   @SerializedName("required")
   private Boolean required = null;
 
@@ -60,12 +61,15 @@ public class Upv1capturecontextsCaptureMandateCPF {
       return false;
     }
     Upv1capturecontextsCaptureMandateCPF upv1capturecontextsCaptureMandateCPF = (Upv1capturecontextsCaptureMandateCPF) o;
-    return Objects.equals(this.required, upv1capturecontextsCaptureMandateCPF.required);
+    return Objects.equals(this.required, upv1capturecontextsCaptureMandateCPF.required) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(required);
+    int hashCode = Objects.hash(required);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Upv1capturecontextsCaptureMandateCPF {
     sb.append("class Upv1capturecontextsCaptureMandateCPF {\n");
     
     if (required != null) sb.append("    required: ").append(SENSITIVE_FIELD_PATTERN.matcher("required").matches() ? "[REDACTED]" : toIndentedString(required)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Upv1capturecontextsCaptureMandateCPF {
     sb.append("class Upv1capturecontextsCaptureMandateCPF {\n");
     
     if (required != null) sb.append("    required: ").append(toIndentedString(required)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

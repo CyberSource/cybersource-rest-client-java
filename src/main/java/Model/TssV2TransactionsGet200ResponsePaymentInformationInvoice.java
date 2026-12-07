@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationInvoice
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationInvoice {
+public class TssV2TransactionsGet200ResponsePaymentInformationInvoice extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -104,12 +105,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationInvoice {
     TssV2TransactionsGet200ResponsePaymentInformationInvoice tssV2TransactionsGet200ResponsePaymentInformationInvoice = (TssV2TransactionsGet200ResponsePaymentInformationInvoice) o;
     return Objects.equals(this.number, tssV2TransactionsGet200ResponsePaymentInformationInvoice.number) &&
         Objects.equals(this.barcodeNumber, tssV2TransactionsGet200ResponsePaymentInformationInvoice.barcodeNumber) &&
-        Objects.equals(this.expirationDate, tssV2TransactionsGet200ResponsePaymentInformationInvoice.expirationDate);
+        Objects.equals(this.expirationDate, tssV2TransactionsGet200ResponsePaymentInformationInvoice.expirationDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, barcodeNumber, expirationDate);
+    int hashCode = Objects.hash(number, barcodeNumber, expirationDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationInvoice {
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
     if (barcodeNumber != null) sb.append("    barcodeNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("barcodeNumber").matches() ? "[REDACTED]" : toIndentedString(barcodeNumber)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationDate").matches() ? "[REDACTED]" : toIndentedString(expirationDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationInvoice {
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
     if (barcodeNumber != null) sb.append("    barcodeNumber: ").append(toIndentedString(barcodeNumber)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingRegistrationCreateResponseRegistrationInformation
  */
 
-public class BoardingRegistrationCreateResponseRegistrationInformation {
+public class BoardingRegistrationCreateResponseRegistrationInformation extends ModelExtensions {
   @SerializedName("boardingPackageId")
   private String boardingPackageId = null;
 
@@ -95,12 +96,15 @@ public class BoardingRegistrationCreateResponseRegistrationInformation {
     BoardingRegistrationCreateResponseRegistrationInformation boardingRegistrationCreateResponseRegistrationInformation = (BoardingRegistrationCreateResponseRegistrationInformation) o;
     return Objects.equals(this.boardingPackageId, boardingRegistrationCreateResponseRegistrationInformation.boardingPackageId) &&
         Objects.equals(this.mode, boardingRegistrationCreateResponseRegistrationInformation.mode) &&
-        Objects.equals(this.salesRepId, boardingRegistrationCreateResponseRegistrationInformation.salesRepId);
+        Objects.equals(this.salesRepId, boardingRegistrationCreateResponseRegistrationInformation.salesRepId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(boardingPackageId, mode, salesRepId);
+    int hashCode = Objects.hash(boardingPackageId, mode, salesRepId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -130,6 +134,7 @@ public class BoardingRegistrationCreateResponseRegistrationInformation {
     if (boardingPackageId != null) sb.append("    boardingPackageId: ").append(SENSITIVE_FIELD_PATTERN.matcher("boardingPackageId").matches() ? "[REDACTED]" : toIndentedString(boardingPackageId)).append("\n");
     if (mode != null) sb.append("    mode: ").append(SENSITIVE_FIELD_PATTERN.matcher("mode").matches() ? "[REDACTED]" : toIndentedString(mode)).append("\n");
     if (salesRepId != null) sb.append("    salesRepId: ").append(SENSITIVE_FIELD_PATTERN.matcher("salesRepId").matches() ? "[REDACTED]" : toIndentedString(salesRepId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -151,6 +156,7 @@ public class BoardingRegistrationCreateResponseRegistrationInformation {
     if (boardingPackageId != null) sb.append("    boardingPackageId: ").append(toIndentedString(boardingPackageId)).append("\n");
     if (mode != null) sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     if (salesRepId != null) sb.append("    salesRepId: ").append(toIndentedString(salesRepId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

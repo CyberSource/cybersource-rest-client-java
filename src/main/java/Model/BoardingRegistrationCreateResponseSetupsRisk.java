@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingRegistrationCreateResponseSetupsRisk
  */
 
-public class BoardingRegistrationCreateResponseSetupsRisk {
+public class BoardingRegistrationCreateResponseSetupsRisk extends ModelExtensions {
   @SerializedName("fraudManagementEssentials")
   private PaymentsConfigurationSetupCardProcessing fraudManagementEssentials = null;
 
@@ -128,12 +129,15 @@ public class BoardingRegistrationCreateResponseSetupsRisk {
     return Objects.equals(this.fraudManagementEssentials, boardingRegistrationCreateResponseSetupsRisk.fraudManagementEssentials) &&
         Objects.equals(this.decisionManager, boardingRegistrationCreateResponseSetupsRisk.decisionManager) &&
         Objects.equals(this.enhancedAuthentication, boardingRegistrationCreateResponseSetupsRisk.enhancedAuthentication) &&
-        Objects.equals(this.vpri, boardingRegistrationCreateResponseSetupsRisk.vpri);
+        Objects.equals(this.vpri, boardingRegistrationCreateResponseSetupsRisk.vpri) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fraudManagementEssentials, decisionManager, enhancedAuthentication, vpri);
+    int hashCode = Objects.hash(fraudManagementEssentials, decisionManager, enhancedAuthentication, vpri);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class BoardingRegistrationCreateResponseSetupsRisk {
     if (decisionManager != null) sb.append("    decisionManager: ").append(SENSITIVE_FIELD_PATTERN.matcher("decisionManager").matches() ? "[REDACTED]" : toIndentedString(decisionManager)).append("\n");
     if (enhancedAuthentication != null) sb.append("    enhancedAuthentication: ").append(SENSITIVE_FIELD_PATTERN.matcher("enhancedAuthentication").matches() ? "[REDACTED]" : toIndentedString(enhancedAuthentication)).append("\n");
     if (vpri != null) sb.append("    vpri: ").append(SENSITIVE_FIELD_PATTERN.matcher("vpri").matches() ? "[REDACTED]" : toIndentedString(vpri)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class BoardingRegistrationCreateResponseSetupsRisk {
     if (decisionManager != null) sb.append("    decisionManager: ").append(toIndentedString(decisionManager)).append("\n");
     if (enhancedAuthentication != null) sb.append("    enhancedAuthentication: ").append(toIndentedString(enhancedAuthentication)).append("\n");
     if (vpri != null) sb.append("    vpri: ").append(toIndentedString(vpri)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

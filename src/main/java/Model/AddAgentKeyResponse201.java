@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Response object for a single agent public key, including agent context.
  */
 @ApiModel(description = "Response object for a single agent public key, including agent context.")
 
-public class AddAgentKeyResponse201 {
+public class AddAgentKeyResponse201 extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -282,12 +283,15 @@ public class AddAgentKeyResponse201 {
         Objects.equals(this.expirationDate, addAgentKeyResponse201.expirationDate) &&
         Objects.equals(this.status, addAgentKeyResponse201.status) &&
         Objects.equals(this.createdAt, addAgentKeyResponse201.createdAt) &&
-        Objects.equals(this.updatedAt, addAgentKeyResponse201.updatedAt);
+        Objects.equals(this.updatedAt, addAgentKeyResponse201.updatedAt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, agentId, agentName, agentType, keyName, publicKey, algorithm, expirationDate, status, createdAt, updatedAt);
+    int hashCode = Objects.hash(id, agentId, agentName, agentType, keyName, publicKey, algorithm, expirationDate, status, createdAt, updatedAt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -325,6 +329,7 @@ public class AddAgentKeyResponse201 {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (createdAt != null) sb.append("    createdAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("createdAt").matches() ? "[REDACTED]" : toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("updatedAt").matches() ? "[REDACTED]" : toIndentedString(updatedAt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -354,6 +359,7 @@ public class AddAgentKeyResponse201 {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (createdAt != null) sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

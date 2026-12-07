@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigThirdpartyProviderCredilinkCredentials
  */
 
-public class DmConfigThirdpartyProviderCredilinkCredentials {
+public class DmConfigThirdpartyProviderCredilinkCredentials extends ModelExtensions {
   @SerializedName("username")
   private String username = null;
 
@@ -104,12 +105,15 @@ public class DmConfigThirdpartyProviderCredilinkCredentials {
     DmConfigThirdpartyProviderCredilinkCredentials dmConfigThirdpartyProviderCredilinkCredentials = (DmConfigThirdpartyProviderCredilinkCredentials) o;
     return Objects.equals(this.username, dmConfigThirdpartyProviderCredilinkCredentials.username) &&
         Objects.equals(this.password, dmConfigThirdpartyProviderCredilinkCredentials.password) &&
-        Objects.equals(this.sigla, dmConfigThirdpartyProviderCredilinkCredentials.sigla);
+        Objects.equals(this.sigla, dmConfigThirdpartyProviderCredilinkCredentials.sigla) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(username, password, sigla);
+    int hashCode = Objects.hash(username, password, sigla);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class DmConfigThirdpartyProviderCredilinkCredentials {
     if (username != null) sb.append("    username: ").append(SENSITIVE_FIELD_PATTERN.matcher("username").matches() ? "[REDACTED]" : toIndentedString(username)).append("\n");
     if (password != null) sb.append("    password: ").append(SENSITIVE_FIELD_PATTERN.matcher("password").matches() ? "[REDACTED]" : toIndentedString(password)).append("\n");
     if (sigla != null) sb.append("    sigla: ").append(SENSITIVE_FIELD_PATTERN.matcher("sigla").matches() ? "[REDACTED]" : toIndentedString(sigla)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class DmConfigThirdpartyProviderCredilinkCredentials {
     if (username != null) sb.append("    username: ").append(toIndentedString(username)).append("\n");
     if (password != null) sb.append("    password: ").append(toIndentedString(password)).append("\n");
     if (sigla != null) sb.append("    sigla: ").append(toIndentedString(sigla)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

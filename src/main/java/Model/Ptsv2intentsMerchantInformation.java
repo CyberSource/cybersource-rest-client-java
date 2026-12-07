@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsMerchantInformation
  */
 
-public class Ptsv2intentsMerchantInformation {
+public class Ptsv2intentsMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private Ptsv2intentsMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -105,12 +106,15 @@ public class Ptsv2intentsMerchantInformation {
     Ptsv2intentsMerchantInformation ptsv2intentsMerchantInformation = (Ptsv2intentsMerchantInformation) o;
     return Objects.equals(this.merchantDescriptor, ptsv2intentsMerchantInformation.merchantDescriptor) &&
         Objects.equals(this.cancelUrl, ptsv2intentsMerchantInformation.cancelUrl) &&
-        Objects.equals(this.successUrl, ptsv2intentsMerchantInformation.successUrl);
+        Objects.equals(this.successUrl, ptsv2intentsMerchantInformation.successUrl) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor, cancelUrl, successUrl);
+    int hashCode = Objects.hash(merchantDescriptor, cancelUrl, successUrl);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Ptsv2intentsMerchantInformation {
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
     if (cancelUrl != null) sb.append("    cancelUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("cancelUrl").matches() ? "[REDACTED]" : toIndentedString(cancelUrl)).append("\n");
     if (successUrl != null) sb.append("    successUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("successUrl").matches() ? "[REDACTED]" : toIndentedString(successUrl)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Ptsv2intentsMerchantInformation {
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
     if (cancelUrl != null) sb.append("    cancelUrl: ").append(toIndentedString(cancelUrl)).append("\n");
     if (successUrl != null) sb.append("    successUrl: ").append(toIndentedString(successUrl)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

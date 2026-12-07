@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAllSubscriptionsResponseSubscriptionInformation
  */
 
-public class GetAllSubscriptionsResponseSubscriptionInformation {
+public class GetAllSubscriptionsResponseSubscriptionInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -148,12 +149,15 @@ public class GetAllSubscriptionsResponseSubscriptionInformation {
         Objects.equals(this.planId, getAllSubscriptionsResponseSubscriptionInformation.planId) &&
         Objects.equals(this.name, getAllSubscriptionsResponseSubscriptionInformation.name) &&
         Objects.equals(this.startDate, getAllSubscriptionsResponseSubscriptionInformation.startDate) &&
-        Objects.equals(this.status, getAllSubscriptionsResponseSubscriptionInformation.status);
+        Objects.equals(this.status, getAllSubscriptionsResponseSubscriptionInformation.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, planId, name, startDate, status);
+    int hashCode = Objects.hash(code, planId, name, startDate, status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class GetAllSubscriptionsResponseSubscriptionInformation {
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (startDate != null) sb.append("    startDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("startDate").matches() ? "[REDACTED]" : toIndentedString(startDate)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class GetAllSubscriptionsResponseSubscriptionInformation {
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (startDate != null) sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

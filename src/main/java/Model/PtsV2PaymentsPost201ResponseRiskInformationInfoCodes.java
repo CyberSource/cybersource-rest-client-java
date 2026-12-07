@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseRiskInformationInfoCodes
  */
 
-public class PtsV2PaymentsPost201ResponseRiskInformationInfoCodes {
+public class PtsV2PaymentsPost201ResponseRiskInformationInfoCodes extends ModelExtensions {
   @SerializedName("velocity")
   private List<String> velocity = null;
 
@@ -310,12 +311,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationInfoCodes {
         Objects.equals(this.internet, ptsV2PaymentsPost201ResponseRiskInformationInfoCodes.internet) &&
         Objects.equals(this.phone, ptsV2PaymentsPost201ResponseRiskInformationInfoCodes.phone) &&
         Objects.equals(this.suspicious, ptsV2PaymentsPost201ResponseRiskInformationInfoCodes.suspicious) &&
-        Objects.equals(this.globalVelocity, ptsV2PaymentsPost201ResponseRiskInformationInfoCodes.globalVelocity);
+        Objects.equals(this.globalVelocity, ptsV2PaymentsPost201ResponseRiskInformationInfoCodes.globalVelocity) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(velocity, address, customerList, deviceBehavior, identityChange, internet, phone, suspicious, globalVelocity);
+    int hashCode = Objects.hash(velocity, address, customerList, deviceBehavior, identityChange, internet, phone, suspicious, globalVelocity);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -351,6 +355,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationInfoCodes {
     if (phone != null) sb.append("    phone: ").append(SENSITIVE_FIELD_PATTERN.matcher("phone").matches() ? "[REDACTED]" : toIndentedString(phone)).append("\n");
     if (suspicious != null) sb.append("    suspicious: ").append(SENSITIVE_FIELD_PATTERN.matcher("suspicious").matches() ? "[REDACTED]" : toIndentedString(suspicious)).append("\n");
     if (globalVelocity != null) sb.append("    globalVelocity: ").append(SENSITIVE_FIELD_PATTERN.matcher("globalVelocity").matches() ? "[REDACTED]" : toIndentedString(globalVelocity)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -378,6 +383,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationInfoCodes {
     if (phone != null) sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
     if (suspicious != null) sb.append("    suspicious: ").append(toIndentedString(suspicious)).append("\n");
     if (globalVelocity != null) sb.append("    globalVelocity: ").append(toIndentedString(globalVelocity)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

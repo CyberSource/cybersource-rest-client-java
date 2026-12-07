@@ -15,6 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import Model.Iccv1autofillConsumer;
 import Model.Iccv1instructionsMandates;
 import Model.Iccv1tokensAssuranceData;
 import Model.Iccv1tokensBuyerInformation;
@@ -30,12 +31,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticCreatePurchaseIntentRequest
  */
 
-public class AgenticCreatePurchaseIntentRequest {
+public class AgenticCreatePurchaseIntentRequest extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
@@ -54,6 +56,9 @@ public class AgenticCreatePurchaseIntentRequest {
   @SerializedName("buyerInformation")
   private Iccv1tokensBuyerInformation buyerInformation = null;
 
+  @SerializedName("consumer")
+  private Iccv1autofillConsumer consumer = null;
+
   @SerializedName("isRecurring")
   private Boolean isRecurring = null;
 
@@ -66,10 +71,10 @@ public class AgenticCreatePurchaseIntentRequest {
   }
 
    /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @return clientCorrelationId
   **/
-  @ApiModelProperty(required = true, value = "Client Correlation Id used during the tokenization or during FIDO assertion.")
+  @ApiModelProperty(required = true, value = "(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.")
   public String getClientCorrelationId() {
     return clientCorrelationId;
   }
@@ -125,10 +130,10 @@ public class AgenticCreatePurchaseIntentRequest {
   }
 
    /**
-   * Assurance data.
+   * (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
    * @return assuranceData
   **/
-  @ApiModelProperty(required = true, value = "Assurance data.")
+  @ApiModelProperty(required = true, value = "(Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. ")
   public List<Iccv1tokensAssuranceData> getAssuranceData() {
     return assuranceData;
   }
@@ -148,10 +153,10 @@ public class AgenticCreatePurchaseIntentRequest {
   }
 
    /**
-   * Mandate data.
+   * (Required) Mandate data.
    * @return mandates
   **/
-  @ApiModelProperty(required = true, value = "Mandate data.")
+  @ApiModelProperty(required = true, value = "(Required) Mandate data.")
   public List<Iccv1instructionsMandates> getMandates() {
     return mandates;
   }
@@ -178,16 +183,34 @@ public class AgenticCreatePurchaseIntentRequest {
     this.buyerInformation = buyerInformation;
   }
 
+  public AgenticCreatePurchaseIntentRequest consumer(Iccv1autofillConsumer consumer) {
+    this.consumer = consumer;
+    return this;
+  }
+
+   /**
+   * Get consumer
+   * @return consumer
+  **/
+  @ApiModelProperty(value = "")
+  public Iccv1autofillConsumer getConsumer() {
+    return consumer;
+  }
+
+  public void setConsumer(Iccv1autofillConsumer consumer) {
+    this.consumer = consumer;
+  }
+
   public AgenticCreatePurchaseIntentRequest isRecurring(Boolean isRecurring) {
     this.isRecurring = isRecurring;
     return this;
   }
 
    /**
-   * Indicates whether the transaction is recurring. Default value is false.
+   * (Optional) Indicates whether the transaction is recurring. Default value is false.
    * @return isRecurring
   **/
-  @ApiModelProperty(value = "Indicates whether the transaction is recurring. Default value is false.")
+  @ApiModelProperty(value = "(Optional) Indicates whether the transaction is recurring. Default value is false.")
   public Boolean IsRecurring() {
     return isRecurring;
   }
@@ -202,10 +225,10 @@ public class AgenticCreatePurchaseIntentRequest {
   }
 
    /**
-   * Recap - A summary or condensed version of user prompts that leads to the purchase.
+   * (Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.
    * @return consumerPrompt
   **/
-  @ApiModelProperty(value = "Recap - A summary or condensed version of user prompts that leads to the purchase.")
+  @ApiModelProperty(value = "(Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.")
   public String getConsumerPrompt() {
     return consumerPrompt;
   }
@@ -230,13 +253,17 @@ public class AgenticCreatePurchaseIntentRequest {
         Objects.equals(this.assuranceData, agenticCreatePurchaseIntentRequest.assuranceData) &&
         Objects.equals(this.mandates, agenticCreatePurchaseIntentRequest.mandates) &&
         Objects.equals(this.buyerInformation, agenticCreatePurchaseIntentRequest.buyerInformation) &&
+        Objects.equals(this.consumer, agenticCreatePurchaseIntentRequest.consumer) &&
         Objects.equals(this.isRecurring, agenticCreatePurchaseIntentRequest.isRecurring) &&
-        Objects.equals(this.consumerPrompt, agenticCreatePurchaseIntentRequest.consumerPrompt);
+        Objects.equals(this.consumerPrompt, agenticCreatePurchaseIntentRequest.consumerPrompt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, paymentInformation, deviceInformation, assuranceData, mandates, buyerInformation, isRecurring, consumerPrompt);
+    int hashCode = Objects.hash(clientCorrelationId, paymentInformation, deviceInformation, assuranceData, mandates, buyerInformation, consumer, isRecurring, consumerPrompt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -269,8 +296,10 @@ public class AgenticCreatePurchaseIntentRequest {
     if (assuranceData != null) sb.append("    assuranceData: ").append(SENSITIVE_FIELD_PATTERN.matcher("assuranceData").matches() ? "[REDACTED]" : toIndentedString(assuranceData)).append("\n");
     if (mandates != null) sb.append("    mandates: ").append(SENSITIVE_FIELD_PATTERN.matcher("mandates").matches() ? "[REDACTED]" : toIndentedString(mandates)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerInformation").matches() ? "[REDACTED]" : toIndentedString(buyerInformation)).append("\n");
+    if (consumer != null) sb.append("    consumer: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumer").matches() ? "[REDACTED]" : toIndentedString(consumer)).append("\n");
     if (isRecurring != null) sb.append("    isRecurring: ").append(SENSITIVE_FIELD_PATTERN.matcher("isRecurring").matches() ? "[REDACTED]" : toIndentedString(isRecurring)).append("\n");
     if (consumerPrompt != null) sb.append("    consumerPrompt: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumerPrompt").matches() ? "[REDACTED]" : toIndentedString(consumerPrompt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -295,8 +324,10 @@ public class AgenticCreatePurchaseIntentRequest {
     if (assuranceData != null) sb.append("    assuranceData: ").append(toIndentedString(assuranceData)).append("\n");
     if (mandates != null) sb.append("    mandates: ").append(toIndentedString(mandates)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(toIndentedString(buyerInformation)).append("\n");
+    if (consumer != null) sb.append("    consumer: ").append(toIndentedString(consumer)).append("\n");
     if (isRecurring != null) sb.append("    isRecurring: ").append(toIndentedString(isRecurring)).append("\n");
     if (consumerPrompt != null) sb.append("    consumerPrompt: ").append(toIndentedString(consumerPrompt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

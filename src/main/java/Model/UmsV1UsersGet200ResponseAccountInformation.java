@@ -26,12 +26,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UmsV1UsersGet200ResponseAccountInformation
  */
 
-public class UmsV1UsersGet200ResponseAccountInformation {
+public class UmsV1UsersGet200ResponseAccountInformation extends ModelExtensions {
   @SerializedName("userName")
   private String userName = null;
 
@@ -225,12 +226,15 @@ public class UmsV1UsersGet200ResponseAccountInformation {
         Objects.equals(this.createdTime, umsV1UsersGet200ResponseAccountInformation.createdTime) &&
         Objects.equals(this.lastAccessTime, umsV1UsersGet200ResponseAccountInformation.lastAccessTime) &&
         Objects.equals(this.languagePreference, umsV1UsersGet200ResponseAccountInformation.languagePreference) &&
-        Objects.equals(this.timezone, umsV1UsersGet200ResponseAccountInformation.timezone);
+        Objects.equals(this.timezone, umsV1UsersGet200ResponseAccountInformation.timezone) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(userName, roleId, permissions, status, createdTime, lastAccessTime, languagePreference, timezone);
+    int hashCode = Objects.hash(userName, roleId, permissions, status, createdTime, lastAccessTime, languagePreference, timezone);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -265,6 +269,7 @@ public class UmsV1UsersGet200ResponseAccountInformation {
     if (lastAccessTime != null) sb.append("    lastAccessTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastAccessTime").matches() ? "[REDACTED]" : toIndentedString(lastAccessTime)).append("\n");
     if (languagePreference != null) sb.append("    languagePreference: ").append(SENSITIVE_FIELD_PATTERN.matcher("languagePreference").matches() ? "[REDACTED]" : toIndentedString(languagePreference)).append("\n");
     if (timezone != null) sb.append("    timezone: ").append(SENSITIVE_FIELD_PATTERN.matcher("timezone").matches() ? "[REDACTED]" : toIndentedString(timezone)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -291,6 +296,7 @@ public class UmsV1UsersGet200ResponseAccountInformation {
     if (lastAccessTime != null) sb.append("    lastAccessTime: ").append(toIndentedString(lastAccessTime)).append("\n");
     if (languagePreference != null) sb.append("    languagePreference: ").append(toIndentedString(languagePreference)).append("\n");
     if (timezone != null) sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

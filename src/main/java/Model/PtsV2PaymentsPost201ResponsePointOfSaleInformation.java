@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePointOfSaleInformation
  */
 
-public class PtsV2PaymentsPost201ResponsePointOfSaleInformation {
+public class PtsV2PaymentsPost201ResponsePointOfSaleInformation extends ModelExtensions {
   @SerializedName("emv")
   private PtsV2PaymentsPost201ResponsePointOfSaleInformationEmv emv = null;
 
@@ -127,12 +128,15 @@ public class PtsV2PaymentsPost201ResponsePointOfSaleInformation {
     return Objects.equals(this.emv, ptsV2PaymentsPost201ResponsePointOfSaleInformation.emv) &&
         Objects.equals(this.amexCapnData, ptsV2PaymentsPost201ResponsePointOfSaleInformation.amexCapnData) &&
         Objects.equals(this.terminalId, ptsV2PaymentsPost201ResponsePointOfSaleInformation.terminalId) &&
-        Objects.equals(this.freeText, ptsV2PaymentsPost201ResponsePointOfSaleInformation.freeText);
+        Objects.equals(this.freeText, ptsV2PaymentsPost201ResponsePointOfSaleInformation.freeText) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(emv, amexCapnData, terminalId, freeText);
+    int hashCode = Objects.hash(emv, amexCapnData, terminalId, freeText);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class PtsV2PaymentsPost201ResponsePointOfSaleInformation {
     if (amexCapnData != null) sb.append("    amexCapnData: ").append(SENSITIVE_FIELD_PATTERN.matcher("amexCapnData").matches() ? "[REDACTED]" : toIndentedString(amexCapnData)).append("\n");
     if (terminalId != null) sb.append("    terminalId: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalId").matches() ? "[REDACTED]" : toIndentedString(terminalId)).append("\n");
     if (freeText != null) sb.append("    freeText: ").append(SENSITIVE_FIELD_PATTERN.matcher("freeText").matches() ? "[REDACTED]" : toIndentedString(freeText)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class PtsV2PaymentsPost201ResponsePointOfSaleInformation {
     if (amexCapnData != null) sb.append("    amexCapnData: ").append(toIndentedString(amexCapnData)).append("\n");
     if (terminalId != null) sb.append("    terminalId: ").append(toIndentedString(terminalId)).append("\n");
     if (freeText != null) sb.append("    freeText: ").append(toIndentedString(freeText)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

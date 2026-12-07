@@ -39,12 +39,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsData
  */
 
-public class Ucv1sessionsData {
+public class Ucv1sessionsData extends ModelExtensions {
   @SerializedName("aggregatorInformation")
   private Ucv1sessionsDataAggregatorInformation aggregatorInformation = null;
 
@@ -370,12 +371,15 @@ public class Ucv1sessionsData {
         Objects.equals(this.deviceInformation, ucv1sessionsData.deviceInformation) &&
         Objects.equals(this.paymentInformation, ucv1sessionsData.paymentInformation) &&
         Objects.equals(this.installmentInformation, ucv1sessionsData.installmentInformation) &&
-        Objects.equals(this.merchantDefinedInformation, ucv1sessionsData.merchantDefinedInformation);
+        Objects.equals(this.merchantDefinedInformation, ucv1sessionsData.merchantDefinedInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aggregatorInformation, acquirerInformation, orderInformation, buyerInformation, clientReferenceInformation, consumerAuthenticationInformation, merchantInformation, processingInformation, recipientInformation, senderInformation, deviceInformation, paymentInformation, installmentInformation, merchantDefinedInformation);
+    int hashCode = Objects.hash(aggregatorInformation, acquirerInformation, orderInformation, buyerInformation, clientReferenceInformation, consumerAuthenticationInformation, merchantInformation, processingInformation, recipientInformation, senderInformation, deviceInformation, paymentInformation, installmentInformation, merchantDefinedInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -416,6 +420,7 @@ public class Ucv1sessionsData {
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (installmentInformation != null) sb.append("    installmentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("installmentInformation").matches() ? "[REDACTED]" : toIndentedString(installmentInformation)).append("\n");
     if (merchantDefinedInformation != null) sb.append("    merchantDefinedInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedInformation").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -448,6 +453,7 @@ public class Ucv1sessionsData {
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (installmentInformation != null) sb.append("    installmentInformation: ").append(toIndentedString(installmentInformation)).append("\n");
     if (merchantDefinedInformation != null) sb.append("    merchantDefinedInformation: ").append(toIndentedString(merchantDefinedInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

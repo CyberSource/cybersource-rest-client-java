@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsetupsPaymentInformation
  */
 
-public class Riskv1authenticationsetupsPaymentInformation {
+public class Riskv1authenticationsetupsPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Riskv1authenticationsetupsPaymentInformationCard card = null;
 
@@ -130,12 +131,15 @@ public class Riskv1authenticationsetupsPaymentInformation {
     return Objects.equals(this.card, riskv1authenticationsetupsPaymentInformation.card) &&
         Objects.equals(this.tokenizedCard, riskv1authenticationsetupsPaymentInformation.tokenizedCard) &&
         Objects.equals(this.fluidData, riskv1authenticationsetupsPaymentInformation.fluidData) &&
-        Objects.equals(this.customer, riskv1authenticationsetupsPaymentInformation.customer);
+        Objects.equals(this.customer, riskv1authenticationsetupsPaymentInformation.customer) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, tokenizedCard, fluidData, customer);
+    int hashCode = Objects.hash(card, tokenizedCard, fluidData, customer);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class Riskv1authenticationsetupsPaymentInformation {
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCard").matches() ? "[REDACTED]" : toIndentedString(tokenizedCard)).append("\n");
     if (fluidData != null) sb.append("    fluidData: ").append(SENSITIVE_FIELD_PATTERN.matcher("fluidData").matches() ? "[REDACTED]" : toIndentedString(fluidData)).append("\n");
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class Riskv1authenticationsetupsPaymentInformation {
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(toIndentedString(tokenizedCard)).append("\n");
     if (fluidData != null) sb.append("    fluidData: ").append(toIndentedString(fluidData)).append("\n");
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

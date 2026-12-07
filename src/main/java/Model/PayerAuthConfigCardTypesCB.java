@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PayerAuthConfigCardTypesCB
  */
 
-public class PayerAuthConfigCardTypesCB {
+public class PayerAuthConfigCardTypesCB extends ModelExtensions {
   @SerializedName("requestorId")
   private String requestorId = null;
 
@@ -115,12 +116,15 @@ public class PayerAuthConfigCardTypesCB {
     PayerAuthConfigCardTypesCB payerAuthConfigCardTypesCB = (PayerAuthConfigCardTypesCB) o;
     return Objects.equals(this.requestorId, payerAuthConfigCardTypesCB.requestorId) &&
         Objects.equals(this.enabled, payerAuthConfigCardTypesCB.enabled) &&
-        Objects.equals(this.currencies, payerAuthConfigCardTypesCB.currencies);
+        Objects.equals(this.currencies, payerAuthConfigCardTypesCB.currencies) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestorId, enabled, currencies);
+    int hashCode = Objects.hash(requestorId, enabled, currencies);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -150,6 +154,7 @@ public class PayerAuthConfigCardTypesCB {
     if (requestorId != null) sb.append("    requestorId: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestorId").matches() ? "[REDACTED]" : toIndentedString(requestorId)).append("\n");
     if (enabled != null) sb.append("    enabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabled").matches() ? "[REDACTED]" : toIndentedString(enabled)).append("\n");
     if (currencies != null) sb.append("    currencies: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencies").matches() ? "[REDACTED]" : toIndentedString(currencies)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -171,6 +176,7 @@ public class PayerAuthConfigCardTypesCB {
     if (requestorId != null) sb.append("    requestorId: ").append(toIndentedString(requestorId)).append("\n");
     if (enabled != null) sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     if (currencies != null) sb.append("    currencies: ").append(toIndentedString(currencies)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

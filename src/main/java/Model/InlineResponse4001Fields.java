@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Provide validation failed input field details
  */
 @ApiModel(description = "Provide validation failed input field details")
 
-public class InlineResponse4001Fields {
+public class InlineResponse4001Fields extends ModelExtensions {
   @SerializedName("path")
   private String path = null;
 
@@ -105,12 +106,15 @@ public class InlineResponse4001Fields {
     InlineResponse4001Fields inlineResponse4001Fields = (InlineResponse4001Fields) o;
     return Objects.equals(this.path, inlineResponse4001Fields.path) &&
         Objects.equals(this.message, inlineResponse4001Fields.message) &&
-        Objects.equals(this.localizationKey, inlineResponse4001Fields.localizationKey);
+        Objects.equals(this.localizationKey, inlineResponse4001Fields.localizationKey) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(path, message, localizationKey);
+    int hashCode = Objects.hash(path, message, localizationKey);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class InlineResponse4001Fields {
     if (path != null) sb.append("    path: ").append(SENSITIVE_FIELD_PATTERN.matcher("path").matches() ? "[REDACTED]" : toIndentedString(path)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (localizationKey != null) sb.append("    localizationKey: ").append(SENSITIVE_FIELD_PATTERN.matcher("localizationKey").matches() ? "[REDACTED]" : toIndentedString(localizationKey)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class InlineResponse4001Fields {
     if (path != null) sb.append("    path: ").append(toIndentedString(path)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (localizationKey != null) sb.append("    localizationKey: ").append(toIndentedString(localizationKey)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -28,12 +28,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * IccLineItem
+ * (Optional)
  */
+@ApiModel(description = "(Optional)")
 
-public class IccLineItem {
+public class IccLineItem extends ModelExtensions {
   @SerializedName("productSku")
   private String productSku = null;
 
@@ -67,10 +69,10 @@ public class IccLineItem {
   }
 
    /**
-   * Unique identifier for the product.
+   * (Optional) Unique identifier for the product.
    * @return productSku
   **/
-  @ApiModelProperty(value = "Unique identifier for the product.")
+  @ApiModelProperty(value = "(Optional) Unique identifier for the product.")
   public String getProductSku() {
     return productSku;
   }
@@ -85,10 +87,10 @@ public class IccLineItem {
   }
 
    /**
-   * Name of the product.
+   * (Optional) Name of the product.
    * @return productName
   **/
-  @ApiModelProperty(value = "Name of the product.")
+  @ApiModelProperty(value = "(Optional) Name of the product.")
   public String getProductName() {
     return productName;
   }
@@ -121,10 +123,10 @@ public class IccLineItem {
   }
 
    /**
-   * The price of a single unit.
+   * (Optional) The price of a single unit.
    * @return unitPrice
   **/
-  @ApiModelProperty(value = "The price of a single unit.")
+  @ApiModelProperty(value = "(Optional) The price of a single unit.")
   public String getUnitPrice() {
     return unitPrice;
   }
@@ -139,10 +141,10 @@ public class IccLineItem {
   }
 
    /**
-   * ISO 4217 currency code. Currency in which the unit price is expressed.
+   * (Optional) ISO 4217 currency code. Currency in which the unit price is expressed.
    * @return unitPriceCurrency
   **/
-  @ApiModelProperty(value = "ISO 4217 currency code. Currency in which the unit price is expressed.")
+  @ApiModelProperty(value = "(Optional) ISO 4217 currency code. Currency in which the unit price is expressed.")
   public String getUnitPriceCurrency() {
     return unitPriceCurrency;
   }
@@ -175,10 +177,10 @@ public class IccLineItem {
   }
 
    /**
-   * URL of the product.
+   * (Optional) URL of the product.
    * @return productUrl
   **/
-  @ApiModelProperty(value = "URL of the product.")
+  @ApiModelProperty(value = "(Optional) URL of the product.")
   public String getProductUrl() {
     return productUrl;
   }
@@ -219,10 +221,10 @@ public class IccLineItem {
   }
 
    /**
-   * Get additionalInfo
+   * (Optional)
    * @return additionalInfo
   **/
-  @ApiModelProperty(value = "")
+  @ApiModelProperty(value = "(Optional)")
   public List<IccLineItemAdditionalInfo> getAdditionalInfo() {
     return additionalInfo;
   }
@@ -249,12 +251,15 @@ public class IccLineItem {
         Objects.equals(this.amountDetail, iccLineItem.amountDetail) &&
         Objects.equals(this.productUrl, iccLineItem.productUrl) &&
         Objects.equals(this.policies, iccLineItem.policies) &&
-        Objects.equals(this.additionalInfo, iccLineItem.additionalInfo);
+        Objects.equals(this.additionalInfo, iccLineItem.additionalInfo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productSku, productName, quantity, unitPrice, unitPriceCurrency, amountDetail, productUrl, policies, additionalInfo);
+    int hashCode = Objects.hash(productSku, productName, quantity, unitPrice, unitPriceCurrency, amountDetail, productUrl, policies, additionalInfo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -290,6 +295,7 @@ public class IccLineItem {
     if (productUrl != null) sb.append("    productUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("productUrl").matches() ? "[REDACTED]" : toIndentedString(productUrl)).append("\n");
     if (policies != null) sb.append("    policies: ").append(SENSITIVE_FIELD_PATTERN.matcher("policies").matches() ? "[REDACTED]" : toIndentedString(policies)).append("\n");
     if (additionalInfo != null) sb.append("    additionalInfo: ").append(SENSITIVE_FIELD_PATTERN.matcher("additionalInfo").matches() ? "[REDACTED]" : toIndentedString(additionalInfo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -317,6 +323,7 @@ public class IccLineItem {
     if (productUrl != null) sb.append("    productUrl: ").append(toIndentedString(productUrl)).append("\n");
     if (policies != null) sb.append("    policies: ").append(toIndentedString(policies)).append("\n");
     if (additionalInfo != null) sb.append("    additionalInfo: ").append(toIndentedString(additionalInfo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

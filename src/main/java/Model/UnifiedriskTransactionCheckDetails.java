@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Additional check-specific transaction details for deposit fraud analysis, including cash components of mixed check deposits
  */
 @ApiModel(description = "Additional check-specific transaction details for deposit fraud analysis, including cash components of mixed check deposits")
 
-public class UnifiedriskTransactionCheckDetails {
+public class UnifiedriskTransactionCheckDetails extends ModelExtensions {
   @SerializedName("depositedCashAmount")
   private UnifiedriskTransactionCheckDetailsDepositedCashAmount depositedCashAmount = null;
 
@@ -62,12 +63,15 @@ public class UnifiedriskTransactionCheckDetails {
       return false;
     }
     UnifiedriskTransactionCheckDetails unifiedriskTransactionCheckDetails = (UnifiedriskTransactionCheckDetails) o;
-    return Objects.equals(this.depositedCashAmount, unifiedriskTransactionCheckDetails.depositedCashAmount);
+    return Objects.equals(this.depositedCashAmount, unifiedriskTransactionCheckDetails.depositedCashAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(depositedCashAmount);
+    int hashCode = Objects.hash(depositedCashAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -95,6 +99,7 @@ public class UnifiedriskTransactionCheckDetails {
     sb.append("class UnifiedriskTransactionCheckDetails {\n");
     
     if (depositedCashAmount != null) sb.append("    depositedCashAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("depositedCashAmount").matches() ? "[REDACTED]" : toIndentedString(depositedCashAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -114,6 +119,7 @@ public class UnifiedriskTransactionCheckDetails {
     sb.append("class UnifiedriskTransactionCheckDetails {\n");
     
     if (depositedCashAmount != null) sb.append("    depositedCashAmount: ").append(toIndentedString(depositedCashAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

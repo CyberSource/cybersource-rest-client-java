@@ -55,12 +55,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreatePaymentRequest
  */
 
-public class CreatePaymentRequest {
+public class CreatePaymentRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv2paymentsClientReferenceInformation clientReferenceInformation = null;
 
@@ -746,12 +747,15 @@ public class CreatePaymentRequest {
         Objects.equals(this.recurringPaymentInformation, createPaymentRequest.recurringPaymentInformation) &&
         Objects.equals(this.unscheduledPaymentInformation, createPaymentRequest.unscheduledPaymentInformation) &&
         Objects.equals(this.hostedPaymentInformation, createPaymentRequest.hostedPaymentInformation) &&
-        Objects.equals(this.watchlistScreeningInformation, createPaymentRequest.watchlistScreeningInformation);
+        Objects.equals(this.watchlistScreeningInformation, createPaymentRequest.watchlistScreeningInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, issuerInformation, paymentInformation, orderInformation, orderHistory, buyerInformation, senderInformation, recipientInformation, deviceInformation, merchantInformation, aggregatorInformation, consumerAuthenticationInformation, pointOfSaleInformation, merchantDefinedInformation, merchantDefinedSecureInformation, installmentInformation, travelInformation, healthCareInformation, promotionInformation, tokenInformation, invoiceDetails, processorInformation, agreementInformation, riskInformation, acquirerInformation, recurringPaymentInformation, unscheduledPaymentInformation, hostedPaymentInformation, watchlistScreeningInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, issuerInformation, paymentInformation, orderInformation, orderHistory, buyerInformation, senderInformation, recipientInformation, deviceInformation, merchantInformation, aggregatorInformation, consumerAuthenticationInformation, pointOfSaleInformation, merchantDefinedInformation, merchantDefinedSecureInformation, installmentInformation, travelInformation, healthCareInformation, promotionInformation, tokenInformation, invoiceDetails, processorInformation, agreementInformation, riskInformation, acquirerInformation, recurringPaymentInformation, unscheduledPaymentInformation, hostedPaymentInformation, watchlistScreeningInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -808,6 +812,7 @@ public class CreatePaymentRequest {
     if (unscheduledPaymentInformation != null) sb.append("    unscheduledPaymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("unscheduledPaymentInformation").matches() ? "[REDACTED]" : toIndentedString(unscheduledPaymentInformation)).append("\n");
     if (hostedPaymentInformation != null) sb.append("    hostedPaymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("hostedPaymentInformation").matches() ? "[REDACTED]" : toIndentedString(hostedPaymentInformation)).append("\n");
     if (watchlistScreeningInformation != null) sb.append("    watchlistScreeningInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("watchlistScreeningInformation").matches() ? "[REDACTED]" : toIndentedString(watchlistScreeningInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -856,6 +861,7 @@ public class CreatePaymentRequest {
     if (unscheduledPaymentInformation != null) sb.append("    unscheduledPaymentInformation: ").append(toIndentedString(unscheduledPaymentInformation)).append("\n");
     if (hostedPaymentInformation != null) sb.append("    hostedPaymentInformation: ").append(toIndentedString(hostedPaymentInformation)).append("\n");
     if (watchlistScreeningInformation != null) sb.append("    watchlistScreeningInformation: ").append(toIndentedString(watchlistScreeningInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

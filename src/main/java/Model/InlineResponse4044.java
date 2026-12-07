@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponse4044
  */
 
-public class InlineResponse4044 {
+public class InlineResponse4044 extends ModelExtensions {
   @SerializedName("status")
   private String status = null;
 
@@ -126,12 +127,15 @@ public class InlineResponse4044 {
     return Objects.equals(this.status, inlineResponse4044.status) &&
         Objects.equals(this.message, inlineResponse4044.message) &&
         Objects.equals(this.code, inlineResponse4044.code) &&
-        Objects.equals(this.submitTimeUtc, inlineResponse4044.submitTimeUtc);
+        Objects.equals(this.submitTimeUtc, inlineResponse4044.submitTimeUtc) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, message, code, submitTimeUtc);
+    int hashCode = Objects.hash(status, message, code, submitTimeUtc);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class InlineResponse4044 {
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class InlineResponse4044 {
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

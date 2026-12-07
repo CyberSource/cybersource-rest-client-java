@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationVehicleData
  */
 
-public class Ptsv2paymentsTravelInformationVehicleData {
+public class Ptsv2paymentsTravelInformationVehicleData extends ModelExtensions {
   @SerializedName("connectorType")
   private String connectorType = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsTravelInformationVehicleData {
     }
     Ptsv2paymentsTravelInformationVehicleData ptsv2paymentsTravelInformationVehicleData = (Ptsv2paymentsTravelInformationVehicleData) o;
     return Objects.equals(this.connectorType, ptsv2paymentsTravelInformationVehicleData.connectorType) &&
-        Objects.equals(this.chargingReasonCode, ptsv2paymentsTravelInformationVehicleData.chargingReasonCode);
+        Objects.equals(this.chargingReasonCode, ptsv2paymentsTravelInformationVehicleData.chargingReasonCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(connectorType, chargingReasonCode);
+    int hashCode = Objects.hash(connectorType, chargingReasonCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsTravelInformationVehicleData {
     
     if (connectorType != null) sb.append("    connectorType: ").append(SENSITIVE_FIELD_PATTERN.matcher("connectorType").matches() ? "[REDACTED]" : toIndentedString(connectorType)).append("\n");
     if (chargingReasonCode != null) sb.append("    chargingReasonCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("chargingReasonCode").matches() ? "[REDACTED]" : toIndentedString(chargingReasonCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsTravelInformationVehicleData {
     
     if (connectorType != null) sb.append("    connectorType: ").append(toIndentedString(connectorType)).append("\n");
     if (chargingReasonCode != null) sb.append("    chargingReasonCode: ").append(toIndentedString(chargingReasonCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

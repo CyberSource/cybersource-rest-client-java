@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponseProcessorInformation
  */
 
-public class CreateQueryApiResponseProcessorInformation {
+public class CreateQueryApiResponseProcessorInformation extends ModelExtensions {
   @SerializedName("rejectReasonCode")
   private String rejectReasonCode = null;
 
@@ -524,12 +525,15 @@ public class CreateQueryApiResponseProcessorInformation {
         Objects.equals(this.systemTraceAuditNumber, createQueryApiResponseProcessorInformation.systemTraceAuditNumber) &&
         Objects.equals(this.transactionDateTime, createQueryApiResponseProcessorInformation.transactionDateTime) &&
         Objects.equals(this.transactionId, createQueryApiResponseProcessorInformation.transactionId) &&
-        Objects.equals(this.transactionType, createQueryApiResponseProcessorInformation.transactionType);
+        Objects.equals(this.transactionType, createQueryApiResponseProcessorInformation.transactionType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(rejectReasonCode, rejectReasonText, approvalCode, cardVerification, consumerAuthenticationResponse, feeProgramDescription, feeProgramId, network, processingDate, processor, reasonCodeDetails, reasonCodeValue, responseCode, responseDetails, responseDetailsOriginal, retrievalReferenceNumber, settlementDateTime, statusCode, systemTraceAuditNumber, transactionDateTime, transactionId, transactionType);
+    int hashCode = Objects.hash(rejectReasonCode, rejectReasonText, approvalCode, cardVerification, consumerAuthenticationResponse, feeProgramDescription, feeProgramId, network, processingDate, processor, reasonCodeDetails, reasonCodeValue, responseCode, responseDetails, responseDetailsOriginal, retrievalReferenceNumber, settlementDateTime, statusCode, systemTraceAuditNumber, transactionDateTime, transactionId, transactionType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -578,6 +582,7 @@ public class CreateQueryApiResponseProcessorInformation {
     if (transactionDateTime != null) sb.append("    transactionDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionDateTime").matches() ? "[REDACTED]" : toIndentedString(transactionDateTime)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
     if (transactionType != null) sb.append("    transactionType: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionType").matches() ? "[REDACTED]" : toIndentedString(transactionType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -618,6 +623,7 @@ public class CreateQueryApiResponseProcessorInformation {
     if (transactionDateTime != null) sb.append("    transactionDateTime: ").append(toIndentedString(transactionDateTime)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
     if (transactionType != null) sb.append("    transactionType: ").append(toIndentedString(transactionType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

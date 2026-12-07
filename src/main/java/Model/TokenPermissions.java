@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TokenPermissions
  */
 
-public class TokenPermissions {
+public class TokenPermissions extends ModelExtensions {
   @SerializedName("create")
   private Boolean create = null;
 
@@ -126,12 +127,15 @@ public class TokenPermissions {
     return Objects.equals(this.create, tokenPermissions.create) &&
         Objects.equals(this.read, tokenPermissions.read) &&
         Objects.equals(this.update, tokenPermissions.update) &&
-        Objects.equals(this.delete, tokenPermissions.delete);
+        Objects.equals(this.delete, tokenPermissions.delete) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(create, read, update, delete);
+    int hashCode = Objects.hash(create, read, update, delete);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class TokenPermissions {
     if (read != null) sb.append("    read: ").append(SENSITIVE_FIELD_PATTERN.matcher("read").matches() ? "[REDACTED]" : toIndentedString(read)).append("\n");
     if (update != null) sb.append("    update: ").append(SENSITIVE_FIELD_PATTERN.matcher("update").matches() ? "[REDACTED]" : toIndentedString(update)).append("\n");
     if (delete != null) sb.append("    delete: ").append(SENSITIVE_FIELD_PATTERN.matcher("delete").matches() ? "[REDACTED]" : toIndentedString(delete)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class TokenPermissions {
     if (read != null) sb.append("    read: ").append(toIndentedString(read)).append("\n");
     if (update != null) sb.append("    update: ").append(toIndentedString(update)).append("\n");
     if (delete != null) sb.append("    delete: ").append(toIndentedString(delete)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

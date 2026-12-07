@@ -39,12 +39,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProducts
  */
 
-public class PaymentsProducts {
+public class PaymentsProducts extends ModelExtensions {
   @SerializedName("cardProcessing")
   private PaymentsProductsCardProcessing cardProcessing = null;
 
@@ -582,12 +583,15 @@ public class PaymentsProducts {
         Objects.equals(this.batchUpload, paymentsProducts.batchUpload) &&
         Objects.equals(this.paymentEvents, paymentsProducts.paymentEvents) &&
         Objects.equals(this.transactGuard, paymentsProducts.transactGuard) &&
-        Objects.equals(this.microform, paymentsProducts.microform);
+        Objects.equals(this.microform, paymentsProducts.microform) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardProcessing, alternativePaymentMethods, cardPresentConnect, cybsReadyTerminal, eCheck, payerAuthentication, digitalPayments, secureAcceptance, virtualTerminal, currencyConversion, tax, customerInvoicing, recurringBilling, paymentOrchestration, payouts, differentialFee, payByLink, unifiedCheckout, receivablesManager, serviceFee, batchUpload, paymentEvents, transactGuard, microform);
+    int hashCode = Objects.hash(cardProcessing, alternativePaymentMethods, cardPresentConnect, cybsReadyTerminal, eCheck, payerAuthentication, digitalPayments, secureAcceptance, virtualTerminal, currencyConversion, tax, customerInvoicing, recurringBilling, paymentOrchestration, payouts, differentialFee, payByLink, unifiedCheckout, receivablesManager, serviceFee, batchUpload, paymentEvents, transactGuard, microform);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -638,6 +642,7 @@ public class PaymentsProducts {
     if (paymentEvents != null) sb.append("    paymentEvents: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentEvents").matches() ? "[REDACTED]" : toIndentedString(paymentEvents)).append("\n");
     if (transactGuard != null) sb.append("    transactGuard: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactGuard").matches() ? "[REDACTED]" : toIndentedString(transactGuard)).append("\n");
     if (microform != null) sb.append("    microform: ").append(SENSITIVE_FIELD_PATTERN.matcher("microform").matches() ? "[REDACTED]" : toIndentedString(microform)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -680,6 +685,7 @@ public class PaymentsProducts {
     if (paymentEvents != null) sb.append("    paymentEvents: ").append(toIndentedString(paymentEvents)).append("\n");
     if (transactGuard != null) sb.append("    transactGuard: ").append(toIndentedString(transactGuard)).append("\n");
     if (microform != null) sb.append("    microform: ").append(toIndentedString(microform)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

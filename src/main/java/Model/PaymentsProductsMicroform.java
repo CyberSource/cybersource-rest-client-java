@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsMicroform
  */
 
-public class PaymentsProductsMicroform {
+public class PaymentsProductsMicroform extends ModelExtensions {
   @SerializedName("subscriptionInformation")
   private PaymentsProductsMicroformSubscriptionInformation subscriptionInformation = null;
 
@@ -84,12 +85,15 @@ public class PaymentsProductsMicroform {
     }
     PaymentsProductsMicroform paymentsProductsMicroform = (PaymentsProductsMicroform) o;
     return Objects.equals(this.subscriptionInformation, paymentsProductsMicroform.subscriptionInformation) &&
-        Objects.equals(this.configurationInformation, paymentsProductsMicroform.configurationInformation);
+        Objects.equals(this.configurationInformation, paymentsProductsMicroform.configurationInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(subscriptionInformation, configurationInformation);
+    int hashCode = Objects.hash(subscriptionInformation, configurationInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PaymentsProductsMicroform {
     
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionInformation").matches() ? "[REDACTED]" : toIndentedString(subscriptionInformation)).append("\n");
     if (configurationInformation != null) sb.append("    configurationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("configurationInformation").matches() ? "[REDACTED]" : toIndentedString(configurationInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PaymentsProductsMicroform {
     
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(toIndentedString(subscriptionInformation)).append("\n");
     if (configurationInformation != null) sb.append("    configurationInformation: ").append(toIndentedString(configurationInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

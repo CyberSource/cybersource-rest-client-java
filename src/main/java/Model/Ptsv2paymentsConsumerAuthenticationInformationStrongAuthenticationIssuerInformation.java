@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation
  */
 
-public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation {
+public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation extends ModelExtensions {
   @SerializedName("exemptionDataRaw")
   private String exemptionDataRaw = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationI
       return false;
     }
     Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation = (Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation) o;
-    return Objects.equals(this.exemptionDataRaw, ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation.exemptionDataRaw);
+    return Objects.equals(this.exemptionDataRaw, ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation.exemptionDataRaw) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(exemptionDataRaw);
+    int hashCode = Objects.hash(exemptionDataRaw);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationI
     sb.append("class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation {\n");
     
     if (exemptionDataRaw != null) sb.append("    exemptionDataRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("exemptionDataRaw").matches() ? "[REDACTED]" : toIndentedString(exemptionDataRaw)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationI
     sb.append("class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation {\n");
     
     if (exemptionDataRaw != null) sb.append("    exemptionDataRaw: ").append(toIndentedString(exemptionDataRaw)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -31,12 +31,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsRiskInformation
  */
 
-public class Riskv1decisionsRiskInformation {
+public class Riskv1decisionsRiskInformation extends ModelExtensions {
   @SerializedName("profile")
   private Ptsv2paymentsRiskInformationProfile profile = null;
 
@@ -230,12 +231,15 @@ public class Riskv1decisionsRiskInformation {
         Objects.equals(this.store, riskv1decisionsRiskInformation.store) &&
         Objects.equals(this.authenticationType, riskv1decisionsRiskInformation.authenticationType) &&
         Objects.equals(this.pickupDays, riskv1decisionsRiskInformation.pickupDays) &&
-        Objects.equals(this.externalScore, riskv1decisionsRiskInformation.externalScore);
+        Objects.equals(this.externalScore, riskv1decisionsRiskInformation.externalScore) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(profile, eventType, buyerHistory, auxiliaryData, store, authenticationType, pickupDays, externalScore);
+    int hashCode = Objects.hash(profile, eventType, buyerHistory, auxiliaryData, store, authenticationType, pickupDays, externalScore);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -270,6 +274,7 @@ public class Riskv1decisionsRiskInformation {
     if (authenticationType != null) sb.append("    authenticationType: ").append(SENSITIVE_FIELD_PATTERN.matcher("authenticationType").matches() ? "[REDACTED]" : toIndentedString(authenticationType)).append("\n");
     if (pickupDays != null) sb.append("    pickupDays: ").append(SENSITIVE_FIELD_PATTERN.matcher("pickupDays").matches() ? "[REDACTED]" : toIndentedString(pickupDays)).append("\n");
     if (externalScore != null) sb.append("    externalScore: ").append(SENSITIVE_FIELD_PATTERN.matcher("externalScore").matches() ? "[REDACTED]" : toIndentedString(externalScore)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -296,6 +301,7 @@ public class Riskv1decisionsRiskInformation {
     if (authenticationType != null) sb.append("    authenticationType: ").append(toIndentedString(authenticationType)).append("\n");
     if (pickupDays != null) sb.append("    pickupDays: ").append(toIndentedString(pickupDays)).append("\n");
     if (externalScore != null) sb.append("    externalScore: ").append(toIndentedString(externalScore)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

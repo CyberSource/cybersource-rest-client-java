@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesTravelInformationAutoRental
  */
 
-public class Ptsv2paymentreferencesTravelInformationAutoRental {
+public class Ptsv2paymentreferencesTravelInformationAutoRental extends ModelExtensions {
   @SerializedName("companyName")
   private String companyName = null;
 
@@ -194,12 +195,15 @@ public class Ptsv2paymentreferencesTravelInformationAutoRental {
         Objects.equals(this.returnAddress, ptsv2paymentreferencesTravelInformationAutoRental.returnAddress) &&
         Objects.equals(this.returnDateTime, ptsv2paymentreferencesTravelInformationAutoRental.returnDateTime) &&
         Objects.equals(this.rentalDateTime, ptsv2paymentreferencesTravelInformationAutoRental.rentalDateTime) &&
-        Objects.equals(this.customerName, ptsv2paymentreferencesTravelInformationAutoRental.customerName);
+        Objects.equals(this.customerName, ptsv2paymentreferencesTravelInformationAutoRental.customerName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(companyName, affiliateName, rentalAddress, returnAddress, returnDateTime, rentalDateTime, customerName);
+    int hashCode = Objects.hash(companyName, affiliateName, rentalAddress, returnAddress, returnDateTime, rentalDateTime, customerName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -233,6 +237,7 @@ public class Ptsv2paymentreferencesTravelInformationAutoRental {
     if (returnDateTime != null) sb.append("    returnDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("returnDateTime").matches() ? "[REDACTED]" : toIndentedString(returnDateTime)).append("\n");
     if (rentalDateTime != null) sb.append("    rentalDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("rentalDateTime").matches() ? "[REDACTED]" : toIndentedString(rentalDateTime)).append("\n");
     if (customerName != null) sb.append("    customerName: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerName").matches() ? "[REDACTED]" : toIndentedString(customerName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -258,6 +263,7 @@ public class Ptsv2paymentreferencesTravelInformationAutoRental {
     if (returnDateTime != null) sb.append("    returnDateTime: ").append(toIndentedString(returnDateTime)).append("\n");
     if (rentalDateTime != null) sb.append("    rentalDateTime: ").append(toIndentedString(rentalDateTime)).append("\n");
     if (customerName != null) sb.append("    customerName: ").append(toIndentedString(customerName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

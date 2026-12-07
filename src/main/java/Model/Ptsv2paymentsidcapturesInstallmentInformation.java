@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesInstallmentInformation
  */
 
-public class Ptsv2paymentsidcapturesInstallmentInformation {
+public class Ptsv2paymentsidcapturesInstallmentInformation extends ModelExtensions {
   @SerializedName("amount")
   private String amount = null;
 
@@ -590,12 +591,15 @@ public class Ptsv2paymentsidcapturesInstallmentInformation {
         Objects.equals(this.insurancePercentage, ptsv2paymentsidcapturesInstallmentInformation.insurancePercentage) &&
         Objects.equals(this.monthlyInterestRate, ptsv2paymentsidcapturesInstallmentInformation.monthlyInterestRate) &&
         Objects.equals(this.taxes, ptsv2paymentsidcapturesInstallmentInformation.taxes) &&
-        Objects.equals(this.taxesPercentage, ptsv2paymentsidcapturesInstallmentInformation.taxesPercentage);
+        Objects.equals(this.taxesPercentage, ptsv2paymentsidcapturesInstallmentInformation.taxesPercentage) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, frequency, planType, sequence, totalAmount, totalCount, firstInstallmentDate, firstInstallmentAmount, invoiceData, paymentType, additionalCosts, additionalCostsPercentage, amountFunded, amountRequestedPercentage, annualFinancingCost, annualInterestRate, expenses, expensesPercentage, fees, feesPercentage, insurance, insurancePercentage, monthlyInterestRate, taxes, taxesPercentage);
+    int hashCode = Objects.hash(amount, frequency, planType, sequence, totalAmount, totalCount, firstInstallmentDate, firstInstallmentAmount, invoiceData, paymentType, additionalCosts, additionalCostsPercentage, amountFunded, amountRequestedPercentage, annualFinancingCost, annualInterestRate, expenses, expensesPercentage, fees, feesPercentage, insurance, insurancePercentage, monthlyInterestRate, taxes, taxesPercentage);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -647,6 +651,7 @@ public class Ptsv2paymentsidcapturesInstallmentInformation {
     if (monthlyInterestRate != null) sb.append("    monthlyInterestRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("monthlyInterestRate").matches() ? "[REDACTED]" : toIndentedString(monthlyInterestRate)).append("\n");
     if (taxes != null) sb.append("    taxes: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxes").matches() ? "[REDACTED]" : toIndentedString(taxes)).append("\n");
     if (taxesPercentage != null) sb.append("    taxesPercentage: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxesPercentage").matches() ? "[REDACTED]" : toIndentedString(taxesPercentage)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -690,6 +695,7 @@ public class Ptsv2paymentsidcapturesInstallmentInformation {
     if (monthlyInterestRate != null) sb.append("    monthlyInterestRate: ").append(toIndentedString(monthlyInterestRate)).append("\n");
     if (taxes != null) sb.append("    taxes: ").append(toIndentedString(taxes)).append("\n");
     if (taxesPercentage != null) sb.append("    taxesPercentage: ").append(toIndentedString(taxesPercentage)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidreversalsPaymentInformation
  */
 
-public class Ptsv2paymentsidreversalsPaymentInformation {
+public class Ptsv2paymentsidreversalsPaymentInformation extends ModelExtensions {
   @SerializedName("paymentType")
   private Ptsv2paymentsidreversalsPaymentInformationPaymentType paymentType = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2paymentsidreversalsPaymentInformation {
     }
     Ptsv2paymentsidreversalsPaymentInformation ptsv2paymentsidreversalsPaymentInformation = (Ptsv2paymentsidreversalsPaymentInformation) o;
     return Objects.equals(this.paymentType, ptsv2paymentsidreversalsPaymentInformation.paymentType) &&
-        Objects.equals(this.merchantLimitedAcceptanceIndicator, ptsv2paymentsidreversalsPaymentInformation.merchantLimitedAcceptanceIndicator);
+        Objects.equals(this.merchantLimitedAcceptanceIndicator, ptsv2paymentsidreversalsPaymentInformation.merchantLimitedAcceptanceIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentType, merchantLimitedAcceptanceIndicator);
+    int hashCode = Objects.hash(paymentType, merchantLimitedAcceptanceIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2paymentsidreversalsPaymentInformation {
     
     if (paymentType != null) sb.append("    paymentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentType").matches() ? "[REDACTED]" : toIndentedString(paymentType)).append("\n");
     if (merchantLimitedAcceptanceIndicator != null) sb.append("    merchantLimitedAcceptanceIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantLimitedAcceptanceIndicator").matches() ? "[REDACTED]" : toIndentedString(merchantLimitedAcceptanceIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2paymentsidreversalsPaymentInformation {
     
     if (paymentType != null) sb.append("    paymentType: ").append(toIndentedString(paymentType)).append("\n");
     if (merchantLimitedAcceptanceIndicator != null) sb.append("    merchantLimitedAcceptanceIndicator: ").append(toIndentedString(merchantLimitedAcceptanceIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

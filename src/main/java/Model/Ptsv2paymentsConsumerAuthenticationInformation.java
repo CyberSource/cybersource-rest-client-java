@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsConsumerAuthenticationInformation
  */
 
-public class Ptsv2paymentsConsumerAuthenticationInformation {
+public class Ptsv2paymentsConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("cavv")
   private String cavv = null;
 
@@ -1381,12 +1382,15 @@ public class Ptsv2paymentsConsumerAuthenticationInformation {
         Objects.equals(this.signedPares, ptsv2paymentsConsumerAuthenticationInformation.signedPares) &&
         Objects.equals(this.acsReferenceNumber, ptsv2paymentsConsumerAuthenticationInformation.acsReferenceNumber) &&
         Objects.equals(this.dsReferenceNumber, ptsv2paymentsConsumerAuthenticationInformation.dsReferenceNumber) &&
-        Objects.equals(this.scoreRequest, ptsv2paymentsConsumerAuthenticationInformation.scoreRequest);
+        Objects.equals(this.scoreRequest, ptsv2paymentsConsumerAuthenticationInformation.scoreRequest) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cavv, transactionFlowIndicator, cavvAlgorithm, eciRaw, paresStatus, veresEnrolled, xid, ucafCollectionIndicator, ucafAuthenticationData, strongAuthentication, directoryServerTransactionId, paSpecificationVersion, authenticationType, responseAccessToken, acsTransactionId, acsWindowSize, alternateAuthenticationData, alternateAuthenticationDate, alternateAuthenticationMethod, authenticationDate, authenticationTransactionId, challengeCancelCode, challengeCode, challengeStatus, customerCardAlias, decoupledAuthenticationIndicator, decoupledAuthenticationMaxTime, defaultCard, deviceChannel, installmentTotalCount, merchantFraudRate, marketingOptIn, marketingSource, mcc, merchantScore, messageCategory, networkScore, npaCode, overridePaymentMethod, overrideCountryCode, priorAuthenticationData, priorAuthenticationMethod, priorAuthenticationReferenceId, priorAuthenticationTime, productCode, returnUrl, requestorId, requestorInitiatedAuthenticationIndicator, requestorName, referenceId, sdkMaxTimeout, secureCorporatePaymentIndicator, transactionMode, whiteListStatus, authenticationBrand, effectiveAuthenticationType, signedParesStatusReason, signedPares, acsReferenceNumber, dsReferenceNumber, scoreRequest);
+    int hashCode = Objects.hash(cavv, transactionFlowIndicator, cavvAlgorithm, eciRaw, paresStatus, veresEnrolled, xid, ucafCollectionIndicator, ucafAuthenticationData, strongAuthentication, directoryServerTransactionId, paSpecificationVersion, authenticationType, responseAccessToken, acsTransactionId, acsWindowSize, alternateAuthenticationData, alternateAuthenticationDate, alternateAuthenticationMethod, authenticationDate, authenticationTransactionId, challengeCancelCode, challengeCode, challengeStatus, customerCardAlias, decoupledAuthenticationIndicator, decoupledAuthenticationMaxTime, defaultCard, deviceChannel, installmentTotalCount, merchantFraudRate, marketingOptIn, marketingSource, mcc, merchantScore, messageCategory, networkScore, npaCode, overridePaymentMethod, overrideCountryCode, priorAuthenticationData, priorAuthenticationMethod, priorAuthenticationReferenceId, priorAuthenticationTime, productCode, returnUrl, requestorId, requestorInitiatedAuthenticationIndicator, requestorName, referenceId, sdkMaxTimeout, secureCorporatePaymentIndicator, transactionMode, whiteListStatus, authenticationBrand, effectiveAuthenticationType, signedParesStatusReason, signedPares, acsReferenceNumber, dsReferenceNumber, scoreRequest);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1474,6 +1478,7 @@ public class Ptsv2paymentsConsumerAuthenticationInformation {
     if (acsReferenceNumber != null) sb.append("    acsReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("acsReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(acsReferenceNumber)).append("\n");
     if (dsReferenceNumber != null) sb.append("    dsReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("dsReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(dsReferenceNumber)).append("\n");
     if (scoreRequest != null) sb.append("    scoreRequest: ").append(SENSITIVE_FIELD_PATTERN.matcher("scoreRequest").matches() ? "[REDACTED]" : toIndentedString(scoreRequest)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1553,6 +1558,7 @@ public class Ptsv2paymentsConsumerAuthenticationInformation {
     if (acsReferenceNumber != null) sb.append("    acsReferenceNumber: ").append(toIndentedString(acsReferenceNumber)).append("\n");
     if (dsReferenceNumber != null) sb.append("    dsReferenceNumber: ").append(toIndentedString(dsReferenceNumber)).append("\n");
     if (scoreRequest != null) sb.append("    scoreRequest: ").append(toIndentedString(scoreRequest)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

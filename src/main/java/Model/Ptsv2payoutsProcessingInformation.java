@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsProcessingInformation
  */
 
-public class Ptsv2payoutsProcessingInformation {
+public class Ptsv2payoutsProcessingInformation extends ModelExtensions {
   @SerializedName("businessApplicationId")
   private String businessApplicationId = null;
 
@@ -293,12 +294,15 @@ public class Ptsv2payoutsProcessingInformation {
         Objects.equals(this.fundingOptions, ptsv2payoutsProcessingInformation.fundingOptions) &&
         Objects.equals(this.languageCode, ptsv2payoutsProcessingInformation.languageCode) &&
         Objects.equals(this.purchaseOptions, ptsv2payoutsProcessingInformation.purchaseOptions) &&
-        Objects.equals(this.accountVerificationCode, ptsv2payoutsProcessingInformation.accountVerificationCode);
+        Objects.equals(this.accountVerificationCode, ptsv2payoutsProcessingInformation.accountVerificationCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(businessApplicationId, networkRoutingOrder, commerceIndicator, reconciliationId, payoutsOptions, transactionReason, purposeOfPayment, fundingOptions, languageCode, purchaseOptions, accountVerificationCode);
+    int hashCode = Objects.hash(businessApplicationId, networkRoutingOrder, commerceIndicator, reconciliationId, payoutsOptions, transactionReason, purposeOfPayment, fundingOptions, languageCode, purchaseOptions, accountVerificationCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -336,6 +340,7 @@ public class Ptsv2payoutsProcessingInformation {
     if (languageCode != null) sb.append("    languageCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("languageCode").matches() ? "[REDACTED]" : toIndentedString(languageCode)).append("\n");
     if (purchaseOptions != null) sb.append("    purchaseOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("purchaseOptions").matches() ? "[REDACTED]" : toIndentedString(purchaseOptions)).append("\n");
     if (accountVerificationCode != null) sb.append("    accountVerificationCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountVerificationCode").matches() ? "[REDACTED]" : toIndentedString(accountVerificationCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -365,6 +370,7 @@ public class Ptsv2payoutsProcessingInformation {
     if (languageCode != null) sb.append("    languageCode: ").append(toIndentedString(languageCode)).append("\n");
     if (purchaseOptions != null) sb.append("    purchaseOptions: ").append(toIndentedString(purchaseOptions)).append("\n");
     if (accountVerificationCode != null) sb.append("    accountVerificationCode: ").append(toIndentedString(accountVerificationCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

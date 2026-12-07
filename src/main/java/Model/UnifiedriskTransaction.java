@@ -30,13 +30,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Financial transaction metadata including amounts, status, type, channel, and recurring payment details
  */
 @ApiModel(description = "Financial transaction metadata including amounts, status, type, channel, and recurring payment details")
 
-public class UnifiedriskTransaction {
+public class UnifiedriskTransaction extends ModelExtensions {
   @SerializedName("transactionId")
   private String transactionId = null;
 
@@ -662,12 +663,15 @@ public class UnifiedriskTransaction {
         Objects.equals(this.numberOfTransactions, unifiedriskTransaction.numberOfTransactions) &&
         Objects.equals(this.batchDetails, unifiedriskTransaction.batchDetails) &&
         Objects.equals(this.checkDetails, unifiedriskTransaction.checkDetails) &&
-        Objects.equals(this.purpose, unifiedriskTransaction.purpose);
+        Objects.equals(this.purpose, unifiedriskTransaction.purpose) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, status, statusReason, messageType, type, attribute, initiator, channel, timestamp, cutoffDateTime, isRecurring, preOrder, preOrderDate, reordered, destinationCountry, declinePhase, trustedMerchant, additionalFees, amount, recurringDetails, direction, isChargeback, fraudLiability, onUsFlag, numberOfTransactions, batchDetails, checkDetails, purpose);
+    int hashCode = Objects.hash(transactionId, status, statusReason, messageType, type, attribute, initiator, channel, timestamp, cutoffDateTime, isRecurring, preOrder, preOrderDate, reordered, destinationCountry, declinePhase, trustedMerchant, additionalFees, amount, recurringDetails, direction, isChargeback, fraudLiability, onUsFlag, numberOfTransactions, batchDetails, checkDetails, purpose);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -722,6 +726,7 @@ public class UnifiedriskTransaction {
     if (batchDetails != null) sb.append("    batchDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("batchDetails").matches() ? "[REDACTED]" : toIndentedString(batchDetails)).append("\n");
     if (checkDetails != null) sb.append("    checkDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkDetails").matches() ? "[REDACTED]" : toIndentedString(checkDetails)).append("\n");
     if (purpose != null) sb.append("    purpose: ").append(SENSITIVE_FIELD_PATTERN.matcher("purpose").matches() ? "[REDACTED]" : toIndentedString(purpose)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -768,6 +773,7 @@ public class UnifiedriskTransaction {
     if (batchDetails != null) sb.append("    batchDetails: ").append(toIndentedString(batchDetails)).append("\n");
     if (checkDetails != null) sb.append("    checkDetails: ").append(toIndentedString(checkDetails)).append("\n");
     if (purpose != null) sb.append("    purpose: ").append(toIndentedString(purpose)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidOrderInformationAmountDetails
  */
 
-public class Ptsv2paymentsidOrderInformationAmountDetails {
+public class Ptsv2paymentsidOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("additionalAmount")
   private String additionalAmount = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsidOrderInformationAmountDetails {
     }
     Ptsv2paymentsidOrderInformationAmountDetails ptsv2paymentsidOrderInformationAmountDetails = (Ptsv2paymentsidOrderInformationAmountDetails) o;
     return Objects.equals(this.additionalAmount, ptsv2paymentsidOrderInformationAmountDetails.additionalAmount) &&
-        Objects.equals(this.currency, ptsv2paymentsidOrderInformationAmountDetails.currency);
+        Objects.equals(this.currency, ptsv2paymentsidOrderInformationAmountDetails.currency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(additionalAmount, currency);
+    int hashCode = Objects.hash(additionalAmount, currency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsidOrderInformationAmountDetails {
     
     if (additionalAmount != null) sb.append("    additionalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("additionalAmount").matches() ? "[REDACTED]" : toIndentedString(additionalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsidOrderInformationAmountDetails {
     
     if (additionalAmount != null) sb.append("    additionalAmount: ").append(toIndentedString(additionalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

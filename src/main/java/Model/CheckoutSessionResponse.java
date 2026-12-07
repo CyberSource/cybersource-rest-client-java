@@ -33,12 +33,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CheckoutSessionResponse
  */
 
-public class CheckoutSessionResponse {
+public class CheckoutSessionResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -337,12 +338,15 @@ public class CheckoutSessionResponse {
         Objects.equals(this.buyer, checkoutSessionResponse.buyer) &&
         Objects.equals(this.paymentProvider, checkoutSessionResponse.paymentProvider) &&
         Objects.equals(this.messages, checkoutSessionResponse.messages) &&
-        Objects.equals(this.links, checkoutSessionResponse.links);
+        Objects.equals(this.links, checkoutSessionResponse.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, currency, lineItems, fulfillmentAddress, fulfillmentOptions, fulfillmentOptionId, totals, buyer, paymentProvider, messages, links);
+    int hashCode = Objects.hash(id, status, currency, lineItems, fulfillmentAddress, fulfillmentOptions, fulfillmentOptionId, totals, buyer, paymentProvider, messages, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -381,6 +385,7 @@ public class CheckoutSessionResponse {
     if (paymentProvider != null) sb.append("    paymentProvider: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentProvider").matches() ? "[REDACTED]" : toIndentedString(paymentProvider)).append("\n");
     if (messages != null) sb.append("    messages: ").append(SENSITIVE_FIELD_PATTERN.matcher("messages").matches() ? "[REDACTED]" : toIndentedString(messages)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -411,6 +416,7 @@ public class CheckoutSessionResponse {
     if (paymentProvider != null) sb.append("    paymentProvider: ").append(toIndentedString(paymentProvider)).append("\n");
     if (messages != null) sb.append("    messages: ").append(toIndentedString(messages)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

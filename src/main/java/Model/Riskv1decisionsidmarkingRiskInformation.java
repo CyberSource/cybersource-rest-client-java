@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsidmarkingRiskInformation
  */
 
-public class Riskv1decisionsidmarkingRiskInformation {
+public class Riskv1decisionsidmarkingRiskInformation extends ModelExtensions {
   @SerializedName("markingDetails")
   private Riskv1decisionsidmarkingRiskInformationMarkingDetails markingDetails = null;
 
@@ -61,12 +62,15 @@ public class Riskv1decisionsidmarkingRiskInformation {
       return false;
     }
     Riskv1decisionsidmarkingRiskInformation riskv1decisionsidmarkingRiskInformation = (Riskv1decisionsidmarkingRiskInformation) o;
-    return Objects.equals(this.markingDetails, riskv1decisionsidmarkingRiskInformation.markingDetails);
+    return Objects.equals(this.markingDetails, riskv1decisionsidmarkingRiskInformation.markingDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(markingDetails);
+    int hashCode = Objects.hash(markingDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Riskv1decisionsidmarkingRiskInformation {
     sb.append("class Riskv1decisionsidmarkingRiskInformation {\n");
     
     if (markingDetails != null) sb.append("    markingDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("markingDetails").matches() ? "[REDACTED]" : toIndentedString(markingDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Riskv1decisionsidmarkingRiskInformation {
     sb.append("class Riskv1decisionsidmarkingRiskInformation {\n");
     
     if (markingDetails != null) sb.append("    markingDetails: ").append(toIndentedString(markingDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

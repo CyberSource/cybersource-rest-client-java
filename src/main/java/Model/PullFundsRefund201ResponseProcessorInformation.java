@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PullFundsRefund201ResponseProcessorInformation
  */
 
-public class PullFundsRefund201ResponseProcessorInformation {
+public class PullFundsRefund201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("systemTraceAuditNumber")
   private String systemTraceAuditNumber = null;
 
@@ -82,12 +83,15 @@ public class PullFundsRefund201ResponseProcessorInformation {
     }
     PullFundsRefund201ResponseProcessorInformation pullFundsRefund201ResponseProcessorInformation = (PullFundsRefund201ResponseProcessorInformation) o;
     return Objects.equals(this.systemTraceAuditNumber, pullFundsRefund201ResponseProcessorInformation.systemTraceAuditNumber) &&
-        Objects.equals(this.transactionId, pullFundsRefund201ResponseProcessorInformation.transactionId);
+        Objects.equals(this.transactionId, pullFundsRefund201ResponseProcessorInformation.transactionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(systemTraceAuditNumber, transactionId);
+    int hashCode = Objects.hash(systemTraceAuditNumber, transactionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PullFundsRefund201ResponseProcessorInformation {
     
     if (systemTraceAuditNumber != null) sb.append("    systemTraceAuditNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("systemTraceAuditNumber").matches() ? "[REDACTED]" : toIndentedString(systemTraceAuditNumber)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PullFundsRefund201ResponseProcessorInformation {
     
     if (systemTraceAuditNumber != null) sb.append("    systemTraceAuditNumber: ").append(toIndentedString(systemTraceAuditNumber)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

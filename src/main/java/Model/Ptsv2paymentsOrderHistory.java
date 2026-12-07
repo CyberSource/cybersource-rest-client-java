@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderHistory
  */
 
-public class Ptsv2paymentsOrderHistory {
+public class Ptsv2paymentsOrderHistory extends ModelExtensions {
   @SerializedName("purchasedAt")
   private String purchasedAt = null;
 
@@ -150,12 +151,15 @@ public class Ptsv2paymentsOrderHistory {
         Objects.equals(this.amount, ptsv2paymentsOrderHistory.amount) &&
         Objects.equals(this.status, ptsv2paymentsOrderHistory.status) &&
         Objects.equals(this.buyer, ptsv2paymentsOrderHistory.buyer) &&
-        Objects.equals(this.shipTo, ptsv2paymentsOrderHistory.shipTo);
+        Objects.equals(this.shipTo, ptsv2paymentsOrderHistory.shipTo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(purchasedAt, amount, status, buyer, shipTo);
+    int hashCode = Objects.hash(purchasedAt, amount, status, buyer, shipTo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class Ptsv2paymentsOrderHistory {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (buyer != null) sb.append("    buyer: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyer").matches() ? "[REDACTED]" : toIndentedString(buyer)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class Ptsv2paymentsOrderHistory {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (buyer != null) sb.append("    buyer: ").append(toIndentedString(buyer)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

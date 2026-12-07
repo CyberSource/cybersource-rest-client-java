@@ -27,13 +27,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment instrument used during Follow-On Transaction.
  */
 @ApiModel(description = "Payment instrument used during Follow-On Transaction.")
 
-public class GetFollowOnSubscriptionResponsePaymentInstrument {
+public class GetFollowOnSubscriptionResponsePaymentInstrument extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -153,12 +154,15 @@ public class GetFollowOnSubscriptionResponsePaymentInstrument {
         Objects.equals(this.bankAccount, getFollowOnSubscriptionResponsePaymentInstrument.bankAccount) &&
         Objects.equals(this.card, getFollowOnSubscriptionResponsePaymentInstrument.card) &&
         Objects.equals(this.billTo, getFollowOnSubscriptionResponsePaymentInstrument.billTo) &&
-        Objects.equals(this.buyerInformation, getFollowOnSubscriptionResponsePaymentInstrument.buyerInformation);
+        Objects.equals(this.buyerInformation, getFollowOnSubscriptionResponsePaymentInstrument.buyerInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, bankAccount, card, billTo, buyerInformation);
+    int hashCode = Objects.hash(id, bankAccount, card, billTo, buyerInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class GetFollowOnSubscriptionResponsePaymentInstrument {
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerInformation").matches() ? "[REDACTED]" : toIndentedString(buyerInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class GetFollowOnSubscriptionResponsePaymentInstrument {
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(toIndentedString(buyerInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

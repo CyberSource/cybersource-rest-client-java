@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseProcessingInformation
  */
 
-public class TssV2TransactionsGet200ResponseProcessingInformation {
+public class TssV2TransactionsGet200ResponseProcessingInformation extends ModelExtensions {
   @SerializedName("binSource")
   private String binSource = null;
 
@@ -306,12 +307,15 @@ public class TssV2TransactionsGet200ResponseProcessingInformation {
         Objects.equals(this.captureOptions, tssV2TransactionsGet200ResponseProcessingInformation.captureOptions) &&
         Objects.equals(this.reconciliationId, tssV2TransactionsGet200ResponseProcessingInformation.reconciliationId) &&
         Objects.equals(this.japanPaymentOptions, tssV2TransactionsGet200ResponseProcessingInformation.japanPaymentOptions) &&
-        Objects.equals(this.validationLevel, tssV2TransactionsGet200ResponseProcessingInformation.validationLevel);
+        Objects.equals(this.validationLevel, tssV2TransactionsGet200ResponseProcessingInformation.validationLevel) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(binSource, industryDataType, paymentSolution, commerceIndicator, commerceIndicatorLabel, businessApplicationId, authorizationOptions, bankTransferOptions, captureOptions, reconciliationId, japanPaymentOptions, validationLevel);
+    int hashCode = Objects.hash(binSource, industryDataType, paymentSolution, commerceIndicator, commerceIndicatorLabel, businessApplicationId, authorizationOptions, bankTransferOptions, captureOptions, reconciliationId, japanPaymentOptions, validationLevel);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -350,6 +354,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformation {
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
     if (japanPaymentOptions != null) sb.append("    japanPaymentOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("japanPaymentOptions").matches() ? "[REDACTED]" : toIndentedString(japanPaymentOptions)).append("\n");
     if (validationLevel != null) sb.append("    validationLevel: ").append(SENSITIVE_FIELD_PATTERN.matcher("validationLevel").matches() ? "[REDACTED]" : toIndentedString(validationLevel)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -380,6 +385,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformation {
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
     if (japanPaymentOptions != null) sb.append("    japanPaymentOptions: ").append(toIndentedString(japanPaymentOptions)).append("\n");
     if (validationLevel != null) sb.append("    validationLevel: ").append(toIndentedString(validationLevel)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

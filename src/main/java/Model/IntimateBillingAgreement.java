@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * IntimateBillingAgreement
  */
 
-public class IntimateBillingAgreement {
+public class IntimateBillingAgreement extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv2paymentsClientReferenceInformation clientReferenceInformation = null;
 
@@ -153,12 +154,15 @@ public class IntimateBillingAgreement {
         Objects.equals(this.installmentInformation, intimateBillingAgreement.installmentInformation) &&
         Objects.equals(this.merchantInformation, intimateBillingAgreement.merchantInformation) &&
         Objects.equals(this.orderInformation, intimateBillingAgreement.orderInformation) &&
-        Objects.equals(this.paymentInformation, intimateBillingAgreement.paymentInformation);
+        Objects.equals(this.paymentInformation, intimateBillingAgreement.paymentInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, installmentInformation, merchantInformation, orderInformation, paymentInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, installmentInformation, merchantInformation, orderInformation, paymentInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class IntimateBillingAgreement {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class IntimateBillingAgreement {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

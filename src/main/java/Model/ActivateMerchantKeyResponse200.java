@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Response object for a single merchant encryption key, including merchant context.
  */
 @ApiModel(description = "Response object for a single merchant encryption key, including merchant context.")
 
-public class ActivateMerchantKeyResponse200 {
+public class ActivateMerchantKeyResponse200 extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -282,12 +283,15 @@ public class ActivateMerchantKeyResponse200 {
         Objects.equals(this.expirationDate, activateMerchantKeyResponse200.expirationDate) &&
         Objects.equals(this.status, activateMerchantKeyResponse200.status) &&
         Objects.equals(this.createdAt, activateMerchantKeyResponse200.createdAt) &&
-        Objects.equals(this.updatedAt, activateMerchantKeyResponse200.updatedAt);
+        Objects.equals(this.updatedAt, activateMerchantKeyResponse200.updatedAt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, merchantId, merchantName, keyName, encryptionKey, algorithm, encryptionType, expirationDate, status, createdAt, updatedAt);
+    int hashCode = Objects.hash(id, merchantId, merchantName, keyName, encryptionKey, algorithm, encryptionType, expirationDate, status, createdAt, updatedAt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -325,6 +329,7 @@ public class ActivateMerchantKeyResponse200 {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (createdAt != null) sb.append("    createdAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("createdAt").matches() ? "[REDACTED]" : toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("updatedAt").matches() ? "[REDACTED]" : toIndentedString(updatedAt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -354,6 +359,7 @@ public class ActivateMerchantKeyResponse200 {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (createdAt != null) sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

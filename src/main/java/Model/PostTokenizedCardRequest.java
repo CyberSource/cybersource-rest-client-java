@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostTokenizedCardRequest
  */
 
-public class PostTokenizedCardRequest {
+public class PostTokenizedCardRequest extends ModelExtensions {
   @SerializedName("accountReferenceId")
   private String accountReferenceId = null;
 
@@ -195,12 +196,15 @@ public class PostTokenizedCardRequest {
         Objects.equals(this.source, postTokenizedCardRequest.source) &&
         Objects.equals(this.card, postTokenizedCardRequest.card) &&
         Objects.equals(this.passcode, postTokenizedCardRequest.passcode) &&
-        Objects.equals(this.billTo, postTokenizedCardRequest.billTo);
+        Objects.equals(this.billTo, postTokenizedCardRequest.billTo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountReferenceId, consumerId, createPanInstrumentIdentifier, source, card, passcode, billTo);
+    int hashCode = Objects.hash(accountReferenceId, consumerId, createPanInstrumentIdentifier, source, card, passcode, billTo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -234,6 +238,7 @@ public class PostTokenizedCardRequest {
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
     if (passcode != null) sb.append("    passcode: ").append(SENSITIVE_FIELD_PATTERN.matcher("passcode").matches() ? "[REDACTED]" : toIndentedString(passcode)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -259,6 +264,7 @@ public class PostTokenizedCardRequest {
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
     if (passcode != null) sb.append("    passcode: ").append(toIndentedString(passcode)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

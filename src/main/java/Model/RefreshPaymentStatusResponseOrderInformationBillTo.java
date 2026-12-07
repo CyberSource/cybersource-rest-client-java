@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusResponseOrderInformationBillTo
  */
 
-public class RefreshPaymentStatusResponseOrderInformationBillTo {
+public class RefreshPaymentStatusResponseOrderInformationBillTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -280,12 +281,15 @@ public class RefreshPaymentStatusResponseOrderInformationBillTo {
         Objects.equals(this.postalCode, refreshPaymentStatusResponseOrderInformationBillTo.postalCode) &&
         Objects.equals(this.country, refreshPaymentStatusResponseOrderInformationBillTo.country) &&
         Objects.equals(this.email, refreshPaymentStatusResponseOrderInformationBillTo.email) &&
-        Objects.equals(this.verificationStatus, refreshPaymentStatusResponseOrderInformationBillTo.verificationStatus);
+        Objects.equals(this.verificationStatus, refreshPaymentStatusResponseOrderInformationBillTo.verificationStatus) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, nameSuffix, address1, address2, locality, administrativeArea, postalCode, country, email, verificationStatus);
+    int hashCode = Objects.hash(firstName, lastName, nameSuffix, address1, address2, locality, administrativeArea, postalCode, country, email, verificationStatus);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -323,6 +327,7 @@ public class RefreshPaymentStatusResponseOrderInformationBillTo {
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (verificationStatus != null) sb.append("    verificationStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("verificationStatus").matches() ? "[REDACTED]" : toIndentedString(verificationStatus)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class RefreshPaymentStatusResponseOrderInformationBillTo {
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (verificationStatus != null) sb.append("    verificationStatus: ").append(toIndentedString(verificationStatus)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetSubscriptionsPaymentsResponse
  */
 
-public class GetSubscriptionsPaymentsResponse {
+public class GetSubscriptionsPaymentsResponse extends ModelExtensions {
   @SerializedName("_links")
   private GetSubscriptionsPaymentsResponseLinks links = null;
 
@@ -191,12 +192,15 @@ public class GetSubscriptionsPaymentsResponse {
         Objects.equals(this.totalCount, getSubscriptionsPaymentsResponse.totalCount) &&
         Objects.equals(this.cyclesCompletedCount, getSubscriptionsPaymentsResponse.cyclesCompletedCount) &&
         Objects.equals(this.billingCyclesToSkip, getSubscriptionsPaymentsResponse.billingCyclesToSkip) &&
-        Objects.equals(this.subscriptionPayment, getSubscriptionsPaymentsResponse.subscriptionPayment);
+        Objects.equals(this.subscriptionPayment, getSubscriptionsPaymentsResponse.subscriptionPayment) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, submitTimeUtc, totalCount, cyclesCompletedCount, billingCyclesToSkip, subscriptionPayment);
+    int hashCode = Objects.hash(links, submitTimeUtc, totalCount, cyclesCompletedCount, billingCyclesToSkip, subscriptionPayment);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -229,6 +233,7 @@ public class GetSubscriptionsPaymentsResponse {
     if (cyclesCompletedCount != null) sb.append("    cyclesCompletedCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("cyclesCompletedCount").matches() ? "[REDACTED]" : toIndentedString(cyclesCompletedCount)).append("\n");
     if (billingCyclesToSkip != null) sb.append("    billingCyclesToSkip: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingCyclesToSkip").matches() ? "[REDACTED]" : toIndentedString(billingCyclesToSkip)).append("\n");
     if (subscriptionPayment != null) sb.append("    subscriptionPayment: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionPayment").matches() ? "[REDACTED]" : toIndentedString(subscriptionPayment)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -253,6 +258,7 @@ public class GetSubscriptionsPaymentsResponse {
     if (cyclesCompletedCount != null) sb.append("    cyclesCompletedCount: ").append(toIndentedString(cyclesCompletedCount)).append("\n");
     if (billingCyclesToSkip != null) sb.append("    billingCyclesToSkip: ").append(toIndentedString(billingCyclesToSkip)).append("\n");
     if (subscriptionPayment != null) sb.append("    subscriptionPayment: ").append(toIndentedString(subscriptionPayment)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

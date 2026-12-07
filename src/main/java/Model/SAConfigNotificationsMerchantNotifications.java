@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SAConfigNotificationsMerchantNotifications
  */
 
-public class SAConfigNotificationsMerchantNotifications {
+public class SAConfigNotificationsMerchantNotifications extends ModelExtensions {
   @SerializedName("backofficePostEnabled")
   private Boolean backofficePostEnabled = null;
 
@@ -148,12 +149,15 @@ public class SAConfigNotificationsMerchantNotifications {
         Objects.equals(this.backofficeEmailAddress, saConfigNotificationsMerchantNotifications.backofficeEmailAddress) &&
         Objects.equals(this.backofficeEmailEnabled, saConfigNotificationsMerchantNotifications.backofficeEmailEnabled) &&
         Objects.equals(this.backofficePostUrl, saConfigNotificationsMerchantNotifications.backofficePostUrl) &&
-        Objects.equals(this.cardNumberFormat, saConfigNotificationsMerchantNotifications.cardNumberFormat);
+        Objects.equals(this.cardNumberFormat, saConfigNotificationsMerchantNotifications.cardNumberFormat) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(backofficePostEnabled, backofficeEmailAddress, backofficeEmailEnabled, backofficePostUrl, cardNumberFormat);
+    int hashCode = Objects.hash(backofficePostEnabled, backofficeEmailAddress, backofficeEmailEnabled, backofficePostUrl, cardNumberFormat);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class SAConfigNotificationsMerchantNotifications {
     if (backofficeEmailEnabled != null) sb.append("    backofficeEmailEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("backofficeEmailEnabled").matches() ? "[REDACTED]" : toIndentedString(backofficeEmailEnabled)).append("\n");
     if (backofficePostUrl != null) sb.append("    backofficePostUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("backofficePostUrl").matches() ? "[REDACTED]" : toIndentedString(backofficePostUrl)).append("\n");
     if (cardNumberFormat != null) sb.append("    cardNumberFormat: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardNumberFormat").matches() ? "[REDACTED]" : toIndentedString(cardNumberFormat)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class SAConfigNotificationsMerchantNotifications {
     if (backofficeEmailEnabled != null) sb.append("    backofficeEmailEnabled: ").append(toIndentedString(backofficeEmailEnabled)).append("\n");
     if (backofficePostUrl != null) sb.append("    backofficePostUrl: ").append(toIndentedString(backofficePostUrl)).append("\n");
     if (cardNumberFormat != null) sb.append("    cardNumberFormat: ").append(toIndentedString(cardNumberFormat)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

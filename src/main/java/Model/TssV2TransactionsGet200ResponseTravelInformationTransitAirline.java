@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseTravelInformationTransitAirline
  */
 
-public class TssV2TransactionsGet200ResponseTravelInformationTransitAirline {
+public class TssV2TransactionsGet200ResponseTravelInformationTransitAirline extends ModelExtensions {
   @SerializedName("passengerName")
   private String passengerName = null;
 
@@ -82,12 +83,15 @@ public class TssV2TransactionsGet200ResponseTravelInformationTransitAirline {
     }
     TssV2TransactionsGet200ResponseTravelInformationTransitAirline tssV2TransactionsGet200ResponseTravelInformationTransitAirline = (TssV2TransactionsGet200ResponseTravelInformationTransitAirline) o;
     return Objects.equals(this.passengerName, tssV2TransactionsGet200ResponseTravelInformationTransitAirline.passengerName) &&
-        Objects.equals(this.ticketNumber, tssV2TransactionsGet200ResponseTravelInformationTransitAirline.ticketNumber);
+        Objects.equals(this.ticketNumber, tssV2TransactionsGet200ResponseTravelInformationTransitAirline.ticketNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(passengerName, ticketNumber);
+    int hashCode = Objects.hash(passengerName, ticketNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TssV2TransactionsGet200ResponseTravelInformationTransitAirline {
     
     if (passengerName != null) sb.append("    passengerName: ").append(SENSITIVE_FIELD_PATTERN.matcher("passengerName").matches() ? "[REDACTED]" : toIndentedString(passengerName)).append("\n");
     if (ticketNumber != null) sb.append("    ticketNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("ticketNumber").matches() ? "[REDACTED]" : toIndentedString(ticketNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TssV2TransactionsGet200ResponseTravelInformationTransitAirline {
     
     if (passengerName != null) sb.append("    passengerName: ").append(toIndentedString(passengerName)).append("\n");
     if (ticketNumber != null) sb.append("    ticketNumber: ").append(toIndentedString(ticketNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

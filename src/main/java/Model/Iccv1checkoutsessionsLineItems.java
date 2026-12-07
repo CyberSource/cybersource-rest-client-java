@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single product line item in a UCP create or update request.
  */
 @ApiModel(description = "A single product line item in a UCP create or update request.")
 
-public class Iccv1checkoutsessionsLineItems {
+public class Iccv1checkoutsessionsLineItems extends ModelExtensions {
   @SerializedName("item")
   private Iccv1checkoutsessionsItem item = null;
 
@@ -84,12 +85,15 @@ public class Iccv1checkoutsessionsLineItems {
     }
     Iccv1checkoutsessionsLineItems iccv1checkoutsessionsLineItems = (Iccv1checkoutsessionsLineItems) o;
     return Objects.equals(this.item, iccv1checkoutsessionsLineItems.item) &&
-        Objects.equals(this.quantity, iccv1checkoutsessionsLineItems.quantity);
+        Objects.equals(this.quantity, iccv1checkoutsessionsLineItems.quantity) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(item, quantity);
+    int hashCode = Objects.hash(item, quantity);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Iccv1checkoutsessionsLineItems {
     
     if (item != null) sb.append("    item: ").append(SENSITIVE_FIELD_PATTERN.matcher("item").matches() ? "[REDACTED]" : toIndentedString(item)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(SENSITIVE_FIELD_PATTERN.matcher("quantity").matches() ? "[REDACTED]" : toIndentedString(quantity)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Iccv1checkoutsessionsLineItems {
     
     if (item != null) sb.append("    item: ").append(toIndentedString(item)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

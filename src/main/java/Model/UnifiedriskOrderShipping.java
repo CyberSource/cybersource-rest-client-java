@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskOrderShipping
  */
 
-public class UnifiedriskOrderShipping {
+public class UnifiedriskOrderShipping extends ModelExtensions {
   @SerializedName("addressLine1")
   private String addressLine1 = null;
 
@@ -458,12 +459,15 @@ public class UnifiedriskOrderShipping {
         Objects.equals(this.shippingMethod, unifiedriskOrderShipping.shippingMethod) &&
         Objects.equals(this.store, unifiedriskOrderShipping.store) &&
         Objects.equals(this.storeAddress, unifiedriskOrderShipping.storeAddress) &&
-        Objects.equals(this.email, unifiedriskOrderShipping.email);
+        Objects.equals(this.email, unifiedriskOrderShipping.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressLine1, addressLine2, addressLine3, administrativeArea, country, destinationTypes, locality, firstName, lastName, middleName, phoneNumber, postalCode, destinationCode, deliveryType, giftWrap, shippingMethod, store, storeAddress, email);
+    int hashCode = Objects.hash(addressLine1, addressLine2, addressLine3, administrativeArea, country, destinationTypes, locality, firstName, lastName, middleName, phoneNumber, postalCode, destinationCode, deliveryType, giftWrap, shippingMethod, store, storeAddress, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -509,6 +513,7 @@ public class UnifiedriskOrderShipping {
     if (store != null) sb.append("    store: ").append(SENSITIVE_FIELD_PATTERN.matcher("store").matches() ? "[REDACTED]" : toIndentedString(store)).append("\n");
     if (storeAddress != null) sb.append("    storeAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("storeAddress").matches() ? "[REDACTED]" : toIndentedString(storeAddress)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -546,6 +551,7 @@ public class UnifiedriskOrderShipping {
     if (store != null) sb.append("    store: ").append(toIndentedString(store)).append("\n");
     if (storeAddress != null) sb.append("    storeAddress: ").append(toIndentedString(storeAddress)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

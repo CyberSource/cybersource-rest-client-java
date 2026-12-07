@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessingInformationRecurringOptions
  */
 
-public class Ptsv2paymentsProcessingInformationRecurringOptions {
+public class Ptsv2paymentsProcessingInformationRecurringOptions extends ModelExtensions {
   @SerializedName("loanPayment")
   private Boolean loanPayment = false;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsProcessingInformationRecurringOptions {
     }
     Ptsv2paymentsProcessingInformationRecurringOptions ptsv2paymentsProcessingInformationRecurringOptions = (Ptsv2paymentsProcessingInformationRecurringOptions) o;
     return Objects.equals(this.loanPayment, ptsv2paymentsProcessingInformationRecurringOptions.loanPayment) &&
-        Objects.equals(this.firstRecurringPayment, ptsv2paymentsProcessingInformationRecurringOptions.firstRecurringPayment);
+        Objects.equals(this.firstRecurringPayment, ptsv2paymentsProcessingInformationRecurringOptions.firstRecurringPayment) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(loanPayment, firstRecurringPayment);
+    int hashCode = Objects.hash(loanPayment, firstRecurringPayment);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsProcessingInformationRecurringOptions {
     
     if (loanPayment != null) sb.append("    loanPayment: ").append(SENSITIVE_FIELD_PATTERN.matcher("loanPayment").matches() ? "[REDACTED]" : toIndentedString(loanPayment)).append("\n");
     if (firstRecurringPayment != null) sb.append("    firstRecurringPayment: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstRecurringPayment").matches() ? "[REDACTED]" : toIndentedString(firstRecurringPayment)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsProcessingInformationRecurringOptions {
     
     if (loanPayment != null) sb.append("    loanPayment: ").append(toIndentedString(loanPayment)).append("\n");
     if (firstRecurringPayment != null) sb.append("    firstRecurringPayment: ").append(toIndentedString(firstRecurringPayment)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

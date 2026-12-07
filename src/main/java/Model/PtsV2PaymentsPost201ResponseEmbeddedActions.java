@@ -29,13 +29,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains embedded actions, that includes status and response for every actions in the list.
  */
 @ApiModel(description = "Contains embedded actions, that includes status and response for every actions in the list.")
 
-public class PtsV2PaymentsPost201ResponseEmbeddedActions {
+public class PtsV2PaymentsPost201ResponseEmbeddedActions extends ModelExtensions {
   @SerializedName("CAPTURE")
   private PtsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE CAPTURE = null;
 
@@ -199,12 +200,15 @@ public class PtsV2PaymentsPost201ResponseEmbeddedActions {
         Objects.equals(this.VALIDATE_CONSUMER_AUTHENTICATION, ptsV2PaymentsPost201ResponseEmbeddedActions.VALIDATE_CONSUMER_AUTHENTICATION) &&
         Objects.equals(this.WATCHLIST_SCREENING, ptsV2PaymentsPost201ResponseEmbeddedActions.WATCHLIST_SCREENING) &&
         Objects.equals(this.TOKEN_CREATE, ptsV2PaymentsPost201ResponseEmbeddedActions.TOKEN_CREATE) &&
-        Objects.equals(this.TOKEN_UPDATE, ptsV2PaymentsPost201ResponseEmbeddedActions.TOKEN_UPDATE);
+        Objects.equals(this.TOKEN_UPDATE, ptsV2PaymentsPost201ResponseEmbeddedActions.TOKEN_UPDATE) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(CAPTURE, DECISION, CONSUMER_AUTHENTICATION, VALIDATE_CONSUMER_AUTHENTICATION, WATCHLIST_SCREENING, TOKEN_CREATE, TOKEN_UPDATE);
+    int hashCode = Objects.hash(CAPTURE, DECISION, CONSUMER_AUTHENTICATION, VALIDATE_CONSUMER_AUTHENTICATION, WATCHLIST_SCREENING, TOKEN_CREATE, TOKEN_UPDATE);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -238,6 +242,7 @@ public class PtsV2PaymentsPost201ResponseEmbeddedActions {
     if (WATCHLIST_SCREENING != null) sb.append("    WATCHLIST_SCREENING: ").append(SENSITIVE_FIELD_PATTERN.matcher("WATCHLIST_SCREENING").matches() ? "[REDACTED]" : toIndentedString(WATCHLIST_SCREENING)).append("\n");
     if (TOKEN_CREATE != null) sb.append("    TOKEN_CREATE: ").append(SENSITIVE_FIELD_PATTERN.matcher("TOKEN_CREATE").matches() ? "[REDACTED]" : toIndentedString(TOKEN_CREATE)).append("\n");
     if (TOKEN_UPDATE != null) sb.append("    TOKEN_UPDATE: ").append(SENSITIVE_FIELD_PATTERN.matcher("TOKEN_UPDATE").matches() ? "[REDACTED]" : toIndentedString(TOKEN_UPDATE)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -263,6 +268,7 @@ public class PtsV2PaymentsPost201ResponseEmbeddedActions {
     if (WATCHLIST_SCREENING != null) sb.append("    WATCHLIST_SCREENING: ").append(toIndentedString(WATCHLIST_SCREENING)).append("\n");
     if (TOKEN_CREATE != null) sb.append("    TOKEN_CREATE: ").append(toIndentedString(TOKEN_CREATE)).append("\n");
     if (TOKEN_UPDATE != null) sb.append("    TOKEN_UPDATE: ").append(toIndentedString(TOKEN_UPDATE)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

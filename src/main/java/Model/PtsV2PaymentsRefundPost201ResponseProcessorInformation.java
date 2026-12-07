@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsRefundPost201ResponseProcessorInformation
  */
 
-public class PtsV2PaymentsRefundPost201ResponseProcessorInformation {
+public class PtsV2PaymentsRefundPost201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("approvalCode")
   private String approvalCode = null;
 
@@ -327,12 +328,15 @@ public class PtsV2PaymentsRefundPost201ResponseProcessorInformation {
         Objects.equals(this.updateTimeUtc, ptsV2PaymentsRefundPost201ResponseProcessorInformation.updateTimeUtc) &&
         Objects.equals(this.network, ptsV2PaymentsRefundPost201ResponseProcessorInformation.network) &&
         Objects.equals(this.merchantAdvice, ptsV2PaymentsRefundPost201ResponseProcessorInformation.merchantAdvice) &&
-        Objects.equals(this.transactionLinkIdentifier, ptsV2PaymentsRefundPost201ResponseProcessorInformation.transactionLinkIdentifier);
+        Objects.equals(this.transactionLinkIdentifier, ptsV2PaymentsRefundPost201ResponseProcessorInformation.transactionLinkIdentifier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(approvalCode, transactionId, forwardedAcquirerCode, merchantNumber, responseCode, responseSourceCode, achVerification, networkTransactionId, settlementDate, updateTimeUtc, network, merchantAdvice, transactionLinkIdentifier);
+    int hashCode = Objects.hash(approvalCode, transactionId, forwardedAcquirerCode, merchantNumber, responseCode, responseSourceCode, achVerification, networkTransactionId, settlementDate, updateTimeUtc, network, merchantAdvice, transactionLinkIdentifier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -372,6 +376,7 @@ public class PtsV2PaymentsRefundPost201ResponseProcessorInformation {
     if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
     if (merchantAdvice != null) sb.append("    merchantAdvice: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantAdvice").matches() ? "[REDACTED]" : toIndentedString(merchantAdvice)).append("\n");
     if (transactionLinkIdentifier != null) sb.append("    transactionLinkIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionLinkIdentifier").matches() ? "[REDACTED]" : toIndentedString(transactionLinkIdentifier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -403,6 +408,7 @@ public class PtsV2PaymentsRefundPost201ResponseProcessorInformation {
     if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
     if (merchantAdvice != null) sb.append("    merchantAdvice: ").append(toIndentedString(merchantAdvice)).append("\n");
     if (transactionLinkIdentifier != null) sb.append("    transactionLinkIdentifier: ").append(toIndentedString(transactionLinkIdentifier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

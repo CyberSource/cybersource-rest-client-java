@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * NetworkTokenEnrollment
  */
 
-public class NetworkTokenEnrollment {
+public class NetworkTokenEnrollment extends ModelExtensions {
   @SerializedName("businessInformation")
   private TmsBusinessInformation businessInformation = null;
 
@@ -84,12 +85,15 @@ public class NetworkTokenEnrollment {
     }
     NetworkTokenEnrollment networkTokenEnrollment = (NetworkTokenEnrollment) o;
     return Objects.equals(this.businessInformation, networkTokenEnrollment.businessInformation) &&
-        Objects.equals(this.networkTokenServices, networkTokenEnrollment.networkTokenServices);
+        Objects.equals(this.networkTokenServices, networkTokenEnrollment.networkTokenServices) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(businessInformation, networkTokenServices);
+    int hashCode = Objects.hash(businessInformation, networkTokenServices);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class NetworkTokenEnrollment {
     
     if (businessInformation != null) sb.append("    businessInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessInformation").matches() ? "[REDACTED]" : toIndentedString(businessInformation)).append("\n");
     if (networkTokenServices != null) sb.append("    networkTokenServices: ").append(SENSITIVE_FIELD_PATTERN.matcher("networkTokenServices").matches() ? "[REDACTED]" : toIndentedString(networkTokenServices)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class NetworkTokenEnrollment {
     
     if (businessInformation != null) sb.append("    businessInformation: ").append(toIndentedString(businessInformation)).append("\n");
     if (networkTokenServices != null) sb.append("    networkTokenServices: ").append(toIndentedString(networkTokenServices)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Iccv1tokensConsentData
  */
 
-public class Iccv1tokensConsentData {
+public class Iccv1tokensConsentData extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -50,10 +51,10 @@ public class Iccv1tokensConsentData {
   }
 
    /**
-   * Unique identifier for the consent.
+   * (Required) Unique identifier for the consent.
    * @return id
   **/
-  @ApiModelProperty(required = true, value = "Unique identifier for the consent.")
+  @ApiModelProperty(required = true, value = "(Required) Unique identifier for the consent.")
   public String getId() {
     return id;
   }
@@ -68,10 +69,10 @@ public class Iccv1tokensConsentData {
   }
 
    /**
-   * Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60; 
+   * (Required) Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60; 
    * @return type
   **/
-  @ApiModelProperty(required = true, value = "Type of the consent.   Possible value:     - `PERSONALIZATION` ")
+  @ApiModelProperty(required = true, value = "(Required) Type of the consent.   Possible value:     - `PERSONALIZATION` ")
   public String getType() {
     return type;
   }
@@ -86,10 +87,10 @@ public class Iccv1tokensConsentData {
   }
 
    /**
-   * Source of the consent.
+   * (Required) Source of the consent.
    * @return source
   **/
-  @ApiModelProperty(required = true, value = "Source of the consent.")
+  @ApiModelProperty(required = true, value = "(Required) Source of the consent.")
   public String getSource() {
     return source;
   }
@@ -104,10 +105,10 @@ public class Iccv1tokensConsentData {
   }
 
    /**
-   * Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
+   * (Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
    * @return acceptedTime
   **/
-  @ApiModelProperty(required = true, value = "Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.")
+  @ApiModelProperty(required = true, value = "(Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.")
   public String getAcceptedTime() {
     return acceptedTime;
   }
@@ -122,10 +123,10 @@ public class Iccv1tokensConsentData {
   }
 
    /**
-   * Date and time until which the consent remains effective. UTC time in Unix epoch format.
+   * (Required) Date and time until which the consent remains effective. UTC time in Unix epoch format.
    * @return effectiveUntil
   **/
-  @ApiModelProperty(required = true, value = "Date and time until which the consent remains effective. UTC time in Unix epoch format.")
+  @ApiModelProperty(required = true, value = "(Required) Date and time until which the consent remains effective. UTC time in Unix epoch format.")
   public String getEffectiveUntil() {
     return effectiveUntil;
   }
@@ -148,12 +149,15 @@ public class Iccv1tokensConsentData {
         Objects.equals(this.type, iccv1tokensConsentData.type) &&
         Objects.equals(this.source, iccv1tokensConsentData.source) &&
         Objects.equals(this.acceptedTime, iccv1tokensConsentData.acceptedTime) &&
-        Objects.equals(this.effectiveUntil, iccv1tokensConsentData.effectiveUntil);
+        Objects.equals(this.effectiveUntil, iccv1tokensConsentData.effectiveUntil) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, source, acceptedTime, effectiveUntil);
+    int hashCode = Objects.hash(id, type, source, acceptedTime, effectiveUntil);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Iccv1tokensConsentData {
     if (source != null) sb.append("    source: ").append(SENSITIVE_FIELD_PATTERN.matcher("source").matches() ? "[REDACTED]" : toIndentedString(source)).append("\n");
     if (acceptedTime != null) sb.append("    acceptedTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("acceptedTime").matches() ? "[REDACTED]" : toIndentedString(acceptedTime)).append("\n");
     if (effectiveUntil != null) sb.append("    effectiveUntil: ").append(SENSITIVE_FIELD_PATTERN.matcher("effectiveUntil").matches() ? "[REDACTED]" : toIndentedString(effectiveUntil)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Iccv1tokensConsentData {
     if (source != null) sb.append("    source: ").append(toIndentedString(source)).append("\n");
     if (acceptedTime != null) sb.append("    acceptedTime: ").append(toIndentedString(acceptedTime)).append("\n");
     if (effectiveUntil != null) sb.append("    effectiveUntil: ").append(toIndentedString(effectiveUntil)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

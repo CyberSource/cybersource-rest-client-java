@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetSubscriptionsPaymentsResponseLinks
  */
 
-public class GetSubscriptionsPaymentsResponseLinks {
+public class GetSubscriptionsPaymentsResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private PtsV2PaymentsPost201ResponseLinksSelf self = null;
 
@@ -105,12 +106,15 @@ public class GetSubscriptionsPaymentsResponseLinks {
     GetSubscriptionsPaymentsResponseLinks getSubscriptionsPaymentsResponseLinks = (GetSubscriptionsPaymentsResponseLinks) o;
     return Objects.equals(this.self, getSubscriptionsPaymentsResponseLinks.self) &&
         Objects.equals(this.next, getSubscriptionsPaymentsResponseLinks.next) &&
-        Objects.equals(this.prev, getSubscriptionsPaymentsResponseLinks.prev);
+        Objects.equals(this.prev, getSubscriptionsPaymentsResponseLinks.prev) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, next, prev);
+    int hashCode = Objects.hash(self, next, prev);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class GetSubscriptionsPaymentsResponseLinks {
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
     if (next != null) sb.append("    next: ").append(SENSITIVE_FIELD_PATTERN.matcher("next").matches() ? "[REDACTED]" : toIndentedString(next)).append("\n");
     if (prev != null) sb.append("    prev: ").append(SENSITIVE_FIELD_PATTERN.matcher("prev").matches() ? "[REDACTED]" : toIndentedString(prev)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class GetSubscriptionsPaymentsResponseLinks {
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
     if (next != null) sb.append("    next: ").append(toIndentedString(next)).append("\n");
     if (prev != null) sb.append("    prev: ").append(toIndentedString(prev)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

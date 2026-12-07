@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreateBillingAgreementPost201ResponseProcessorInformation
  */
 
-public class PtsV2CreateBillingAgreementPost201ResponseProcessorInformation {
+public class PtsV2CreateBillingAgreementPost201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("approvalCode")
   private String approvalCode = null;
 
@@ -148,12 +149,15 @@ public class PtsV2CreateBillingAgreementPost201ResponseProcessorInformation {
         Objects.equals(this.responseCode, ptsV2CreateBillingAgreementPost201ResponseProcessorInformation.responseCode) &&
         Objects.equals(this.transactionId, ptsV2CreateBillingAgreementPost201ResponseProcessorInformation.transactionId) &&
         Objects.equals(this.responseDetails, ptsV2CreateBillingAgreementPost201ResponseProcessorInformation.responseDetails) &&
-        Objects.equals(this.reasonCode, ptsV2CreateBillingAgreementPost201ResponseProcessorInformation.reasonCode);
+        Objects.equals(this.reasonCode, ptsV2CreateBillingAgreementPost201ResponseProcessorInformation.reasonCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(approvalCode, responseCode, transactionId, responseDetails, reasonCode);
+    int hashCode = Objects.hash(approvalCode, responseCode, transactionId, responseDetails, reasonCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseProcessorInformation {
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
     if (responseDetails != null) sb.append("    responseDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseDetails").matches() ? "[REDACTED]" : toIndentedString(responseDetails)).append("\n");
     if (reasonCode != null) sb.append("    reasonCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("reasonCode").matches() ? "[REDACTED]" : toIndentedString(reasonCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseProcessorInformation {
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
     if (responseDetails != null) sb.append("    responseDetails: ").append(toIndentedString(responseDetails)).append("\n");
     if (reasonCode != null) sb.append("    reasonCode: ").append(toIndentedString(reasonCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

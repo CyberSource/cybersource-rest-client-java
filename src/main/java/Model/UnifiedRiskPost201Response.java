@@ -25,13 +25,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Fully successful risk assessment response envelope returned for HTTP 201. All requested actions completed without errors. Neither the root-level errors field nor reason/message on action responses will be populated.
  */
 @ApiModel(description = "Fully successful risk assessment response envelope returned for HTTP 201. All requested actions completed without errors. Neither the root-level errors field nor reason/message on action responses will be populated.")
 
-public class UnifiedRiskPost201Response {
+public class UnifiedRiskPost201Response extends ModelExtensions {
   @SerializedName("submitTimeUtc")
   private DateTime submitTimeUtc = null;
 
@@ -85,12 +86,15 @@ public class UnifiedRiskPost201Response {
     }
     UnifiedRiskPost201Response unifiedRiskPost201Response = (UnifiedRiskPost201Response) o;
     return Objects.equals(this.submitTimeUtc, unifiedRiskPost201Response.submitTimeUtc) &&
-        Objects.equals(this.results, unifiedRiskPost201Response.results);
+        Objects.equals(this.results, unifiedRiskPost201Response.results) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(submitTimeUtc, results);
+    int hashCode = Objects.hash(submitTimeUtc, results);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -119,6 +123,7 @@ public class UnifiedRiskPost201Response {
     
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (results != null) sb.append("    results: ").append(SENSITIVE_FIELD_PATTERN.matcher("results").matches() ? "[REDACTED]" : toIndentedString(results)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -139,6 +144,7 @@ public class UnifiedRiskPost201Response {
     
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (results != null) sb.append("    results: ").append(toIndentedString(results)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VTConfigCardNotPresentReceiptInformationHeader
  */
 
-public class VTConfigCardNotPresentReceiptInformationHeader {
+public class VTConfigCardNotPresentReceiptInformationHeader extends ModelExtensions {
   @SerializedName("virtualTerminalReceiptHeader")
   private String virtualTerminalReceiptHeader = null;
 
@@ -60,12 +61,15 @@ public class VTConfigCardNotPresentReceiptInformationHeader {
       return false;
     }
     VTConfigCardNotPresentReceiptInformationHeader vtConfigCardNotPresentReceiptInformationHeader = (VTConfigCardNotPresentReceiptInformationHeader) o;
-    return Objects.equals(this.virtualTerminalReceiptHeader, vtConfigCardNotPresentReceiptInformationHeader.virtualTerminalReceiptHeader);
+    return Objects.equals(this.virtualTerminalReceiptHeader, vtConfigCardNotPresentReceiptInformationHeader.virtualTerminalReceiptHeader) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(virtualTerminalReceiptHeader);
+    int hashCode = Objects.hash(virtualTerminalReceiptHeader);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class VTConfigCardNotPresentReceiptInformationHeader {
     sb.append("class VTConfigCardNotPresentReceiptInformationHeader {\n");
     
     if (virtualTerminalReceiptHeader != null) sb.append("    virtualTerminalReceiptHeader: ").append(SENSITIVE_FIELD_PATTERN.matcher("virtualTerminalReceiptHeader").matches() ? "[REDACTED]" : toIndentedString(virtualTerminalReceiptHeader)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class VTConfigCardNotPresentReceiptInformationHeader {
     sb.append("class VTConfigCardNotPresentReceiptInformationHeader {\n");
     
     if (virtualTerminalReceiptHeader != null) sb.append("    virtualTerminalReceiptHeader: ").append(toIndentedString(virtualTerminalReceiptHeader)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

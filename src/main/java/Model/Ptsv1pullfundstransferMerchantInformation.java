@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferMerchantInformation
  */
 
-public class Ptsv1pullfundstransferMerchantInformation {
+public class Ptsv1pullfundstransferMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private Ptsv1pullfundstransferMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -61,12 +62,15 @@ public class Ptsv1pullfundstransferMerchantInformation {
       return false;
     }
     Ptsv1pullfundstransferMerchantInformation ptsv1pullfundstransferMerchantInformation = (Ptsv1pullfundstransferMerchantInformation) o;
-    return Objects.equals(this.merchantDescriptor, ptsv1pullfundstransferMerchantInformation.merchantDescriptor);
+    return Objects.equals(this.merchantDescriptor, ptsv1pullfundstransferMerchantInformation.merchantDescriptor) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor);
+    int hashCode = Objects.hash(merchantDescriptor);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv1pullfundstransferMerchantInformation {
     sb.append("class Ptsv1pullfundstransferMerchantInformation {\n");
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv1pullfundstransferMerchantInformation {
     sb.append("class Ptsv1pullfundstransferMerchantInformation {\n");
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

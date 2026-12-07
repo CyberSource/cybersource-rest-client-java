@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferRecipientInformationPersonalIdentification
  */
 
-public class Ptsv1pullfundstransferRecipientInformationPersonalIdentification {
+public class Ptsv1pullfundstransferRecipientInformationPersonalIdentification extends ModelExtensions {
   @SerializedName("issuingCountry")
   private String issuingCountry = null;
 
@@ -126,12 +127,15 @@ public class Ptsv1pullfundstransferRecipientInformationPersonalIdentification {
     return Objects.equals(this.issuingCountry, ptsv1pullfundstransferRecipientInformationPersonalIdentification.issuingCountry) &&
         Objects.equals(this.id, ptsv1pullfundstransferRecipientInformationPersonalIdentification.id) &&
         Objects.equals(this.type, ptsv1pullfundstransferRecipientInformationPersonalIdentification.type) &&
-        Objects.equals(this.personalIdType, ptsv1pullfundstransferRecipientInformationPersonalIdentification.personalIdType);
+        Objects.equals(this.personalIdType, ptsv1pullfundstransferRecipientInformationPersonalIdentification.personalIdType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(issuingCountry, id, type, personalIdType);
+    int hashCode = Objects.hash(issuingCountry, id, type, personalIdType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv1pullfundstransferRecipientInformationPersonalIdentification {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (personalIdType != null) sb.append("    personalIdType: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdType").matches() ? "[REDACTED]" : toIndentedString(personalIdType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv1pullfundstransferRecipientInformationPersonalIdentification {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (personalIdType != null) sb.append("    personalIdType: ").append(toIndentedString(personalIdType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

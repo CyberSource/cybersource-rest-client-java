@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CurrencyConfiguration
  */
 
-public class CurrencyConfiguration {
+public class CurrencyConfiguration extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -202,12 +203,15 @@ public class CurrencyConfiguration {
         Objects.equals(this.merchantId, currencyConfiguration.merchantId) &&
         Objects.equals(this.terminalId, currencyConfiguration.terminalId) &&
         Objects.equals(this.terminalIds, currencyConfiguration.terminalIds) &&
-        Objects.equals(this.serviceEnablementNumber, currencyConfiguration.serviceEnablementNumber);
+        Objects.equals(this.serviceEnablementNumber, currencyConfiguration.serviceEnablementNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, enabledCardPresent, enabledCardNotPresent, merchantId, terminalId, terminalIds, serviceEnablementNumber);
+    int hashCode = Objects.hash(enabled, enabledCardPresent, enabledCardNotPresent, merchantId, terminalId, terminalIds, serviceEnablementNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -241,6 +245,7 @@ public class CurrencyConfiguration {
     if (terminalId != null) sb.append("    terminalId: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalId").matches() ? "[REDACTED]" : toIndentedString(terminalId)).append("\n");
     if (terminalIds != null) sb.append("    terminalIds: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalIds").matches() ? "[REDACTED]" : toIndentedString(terminalIds)).append("\n");
     if (serviceEnablementNumber != null) sb.append("    serviceEnablementNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceEnablementNumber").matches() ? "[REDACTED]" : toIndentedString(serviceEnablementNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -266,6 +271,7 @@ public class CurrencyConfiguration {
     if (terminalId != null) sb.append("    terminalId: ").append(toIndentedString(terminalId)).append("\n");
     if (terminalIds != null) sb.append("    terminalIds: ").append(toIndentedString(terminalIds)).append("\n");
     if (serviceEnablementNumber != null) sb.append("    serviceEnablementNumber: ").append(toIndentedString(serviceEnablementNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

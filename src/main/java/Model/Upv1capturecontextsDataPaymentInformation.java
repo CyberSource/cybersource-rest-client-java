@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataPaymentInformation
  */
 
-public class Upv1capturecontextsDataPaymentInformation {
+public class Upv1capturecontextsDataPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Upv1capturecontextsDataPaymentInformationCard card = null;
 
@@ -61,12 +62,15 @@ public class Upv1capturecontextsDataPaymentInformation {
       return false;
     }
     Upv1capturecontextsDataPaymentInformation upv1capturecontextsDataPaymentInformation = (Upv1capturecontextsDataPaymentInformation) o;
-    return Objects.equals(this.card, upv1capturecontextsDataPaymentInformation.card);
+    return Objects.equals(this.card, upv1capturecontextsDataPaymentInformation.card) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card);
+    int hashCode = Objects.hash(card);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Upv1capturecontextsDataPaymentInformation {
     sb.append("class Upv1capturecontextsDataPaymentInformation {\n");
     
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Upv1capturecontextsDataPaymentInformation {
     sb.append("class Upv1capturecontextsDataPaymentInformation {\n");
     
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

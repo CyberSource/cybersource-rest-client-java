@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostDeviceSearchRequestV3
  */
 
-public class PostDeviceSearchRequestV3 {
+public class PostDeviceSearchRequestV3 extends ModelExtensions {
   @SerializedName("query")
   private String query = null;
 
@@ -126,12 +127,15 @@ public class PostDeviceSearchRequestV3 {
     return Objects.equals(this.query, postDeviceSearchRequestV3.query) &&
         Objects.equals(this.sort, postDeviceSearchRequestV3.sort) &&
         Objects.equals(this.offset, postDeviceSearchRequestV3.offset) &&
-        Objects.equals(this.limit, postDeviceSearchRequestV3.limit);
+        Objects.equals(this.limit, postDeviceSearchRequestV3.limit) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(query, sort, offset, limit);
+    int hashCode = Objects.hash(query, sort, offset, limit);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class PostDeviceSearchRequestV3 {
     if (sort != null) sb.append("    sort: ").append(SENSITIVE_FIELD_PATTERN.matcher("sort").matches() ? "[REDACTED]" : toIndentedString(sort)).append("\n");
     if (offset != null) sb.append("    offset: ").append(SENSITIVE_FIELD_PATTERN.matcher("offset").matches() ? "[REDACTED]" : toIndentedString(offset)).append("\n");
     if (limit != null) sb.append("    limit: ").append(SENSITIVE_FIELD_PATTERN.matcher("limit").matches() ? "[REDACTED]" : toIndentedString(limit)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class PostDeviceSearchRequestV3 {
     if (sort != null) sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
     if (offset != null) sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
     if (limit != null) sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsMerchantInformationMerchantDescriptor
  */
 
-public class Riskv1decisionsMerchantInformationMerchantDescriptor {
+public class Riskv1decisionsMerchantInformationMerchantDescriptor extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -82,12 +83,15 @@ public class Riskv1decisionsMerchantInformationMerchantDescriptor {
     }
     Riskv1decisionsMerchantInformationMerchantDescriptor riskv1decisionsMerchantInformationMerchantDescriptor = (Riskv1decisionsMerchantInformationMerchantDescriptor) o;
     return Objects.equals(this.name, riskv1decisionsMerchantInformationMerchantDescriptor.name) &&
-        Objects.equals(this.url, riskv1decisionsMerchantInformationMerchantDescriptor.url);
+        Objects.equals(this.url, riskv1decisionsMerchantInformationMerchantDescriptor.url) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, url);
+    int hashCode = Objects.hash(name, url);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Riskv1decisionsMerchantInformationMerchantDescriptor {
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Riskv1decisionsMerchantInformationMerchantDescriptor {
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

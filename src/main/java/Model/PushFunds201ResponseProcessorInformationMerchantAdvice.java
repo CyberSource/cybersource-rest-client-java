@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFunds201ResponseProcessorInformationMerchantAdvice
  */
 
-public class PushFunds201ResponseProcessorInformationMerchantAdvice {
+public class PushFunds201ResponseProcessorInformationMerchantAdvice extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -82,12 +83,15 @@ public class PushFunds201ResponseProcessorInformationMerchantAdvice {
     }
     PushFunds201ResponseProcessorInformationMerchantAdvice pushFunds201ResponseProcessorInformationMerchantAdvice = (PushFunds201ResponseProcessorInformationMerchantAdvice) o;
     return Objects.equals(this.code, pushFunds201ResponseProcessorInformationMerchantAdvice.code) &&
-        Objects.equals(this.codeRaw, pushFunds201ResponseProcessorInformationMerchantAdvice.codeRaw);
+        Objects.equals(this.codeRaw, pushFunds201ResponseProcessorInformationMerchantAdvice.codeRaw) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, codeRaw);
+    int hashCode = Objects.hash(code, codeRaw);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PushFunds201ResponseProcessorInformationMerchantAdvice {
     
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (codeRaw != null) sb.append("    codeRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("codeRaw").matches() ? "[REDACTED]" : toIndentedString(codeRaw)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PushFunds201ResponseProcessorInformationMerchantAdvice {
     
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (codeRaw != null) sb.append("    codeRaw: ").append(toIndentedString(codeRaw)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

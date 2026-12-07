@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAccountInfoResponsePayoutInformationPullFunds
  */
 
-public class GetAccountInfoResponsePayoutInformationPullFunds {
+public class GetAccountInfoResponsePayoutInformationPullFunds extends ModelExtensions {
   @SerializedName("domesticParticipant")
   private String domesticParticipant = null;
 
@@ -82,12 +83,15 @@ public class GetAccountInfoResponsePayoutInformationPullFunds {
     }
     GetAccountInfoResponsePayoutInformationPullFunds getAccountInfoResponsePayoutInformationPullFunds = (GetAccountInfoResponsePayoutInformationPullFunds) o;
     return Objects.equals(this.domesticParticipant, getAccountInfoResponsePayoutInformationPullFunds.domesticParticipant) &&
-        Objects.equals(this.crossBorderParticipant, getAccountInfoResponsePayoutInformationPullFunds.crossBorderParticipant);
+        Objects.equals(this.crossBorderParticipant, getAccountInfoResponsePayoutInformationPullFunds.crossBorderParticipant) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(domesticParticipant, crossBorderParticipant);
+    int hashCode = Objects.hash(domesticParticipant, crossBorderParticipant);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class GetAccountInfoResponsePayoutInformationPullFunds {
     
     if (domesticParticipant != null) sb.append("    domesticParticipant: ").append(SENSITIVE_FIELD_PATTERN.matcher("domesticParticipant").matches() ? "[REDACTED]" : toIndentedString(domesticParticipant)).append("\n");
     if (crossBorderParticipant != null) sb.append("    crossBorderParticipant: ").append(SENSITIVE_FIELD_PATTERN.matcher("crossBorderParticipant").matches() ? "[REDACTED]" : toIndentedString(crossBorderParticipant)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class GetAccountInfoResponsePayoutInformationPullFunds {
     
     if (domesticParticipant != null) sb.append("    domesticParticipant: ").append(toIndentedString(domesticParticipant)).append("\n");
     if (crossBorderParticipant != null) sb.append("    crossBorderParticipant: ").append(toIndentedString(crossBorderParticipant)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

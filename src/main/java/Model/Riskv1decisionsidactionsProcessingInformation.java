@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsidactionsProcessingInformation
  */
 
-public class Riskv1decisionsidactionsProcessingInformation {
+public class Riskv1decisionsidactionsProcessingInformation extends ModelExtensions {
   @SerializedName("actionList")
   private List<String> actionList = null;
 
@@ -70,12 +71,15 @@ public class Riskv1decisionsidactionsProcessingInformation {
       return false;
     }
     Riskv1decisionsidactionsProcessingInformation riskv1decisionsidactionsProcessingInformation = (Riskv1decisionsidactionsProcessingInformation) o;
-    return Objects.equals(this.actionList, riskv1decisionsidactionsProcessingInformation.actionList);
+    return Objects.equals(this.actionList, riskv1decisionsidactionsProcessingInformation.actionList) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(actionList);
+    int hashCode = Objects.hash(actionList);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -103,6 +107,7 @@ public class Riskv1decisionsidactionsProcessingInformation {
     sb.append("class Riskv1decisionsidactionsProcessingInformation {\n");
     
     if (actionList != null) sb.append("    actionList: ").append(SENSITIVE_FIELD_PATTERN.matcher("actionList").matches() ? "[REDACTED]" : toIndentedString(actionList)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -122,6 +127,7 @@ public class Riskv1decisionsidactionsProcessingInformation {
     sb.append("class Riskv1decisionsidactionsProcessingInformation {\n");
     
     if (actionList != null) sb.append("    actionList: ").append(toIndentedString(actionList)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails
  */
 
-public class PtsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails {
+public class PtsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails {
     PtsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails ptsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails = (PtsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails) o;
     return Objects.equals(this.totalAmount, ptsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails.totalAmount) &&
         Objects.equals(this.currency, ptsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails.currency) &&
-        Objects.equals(this.processorTransactionFee, ptsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails.processorTransactionFee);
+        Objects.equals(this.processorTransactionFee, ptsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails.processorTransactionFee) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, processorTransactionFee);
+    int hashCode = Objects.hash(totalAmount, currency, processorTransactionFee);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails {
     if (totalAmount != null) sb.append("    totalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalAmount").matches() ? "[REDACTED]" : toIndentedString(totalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
     if (processorTransactionFee != null) sb.append("    processorTransactionFee: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorTransactionFee").matches() ? "[REDACTED]" : toIndentedString(processorTransactionFee)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails {
     if (totalAmount != null) sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     if (processorTransactionFee != null) sb.append("    processorTransactionFee: ").append(toIndentedString(processorTransactionFee)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

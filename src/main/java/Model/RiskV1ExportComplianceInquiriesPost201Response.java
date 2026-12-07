@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskV1ExportComplianceInquiriesPost201Response
  */
 
-public class RiskV1ExportComplianceInquiriesPost201Response {
+public class RiskV1ExportComplianceInquiriesPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -240,12 +241,15 @@ public class RiskV1ExportComplianceInquiriesPost201Response {
         Objects.equals(this.message, riskV1ExportComplianceInquiriesPost201Response.message) &&
         Objects.equals(this.clientReferenceInformation, riskV1ExportComplianceInquiriesPost201Response.clientReferenceInformation) &&
         Objects.equals(this.exportComplianceInformation, riskV1ExportComplianceInquiriesPost201Response.exportComplianceInformation) &&
-        Objects.equals(this.errorInformation, riskV1ExportComplianceInquiriesPost201Response.errorInformation);
+        Objects.equals(this.errorInformation, riskV1ExportComplianceInquiriesPost201Response.errorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, submitTimeLocal, status, message, clientReferenceInformation, exportComplianceInformation, errorInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, submitTimeLocal, status, message, clientReferenceInformation, exportComplianceInformation, errorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -281,6 +285,7 @@ public class RiskV1ExportComplianceInquiriesPost201Response {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (exportComplianceInformation != null) sb.append("    exportComplianceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("exportComplianceInformation").matches() ? "[REDACTED]" : toIndentedString(exportComplianceInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -308,6 +313,7 @@ public class RiskV1ExportComplianceInquiriesPost201Response {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (exportComplianceInformation != null) sb.append("    exportComplianceInformation: ").append(toIndentedString(exportComplianceInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -15,8 +15,8 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import Model.CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault;
 import Model.NetworkTokenEnrollment;
+import Model.TokenManagementConfigurationInformationConfigurationsVault;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -25,17 +25,18 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations
  */
 
-public class CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations {
+public class CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations extends ModelExtensions {
   @SerializedName("parentProfileId")
   private String parentProfileId = null;
 
   @SerializedName("vault")
-  private CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault vault = null;
+  private TokenManagementConfigurationInformationConfigurationsVault vault = null;
 
   @SerializedName("networkTokenEnrollment")
   private NetworkTokenEnrollment networkTokenEnrollment = null;
@@ -58,7 +59,7 @@ public class CommerceSolutionsProductsTokenManagementConfigurationInformationCon
     this.parentProfileId = parentProfileId;
   }
 
-  public CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations vault(CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault vault) {
+  public CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations vault(TokenManagementConfigurationInformationConfigurationsVault vault) {
     this.vault = vault;
     return this;
   }
@@ -68,11 +69,11 @@ public class CommerceSolutionsProductsTokenManagementConfigurationInformationCon
    * @return vault
   **/
   @ApiModelProperty(value = "")
-  public CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault getVault() {
+  public TokenManagementConfigurationInformationConfigurationsVault getVault() {
     return vault;
   }
 
-  public void setVault(CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault vault) {
+  public void setVault(TokenManagementConfigurationInformationConfigurationsVault vault) {
     this.vault = vault;
   }
 
@@ -106,12 +107,15 @@ public class CommerceSolutionsProductsTokenManagementConfigurationInformationCon
     CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations commerceSolutionsProductsTokenManagementConfigurationInformationConfigurations = (CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurations) o;
     return Objects.equals(this.parentProfileId, commerceSolutionsProductsTokenManagementConfigurationInformationConfigurations.parentProfileId) &&
         Objects.equals(this.vault, commerceSolutionsProductsTokenManagementConfigurationInformationConfigurations.vault) &&
-        Objects.equals(this.networkTokenEnrollment, commerceSolutionsProductsTokenManagementConfigurationInformationConfigurations.networkTokenEnrollment);
+        Objects.equals(this.networkTokenEnrollment, commerceSolutionsProductsTokenManagementConfigurationInformationConfigurations.networkTokenEnrollment) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(parentProfileId, vault, networkTokenEnrollment);
+    int hashCode = Objects.hash(parentProfileId, vault, networkTokenEnrollment);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -141,6 +145,7 @@ public class CommerceSolutionsProductsTokenManagementConfigurationInformationCon
     if (parentProfileId != null) sb.append("    parentProfileId: ").append(SENSITIVE_FIELD_PATTERN.matcher("parentProfileId").matches() ? "[REDACTED]" : toIndentedString(parentProfileId)).append("\n");
     if (vault != null) sb.append("    vault: ").append(SENSITIVE_FIELD_PATTERN.matcher("vault").matches() ? "[REDACTED]" : toIndentedString(vault)).append("\n");
     if (networkTokenEnrollment != null) sb.append("    networkTokenEnrollment: ").append(SENSITIVE_FIELD_PATTERN.matcher("networkTokenEnrollment").matches() ? "[REDACTED]" : toIndentedString(networkTokenEnrollment)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -162,6 +167,7 @@ public class CommerceSolutionsProductsTokenManagementConfigurationInformationCon
     if (parentProfileId != null) sb.append("    parentProfileId: ").append(toIndentedString(parentProfileId)).append("\n");
     if (vault != null) sb.append("    vault: ").append(toIndentedString(vault)).append("\n");
     if (networkTokenEnrollment != null) sb.append("    networkTokenEnrollment: ").append(toIndentedString(networkTokenEnrollment)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

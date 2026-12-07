@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsEventInformation
  */
 
-public class Ptsv2intentsEventInformation {
+public class Ptsv2intentsEventInformation extends ModelExtensions {
   @SerializedName("date")
   private String date = null;
 
@@ -104,12 +105,15 @@ public class Ptsv2intentsEventInformation {
     Ptsv2intentsEventInformation ptsv2intentsEventInformation = (Ptsv2intentsEventInformation) o;
     return Objects.equals(this.date, ptsv2intentsEventInformation.date) &&
         Objects.equals(this.type, ptsv2intentsEventInformation.type) &&
-        Objects.equals(this.totalTickets, ptsv2intentsEventInformation.totalTickets);
+        Objects.equals(this.totalTickets, ptsv2intentsEventInformation.totalTickets) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(date, type, totalTickets);
+    int hashCode = Objects.hash(date, type, totalTickets);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Ptsv2intentsEventInformation {
     if (date != null) sb.append("    date: ").append(SENSITIVE_FIELD_PATTERN.matcher("date").matches() ? "[REDACTED]" : toIndentedString(date)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (totalTickets != null) sb.append("    totalTickets: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalTickets").matches() ? "[REDACTED]" : toIndentedString(totalTickets)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Ptsv2intentsEventInformation {
     if (date != null) sb.append("    date: ").append(toIndentedString(date)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (totalTickets != null) sb.append("    totalTickets: ").append(toIndentedString(totalTickets)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -44,12 +44,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateBundledDecisionManagerCaseRequest
  */
 
-public class CreateBundledDecisionManagerCaseRequest {
+public class CreateBundledDecisionManagerCaseRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Riskv1decisionsClientReferenceInformation clientReferenceInformation = null;
 
@@ -485,12 +486,15 @@ public class CreateBundledDecisionManagerCaseRequest {
         Objects.equals(this.recurringPaymentInformation, createBundledDecisionManagerCaseRequest.recurringPaymentInformation) &&
         Objects.equals(this.consumerAuthenticationInformation, createBundledDecisionManagerCaseRequest.consumerAuthenticationInformation) &&
         Objects.equals(this.watchlistScreeningInformation, createBundledDecisionManagerCaseRequest.watchlistScreeningInformation) &&
-        Objects.equals(this.tokenInformation, createBundledDecisionManagerCaseRequest.tokenInformation);
+        Objects.equals(this.tokenInformation, createBundledDecisionManagerCaseRequest.tokenInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processorInformation, processingInformation, paymentInformation, orderInformation, buyerInformation, deviceInformation, riskInformation, travelInformation, recipientInformation, senderInformation, aggregatorInformation, merchantDefinedInformation, merchantInformation, acquirerInformation, recurringPaymentInformation, consumerAuthenticationInformation, watchlistScreeningInformation, tokenInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processorInformation, processingInformation, paymentInformation, orderInformation, buyerInformation, deviceInformation, riskInformation, travelInformation, recipientInformation, senderInformation, aggregatorInformation, merchantDefinedInformation, merchantInformation, acquirerInformation, recurringPaymentInformation, consumerAuthenticationInformation, watchlistScreeningInformation, tokenInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -536,6 +540,7 @@ public class CreateBundledDecisionManagerCaseRequest {
     if (consumerAuthenticationInformation != null) sb.append("    consumerAuthenticationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumerAuthenticationInformation").matches() ? "[REDACTED]" : toIndentedString(consumerAuthenticationInformation)).append("\n");
     if (watchlistScreeningInformation != null) sb.append("    watchlistScreeningInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("watchlistScreeningInformation").matches() ? "[REDACTED]" : toIndentedString(watchlistScreeningInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenInformation").matches() ? "[REDACTED]" : toIndentedString(tokenInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -573,6 +578,7 @@ public class CreateBundledDecisionManagerCaseRequest {
     if (consumerAuthenticationInformation != null) sb.append("    consumerAuthenticationInformation: ").append(toIndentedString(consumerAuthenticationInformation)).append("\n");
     if (watchlistScreeningInformation != null) sb.append("    watchlistScreeningInformation: ").append(toIndentedString(watchlistScreeningInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(toIndentedString(tokenInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

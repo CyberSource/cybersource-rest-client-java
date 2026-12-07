@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponseLinksSelf
  */
 
-public class CreateQueryApiResponseLinksSelf {
+public class CreateQueryApiResponseLinksSelf extends ModelExtensions {
   @SerializedName("method")
   private String method = null;
 
@@ -82,12 +83,15 @@ public class CreateQueryApiResponseLinksSelf {
     }
     CreateQueryApiResponseLinksSelf createQueryApiResponseLinksSelf = (CreateQueryApiResponseLinksSelf) o;
     return Objects.equals(this.method, createQueryApiResponseLinksSelf.method) &&
-        Objects.equals(this.href, createQueryApiResponseLinksSelf.href);
+        Objects.equals(this.href, createQueryApiResponseLinksSelf.href) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(method, href);
+    int hashCode = Objects.hash(method, href);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class CreateQueryApiResponseLinksSelf {
     
     if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
     if (href != null) sb.append("    href: ").append(SENSITIVE_FIELD_PATTERN.matcher("href").matches() ? "[REDACTED]" : toIndentedString(href)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class CreateQueryApiResponseLinksSelf {
     
     if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
     if (href != null) sb.append("    href: ").append(toIndentedString(href)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

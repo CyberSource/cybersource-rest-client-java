@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Notification Of Change
  */
 @ApiModel(description = "Notification Of Change")
 
-public class ReportingV3NotificationofChangesGet200ResponseNotificationOfChanges {
+public class ReportingV3NotificationofChangesGet200ResponseNotificationOfChanges extends ModelExtensions {
   @SerializedName("merchantReferenceNumber")
   private String merchantReferenceNumber = null;
 
@@ -216,12 +217,15 @@ public class ReportingV3NotificationofChangesGet200ResponseNotificationOfChanges
         Objects.equals(this.accountType, reportingV3NotificationofChangesGet200ResponseNotificationOfChanges.accountType) &&
         Objects.equals(this.routingNumber, reportingV3NotificationofChangesGet200ResponseNotificationOfChanges.routingNumber) &&
         Objects.equals(this.accountNumber, reportingV3NotificationofChangesGet200ResponseNotificationOfChanges.accountNumber) &&
-        Objects.equals(this.consumerName, reportingV3NotificationofChangesGet200ResponseNotificationOfChanges.consumerName);
+        Objects.equals(this.consumerName, reportingV3NotificationofChangesGet200ResponseNotificationOfChanges.consumerName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantReferenceNumber, transactionReferenceNumber, time, code, accountType, routingNumber, accountNumber, consumerName);
+    int hashCode = Objects.hash(merchantReferenceNumber, transactionReferenceNumber, time, code, accountType, routingNumber, accountNumber, consumerName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -256,6 +260,7 @@ public class ReportingV3NotificationofChangesGet200ResponseNotificationOfChanges
     if (routingNumber != null) sb.append("    routingNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("routingNumber").matches() ? "[REDACTED]" : toIndentedString(routingNumber)).append("\n");
     if (accountNumber != null) sb.append("    accountNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountNumber").matches() ? "[REDACTED]" : toIndentedString(accountNumber)).append("\n");
     if (consumerName != null) sb.append("    consumerName: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumerName").matches() ? "[REDACTED]" : toIndentedString(consumerName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -282,6 +287,7 @@ public class ReportingV3NotificationofChangesGet200ResponseNotificationOfChanges
     if (routingNumber != null) sb.append("    routingNumber: ").append(toIndentedString(routingNumber)).append("\n");
     if (accountNumber != null) sb.append("    accountNumber: ").append(toIndentedString(accountNumber)).append("\n");
     if (consumerName != null) sb.append("    consumerName: ").append(toIndentedString(consumerName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

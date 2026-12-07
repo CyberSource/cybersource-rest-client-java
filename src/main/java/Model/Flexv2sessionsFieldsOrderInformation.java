@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Flexv2sessionsFieldsOrderInformation
  */
 
-public class Flexv2sessionsFieldsOrderInformation {
+public class Flexv2sessionsFieldsOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Flexv2sessionsFieldsOrderInformationAmountDetails amountDetails = null;
 
@@ -107,12 +108,15 @@ public class Flexv2sessionsFieldsOrderInformation {
     Flexv2sessionsFieldsOrderInformation flexv2sessionsFieldsOrderInformation = (Flexv2sessionsFieldsOrderInformation) o;
     return Objects.equals(this.amountDetails, flexv2sessionsFieldsOrderInformation.amountDetails) &&
         Objects.equals(this.billTo, flexv2sessionsFieldsOrderInformation.billTo) &&
-        Objects.equals(this.shipTo, flexv2sessionsFieldsOrderInformation.shipTo);
+        Objects.equals(this.shipTo, flexv2sessionsFieldsOrderInformation.shipTo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, billTo, shipTo);
+    int hashCode = Objects.hash(amountDetails, billTo, shipTo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class Flexv2sessionsFieldsOrderInformation {
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class Flexv2sessionsFieldsOrderInformation {
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

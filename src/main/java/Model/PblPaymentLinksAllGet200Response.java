@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PblPaymentLinksAllGet200Response
  */
 
-public class PblPaymentLinksAllGet200Response {
+public class PblPaymentLinksAllGet200Response extends ModelExtensions {
   @SerializedName("_links")
   private GetAllPlansResponseLinks links = null;
 
@@ -138,12 +139,15 @@ public class PblPaymentLinksAllGet200Response {
     return Objects.equals(this.links, pblPaymentLinksAllGet200Response.links) &&
         Objects.equals(this.submitTimeUtc, pblPaymentLinksAllGet200Response.submitTimeUtc) &&
         Objects.equals(this.totalLinks, pblPaymentLinksAllGet200Response.totalLinks) &&
-        Objects.equals(this.sdkLinks, pblPaymentLinksAllGet200Response.sdkLinks);
+        Objects.equals(this.sdkLinks, pblPaymentLinksAllGet200Response.sdkLinks) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, submitTimeUtc, totalLinks, sdkLinks);
+    int hashCode = Objects.hash(links, submitTimeUtc, totalLinks, sdkLinks);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class PblPaymentLinksAllGet200Response {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (totalLinks != null) sb.append("    totalLinks: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalLinks").matches() ? "[REDACTED]" : toIndentedString(totalLinks)).append("\n");
     if (sdkLinks != null) sb.append("    sdkLinks: ").append(SENSITIVE_FIELD_PATTERN.matcher("sdkLinks").matches() ? "[REDACTED]" : toIndentedString(sdkLinks)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +201,7 @@ public class PblPaymentLinksAllGet200Response {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (totalLinks != null) sb.append("    totalLinks: ").append(toIndentedString(totalLinks)).append("\n");
     if (sdkLinks != null) sb.append("    sdkLinks: ").append(toIndentedString(sdkLinks)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

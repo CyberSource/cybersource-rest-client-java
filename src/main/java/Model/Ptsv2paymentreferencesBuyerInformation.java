@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesBuyerInformation
  */
 
-public class Ptsv2paymentreferencesBuyerInformation {
+public class Ptsv2paymentreferencesBuyerInformation extends ModelExtensions {
   @SerializedName("dateOfBirth")
   private String dateOfBirth = null;
 
@@ -159,12 +160,15 @@ public class Ptsv2paymentreferencesBuyerInformation {
         Objects.equals(this.gender, ptsv2paymentreferencesBuyerInformation.gender) &&
         Objects.equals(this.language, ptsv2paymentreferencesBuyerInformation.language) &&
         Objects.equals(this.noteToSeller, ptsv2paymentreferencesBuyerInformation.noteToSeller) &&
-        Objects.equals(this.personalIdentification, ptsv2paymentreferencesBuyerInformation.personalIdentification);
+        Objects.equals(this.personalIdentification, ptsv2paymentreferencesBuyerInformation.personalIdentification) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(dateOfBirth, gender, language, noteToSeller, personalIdentification);
+    int hashCode = Objects.hash(dateOfBirth, gender, language, noteToSeller, personalIdentification);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -196,6 +200,7 @@ public class Ptsv2paymentreferencesBuyerInformation {
     if (language != null) sb.append("    language: ").append(SENSITIVE_FIELD_PATTERN.matcher("language").matches() ? "[REDACTED]" : toIndentedString(language)).append("\n");
     if (noteToSeller != null) sb.append("    noteToSeller: ").append(SENSITIVE_FIELD_PATTERN.matcher("noteToSeller").matches() ? "[REDACTED]" : toIndentedString(noteToSeller)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -219,6 +224,7 @@ public class Ptsv2paymentreferencesBuyerInformation {
     if (language != null) sb.append("    language: ").append(toIndentedString(language)).append("\n");
     if (noteToSeller != null) sb.append("    noteToSeller: ").append(toIndentedString(noteToSeller)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

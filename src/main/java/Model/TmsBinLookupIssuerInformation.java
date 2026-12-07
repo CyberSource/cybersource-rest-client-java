@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsBinLookupIssuerInformation
  */
 
-public class TmsBinLookupIssuerInformation {
+public class TmsBinLookupIssuerInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -148,12 +149,15 @@ public class TmsBinLookupIssuerInformation {
         Objects.equals(this.country, tmsBinLookupIssuerInformation.country) &&
         Objects.equals(this.binLength, tmsBinLookupIssuerInformation.binLength) &&
         Objects.equals(this.accountPrefix, tmsBinLookupIssuerInformation.accountPrefix) &&
-        Objects.equals(this.phoneNumber, tmsBinLookupIssuerInformation.phoneNumber);
+        Objects.equals(this.phoneNumber, tmsBinLookupIssuerInformation.phoneNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, country, binLength, accountPrefix, phoneNumber);
+    int hashCode = Objects.hash(name, country, binLength, accountPrefix, phoneNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class TmsBinLookupIssuerInformation {
     if (binLength != null) sb.append("    binLength: ").append(SENSITIVE_FIELD_PATTERN.matcher("binLength").matches() ? "[REDACTED]" : toIndentedString(binLength)).append("\n");
     if (accountPrefix != null) sb.append("    accountPrefix: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountPrefix").matches() ? "[REDACTED]" : toIndentedString(accountPrefix)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class TmsBinLookupIssuerInformation {
     if (binLength != null) sb.append("    binLength: ").append(toIndentedString(binLength)).append("\n");
     if (accountPrefix != null) sb.append("    accountPrefix: ").append(toIndentedString(accountPrefix)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

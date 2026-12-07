@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1exportcomplianceinquiriesOrderInformationLineItems
  */
 
-public class Riskv1exportcomplianceinquiriesOrderInformationLineItems {
+public class Riskv1exportcomplianceinquiriesOrderInformationLineItems extends ModelExtensions {
   @SerializedName("unitPrice")
   private String unitPrice = null;
 
@@ -234,12 +235,15 @@ public class Riskv1exportcomplianceinquiriesOrderInformationLineItems {
         Objects.equals(this.productSKU, riskv1exportcomplianceinquiriesOrderInformationLineItems.productSKU) &&
         Objects.equals(this.productRisk, riskv1exportcomplianceinquiriesOrderInformationLineItems.productRisk) &&
         Objects.equals(this.productName, riskv1exportcomplianceinquiriesOrderInformationLineItems.productName) &&
-        Objects.equals(this.productCode, riskv1exportcomplianceinquiriesOrderInformationLineItems.productCode);
+        Objects.equals(this.productCode, riskv1exportcomplianceinquiriesOrderInformationLineItems.productCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(unitPrice, allowedExportCountries, restrictedExportCountries, quantity, productSKU, productRisk, productName, productCode);
+    int hashCode = Objects.hash(unitPrice, allowedExportCountries, restrictedExportCountries, quantity, productSKU, productRisk, productName, productCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -274,6 +278,7 @@ public class Riskv1exportcomplianceinquiriesOrderInformationLineItems {
     if (productRisk != null) sb.append("    productRisk: ").append(SENSITIVE_FIELD_PATTERN.matcher("productRisk").matches() ? "[REDACTED]" : toIndentedString(productRisk)).append("\n");
     if (productName != null) sb.append("    productName: ").append(SENSITIVE_FIELD_PATTERN.matcher("productName").matches() ? "[REDACTED]" : toIndentedString(productName)).append("\n");
     if (productCode != null) sb.append("    productCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("productCode").matches() ? "[REDACTED]" : toIndentedString(productCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -300,6 +305,7 @@ public class Riskv1exportcomplianceinquiriesOrderInformationLineItems {
     if (productRisk != null) sb.append("    productRisk: ").append(toIndentedString(productRisk)).append("\n");
     if (productName != null) sb.append("    productName: ").append(toIndentedString(productName)).append("\n");
     if (productCode != null) sb.append("    productCode: ").append(toIndentedString(productCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

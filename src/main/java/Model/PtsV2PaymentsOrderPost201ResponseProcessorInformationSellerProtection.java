@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtection
  */
 
-public class PtsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtection {
+public class PtsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtection extends ModelExtensions {
   @SerializedName("eligibilty")
   private String eligibilty = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtecti
     }
     PtsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtection ptsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtection = (PtsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtection) o;
     return Objects.equals(this.eligibilty, ptsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtection.eligibilty) &&
-        Objects.equals(this.type, ptsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtection.type);
+        Objects.equals(this.type, ptsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtection.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(eligibilty, type);
+    int hashCode = Objects.hash(eligibilty, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtecti
     
     if (eligibilty != null) sb.append("    eligibilty: ").append(SENSITIVE_FIELD_PATTERN.matcher("eligibilty").matches() ? "[REDACTED]" : toIndentedString(eligibilty)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsOrderPost201ResponseProcessorInformationSellerProtecti
     
     if (eligibilty != null) sb.append("    eligibilty: ").append(toIndentedString(eligibilty)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

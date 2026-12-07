@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UpdateSubscriptionsPaymentsResponseLinks
  */
 
-public class UpdateSubscriptionsPaymentsResponseLinks {
+public class UpdateSubscriptionsPaymentsResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private PtsV2PaymentsPost201ResponseLinksSelf self = null;
 
@@ -83,12 +84,15 @@ public class UpdateSubscriptionsPaymentsResponseLinks {
     }
     UpdateSubscriptionsPaymentsResponseLinks updateSubscriptionsPaymentsResponseLinks = (UpdateSubscriptionsPaymentsResponseLinks) o;
     return Objects.equals(this.self, updateSubscriptionsPaymentsResponseLinks.self) &&
-        Objects.equals(this.update, updateSubscriptionsPaymentsResponseLinks.update);
+        Objects.equals(this.update, updateSubscriptionsPaymentsResponseLinks.update) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, update);
+    int hashCode = Objects.hash(self, update);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class UpdateSubscriptionsPaymentsResponseLinks {
     
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
     if (update != null) sb.append("    update: ").append(SENSITIVE_FIELD_PATTERN.matcher("update").matches() ? "[REDACTED]" : toIndentedString(update)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class UpdateSubscriptionsPaymentsResponseLinks {
     
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
     if (update != null) sb.append("    update: ").append(toIndentedString(update)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

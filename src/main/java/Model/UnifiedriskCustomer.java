@@ -30,13 +30,14 @@ import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Customer identity, profile information, account history, and personal identification documents
  */
 @ApiModel(description = "Customer identity, profile information, account history, and personal identification documents")
 
-public class UnifiedriskCustomer {
+public class UnifiedriskCustomer extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
 
@@ -430,12 +431,15 @@ public class UnifiedriskCustomer {
         Objects.equals(this.isBusiness, unifiedriskCustomer.isBusiness) &&
         Objects.equals(this.businessName, unifiedriskCustomer.businessName) &&
         Objects.equals(this.id, unifiedriskCustomer.id) &&
-        Objects.equals(this.address, unifiedriskCustomer.address);
+        Objects.equals(this.address, unifiedriskCustomer.address) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId, username, hashedPassword, personalIdentification, enrollmentDate, flags, customerId, type, agentType, agentId, agentConfidenceScore, agentDelegationScope, agentInteractionTimestamp, isBusiness, businessName, id, address);
+    int hashCode = Objects.hash(merchantCustomerId, username, hashedPassword, personalIdentification, enrollmentDate, flags, customerId, type, agentType, agentId, agentConfidenceScore, agentDelegationScope, agentInteractionTimestamp, isBusiness, businessName, id, address);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -479,6 +483,7 @@ public class UnifiedriskCustomer {
     if (businessName != null) sb.append("    businessName: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessName").matches() ? "[REDACTED]" : toIndentedString(businessName)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (address != null) sb.append("    address: ").append(SENSITIVE_FIELD_PATTERN.matcher("address").matches() ? "[REDACTED]" : toIndentedString(address)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -514,6 +519,7 @@ public class UnifiedriskCustomer {
     if (businessName != null) sb.append("    businessName: ").append(toIndentedString(businessName)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (address != null) sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

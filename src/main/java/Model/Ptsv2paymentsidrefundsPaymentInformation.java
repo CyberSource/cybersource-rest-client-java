@@ -36,12 +36,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsPaymentInformation
  */
 
-public class Ptsv2paymentsidrefundsPaymentInformation {
+public class Ptsv2paymentsidrefundsPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Ptsv2paymentsidrefundsPaymentInformationCard card = null;
 
@@ -359,12 +360,15 @@ public class Ptsv2paymentsidrefundsPaymentInformation {
         Objects.equals(this.eWallet, ptsv2paymentsidrefundsPaymentInformation.eWallet) &&
         Objects.equals(this.paymentAccountReference, ptsv2paymentsidrefundsPaymentInformation.paymentAccountReference) &&
         Objects.equals(this.thirdPartyToken, ptsv2paymentsidrefundsPaymentInformation.thirdPartyToken) &&
-        Objects.equals(this.initiationChannel, ptsv2paymentsidrefundsPaymentInformation.initiationChannel);
+        Objects.equals(this.initiationChannel, ptsv2paymentsidrefundsPaymentInformation.initiationChannel) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, bank, tokenizedCard, fluidData, customer, paymentInstrument, instrumentIdentifier, shippingAddress, legacyToken, paymentType, eWallet, paymentAccountReference, thirdPartyToken, initiationChannel);
+    int hashCode = Objects.hash(card, bank, tokenizedCard, fluidData, customer, paymentInstrument, instrumentIdentifier, shippingAddress, legacyToken, paymentType, eWallet, paymentAccountReference, thirdPartyToken, initiationChannel);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -405,6 +409,7 @@ public class Ptsv2paymentsidrefundsPaymentInformation {
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountReference").matches() ? "[REDACTED]" : toIndentedString(paymentAccountReference)).append("\n");
     if (thirdPartyToken != null) sb.append("    thirdPartyToken: ").append(SENSITIVE_FIELD_PATTERN.matcher("thirdPartyToken").matches() ? "[REDACTED]" : toIndentedString(thirdPartyToken)).append("\n");
     if (initiationChannel != null) sb.append("    initiationChannel: ").append(SENSITIVE_FIELD_PATTERN.matcher("initiationChannel").matches() ? "[REDACTED]" : toIndentedString(initiationChannel)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -437,6 +442,7 @@ public class Ptsv2paymentsidrefundsPaymentInformation {
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(toIndentedString(paymentAccountReference)).append("\n");
     if (thirdPartyToken != null) sb.append("    thirdPartyToken: ").append(toIndentedString(thirdPartyToken)).append("\n");
     if (initiationChannel != null) sb.append("    initiationChannel: ").append(toIndentedString(initiationChannel)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataOrderInformationInvoiceDetails
  */
 
-public class Ucv1sessionsDataOrderInformationInvoiceDetails {
+public class Ucv1sessionsDataOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("vatInvoiceReferenceNumber")
   private String vatInvoiceReferenceNumber = null;
 
@@ -137,12 +138,15 @@ public class Ucv1sessionsDataOrderInformationInvoiceDetails {
     return Objects.equals(this.vatInvoiceReferenceNumber, ucv1sessionsDataOrderInformationInvoiceDetails.vatInvoiceReferenceNumber) &&
         Objects.equals(this.transactionAdviceAddendum, ucv1sessionsDataOrderInformationInvoiceDetails.transactionAdviceAddendum) &&
         Objects.equals(this.invoiceNumber, ucv1sessionsDataOrderInformationInvoiceDetails.invoiceNumber) &&
-        Objects.equals(this.productDescription, ucv1sessionsDataOrderInformationInvoiceDetails.productDescription);
+        Objects.equals(this.productDescription, ucv1sessionsDataOrderInformationInvoiceDetails.productDescription) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(vatInvoiceReferenceNumber, transactionAdviceAddendum, invoiceNumber, productDescription);
+    int hashCode = Objects.hash(vatInvoiceReferenceNumber, transactionAdviceAddendum, invoiceNumber, productDescription);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -173,6 +177,7 @@ public class Ucv1sessionsDataOrderInformationInvoiceDetails {
     if (transactionAdviceAddendum != null) sb.append("    transactionAdviceAddendum: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionAdviceAddendum").matches() ? "[REDACTED]" : toIndentedString(transactionAdviceAddendum)).append("\n");
     if (invoiceNumber != null) sb.append("    invoiceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceNumber").matches() ? "[REDACTED]" : toIndentedString(invoiceNumber)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("productDescription").matches() ? "[REDACTED]" : toIndentedString(productDescription)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -195,6 +200,7 @@ public class Ucv1sessionsDataOrderInformationInvoiceDetails {
     if (transactionAdviceAddendum != null) sb.append("    transactionAdviceAddendum: ").append(toIndentedString(transactionAdviceAddendum)).append("\n");
     if (invoiceNumber != null) sb.append("    invoiceNumber: ").append(toIndentedString(invoiceNumber)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(toIndentedString(productDescription)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

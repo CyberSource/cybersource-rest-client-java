@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The masked number (PAN), expirationMonth, expirationYear and type of the card used during transaction. 
  */
 @ApiModel(description = "The masked number (PAN), expirationMonth, expirationYear and type of the card used during transaction. ")
 
-public class GetFollowOnSubscriptionResponsePaymentInstrumentCard {
+public class GetFollowOnSubscriptionResponsePaymentInstrumentCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -127,12 +128,15 @@ public class GetFollowOnSubscriptionResponsePaymentInstrumentCard {
     return Objects.equals(this.number, getFollowOnSubscriptionResponsePaymentInstrumentCard.number) &&
         Objects.equals(this.expirationMonth, getFollowOnSubscriptionResponsePaymentInstrumentCard.expirationMonth) &&
         Objects.equals(this.expirationYear, getFollowOnSubscriptionResponsePaymentInstrumentCard.expirationYear) &&
-        Objects.equals(this.type, getFollowOnSubscriptionResponsePaymentInstrumentCard.type);
+        Objects.equals(this.type, getFollowOnSubscriptionResponsePaymentInstrumentCard.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, expirationMonth, expirationYear, type);
+    int hashCode = Objects.hash(number, expirationMonth, expirationYear, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class GetFollowOnSubscriptionResponsePaymentInstrumentCard {
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationMonth").matches() ? "[REDACTED]" : toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class GetFollowOnSubscriptionResponsePaymentInstrumentCard {
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchCreateResponseLinks
  */
 
-public class BatchCreateResponseLinks {
+public class BatchCreateResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private InlineResponse4011LinksSelf self = null;
 
@@ -94,12 +95,15 @@ public class BatchCreateResponseLinks {
     }
     BatchCreateResponseLinks batchCreateResponseLinks = (BatchCreateResponseLinks) o;
     return Objects.equals(this.self, batchCreateResponseLinks.self) &&
-        Objects.equals(this.status, batchCreateResponseLinks.status);
+        Objects.equals(this.status, batchCreateResponseLinks.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, status);
+    int hashCode = Objects.hash(self, status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -128,6 +132,7 @@ public class BatchCreateResponseLinks {
     
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -148,6 +153,7 @@ public class BatchCreateResponseLinks {
     
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

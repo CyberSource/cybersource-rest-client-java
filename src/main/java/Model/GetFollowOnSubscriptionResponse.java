@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetFollowOnSubscriptionResponse
  */
 
-public class GetFollowOnSubscriptionResponse {
+public class GetFollowOnSubscriptionResponse extends ModelExtensions {
   @SerializedName("_links")
   private GetFollowOnSubscriptionResponseLinks links = null;
 
@@ -130,12 +131,15 @@ public class GetFollowOnSubscriptionResponse {
     return Objects.equals(this.links, getFollowOnSubscriptionResponse.links) &&
         Objects.equals(this.buyerInformation, getFollowOnSubscriptionResponse.buyerInformation) &&
         Objects.equals(this.paymentInstrument, getFollowOnSubscriptionResponse.paymentInstrument) &&
-        Objects.equals(this.shippingAddress, getFollowOnSubscriptionResponse.shippingAddress);
+        Objects.equals(this.shippingAddress, getFollowOnSubscriptionResponse.shippingAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, buyerInformation, paymentInstrument, shippingAddress);
+    int hashCode = Objects.hash(links, buyerInformation, paymentInstrument, shippingAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class GetFollowOnSubscriptionResponse {
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerInformation").matches() ? "[REDACTED]" : toIndentedString(buyerInformation)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrument").matches() ? "[REDACTED]" : toIndentedString(paymentInstrument)).append("\n");
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingAddress").matches() ? "[REDACTED]" : toIndentedString(shippingAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class GetFollowOnSubscriptionResponse {
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(toIndentedString(buyerInformation)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(toIndentedString(paymentInstrument)).append("\n");
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(toIndentedString(shippingAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

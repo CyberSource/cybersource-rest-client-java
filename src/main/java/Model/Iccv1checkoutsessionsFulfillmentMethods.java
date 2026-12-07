@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single fulfillment method available for this checkout session (e.g. standard shipping, express delivery, in-store pickup). 
  */
 @ApiModel(description = "A single fulfillment method available for this checkout session (e.g. standard shipping, express delivery, in-store pickup). ")
 
-public class Iccv1checkoutsessionsFulfillmentMethods {
+public class Iccv1checkoutsessionsFulfillmentMethods extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -199,12 +200,15 @@ public class Iccv1checkoutsessionsFulfillmentMethods {
         Objects.equals(this.lineItemIds, iccv1checkoutsessionsFulfillmentMethods.lineItemIds) &&
         Objects.equals(this.destinations, iccv1checkoutsessionsFulfillmentMethods.destinations) &&
         Objects.equals(this.selectedDestinationId, iccv1checkoutsessionsFulfillmentMethods.selectedDestinationId) &&
-        Objects.equals(this.groups, iccv1checkoutsessionsFulfillmentMethods.groups);
+        Objects.equals(this.groups, iccv1checkoutsessionsFulfillmentMethods.groups) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, lineItemIds, destinations, selectedDestinationId, groups);
+    int hashCode = Objects.hash(id, type, lineItemIds, destinations, selectedDestinationId, groups);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -237,6 +241,7 @@ public class Iccv1checkoutsessionsFulfillmentMethods {
     if (destinations != null) sb.append("    destinations: ").append(SENSITIVE_FIELD_PATTERN.matcher("destinations").matches() ? "[REDACTED]" : toIndentedString(destinations)).append("\n");
     if (selectedDestinationId != null) sb.append("    selectedDestinationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("selectedDestinationId").matches() ? "[REDACTED]" : toIndentedString(selectedDestinationId)).append("\n");
     if (groups != null) sb.append("    groups: ").append(SENSITIVE_FIELD_PATTERN.matcher("groups").matches() ? "[REDACTED]" : toIndentedString(groups)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -261,6 +266,7 @@ public class Iccv1checkoutsessionsFulfillmentMethods {
     if (destinations != null) sb.append("    destinations: ").append(toIndentedString(destinations)).append("\n");
     if (selectedDestinationId != null) sb.append("    selectedDestinationId: ").append(toIndentedString(selectedDestinationId)).append("\n");
     if (groups != null) sb.append("    groups: ").append(toIndentedString(groups)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

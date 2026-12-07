@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationAutoRentalRentalAddress
  */
 
-public class Ptsv2paymentsTravelInformationAutoRentalRentalAddress {
+public class Ptsv2paymentsTravelInformationAutoRentalRentalAddress extends ModelExtensions {
   @SerializedName("city")
   private String city = null;
 
@@ -214,12 +215,15 @@ public class Ptsv2paymentsTravelInformationAutoRentalRentalAddress {
         Objects.equals(this.address1, ptsv2paymentsTravelInformationAutoRentalRentalAddress.address1) &&
         Objects.equals(this.address2, ptsv2paymentsTravelInformationAutoRentalRentalAddress.address2) &&
         Objects.equals(this.postalCode, ptsv2paymentsTravelInformationAutoRentalRentalAddress.postalCode) &&
-        Objects.equals(this.location, ptsv2paymentsTravelInformationAutoRentalRentalAddress.location);
+        Objects.equals(this.location, ptsv2paymentsTravelInformationAutoRentalRentalAddress.location) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(city, state, country, locationId, address1, address2, postalCode, location);
+    int hashCode = Objects.hash(city, state, country, locationId, address1, address2, postalCode, location);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class Ptsv2paymentsTravelInformationAutoRentalRentalAddress {
     if (address2 != null) sb.append("    address2: ").append(SENSITIVE_FIELD_PATTERN.matcher("address2").matches() ? "[REDACTED]" : toIndentedString(address2)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (location != null) sb.append("    location: ").append(SENSITIVE_FIELD_PATTERN.matcher("location").matches() ? "[REDACTED]" : toIndentedString(location)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class Ptsv2paymentsTravelInformationAutoRentalRentalAddress {
     if (address2 != null) sb.append("    address2: ").append(toIndentedString(address2)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (location != null) sb.append("    location: ").append(toIndentedString(location)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

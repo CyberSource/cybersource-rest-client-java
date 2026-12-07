@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2ModifyBillingAgreementPost201ResponseOrderInformation
  */
 
-public class PtsV2ModifyBillingAgreementPost201ResponseOrderInformation {
+public class PtsV2ModifyBillingAgreementPost201ResponseOrderInformation extends ModelExtensions {
   @SerializedName("billTo")
   private PtsV2ModifyBillingAgreementPost201ResponseOrderInformationBillTo billTo = null;
 
@@ -84,12 +85,15 @@ public class PtsV2ModifyBillingAgreementPost201ResponseOrderInformation {
     }
     PtsV2ModifyBillingAgreementPost201ResponseOrderInformation ptsV2ModifyBillingAgreementPost201ResponseOrderInformation = (PtsV2ModifyBillingAgreementPost201ResponseOrderInformation) o;
     return Objects.equals(this.billTo, ptsV2ModifyBillingAgreementPost201ResponseOrderInformation.billTo) &&
-        Objects.equals(this.shipTo, ptsV2ModifyBillingAgreementPost201ResponseOrderInformation.shipTo);
+        Objects.equals(this.shipTo, ptsV2ModifyBillingAgreementPost201ResponseOrderInformation.shipTo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billTo, shipTo);
+    int hashCode = Objects.hash(billTo, shipTo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponseOrderInformation {
     
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponseOrderInformation {
     
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

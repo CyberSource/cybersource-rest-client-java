@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataOrderInformationPassenger
  */
 
-public class Upv1capturecontextsDataOrderInformationPassenger {
+public class Upv1capturecontextsDataOrderInformationPassenger extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -214,12 +215,15 @@ public class Upv1capturecontextsDataOrderInformationPassenger {
         Objects.equals(this.lastName, upv1capturecontextsDataOrderInformationPassenger.lastName) &&
         Objects.equals(this.id, upv1capturecontextsDataOrderInformationPassenger.id) &&
         Objects.equals(this.email, upv1capturecontextsDataOrderInformationPassenger.email) &&
-        Objects.equals(this.nationality, upv1capturecontextsDataOrderInformationPassenger.nationality);
+        Objects.equals(this.nationality, upv1capturecontextsDataOrderInformationPassenger.nationality) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, status, phone, firstName, lastName, id, email, nationality);
+    int hashCode = Objects.hash(type, status, phone, firstName, lastName, id, email, nationality);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class Upv1capturecontextsDataOrderInformationPassenger {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (nationality != null) sb.append("    nationality: ").append(SENSITIVE_FIELD_PATTERN.matcher("nationality").matches() ? "[REDACTED]" : toIndentedString(nationality)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class Upv1capturecontextsDataOrderInformationPassenger {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (nationality != null) sb.append("    nationality: ").append(toIndentedString(nationality)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

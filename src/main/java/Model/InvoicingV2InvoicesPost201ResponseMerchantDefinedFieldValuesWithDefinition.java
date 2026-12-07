@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDefinition
  */
 
-public class InvoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDefinition {
+public class InvoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDefinition extends ModelExtensions {
   @SerializedName("mdfValueId")
   private String mdfValueId = null;
 
@@ -346,12 +347,15 @@ public class InvoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDef
         Objects.equals(this.value, invoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDefinition.value) &&
         Objects.equals(this.position, invoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDefinition.position) &&
         Objects.equals(this.definitionId, invoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDefinition.definitionId) &&
-        Objects.equals(this.merchantDefinedDataIndex, invoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDefinition.merchantDefinedDataIndex);
+        Objects.equals(this.merchantDefinedDataIndex, invoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDefinition.merchantDefinedDataIndex) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(mdfValueId, referenceType, label, fieldType, customerVisible, readOnly, textMinLength, textMaxLength, textDefaultValue, possibleValues, value, position, definitionId, merchantDefinedDataIndex);
+    int hashCode = Objects.hash(mdfValueId, referenceType, label, fieldType, customerVisible, readOnly, textMinLength, textMaxLength, textDefaultValue, possibleValues, value, position, definitionId, merchantDefinedDataIndex);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -392,6 +396,7 @@ public class InvoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDef
     if (position != null) sb.append("    position: ").append(SENSITIVE_FIELD_PATTERN.matcher("position").matches() ? "[REDACTED]" : toIndentedString(position)).append("\n");
     if (definitionId != null) sb.append("    definitionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("definitionId").matches() ? "[REDACTED]" : toIndentedString(definitionId)).append("\n");
     if (merchantDefinedDataIndex != null) sb.append("    merchantDefinedDataIndex: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedDataIndex").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedDataIndex)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -424,6 +429,7 @@ public class InvoicingV2InvoicesPost201ResponseMerchantDefinedFieldValuesWithDef
     if (position != null) sb.append("    position: ").append(toIndentedString(position)).append("\n");
     if (definitionId != null) sb.append("    definitionId: ").append(toIndentedString(definitionId)).append("\n");
     if (merchantDefinedDataIndex != null) sb.append("    merchantDefinedDataIndex: ").append(toIndentedString(merchantDefinedDataIndex)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

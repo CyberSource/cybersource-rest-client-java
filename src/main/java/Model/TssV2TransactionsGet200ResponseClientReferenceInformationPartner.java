@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseClientReferenceInformationPartner
  */
 
-public class TssV2TransactionsGet200ResponseClientReferenceInformationPartner {
+public class TssV2TransactionsGet200ResponseClientReferenceInformationPartner extends ModelExtensions {
   @SerializedName("solutionId")
   private String solutionId = null;
 
@@ -82,12 +83,15 @@ public class TssV2TransactionsGet200ResponseClientReferenceInformationPartner {
     }
     TssV2TransactionsGet200ResponseClientReferenceInformationPartner tssV2TransactionsGet200ResponseClientReferenceInformationPartner = (TssV2TransactionsGet200ResponseClientReferenceInformationPartner) o;
     return Objects.equals(this.solutionId, tssV2TransactionsGet200ResponseClientReferenceInformationPartner.solutionId) &&
-        Objects.equals(this.thirdPartyCertificationNumber, tssV2TransactionsGet200ResponseClientReferenceInformationPartner.thirdPartyCertificationNumber);
+        Objects.equals(this.thirdPartyCertificationNumber, tssV2TransactionsGet200ResponseClientReferenceInformationPartner.thirdPartyCertificationNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(solutionId, thirdPartyCertificationNumber);
+    int hashCode = Objects.hash(solutionId, thirdPartyCertificationNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TssV2TransactionsGet200ResponseClientReferenceInformationPartner {
     
     if (solutionId != null) sb.append("    solutionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("solutionId").matches() ? "[REDACTED]" : toIndentedString(solutionId)).append("\n");
     if (thirdPartyCertificationNumber != null) sb.append("    thirdPartyCertificationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("thirdPartyCertificationNumber").matches() ? "[REDACTED]" : toIndentedString(thirdPartyCertificationNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TssV2TransactionsGet200ResponseClientReferenceInformationPartner {
     
     if (solutionId != null) sb.append("    solutionId: ").append(toIndentedString(solutionId)).append("\n");
     if (thirdPartyCertificationNumber != null) sb.append("    thirdPartyCertificationNumber: ").append(toIndentedString(thirdPartyCertificationNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

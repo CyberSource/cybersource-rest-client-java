@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2creditsInstallmentInformation
  */
 
-public class Ptsv2creditsInstallmentInformation {
+public class Ptsv2creditsInstallmentInformation extends ModelExtensions {
   @SerializedName("planType")
   private String planType = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2creditsInstallmentInformation {
       return false;
     }
     Ptsv2creditsInstallmentInformation ptsv2creditsInstallmentInformation = (Ptsv2creditsInstallmentInformation) o;
-    return Objects.equals(this.planType, ptsv2creditsInstallmentInformation.planType);
+    return Objects.equals(this.planType, ptsv2creditsInstallmentInformation.planType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(planType);
+    int hashCode = Objects.hash(planType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2creditsInstallmentInformation {
     sb.append("class Ptsv2creditsInstallmentInformation {\n");
     
     if (planType != null) sb.append("    planType: ").append(SENSITIVE_FIELD_PATTERN.matcher("planType").matches() ? "[REDACTED]" : toIndentedString(planType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2creditsInstallmentInformation {
     sb.append("class Ptsv2creditsInstallmentInformation {\n");
     
     if (planType != null) sb.append("    planType: ").append(toIndentedString(planType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

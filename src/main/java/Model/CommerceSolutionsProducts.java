@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CommerceSolutionsProducts
  */
 
-public class CommerceSolutionsProducts {
+public class CommerceSolutionsProducts extends ModelExtensions {
   @SerializedName("tokenManagement")
   private CommerceSolutionsProductsTokenManagement tokenManagement = null;
 
@@ -130,12 +131,15 @@ public class CommerceSolutionsProducts {
     return Objects.equals(this.tokenManagement, commerceSolutionsProducts.tokenManagement) &&
         Objects.equals(this.accountUpdater, commerceSolutionsProducts.accountUpdater) &&
         Objects.equals(this.binLookup, commerceSolutionsProducts.binLookup) &&
-        Objects.equals(this.agenticCommerce, commerceSolutionsProducts.agenticCommerce);
+        Objects.equals(this.agenticCommerce, commerceSolutionsProducts.agenticCommerce) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tokenManagement, accountUpdater, binLookup, agenticCommerce);
+    int hashCode = Objects.hash(tokenManagement, accountUpdater, binLookup, agenticCommerce);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class CommerceSolutionsProducts {
     if (accountUpdater != null) sb.append("    accountUpdater: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountUpdater").matches() ? "[REDACTED]" : toIndentedString(accountUpdater)).append("\n");
     if (binLookup != null) sb.append("    binLookup: ").append(SENSITIVE_FIELD_PATTERN.matcher("binLookup").matches() ? "[REDACTED]" : toIndentedString(binLookup)).append("\n");
     if (agenticCommerce != null) sb.append("    agenticCommerce: ").append(SENSITIVE_FIELD_PATTERN.matcher("agenticCommerce").matches() ? "[REDACTED]" : toIndentedString(agenticCommerce)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class CommerceSolutionsProducts {
     if (accountUpdater != null) sb.append("    accountUpdater: ").append(toIndentedString(accountUpdater)).append("\n");
     if (binLookup != null) sb.append("    binLookup: ").append(toIndentedString(binLookup)).append("\n");
     if (agenticCommerce != null) sb.append("    agenticCommerce: ").append(toIndentedString(agenticCommerce)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

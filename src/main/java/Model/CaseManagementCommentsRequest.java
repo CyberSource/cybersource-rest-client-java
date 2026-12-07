@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CaseManagementCommentsRequest
  */
 
-public class CaseManagementCommentsRequest {
+public class CaseManagementCommentsRequest extends ModelExtensions {
   @SerializedName("comments")
   private String comments = null;
 
@@ -60,12 +61,15 @@ public class CaseManagementCommentsRequest {
       return false;
     }
     CaseManagementCommentsRequest caseManagementCommentsRequest = (CaseManagementCommentsRequest) o;
-    return Objects.equals(this.comments, caseManagementCommentsRequest.comments);
+    return Objects.equals(this.comments, caseManagementCommentsRequest.comments) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(comments);
+    int hashCode = Objects.hash(comments);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class CaseManagementCommentsRequest {
     sb.append("class CaseManagementCommentsRequest {\n");
     
     if (comments != null) sb.append("    comments: ").append(SENSITIVE_FIELD_PATTERN.matcher("comments").matches() ? "[REDACTED]" : toIndentedString(comments)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class CaseManagementCommentsRequest {
     sb.append("class CaseManagementCommentsRequest {\n");
     
     if (comments != null) sb.append("    comments: ").append(toIndentedString(comments)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

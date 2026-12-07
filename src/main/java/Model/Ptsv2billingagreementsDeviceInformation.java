@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsDeviceInformation
  */
 
-public class Ptsv2billingagreementsDeviceInformation {
+public class Ptsv2billingagreementsDeviceInformation extends ModelExtensions {
   @SerializedName("httpAcceptBrowserValue")
   private String httpAcceptBrowserValue = null;
 
@@ -104,12 +105,15 @@ public class Ptsv2billingagreementsDeviceInformation {
     Ptsv2billingagreementsDeviceInformation ptsv2billingagreementsDeviceInformation = (Ptsv2billingagreementsDeviceInformation) o;
     return Objects.equals(this.httpAcceptBrowserValue, ptsv2billingagreementsDeviceInformation.httpAcceptBrowserValue) &&
         Objects.equals(this.ipAddress, ptsv2billingagreementsDeviceInformation.ipAddress) &&
-        Objects.equals(this.userAgentBrowserValue, ptsv2billingagreementsDeviceInformation.userAgentBrowserValue);
+        Objects.equals(this.userAgentBrowserValue, ptsv2billingagreementsDeviceInformation.userAgentBrowserValue) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(httpAcceptBrowserValue, ipAddress, userAgentBrowserValue);
+    int hashCode = Objects.hash(httpAcceptBrowserValue, ipAddress, userAgentBrowserValue);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Ptsv2billingagreementsDeviceInformation {
     if (httpAcceptBrowserValue != null) sb.append("    httpAcceptBrowserValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpAcceptBrowserValue").matches() ? "[REDACTED]" : toIndentedString(httpAcceptBrowserValue)).append("\n");
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
     if (userAgentBrowserValue != null) sb.append("    userAgentBrowserValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("userAgentBrowserValue").matches() ? "[REDACTED]" : toIndentedString(userAgentBrowserValue)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Ptsv2billingagreementsDeviceInformation {
     if (httpAcceptBrowserValue != null) sb.append("    httpAcceptBrowserValue: ").append(toIndentedString(httpAcceptBrowserValue)).append("\n");
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     if (userAgentBrowserValue != null) sb.append("    userAgentBrowserValue: ").append(toIndentedString(userAgentBrowserValue)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

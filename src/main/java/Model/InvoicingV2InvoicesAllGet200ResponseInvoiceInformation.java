@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoicesAllGet200ResponseInvoiceInformation
  */
 
-public class InvoicingV2InvoicesAllGet200ResponseInvoiceInformation {
+public class InvoicingV2InvoicesAllGet200ResponseInvoiceInformation extends ModelExtensions {
   @SerializedName("dueDate")
   private LocalDate dueDate = null;
 
@@ -83,12 +84,15 @@ public class InvoicingV2InvoicesAllGet200ResponseInvoiceInformation {
     }
     InvoicingV2InvoicesAllGet200ResponseInvoiceInformation invoicingV2InvoicesAllGet200ResponseInvoiceInformation = (InvoicingV2InvoicesAllGet200ResponseInvoiceInformation) o;
     return Objects.equals(this.dueDate, invoicingV2InvoicesAllGet200ResponseInvoiceInformation.dueDate) &&
-        Objects.equals(this.expirationDate, invoicingV2InvoicesAllGet200ResponseInvoiceInformation.expirationDate);
+        Objects.equals(this.expirationDate, invoicingV2InvoicesAllGet200ResponseInvoiceInformation.expirationDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(dueDate, expirationDate);
+    int hashCode = Objects.hash(dueDate, expirationDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class InvoicingV2InvoicesAllGet200ResponseInvoiceInformation {
     
     if (dueDate != null) sb.append("    dueDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("dueDate").matches() ? "[REDACTED]" : toIndentedString(dueDate)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationDate").matches() ? "[REDACTED]" : toIndentedString(expirationDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class InvoicingV2InvoicesAllGet200ResponseInvoiceInformation {
     
     if (dueDate != null) sb.append("    dueDate: ").append(toIndentedString(dueDate)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

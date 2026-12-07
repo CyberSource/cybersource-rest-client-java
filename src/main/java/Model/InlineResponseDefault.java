@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponseDefault
  */
 
-public class InlineResponseDefault {
+public class InlineResponseDefault extends ModelExtensions {
   @SerializedName("responseStatus")
   private InlineResponseDefaultResponseStatus responseStatus = null;
 
@@ -84,12 +85,15 @@ public class InlineResponseDefault {
     }
     InlineResponseDefault inlineResponseDefault = (InlineResponseDefault) o;
     return Objects.equals(this.responseStatus, inlineResponseDefault.responseStatus) &&
-        Objects.equals(this.links, inlineResponseDefault.links);
+        Objects.equals(this.links, inlineResponseDefault.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(responseStatus, links);
+    int hashCode = Objects.hash(responseStatus, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class InlineResponseDefault {
     
     if (responseStatus != null) sb.append("    responseStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseStatus").matches() ? "[REDACTED]" : toIndentedString(responseStatus)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class InlineResponseDefault {
     
     if (responseStatus != null) sb.append("    responseStatus: ").append(toIndentedString(responseStatus)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

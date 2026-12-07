@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CSS appearance variables. All variables optional. 
  */
 @ApiModel(description = "CSS appearance variables. All variables optional. ")
 
-public class Ucv1sessionsAppearanceVariables {
+public class Ucv1sessionsAppearanceVariables extends ModelExtensions {
   @SerializedName("backgroundColor")
   private String backgroundColor = null;
 
@@ -1469,12 +1470,15 @@ public class Ucv1sessionsAppearanceVariables {
         Objects.equals(this.buttonDisabledBorderColor, ucv1sessionsAppearanceVariables.buttonDisabledBorderColor) &&
         Objects.equals(this.fontFamily, ucv1sessionsAppearanceVariables.fontFamily) &&
         Objects.equals(this.borderRadius, ucv1sessionsAppearanceVariables.borderRadius) &&
-        Objects.equals(this.paymentSelectionBackground, ucv1sessionsAppearanceVariables.paymentSelectionBackground);
+        Objects.equals(this.paymentSelectionBackground, ucv1sessionsAppearanceVariables.paymentSelectionBackground) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(backgroundColor, textColor, headerBackground, headerForeground, headerAvatarBackgroundColor, headerAvatarForegroundColor, inputBackground, inputColor, inputPlaceholderColor, inputBorderColor, inputBorderStyle, inputBorderRadius, inputHoverBackground, inputHoverColor, inputHoverPlaceholderColor, inputHoverBorderColor, inputHoverBorderStyle, inputFocusedBackground, inputFocusedColor, inputFocusedPlaceholderColor, inputFocusedBorderColor, inputFocusedBorderStyle, inputActiveBackground, inputActiveColor, inputActivePlaceholderColor, inputActiveBorderColor, inputActiveBorderStyle, inputPressedBackground, inputPressedColor, inputPressedPlaceholderColor, inputPressedBorderColor, inputPressedBorderStyle, inputErrorBackground, inputErrorColor, inputErrorPlaceholderColor, inputErrorBorderColor, inputErrorBorderStyle, inputValidBackground, inputValidColor, inputValidPlaceholderColor, inputValidBorderColor, inputValidBorderStyle, buttonBackground, buttonForeground, buttonShape, buttonBorderColor, buttonBorderStyle, buttonBorderRadius, buttonHoverBackground, buttonHoverForeground, buttonHoverBorderColor, buttonHoverBorderStyle, buttonFocusBackground, buttonFocusForeground, buttonFocusBorderColor, buttonActiveBackground, buttonActiveForeground, buttonActiveBorderColor, buttonActiveBorderStyle, buttonDisabledBackground, buttonDisabledForeground, buttonDisabledBorderColor, fontFamily, borderRadius, paymentSelectionBackground);
+    int hashCode = Objects.hash(backgroundColor, textColor, headerBackground, headerForeground, headerAvatarBackgroundColor, headerAvatarForegroundColor, inputBackground, inputColor, inputPlaceholderColor, inputBorderColor, inputBorderStyle, inputBorderRadius, inputHoverBackground, inputHoverColor, inputHoverPlaceholderColor, inputHoverBorderColor, inputHoverBorderStyle, inputFocusedBackground, inputFocusedColor, inputFocusedPlaceholderColor, inputFocusedBorderColor, inputFocusedBorderStyle, inputActiveBackground, inputActiveColor, inputActivePlaceholderColor, inputActiveBorderColor, inputActiveBorderStyle, inputPressedBackground, inputPressedColor, inputPressedPlaceholderColor, inputPressedBorderColor, inputPressedBorderStyle, inputErrorBackground, inputErrorColor, inputErrorPlaceholderColor, inputErrorBorderColor, inputErrorBorderStyle, inputValidBackground, inputValidColor, inputValidPlaceholderColor, inputValidBorderColor, inputValidBorderStyle, buttonBackground, buttonForeground, buttonShape, buttonBorderColor, buttonBorderStyle, buttonBorderRadius, buttonHoverBackground, buttonHoverForeground, buttonHoverBorderColor, buttonHoverBorderStyle, buttonFocusBackground, buttonFocusForeground, buttonFocusBorderColor, buttonActiveBackground, buttonActiveForeground, buttonActiveBorderColor, buttonActiveBorderStyle, buttonDisabledBackground, buttonDisabledForeground, buttonDisabledBorderColor, fontFamily, borderRadius, paymentSelectionBackground);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1566,6 +1570,7 @@ public class Ucv1sessionsAppearanceVariables {
     if (fontFamily != null) sb.append("    fontFamily: ").append(SENSITIVE_FIELD_PATTERN.matcher("fontFamily").matches() ? "[REDACTED]" : toIndentedString(fontFamily)).append("\n");
     if (borderRadius != null) sb.append("    borderRadius: ").append(SENSITIVE_FIELD_PATTERN.matcher("borderRadius").matches() ? "[REDACTED]" : toIndentedString(borderRadius)).append("\n");
     if (paymentSelectionBackground != null) sb.append("    paymentSelectionBackground: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentSelectionBackground").matches() ? "[REDACTED]" : toIndentedString(paymentSelectionBackground)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1649,6 +1654,7 @@ public class Ucv1sessionsAppearanceVariables {
     if (fontFamily != null) sb.append("    fontFamily: ").append(toIndentedString(fontFamily)).append("\n");
     if (borderRadius != null) sb.append("    borderRadius: ").append(toIndentedString(borderRadius)).append("\n");
     if (paymentSelectionBackground != null) sb.append("    paymentSelectionBackground: ").append(toIndentedString(paymentSelectionBackground)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VasV2PaymentsPost201Response
  */
 
-public class VasV2PaymentsPost201Response {
+public class VasV2PaymentsPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private VasV2PaymentsPost201ResponseLinks links = null;
 
@@ -196,12 +197,15 @@ public class VasV2PaymentsPost201Response {
         Objects.equals(this.status, vasV2PaymentsPost201Response.status) &&
         Objects.equals(this.clientReferenceInformation, vasV2PaymentsPost201Response.clientReferenceInformation) &&
         Objects.equals(this.taxInformation, vasV2PaymentsPost201Response.taxInformation) &&
-        Objects.equals(this.orderInformation, vasV2PaymentsPost201Response.orderInformation);
+        Objects.equals(this.orderInformation, vasV2PaymentsPost201Response.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, clientReferenceInformation, taxInformation, orderInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, clientReferenceInformation, taxInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -235,6 +239,7 @@ public class VasV2PaymentsPost201Response {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (taxInformation != null) sb.append("    taxInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxInformation").matches() ? "[REDACTED]" : toIndentedString(taxInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -260,6 +265,7 @@ public class VasV2PaymentsPost201Response {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (taxInformation != null) sb.append("    taxInformation: ").append(toIndentedString(taxInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

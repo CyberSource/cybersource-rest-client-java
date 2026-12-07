@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsPaymentInformationBank
  */
 
-public class Ptsv2billingagreementsPaymentInformationBank {
+public class Ptsv2billingagreementsPaymentInformationBank extends ModelExtensions {
   @SerializedName("account")
   private Ptsv2billingagreementsPaymentInformationBankAccount account = null;
 
@@ -150,12 +151,15 @@ public class Ptsv2billingagreementsPaymentInformationBank {
         Objects.equals(this.iban, ptsv2billingagreementsPaymentInformationBank.iban) &&
         Objects.equals(this.swiftCode, ptsv2billingagreementsPaymentInformationBank.swiftCode) &&
         Objects.equals(this.scheme, ptsv2billingagreementsPaymentInformationBank.scheme) &&
-        Objects.equals(this.accountAlias, ptsv2billingagreementsPaymentInformationBank.accountAlias);
+        Objects.equals(this.accountAlias, ptsv2billingagreementsPaymentInformationBank.accountAlias) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(account, iban, swiftCode, scheme, accountAlias);
+    int hashCode = Objects.hash(account, iban, swiftCode, scheme, accountAlias);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class Ptsv2billingagreementsPaymentInformationBank {
     if (swiftCode != null) sb.append("    swiftCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("swiftCode").matches() ? "[REDACTED]" : toIndentedString(swiftCode)).append("\n");
     if (scheme != null) sb.append("    scheme: ").append(SENSITIVE_FIELD_PATTERN.matcher("scheme").matches() ? "[REDACTED]" : toIndentedString(scheme)).append("\n");
     if (accountAlias != null) sb.append("    accountAlias: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountAlias").matches() ? "[REDACTED]" : toIndentedString(accountAlias)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class Ptsv2billingagreementsPaymentInformationBank {
     if (swiftCode != null) sb.append("    swiftCode: ").append(toIndentedString(swiftCode)).append("\n");
     if (scheme != null) sb.append("    scheme: ").append(toIndentedString(scheme)).append("\n");
     if (accountAlias != null) sb.append("    accountAlias: ").append(toIndentedString(accountAlias)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

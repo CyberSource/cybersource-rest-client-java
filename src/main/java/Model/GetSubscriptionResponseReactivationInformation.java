@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetSubscriptionResponseReactivationInformation
  */
 
-public class GetSubscriptionResponseReactivationInformation {
+public class GetSubscriptionResponseReactivationInformation extends ModelExtensions {
   @SerializedName("missedPaymentsCount")
   private String missedPaymentsCount = null;
 
@@ -82,12 +83,15 @@ public class GetSubscriptionResponseReactivationInformation {
     }
     GetSubscriptionResponseReactivationInformation getSubscriptionResponseReactivationInformation = (GetSubscriptionResponseReactivationInformation) o;
     return Objects.equals(this.missedPaymentsCount, getSubscriptionResponseReactivationInformation.missedPaymentsCount) &&
-        Objects.equals(this.missedPaymentsTotalAmount, getSubscriptionResponseReactivationInformation.missedPaymentsTotalAmount);
+        Objects.equals(this.missedPaymentsTotalAmount, getSubscriptionResponseReactivationInformation.missedPaymentsTotalAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(missedPaymentsCount, missedPaymentsTotalAmount);
+    int hashCode = Objects.hash(missedPaymentsCount, missedPaymentsTotalAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class GetSubscriptionResponseReactivationInformation {
     
     if (missedPaymentsCount != null) sb.append("    missedPaymentsCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("missedPaymentsCount").matches() ? "[REDACTED]" : toIndentedString(missedPaymentsCount)).append("\n");
     if (missedPaymentsTotalAmount != null) sb.append("    missedPaymentsTotalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("missedPaymentsTotalAmount").matches() ? "[REDACTED]" : toIndentedString(missedPaymentsTotalAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class GetSubscriptionResponseReactivationInformation {
     
     if (missedPaymentsCount != null) sb.append("    missedPaymentsCount: ").append(toIndentedString(missedPaymentsCount)).append("\n");
     if (missedPaymentsTotalAmount != null) sb.append("    missedPaymentsTotalAmount: ").append(toIndentedString(missedPaymentsTotalAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

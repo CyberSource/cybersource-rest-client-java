@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationresultsDeviceInformation
  */
 
-public class Riskv1authenticationresultsDeviceInformation {
+public class Riskv1authenticationresultsDeviceInformation extends ModelExtensions {
   @SerializedName("ipAddress")
   private String ipAddress = null;
 
@@ -60,12 +61,15 @@ public class Riskv1authenticationresultsDeviceInformation {
       return false;
     }
     Riskv1authenticationresultsDeviceInformation riskv1authenticationresultsDeviceInformation = (Riskv1authenticationresultsDeviceInformation) o;
-    return Objects.equals(this.ipAddress, riskv1authenticationresultsDeviceInformation.ipAddress);
+    return Objects.equals(this.ipAddress, riskv1authenticationresultsDeviceInformation.ipAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipAddress);
+    int hashCode = Objects.hash(ipAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Riskv1authenticationresultsDeviceInformation {
     sb.append("class Riskv1authenticationresultsDeviceInformation {\n");
     
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Riskv1authenticationresultsDeviceInformation {
     sb.append("class Riskv1authenticationresultsDeviceInformation {\n");
     
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

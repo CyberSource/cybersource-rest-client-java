@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice
  */
 
-public class PtsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice {
+public class PtsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice {
     PtsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice ptsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice = (PtsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice) o;
     return Objects.equals(this.code, ptsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice.code) &&
         Objects.equals(this.codeRaw, ptsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice.codeRaw) &&
-        Objects.equals(this.nameMatch, ptsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice.nameMatch);
+        Objects.equals(this.nameMatch, ptsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice.nameMatch) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, codeRaw, nameMatch);
+    int hashCode = Objects.hash(code, codeRaw, nameMatch);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice {
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (codeRaw != null) sb.append("    codeRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("codeRaw").matches() ? "[REDACTED]" : toIndentedString(codeRaw)).append("\n");
     if (nameMatch != null) sb.append("    nameMatch: ").append(SENSITIVE_FIELD_PATTERN.matcher("nameMatch").matches() ? "[REDACTED]" : toIndentedString(nameMatch)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationMerchantAdvice {
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (codeRaw != null) sb.append("    codeRaw: ").append(toIndentedString(codeRaw)).append("\n");
     if (nameMatch != null) sb.append("    nameMatch: ").append(toIndentedString(nameMatch)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single field-level validation error.
  */
 @ApiModel(description = "A single field-level validation error.")
 
-public class AgentRegistrationValidationErrorResponse422Errors {
+public class AgentRegistrationValidationErrorResponse422Errors extends ModelExtensions {
   @SerializedName("field")
   private String field = null;
 
@@ -83,12 +84,15 @@ public class AgentRegistrationValidationErrorResponse422Errors {
     }
     AgentRegistrationValidationErrorResponse422Errors agentRegistrationValidationErrorResponse422Errors = (AgentRegistrationValidationErrorResponse422Errors) o;
     return Objects.equals(this.field, agentRegistrationValidationErrorResponse422Errors.field) &&
-        Objects.equals(this.message, agentRegistrationValidationErrorResponse422Errors.message);
+        Objects.equals(this.message, agentRegistrationValidationErrorResponse422Errors.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(field, message);
+    int hashCode = Objects.hash(field, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class AgentRegistrationValidationErrorResponse422Errors {
     
     if (field != null) sb.append("    field: ").append(SENSITIVE_FIELD_PATTERN.matcher("field").matches() ? "[REDACTED]" : toIndentedString(field)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class AgentRegistrationValidationErrorResponse422Errors {
     
     if (field != null) sb.append("    field: ").append(toIndentedString(field)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

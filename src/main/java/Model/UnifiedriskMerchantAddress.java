@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskMerchantAddress
  */
 
-public class UnifiedriskMerchantAddress {
+public class UnifiedriskMerchantAddress extends ModelExtensions {
   @SerializedName("addressLine1")
   private String addressLine1 = null;
 
@@ -325,12 +326,15 @@ public class UnifiedriskMerchantAddress {
         Objects.equals(this.postalCode, unifiedriskMerchantAddress.postalCode) &&
         Objects.equals(this.locality, unifiedriskMerchantAddress.locality) &&
         Objects.equals(this.countrySubDivision, unifiedriskMerchantAddress.countrySubDivision) &&
-        Objects.equals(this.townName, unifiedriskMerchantAddress.townName);
+        Objects.equals(this.townName, unifiedriskMerchantAddress.townName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressLine1, addressLine2, addressLine3, addressType, country, administrativeArea, fullAddress, latitude, longitude, postalCode, locality, countrySubDivision, townName);
+    int hashCode = Objects.hash(addressLine1, addressLine2, addressLine3, addressType, country, administrativeArea, fullAddress, latitude, longitude, postalCode, locality, countrySubDivision, townName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -370,6 +374,7 @@ public class UnifiedriskMerchantAddress {
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (countrySubDivision != null) sb.append("    countrySubDivision: ").append(SENSITIVE_FIELD_PATTERN.matcher("countrySubDivision").matches() ? "[REDACTED]" : toIndentedString(countrySubDivision)).append("\n");
     if (townName != null) sb.append("    townName: ").append(SENSITIVE_FIELD_PATTERN.matcher("townName").matches() ? "[REDACTED]" : toIndentedString(townName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -401,6 +406,7 @@ public class UnifiedriskMerchantAddress {
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (countrySubDivision != null) sb.append("    countrySubDivision: ").append(toIndentedString(countrySubDivision)).append("\n");
     if (townName != null) sb.append("    townName: ").append(toIndentedString(townName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

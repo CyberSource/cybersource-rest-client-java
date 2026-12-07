@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsPointOfSaleInformation
  */
 
-public class TmsPointOfSaleInformation {
+public class TmsPointOfSaleInformation extends ModelExtensions {
   @SerializedName("emvTags")
   private List<TmsPointOfSaleInformationEmvTags> emvTags = new ArrayList<TmsPointOfSaleInformationEmvTags>();
 
@@ -68,12 +69,15 @@ public class TmsPointOfSaleInformation {
       return false;
     }
     TmsPointOfSaleInformation tmsPointOfSaleInformation = (TmsPointOfSaleInformation) o;
-    return Objects.equals(this.emvTags, tmsPointOfSaleInformation.emvTags);
+    return Objects.equals(this.emvTags, tmsPointOfSaleInformation.emvTags) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(emvTags);
+    int hashCode = Objects.hash(emvTags);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -101,6 +105,7 @@ public class TmsPointOfSaleInformation {
     sb.append("class TmsPointOfSaleInformation {\n");
     
     if (emvTags != null) sb.append("    emvTags: ").append(SENSITIVE_FIELD_PATTERN.matcher("emvTags").matches() ? "[REDACTED]" : toIndentedString(emvTags)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -120,6 +125,7 @@ public class TmsPointOfSaleInformation {
     sb.append("class TmsPointOfSaleInformation {\n");
     
     if (emvTags != null) sb.append("    emvTags: ").append(toIndentedString(emvTags)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

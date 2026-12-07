@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SuspendSubscriptionResponse
  */
 
-public class SuspendSubscriptionResponse {
+public class SuspendSubscriptionResponse extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -150,12 +151,15 @@ public class SuspendSubscriptionResponse {
         Objects.equals(this.id, suspendSubscriptionResponse.id) &&
         Objects.equals(this.submitTimeUtc, suspendSubscriptionResponse.submitTimeUtc) &&
         Objects.equals(this.status, suspendSubscriptionResponse.status) &&
-        Objects.equals(this.subscriptionInformation, suspendSubscriptionResponse.subscriptionInformation);
+        Objects.equals(this.subscriptionInformation, suspendSubscriptionResponse.subscriptionInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, subscriptionInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, subscriptionInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class SuspendSubscriptionResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionInformation").matches() ? "[REDACTED]" : toIndentedString(subscriptionInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class SuspendSubscriptionResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(toIndentedString(subscriptionInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

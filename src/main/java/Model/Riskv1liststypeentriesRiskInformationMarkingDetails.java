@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Details for marking the transaction as either positive or negative.
  */
 @ApiModel(description = "Details for marking the transaction as either positive or negative.")
 
-public class Riskv1liststypeentriesRiskInformationMarkingDetails {
+public class Riskv1liststypeentriesRiskInformationMarkingDetails extends ModelExtensions {
   @SerializedName("notes")
   private String notes = null;
 
@@ -127,12 +128,15 @@ public class Riskv1liststypeentriesRiskInformationMarkingDetails {
     return Objects.equals(this.notes, riskv1liststypeentriesRiskInformationMarkingDetails.notes) &&
         Objects.equals(this.reason, riskv1liststypeentriesRiskInformationMarkingDetails.reason) &&
         Objects.equals(this.recordName, riskv1liststypeentriesRiskInformationMarkingDetails.recordName) &&
-        Objects.equals(this.action, riskv1liststypeentriesRiskInformationMarkingDetails.action);
+        Objects.equals(this.action, riskv1liststypeentriesRiskInformationMarkingDetails.action) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(notes, reason, recordName, action);
+    int hashCode = Objects.hash(notes, reason, recordName, action);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Riskv1liststypeentriesRiskInformationMarkingDetails {
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (recordName != null) sb.append("    recordName: ").append(SENSITIVE_FIELD_PATTERN.matcher("recordName").matches() ? "[REDACTED]" : toIndentedString(recordName)).append("\n");
     if (action != null) sb.append("    action: ").append(SENSITIVE_FIELD_PATTERN.matcher("action").matches() ? "[REDACTED]" : toIndentedString(action)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Riskv1liststypeentriesRiskInformationMarkingDetails {
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (recordName != null) sb.append("    recordName: ").append(toIndentedString(recordName)).append("\n");
     if (action != null) sb.append("    action: ").append(toIndentedString(action)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -30,12 +30,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VoidPaymentRequest
  */
 
-public class VoidPaymentRequest {
+public class VoidPaymentRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv2paymentsidreversalsClientReferenceInformation clientReferenceInformation = null;
 
@@ -199,12 +200,15 @@ public class VoidPaymentRequest {
         Objects.equals(this.agreementInformation, voidPaymentRequest.agreementInformation) &&
         Objects.equals(this.merchantInformation, voidPaymentRequest.merchantInformation) &&
         Objects.equals(this.processingInformation, voidPaymentRequest.processingInformation) &&
-        Objects.equals(this.pointOfSaleInformation, voidPaymentRequest.pointOfSaleInformation);
+        Objects.equals(this.pointOfSaleInformation, voidPaymentRequest.pointOfSaleInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, paymentInformation, orderInformation, agreementInformation, merchantInformation, processingInformation, pointOfSaleInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, paymentInformation, orderInformation, agreementInformation, merchantInformation, processingInformation, pointOfSaleInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -238,6 +242,7 @@ public class VoidPaymentRequest {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("pointOfSaleInformation").matches() ? "[REDACTED]" : toIndentedString(pointOfSaleInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -263,6 +268,7 @@ public class VoidPaymentRequest {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(toIndentedString(pointOfSaleInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

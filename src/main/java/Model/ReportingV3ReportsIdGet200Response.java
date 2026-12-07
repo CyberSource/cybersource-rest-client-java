@@ -29,13 +29,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Report Log
  */
 @ApiModel(description = "Report Log")
 
-public class ReportingV3ReportsIdGet200Response {
+public class ReportingV3ReportsIdGet200Response extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -369,12 +370,15 @@ public class ReportingV3ReportsIdGet200Response {
         Objects.equals(this.timezone, reportingV3ReportsIdGet200Response.timezone) &&
         Objects.equals(this.reportFilters, reportingV3ReportsIdGet200Response.reportFilters) &&
         Objects.equals(this.reportPreferences, reportingV3ReportsIdGet200Response.reportPreferences) &&
-        Objects.equals(this.groupId, reportingV3ReportsIdGet200Response.groupId);
+        Objects.equals(this.groupId, reportingV3ReportsIdGet200Response.groupId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId, reportId, reportDefinitionId, reportName, reportMimeType, reportFrequency, reportFields, reportStatus, reportStartTime, reportEndTime, timezone, reportFilters, reportPreferences, groupId);
+    int hashCode = Objects.hash(organizationId, reportId, reportDefinitionId, reportName, reportMimeType, reportFrequency, reportFields, reportStatus, reportStartTime, reportEndTime, timezone, reportFilters, reportPreferences, groupId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -415,6 +419,7 @@ public class ReportingV3ReportsIdGet200Response {
     if (reportFilters != null) sb.append("    reportFilters: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportFilters").matches() ? "[REDACTED]" : toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportPreferences").matches() ? "[REDACTED]" : toIndentedString(reportPreferences)).append("\n");
     if (groupId != null) sb.append("    groupId: ").append(SENSITIVE_FIELD_PATTERN.matcher("groupId").matches() ? "[REDACTED]" : toIndentedString(groupId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -447,6 +452,7 @@ public class ReportingV3ReportsIdGet200Response {
     if (reportFilters != null) sb.append("    reportFilters: ").append(toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(toIndentedString(reportPreferences)).append("\n");
     if (groupId != null) sb.append("    groupId: ").append(toIndentedString(groupId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

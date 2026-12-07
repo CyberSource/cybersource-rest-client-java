@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskProductsFraudManagementEssentialsConfigurationInformation
  */
 
-public class RiskProductsFraudManagementEssentialsConfigurationInformation {
+public class RiskProductsFraudManagementEssentialsConfigurationInformation extends ModelExtensions {
   @SerializedName("templateId")
   private String templateId = null;
 
@@ -60,12 +61,15 @@ public class RiskProductsFraudManagementEssentialsConfigurationInformation {
       return false;
     }
     RiskProductsFraudManagementEssentialsConfigurationInformation riskProductsFraudManagementEssentialsConfigurationInformation = (RiskProductsFraudManagementEssentialsConfigurationInformation) o;
-    return Objects.equals(this.templateId, riskProductsFraudManagementEssentialsConfigurationInformation.templateId);
+    return Objects.equals(this.templateId, riskProductsFraudManagementEssentialsConfigurationInformation.templateId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(templateId);
+    int hashCode = Objects.hash(templateId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class RiskProductsFraudManagementEssentialsConfigurationInformation {
     sb.append("class RiskProductsFraudManagementEssentialsConfigurationInformation {\n");
     
     if (templateId != null) sb.append("    templateId: ").append(SENSITIVE_FIELD_PATTERN.matcher("templateId").matches() ? "[REDACTED]" : toIndentedString(templateId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class RiskProductsFraudManagementEssentialsConfigurationInformation {
     sb.append("class RiskProductsFraudManagementEssentialsConfigurationInformation {\n");
     
     if (templateId != null) sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

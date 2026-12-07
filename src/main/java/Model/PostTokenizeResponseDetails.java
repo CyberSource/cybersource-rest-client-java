@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostTokenizeResponseDetails
  */
 
-public class PostTokenizeResponseDetails {
+public class PostTokenizeResponseDetails extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -64,12 +65,15 @@ public class PostTokenizeResponseDetails {
     }
     PostTokenizeResponseDetails postTokenizeResponseDetails = (PostTokenizeResponseDetails) o;
     return Objects.equals(this.name, postTokenizeResponseDetails.name) &&
-        Objects.equals(this.location, postTokenizeResponseDetails.location);
+        Objects.equals(this.location, postTokenizeResponseDetails.location) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, location);
+    int hashCode = Objects.hash(name, location);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -98,6 +102,7 @@ public class PostTokenizeResponseDetails {
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (location != null) sb.append("    location: ").append(SENSITIVE_FIELD_PATTERN.matcher("location").matches() ? "[REDACTED]" : toIndentedString(location)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -118,6 +123,7 @@ public class PostTokenizeResponseDetails {
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (location != null) sb.append("    location: ").append(toIndentedString(location)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

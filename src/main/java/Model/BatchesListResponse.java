@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchesListResponse
  */
 
-public class BatchesListResponse {
+public class BatchesListResponse extends ModelExtensions {
   @SerializedName("_links")
   private List<BatchesListResponseLinks> links = null;
 
@@ -204,12 +205,15 @@ public class BatchesListResponse {
         Objects.equals(this.limit, batchesListResponse.limit) &&
         Objects.equals(this.count, batchesListResponse.count) &&
         Objects.equals(this.total, batchesListResponse.total) &&
-        Objects.equals(this.embedded, batchesListResponse.embedded);
+        Objects.equals(this.embedded, batchesListResponse.embedded) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, object, offset, limit, count, total, embedded);
+    int hashCode = Objects.hash(links, object, offset, limit, count, total, embedded);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -243,6 +247,7 @@ public class BatchesListResponse {
     if (count != null) sb.append("    count: ").append(SENSITIVE_FIELD_PATTERN.matcher("count").matches() ? "[REDACTED]" : toIndentedString(count)).append("\n");
     if (total != null) sb.append("    total: ").append(SENSITIVE_FIELD_PATTERN.matcher("total").matches() ? "[REDACTED]" : toIndentedString(total)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(SENSITIVE_FIELD_PATTERN.matcher("embedded").matches() ? "[REDACTED]" : toIndentedString(embedded)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -268,6 +273,7 @@ public class BatchesListResponse {
     if (count != null) sb.append("    count: ").append(toIndentedString(count)).append("\n");
     if (total != null) sb.append("    total: ").append(toIndentedString(total)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(toIndentedString(embedded)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

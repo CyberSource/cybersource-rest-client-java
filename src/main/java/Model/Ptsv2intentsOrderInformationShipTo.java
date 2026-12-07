@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsOrderInformationShipTo
  */
 
-public class Ptsv2intentsOrderInformationShipTo {
+public class Ptsv2intentsOrderInformationShipTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -280,12 +281,15 @@ public class Ptsv2intentsOrderInformationShipTo {
         Objects.equals(this.country, ptsv2intentsOrderInformationShipTo.country) &&
         Objects.equals(this.method, ptsv2intentsOrderInformationShipTo.method) &&
         Objects.equals(this.email, ptsv2intentsOrderInformationShipTo.email) &&
-        Objects.equals(this.phoneNumber, ptsv2intentsOrderInformationShipTo.phoneNumber);
+        Objects.equals(this.phoneNumber, ptsv2intentsOrderInformationShipTo.phoneNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, address1, address2, locality, administrativeArea, postalCode, country, method, email, phoneNumber);
+    int hashCode = Objects.hash(firstName, lastName, address1, address2, locality, administrativeArea, postalCode, country, method, email, phoneNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -323,6 +327,7 @@ public class Ptsv2intentsOrderInformationShipTo {
     if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class Ptsv2intentsOrderInformationShipTo {
     if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

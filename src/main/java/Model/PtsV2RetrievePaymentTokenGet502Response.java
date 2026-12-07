@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2RetrievePaymentTokenGet502Response
  */
 
-public class PtsV2RetrievePaymentTokenGet502Response {
+public class PtsV2RetrievePaymentTokenGet502Response extends ModelExtensions {
   @SerializedName("submitTimeUtc")
   private String submitTimeUtc = null;
 
@@ -148,12 +149,15 @@ public class PtsV2RetrievePaymentTokenGet502Response {
         Objects.equals(this.status, ptsV2RetrievePaymentTokenGet502Response.status) &&
         Objects.equals(this.reason, ptsV2RetrievePaymentTokenGet502Response.reason) &&
         Objects.equals(this.message, ptsV2RetrievePaymentTokenGet502Response.message) &&
-        Objects.equals(this.id, ptsV2RetrievePaymentTokenGet502Response.id);
+        Objects.equals(this.id, ptsV2RetrievePaymentTokenGet502Response.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(submitTimeUtc, status, reason, message, id);
+    int hashCode = Objects.hash(submitTimeUtc, status, reason, message, id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class PtsV2RetrievePaymentTokenGet502Response {
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class PtsV2RetrievePaymentTokenGet502Response {
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

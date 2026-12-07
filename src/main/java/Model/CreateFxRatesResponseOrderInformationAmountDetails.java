@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateFxRatesResponseOrderInformationAmountDetails
  */
 
-public class CreateFxRatesResponseOrderInformationAmountDetails {
+public class CreateFxRatesResponseOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("markupRate")
   private String markupRate = null;
 
@@ -214,12 +215,15 @@ public class CreateFxRatesResponseOrderInformationAmountDetails {
         Objects.equals(this.originalAmountWithoutMarkup, createFxRatesResponseOrderInformationAmountDetails.originalAmountWithoutMarkup) &&
         Objects.equals(this.settlementAmount, createFxRatesResponseOrderInformationAmountDetails.settlementAmount) &&
         Objects.equals(this.settlementCurrency, createFxRatesResponseOrderInformationAmountDetails.settlementCurrency) &&
-        Objects.equals(this.settlementExchangeRate, createFxRatesResponseOrderInformationAmountDetails.settlementExchangeRate);
+        Objects.equals(this.settlementExchangeRate, createFxRatesResponseOrderInformationAmountDetails.settlementExchangeRate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(markupRate, exchangeRate, originalAmount, destinationAmount, originalAmountWithoutMarkup, settlementAmount, settlementCurrency, settlementExchangeRate);
+    int hashCode = Objects.hash(markupRate, exchangeRate, originalAmount, destinationAmount, originalAmountWithoutMarkup, settlementAmount, settlementCurrency, settlementExchangeRate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class CreateFxRatesResponseOrderInformationAmountDetails {
     if (settlementAmount != null) sb.append("    settlementAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementAmount").matches() ? "[REDACTED]" : toIndentedString(settlementAmount)).append("\n");
     if (settlementCurrency != null) sb.append("    settlementCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementCurrency").matches() ? "[REDACTED]" : toIndentedString(settlementCurrency)).append("\n");
     if (settlementExchangeRate != null) sb.append("    settlementExchangeRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementExchangeRate").matches() ? "[REDACTED]" : toIndentedString(settlementExchangeRate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class CreateFxRatesResponseOrderInformationAmountDetails {
     if (settlementAmount != null) sb.append("    settlementAmount: ").append(toIndentedString(settlementAmount)).append("\n");
     if (settlementCurrency != null) sb.append("    settlementCurrency: ").append(toIndentedString(settlementCurrency)).append("\n");
     if (settlementExchangeRate != null) sb.append("    settlementExchangeRate: ").append(toIndentedString(settlementExchangeRate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

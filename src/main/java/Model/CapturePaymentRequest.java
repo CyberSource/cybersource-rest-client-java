@@ -40,12 +40,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CapturePaymentRequest
  */
 
-public class CapturePaymentRequest {
+public class CapturePaymentRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv2paymentsClientReferenceInformation clientReferenceInformation = null;
 
@@ -393,12 +394,15 @@ public class CapturePaymentRequest {
         Objects.equals(this.installmentInformation, capturePaymentRequest.installmentInformation) &&
         Objects.equals(this.travelInformation, capturePaymentRequest.travelInformation) &&
         Objects.equals(this.promotionInformation, capturePaymentRequest.promotionInformation) &&
-        Objects.equals(this.processorInformation, capturePaymentRequest.processorInformation);
+        Objects.equals(this.processorInformation, capturePaymentRequest.processorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, paymentInformation, orderInformation, buyerInformation, deviceInformation, merchantInformation, aggregatorInformation, pointOfSaleInformation, merchantDefinedInformation, merchantDefinedSecureInformation, installmentInformation, travelInformation, promotionInformation, processorInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, paymentInformation, orderInformation, buyerInformation, deviceInformation, merchantInformation, aggregatorInformation, pointOfSaleInformation, merchantDefinedInformation, merchantDefinedSecureInformation, installmentInformation, travelInformation, promotionInformation, processorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -440,6 +444,7 @@ public class CapturePaymentRequest {
     if (travelInformation != null) sb.append("    travelInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("travelInformation").matches() ? "[REDACTED]" : toIndentedString(travelInformation)).append("\n");
     if (promotionInformation != null) sb.append("    promotionInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("promotionInformation").matches() ? "[REDACTED]" : toIndentedString(promotionInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -473,6 +478,7 @@ public class CapturePaymentRequest {
     if (travelInformation != null) sb.append("    travelInformation: ").append(toIndentedString(travelInformation)).append("\n");
     if (promotionInformation != null) sb.append("    promotionInformation: ").append(toIndentedString(promotionInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

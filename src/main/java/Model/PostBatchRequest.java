@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostBatchRequest
  */
 
-public class PostBatchRequest {
+public class PostBatchRequest extends ModelExtensions {
   @SerializedName("type")
   private String type = "oneOff";
 
@@ -127,12 +128,15 @@ public class PostBatchRequest {
     return Objects.equals(this.type, postBatchRequest.type) &&
         Objects.equals(this.included, postBatchRequest.included) &&
         Objects.equals(this.merchantReference, postBatchRequest.merchantReference) &&
-        Objects.equals(this.notificationEmail, postBatchRequest.notificationEmail);
+        Objects.equals(this.notificationEmail, postBatchRequest.notificationEmail) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, included, merchantReference, notificationEmail);
+    int hashCode = Objects.hash(type, included, merchantReference, notificationEmail);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class PostBatchRequest {
     if (included != null) sb.append("    included: ").append(SENSITIVE_FIELD_PATTERN.matcher("included").matches() ? "[REDACTED]" : toIndentedString(included)).append("\n");
     if (merchantReference != null) sb.append("    merchantReference: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantReference").matches() ? "[REDACTED]" : toIndentedString(merchantReference)).append("\n");
     if (notificationEmail != null) sb.append("    notificationEmail: ").append(SENSITIVE_FIELD_PATTERN.matcher("notificationEmail").matches() ? "[REDACTED]" : toIndentedString(notificationEmail)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class PostBatchRequest {
     if (included != null) sb.append("    included: ").append(toIndentedString(included)).append("\n");
     if (merchantReference != null) sb.append("    merchantReference: ").append(toIndentedString(merchantReference)).append("\n");
     if (notificationEmail != null) sb.append("    notificationEmail: ").append(toIndentedString(notificationEmail)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

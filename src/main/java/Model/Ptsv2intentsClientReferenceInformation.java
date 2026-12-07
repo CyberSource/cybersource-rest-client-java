@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsClientReferenceInformation
  */
 
-public class Ptsv2intentsClientReferenceInformation {
+public class Ptsv2intentsClientReferenceInformation extends ModelExtensions {
   @SerializedName("reconciliationId")
   private String reconciliationId = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2intentsClientReferenceInformation {
       return false;
     }
     Ptsv2intentsClientReferenceInformation ptsv2intentsClientReferenceInformation = (Ptsv2intentsClientReferenceInformation) o;
-    return Objects.equals(this.reconciliationId, ptsv2intentsClientReferenceInformation.reconciliationId);
+    return Objects.equals(this.reconciliationId, ptsv2intentsClientReferenceInformation.reconciliationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reconciliationId);
+    int hashCode = Objects.hash(reconciliationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2intentsClientReferenceInformation {
     sb.append("class Ptsv2intentsClientReferenceInformation {\n");
     
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2intentsClientReferenceInformation {
     sb.append("class Ptsv2intentsClientReferenceInformation {\n");
     
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

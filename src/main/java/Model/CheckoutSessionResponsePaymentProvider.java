@@ -25,13 +25,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment provider details and supported payment methods.
  */
 @ApiModel(description = "Payment provider details and supported payment methods.")
 
-public class CheckoutSessionResponsePaymentProvider {
+public class CheckoutSessionResponsePaymentProvider extends ModelExtensions {
   @SerializedName("provider")
   private String provider = null;
 
@@ -93,12 +94,15 @@ public class CheckoutSessionResponsePaymentProvider {
     }
     CheckoutSessionResponsePaymentProvider checkoutSessionResponsePaymentProvider = (CheckoutSessionResponsePaymentProvider) o;
     return Objects.equals(this.provider, checkoutSessionResponsePaymentProvider.provider) &&
-        Objects.equals(this.supportedPaymentMethods, checkoutSessionResponsePaymentProvider.supportedPaymentMethods);
+        Objects.equals(this.supportedPaymentMethods, checkoutSessionResponsePaymentProvider.supportedPaymentMethods) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(provider, supportedPaymentMethods);
+    int hashCode = Objects.hash(provider, supportedPaymentMethods);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -127,6 +131,7 @@ public class CheckoutSessionResponsePaymentProvider {
     
     if (provider != null) sb.append("    provider: ").append(SENSITIVE_FIELD_PATTERN.matcher("provider").matches() ? "[REDACTED]" : toIndentedString(provider)).append("\n");
     if (supportedPaymentMethods != null) sb.append("    supportedPaymentMethods: ").append(SENSITIVE_FIELD_PATTERN.matcher("supportedPaymentMethods").matches() ? "[REDACTED]" : toIndentedString(supportedPaymentMethods)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -147,6 +152,7 @@ public class CheckoutSessionResponsePaymentProvider {
     
     if (provider != null) sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
     if (supportedPaymentMethods != null) sb.append("    supportedPaymentMethods: ").append(toIndentedString(supportedPaymentMethods)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

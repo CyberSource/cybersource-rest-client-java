@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CommonAncillaryInformationServiceItem
  */
 
-public class CommonAncillaryInformationServiceItem {
+public class CommonAncillaryInformationServiceItem extends ModelExtensions {
   @SerializedName("categoryCode")
   private String categoryCode = null;
 
@@ -82,12 +83,15 @@ public class CommonAncillaryInformationServiceItem {
     }
     CommonAncillaryInformationServiceItem commonAncillaryInformationServiceItem = (CommonAncillaryInformationServiceItem) o;
     return Objects.equals(this.categoryCode, commonAncillaryInformationServiceItem.categoryCode) &&
-        Objects.equals(this.subCategoryCode, commonAncillaryInformationServiceItem.subCategoryCode);
+        Objects.equals(this.subCategoryCode, commonAncillaryInformationServiceItem.subCategoryCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(categoryCode, subCategoryCode);
+    int hashCode = Objects.hash(categoryCode, subCategoryCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class CommonAncillaryInformationServiceItem {
     
     if (categoryCode != null) sb.append("    categoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("categoryCode").matches() ? "[REDACTED]" : toIndentedString(categoryCode)).append("\n");
     if (subCategoryCode != null) sb.append("    subCategoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("subCategoryCode").matches() ? "[REDACTED]" : toIndentedString(subCategoryCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class CommonAncillaryInformationServiceItem {
     
     if (categoryCode != null) sb.append("    categoryCode: ").append(toIndentedString(categoryCode)).append("\n");
     if (subCategoryCode != null) sb.append("    subCategoryCode: ").append(toIndentedString(subCategoryCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

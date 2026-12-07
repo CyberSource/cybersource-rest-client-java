@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigThirdparty
  */
 
-public class DmConfigThirdparty {
+public class DmConfigThirdparty extends ModelExtensions {
   @SerializedName("provider")
   private DmConfigThirdpartyProvider provider = null;
 
@@ -61,12 +62,15 @@ public class DmConfigThirdparty {
       return false;
     }
     DmConfigThirdparty dmConfigThirdparty = (DmConfigThirdparty) o;
-    return Objects.equals(this.provider, dmConfigThirdparty.provider);
+    return Objects.equals(this.provider, dmConfigThirdparty.provider) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(provider);
+    int hashCode = Objects.hash(provider);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class DmConfigThirdparty {
     sb.append("class DmConfigThirdparty {\n");
     
     if (provider != null) sb.append("    provider: ").append(SENSITIVE_FIELD_PATTERN.matcher("provider").matches() ? "[REDACTED]" : toIndentedString(provider)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class DmConfigThirdparty {
     sb.append("class DmConfigThirdparty {\n");
     
     if (provider != null) sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

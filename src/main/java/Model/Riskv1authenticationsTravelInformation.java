@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsTravelInformation
  */
 
-public class Riskv1authenticationsTravelInformation {
+public class Riskv1authenticationsTravelInformation extends ModelExtensions {
   @SerializedName("legs")
   private List<Riskv1decisionsTravelInformationLegs> legs = null;
 
@@ -124,12 +125,15 @@ public class Riskv1authenticationsTravelInformation {
     Riskv1authenticationsTravelInformation riskv1authenticationsTravelInformation = (Riskv1authenticationsTravelInformation) o;
     return Objects.equals(this.legs, riskv1authenticationsTravelInformation.legs) &&
         Objects.equals(this.numberOfPassengers, riskv1authenticationsTravelInformation.numberOfPassengers) &&
-        Objects.equals(this.passengers, riskv1authenticationsTravelInformation.passengers);
+        Objects.equals(this.passengers, riskv1authenticationsTravelInformation.passengers) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(legs, numberOfPassengers, passengers);
+    int hashCode = Objects.hash(legs, numberOfPassengers, passengers);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -159,6 +163,7 @@ public class Riskv1authenticationsTravelInformation {
     if (legs != null) sb.append("    legs: ").append(SENSITIVE_FIELD_PATTERN.matcher("legs").matches() ? "[REDACTED]" : toIndentedString(legs)).append("\n");
     if (numberOfPassengers != null) sb.append("    numberOfPassengers: ").append(SENSITIVE_FIELD_PATTERN.matcher("numberOfPassengers").matches() ? "[REDACTED]" : toIndentedString(numberOfPassengers)).append("\n");
     if (passengers != null) sb.append("    passengers: ").append(SENSITIVE_FIELD_PATTERN.matcher("passengers").matches() ? "[REDACTED]" : toIndentedString(passengers)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -180,6 +185,7 @@ public class Riskv1authenticationsTravelInformation {
     if (legs != null) sb.append("    legs: ").append(toIndentedString(legs)).append("\n");
     if (numberOfPassengers != null) sb.append("    numberOfPassengers: ").append(toIndentedString(numberOfPassengers)).append("\n");
     if (passengers != null) sb.append("    passengers: ").append(toIndentedString(passengers)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

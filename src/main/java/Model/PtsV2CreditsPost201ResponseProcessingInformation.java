@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreditsPost201ResponseProcessingInformation
  */
 
-public class PtsV2CreditsPost201ResponseProcessingInformation {
+public class PtsV2CreditsPost201ResponseProcessingInformation extends ModelExtensions {
   @SerializedName("bankTransferOptions")
   private PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions bankTransferOptions = null;
 
@@ -83,12 +84,15 @@ public class PtsV2CreditsPost201ResponseProcessingInformation {
     }
     PtsV2CreditsPost201ResponseProcessingInformation ptsV2CreditsPost201ResponseProcessingInformation = (PtsV2CreditsPost201ResponseProcessingInformation) o;
     return Objects.equals(this.bankTransferOptions, ptsV2CreditsPost201ResponseProcessingInformation.bankTransferOptions) &&
-        Objects.equals(this.enhancedDataEnabled, ptsV2CreditsPost201ResponseProcessingInformation.enhancedDataEnabled);
+        Objects.equals(this.enhancedDataEnabled, ptsV2CreditsPost201ResponseProcessingInformation.enhancedDataEnabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bankTransferOptions, enhancedDataEnabled);
+    int hashCode = Objects.hash(bankTransferOptions, enhancedDataEnabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class PtsV2CreditsPost201ResponseProcessingInformation {
     
     if (bankTransferOptions != null) sb.append("    bankTransferOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("bankTransferOptions").matches() ? "[REDACTED]" : toIndentedString(bankTransferOptions)).append("\n");
     if (enhancedDataEnabled != null) sb.append("    enhancedDataEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enhancedDataEnabled").matches() ? "[REDACTED]" : toIndentedString(enhancedDataEnabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class PtsV2CreditsPost201ResponseProcessingInformation {
     
     if (bankTransferOptions != null) sb.append("    bankTransferOptions: ").append(toIndentedString(bankTransferOptions)).append("\n");
     if (enhancedDataEnabled != null) sb.append("    enhancedDataEnabled: ").append(toIndentedString(enhancedDataEnabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

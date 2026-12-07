@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Object containing Payment Types supported
  */
 @ApiModel(description = "Object containing Payment Types supported")
 
-public class SAConfigPaymentTypes {
+public class SAConfigPaymentTypes extends ModelExtensions {
   @SerializedName("cardTypes")
   private SAConfigPaymentTypesCardTypes cardTypes = null;
 
@@ -62,12 +63,15 @@ public class SAConfigPaymentTypes {
       return false;
     }
     SAConfigPaymentTypes saConfigPaymentTypes = (SAConfigPaymentTypes) o;
-    return Objects.equals(this.cardTypes, saConfigPaymentTypes.cardTypes);
+    return Objects.equals(this.cardTypes, saConfigPaymentTypes.cardTypes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardTypes);
+    int hashCode = Objects.hash(cardTypes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -95,6 +99,7 @@ public class SAConfigPaymentTypes {
     sb.append("class SAConfigPaymentTypes {\n");
     
     if (cardTypes != null) sb.append("    cardTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardTypes").matches() ? "[REDACTED]" : toIndentedString(cardTypes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -114,6 +119,7 @@ public class SAConfigPaymentTypes {
     sb.append("class SAConfigPaymentTypes {\n");
     
     if (cardTypes != null) sb.append("    cardTypes: ").append(toIndentedString(cardTypes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

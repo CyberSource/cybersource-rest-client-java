@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * NetworkTokenServicesEnablement
  */
 
-public class NetworkTokenServicesEnablement {
+public class NetworkTokenServicesEnablement extends ModelExtensions {
   @SerializedName("visaTokenService")
   private NetworkTokenServicesEnablementVisaTokenService visaTokenService = null;
 
@@ -84,12 +85,15 @@ public class NetworkTokenServicesEnablement {
     }
     NetworkTokenServicesEnablement networkTokenServicesEnablement = (NetworkTokenServicesEnablement) o;
     return Objects.equals(this.visaTokenService, networkTokenServicesEnablement.visaTokenService) &&
-        Objects.equals(this.mastercardDigitalEnablementService, networkTokenServicesEnablement.mastercardDigitalEnablementService);
+        Objects.equals(this.mastercardDigitalEnablementService, networkTokenServicesEnablement.mastercardDigitalEnablementService) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(visaTokenService, mastercardDigitalEnablementService);
+    int hashCode = Objects.hash(visaTokenService, mastercardDigitalEnablementService);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class NetworkTokenServicesEnablement {
     
     if (visaTokenService != null) sb.append("    visaTokenService: ").append(SENSITIVE_FIELD_PATTERN.matcher("visaTokenService").matches() ? "[REDACTED]" : toIndentedString(visaTokenService)).append("\n");
     if (mastercardDigitalEnablementService != null) sb.append("    mastercardDigitalEnablementService: ").append(SENSITIVE_FIELD_PATTERN.matcher("mastercardDigitalEnablementService").matches() ? "[REDACTED]" : toIndentedString(mastercardDigitalEnablementService)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class NetworkTokenServicesEnablement {
     
     if (visaTokenService != null) sb.append("    visaTokenService: ").append(toIndentedString(visaTokenService)).append("\n");
     if (mastercardDigitalEnablementService != null) sb.append("    mastercardDigitalEnablementService: ").append(toIndentedString(mastercardDigitalEnablementService)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

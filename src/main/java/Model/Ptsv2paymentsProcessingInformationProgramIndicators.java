@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains program-specific indicators for transaction processing. 
  */
 @ApiModel(description = "Contains program-specific indicators for transaction processing. ")
 
-public class Ptsv2paymentsProcessingInformationProgramIndicators {
+public class Ptsv2paymentsProcessingInformationProgramIndicators extends ModelExtensions {
   @SerializedName("quickPayment")
   private Boolean quickPayment = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2paymentsProcessingInformationProgramIndicators {
     }
     Ptsv2paymentsProcessingInformationProgramIndicators ptsv2paymentsProcessingInformationProgramIndicators = (Ptsv2paymentsProcessingInformationProgramIndicators) o;
     return Objects.equals(this.quickPayment, ptsv2paymentsProcessingInformationProgramIndicators.quickPayment) &&
-        Objects.equals(this.qrInitiated, ptsv2paymentsProcessingInformationProgramIndicators.qrInitiated);
+        Objects.equals(this.qrInitiated, ptsv2paymentsProcessingInformationProgramIndicators.qrInitiated) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(quickPayment, qrInitiated);
+    int hashCode = Objects.hash(quickPayment, qrInitiated);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2paymentsProcessingInformationProgramIndicators {
     
     if (quickPayment != null) sb.append("    quickPayment: ").append(SENSITIVE_FIELD_PATTERN.matcher("quickPayment").matches() ? "[REDACTED]" : toIndentedString(quickPayment)).append("\n");
     if (qrInitiated != null) sb.append("    qrInitiated: ").append(SENSITIVE_FIELD_PATTERN.matcher("qrInitiated").matches() ? "[REDACTED]" : toIndentedString(qrInitiated)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2paymentsProcessingInformationProgramIndicators {
     
     if (quickPayment != null) sb.append("    quickPayment: ").append(toIndentedString(quickPayment)).append("\n");
     if (qrInitiated != null) sb.append("    qrInitiated: ").append(toIndentedString(qrInitiated)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

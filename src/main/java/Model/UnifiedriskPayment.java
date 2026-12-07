@@ -34,13 +34,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment instrument details including card/bank account information, tokens, wallet, and comprehensive verification results
  */
 @ApiModel(description = "Payment instrument details including card/bank account information, tokens, wallet, and comprehensive verification results")
 
-public class UnifiedriskPayment {
+public class UnifiedriskPayment extends ModelExtensions {
   @SerializedName("method")
   private String method = null;
 
@@ -534,12 +535,15 @@ public class UnifiedriskPayment {
         Objects.equals(this.wire, unifiedriskPayment.wire) &&
         Objects.equals(this.type, unifiedriskPayment.type) &&
         Objects.equals(this.sdk, unifiedriskPayment.sdk) &&
-        Objects.equals(this.locationId, unifiedriskPayment.locationId);
+        Objects.equals(this.locationId, unifiedriskPayment.locationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(method, customerId, customerIdLegacy, card, verification, wallet, bankAccount, counterparty, approvals, bank, token, batch, subMethod, purpose, clearingSpeed, executionTimestamp, groupId, check, wire, type, sdk, locationId);
+    int hashCode = Objects.hash(method, customerId, customerIdLegacy, card, verification, wallet, bankAccount, counterparty, approvals, bank, token, batch, subMethod, purpose, clearingSpeed, executionTimestamp, groupId, check, wire, type, sdk, locationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -588,6 +592,7 @@ public class UnifiedriskPayment {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (sdk != null) sb.append("    sdk: ").append(SENSITIVE_FIELD_PATTERN.matcher("sdk").matches() ? "[REDACTED]" : toIndentedString(sdk)).append("\n");
     if (locationId != null) sb.append("    locationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("locationId").matches() ? "[REDACTED]" : toIndentedString(locationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -628,6 +633,7 @@ public class UnifiedriskPayment {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (sdk != null) sb.append("    sdk: ").append(toIndentedString(sdk)).append("\n");
     if (locationId != null) sb.append("    locationId: ").append(toIndentedString(locationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

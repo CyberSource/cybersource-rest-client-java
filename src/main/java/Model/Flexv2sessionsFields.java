@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Flexv2sessionsFields
  */
 
-public class Flexv2sessionsFields {
+public class Flexv2sessionsFields extends ModelExtensions {
   @SerializedName("orderInformation")
   private Flexv2sessionsFieldsOrderInformation orderInformation = null;
 
@@ -84,12 +85,15 @@ public class Flexv2sessionsFields {
     }
     Flexv2sessionsFields flexv2sessionsFields = (Flexv2sessionsFields) o;
     return Objects.equals(this.orderInformation, flexv2sessionsFields.orderInformation) &&
-        Objects.equals(this.paymentInformation, flexv2sessionsFields.paymentInformation);
+        Objects.equals(this.paymentInformation, flexv2sessionsFields.paymentInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(orderInformation, paymentInformation);
+    int hashCode = Objects.hash(orderInformation, paymentInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Flexv2sessionsFields {
     
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Flexv2sessionsFields {
     
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Request object for provisioning an MPP payment token.
  */
 @ApiModel(description = "Request object for provisioning an MPP payment token.")
 
-public class MppCredentialsRequest {
+public class MppCredentialsRequest extends ModelExtensions {
   @SerializedName("instrumentId")
   private String instrumentId = null;
 
@@ -84,12 +85,15 @@ public class MppCredentialsRequest {
     }
     MppCredentialsRequest mppCredentialsRequest = (MppCredentialsRequest) o;
     return Objects.equals(this.instrumentId, mppCredentialsRequest.instrumentId) &&
-        Objects.equals(this.challenge, mppCredentialsRequest.challenge);
+        Objects.equals(this.challenge, mppCredentialsRequest.challenge) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(instrumentId, challenge);
+    int hashCode = Objects.hash(instrumentId, challenge);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class MppCredentialsRequest {
     
     if (instrumentId != null) sb.append("    instrumentId: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentId").matches() ? "[REDACTED]" : toIndentedString(instrumentId)).append("\n");
     if (challenge != null) sb.append("    challenge: ").append(SENSITIVE_FIELD_PATTERN.matcher("challenge").matches() ? "[REDACTED]" : toIndentedString(challenge)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class MppCredentialsRequest {
     
     if (instrumentId != null) sb.append("    instrumentId: ").append(toIndentedString(instrumentId)).append("\n");
     if (challenge != null) sb.append("    challenge: ").append(toIndentedString(challenge)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

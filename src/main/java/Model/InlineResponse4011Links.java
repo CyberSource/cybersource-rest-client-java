@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponse4011Links
  */
 
-public class InlineResponse4011Links {
+public class InlineResponse4011Links extends ModelExtensions {
   @SerializedName("self")
   private InlineResponse4011LinksSelf self = null;
 
@@ -61,12 +62,15 @@ public class InlineResponse4011Links {
       return false;
     }
     InlineResponse4011Links inlineResponse4011Links = (InlineResponse4011Links) o;
-    return Objects.equals(this.self, inlineResponse4011Links.self);
+    return Objects.equals(this.self, inlineResponse4011Links.self) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self);
+    int hashCode = Objects.hash(self);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class InlineResponse4011Links {
     sb.append("class InlineResponse4011Links {\n");
     
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class InlineResponse4011Links {
     sb.append("class InlineResponse4011Links {\n");
     
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

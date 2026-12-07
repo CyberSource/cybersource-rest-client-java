@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Egress Key Information 
  */
 @ApiModel(description = "Egress Key Information ")
 
-public class SaveSymEgressKeyResponseKeyInformation {
+public class SaveSymEgressKeyResponseKeyInformation extends ModelExtensions {
   @SerializedName("provider")
   private String provider = null;
 
@@ -282,12 +283,15 @@ public class SaveSymEgressKeyResponseKeyInformation {
         Objects.equals(this.status, saveSymEgressKeyResponseKeyInformation.status) &&
         Objects.equals(this.expirationDate, saveSymEgressKeyResponseKeyInformation.expirationDate) &&
         Objects.equals(this.message, saveSymEgressKeyResponseKeyInformation.message) &&
-        Objects.equals(this.errorInformation, saveSymEgressKeyResponseKeyInformation.errorInformation);
+        Objects.equals(this.errorInformation, saveSymEgressKeyResponseKeyInformation.errorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(provider, tenant, organizationId, clientKeyId, keyId, key, keyType, status, expirationDate, message, errorInformation);
+    int hashCode = Objects.hash(provider, tenant, organizationId, clientKeyId, keyId, key, keyType, status, expirationDate, message, errorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -325,6 +329,7 @@ public class SaveSymEgressKeyResponseKeyInformation {
     if (expirationDate != null) sb.append("    expirationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationDate").matches() ? "[REDACTED]" : toIndentedString(expirationDate)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -354,6 +359,7 @@ public class SaveSymEgressKeyResponseKeyInformation {
     if (expirationDate != null) sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

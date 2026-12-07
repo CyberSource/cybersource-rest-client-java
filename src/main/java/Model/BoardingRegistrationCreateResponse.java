@@ -32,12 +32,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingRegistrationCreateResponse
  */
 
-public class BoardingRegistrationCreateResponse {
+public class BoardingRegistrationCreateResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -243,12 +244,15 @@ public class BoardingRegistrationCreateResponse {
         Objects.equals(this.organizationInformation, boardingRegistrationCreateResponse.organizationInformation) &&
         Objects.equals(this.productInformationSetups, boardingRegistrationCreateResponse.productInformationSetups) &&
         Objects.equals(this.message, boardingRegistrationCreateResponse.message) &&
-        Objects.equals(this.details, boardingRegistrationCreateResponse.details);
+        Objects.equals(this.details, boardingRegistrationCreateResponse.details) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submitTimeUtc, status, registrationInformation, integrationInformation, organizationInformation, productInformationSetups, message, details);
+    int hashCode = Objects.hash(id, submitTimeUtc, status, registrationInformation, integrationInformation, organizationInformation, productInformationSetups, message, details);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -284,6 +288,7 @@ public class BoardingRegistrationCreateResponse {
     if (productInformationSetups != null) sb.append("    productInformationSetups: ").append(SENSITIVE_FIELD_PATTERN.matcher("productInformationSetups").matches() ? "[REDACTED]" : toIndentedString(productInformationSetups)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -311,6 +316,7 @@ public class BoardingRegistrationCreateResponse {
     if (productInformationSetups != null) sb.append("    productInformationSetups: ").append(toIndentedString(productInformationSetups)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

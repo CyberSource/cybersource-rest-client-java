@@ -25,17 +25,21 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticCardEnrollmentResponse202
  */
 
-public class AgenticCardEnrollmentResponse202 {
+public class AgenticCardEnrollmentResponse202 extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
   @SerializedName("status")
   private String status = null;
+
+  @SerializedName("tokenizedCardId")
+  private String tokenizedCardId = null;
 
   @SerializedName("pendingEvents")
   private List<String> pendingEvents = null;
@@ -64,16 +68,34 @@ public class AgenticCardEnrollmentResponse202 {
   }
 
    /**
-   * Enrollment status.
+   * Enrollment status.   Possible values:   - &#x60;PENDING&#x60; - enrollment is not yet complete. Complete the authentication flow indicated by &#x60;pendingEvents&#x60; (for example, a Passkey assertion) to finish enrollment.   - &#x60;EXPIRED&#x60; - the enrollment attempt is no longer usable. Re-enroll the card.   - &#x60;CANCELLED&#x60; - the enrollment attempt was cancelled. Re-enroll the card. 
    * @return status
   **/
-  @ApiModelProperty(value = "Enrollment status.")
+  @ApiModelProperty(value = "Enrollment status.   Possible values:   - `PENDING` - enrollment is not yet complete. Complete the authentication flow indicated by `pendingEvents` (for example, a Passkey assertion) to finish enrollment.   - `EXPIRED` - the enrollment attempt is no longer usable. Re-enroll the card.   - `CANCELLED` - the enrollment attempt was cancelled. Re-enroll the card. ")
   public String getStatus() {
     return status;
   }
 
   public void setStatus(String status) {
     this.status = status;
+  }
+
+  public AgenticCardEnrollmentResponse202 tokenizedCardId(String tokenizedCardId) {
+    this.tokenizedCardId = tokenizedCardId;
+    return this;
+  }
+
+   /**
+   * Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.
+   * @return tokenizedCardId
+  **/
+  @ApiModelProperty(value = "Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.")
+  public String getTokenizedCardId() {
+    return tokenizedCardId;
+  }
+
+  public void setTokenizedCardId(String tokenizedCardId) {
+    this.tokenizedCardId = tokenizedCardId;
   }
 
   public AgenticCardEnrollmentResponse202 pendingEvents(List<String> pendingEvents) {
@@ -90,10 +112,10 @@ public class AgenticCardEnrollmentResponse202 {
   }
 
    /**
-   * Set of events that are pending completion.
+   * Set of events that are pending completion.   Possible values:   - &#x60;PENDING_CARDHOLDER_AUTHENTICATION&#x60; - complete cardholder authentication (for example, a Passkey assertion) to finish enrollment. 
    * @return pendingEvents
   **/
-  @ApiModelProperty(value = "Set of events that are pending completion.")
+  @ApiModelProperty(value = "Set of events that are pending completion.   Possible values:   - `PENDING_CARDHOLDER_AUTHENTICATION` - complete cardholder authentication (for example, a Passkey assertion) to finish enrollment. ")
   public List<String> getPendingEvents() {
     return pendingEvents;
   }
@@ -114,12 +136,16 @@ public class AgenticCardEnrollmentResponse202 {
     AgenticCardEnrollmentResponse202 agenticCardEnrollmentResponse202 = (AgenticCardEnrollmentResponse202) o;
     return Objects.equals(this.clientCorrelationId, agenticCardEnrollmentResponse202.clientCorrelationId) &&
         Objects.equals(this.status, agenticCardEnrollmentResponse202.status) &&
-        Objects.equals(this.pendingEvents, agenticCardEnrollmentResponse202.pendingEvents);
+        Objects.equals(this.tokenizedCardId, agenticCardEnrollmentResponse202.tokenizedCardId) &&
+        Objects.equals(this.pendingEvents, agenticCardEnrollmentResponse202.pendingEvents) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, status, pendingEvents);
+    int hashCode = Objects.hash(clientCorrelationId, status, tokenizedCardId, pendingEvents);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -148,7 +174,9 @@ public class AgenticCardEnrollmentResponse202 {
     
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientCorrelationId").matches() ? "[REDACTED]" : toIndentedString(clientCorrelationId)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    if (tokenizedCardId != null) sb.append("    tokenizedCardId: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCardId").matches() ? "[REDACTED]" : toIndentedString(tokenizedCardId)).append("\n");
     if (pendingEvents != null) sb.append("    pendingEvents: ").append(SENSITIVE_FIELD_PATTERN.matcher("pendingEvents").matches() ? "[REDACTED]" : toIndentedString(pendingEvents)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -169,7 +197,9 @@ public class AgenticCardEnrollmentResponse202 {
     
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(toIndentedString(clientCorrelationId)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    if (tokenizedCardId != null) sb.append("    tokenizedCardId: ").append(toIndentedString(tokenizedCardId)).append("\n");
     if (pendingEvents != null) sb.append("    pendingEvents: ").append(toIndentedString(pendingEvents)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

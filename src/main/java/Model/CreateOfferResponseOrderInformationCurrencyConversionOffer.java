@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateOfferResponseOrderInformationCurrencyConversionOffer
  */
 
-public class CreateOfferResponseOrderInformationCurrencyConversionOffer {
+public class CreateOfferResponseOrderInformationCurrencyConversionOffer extends ModelExtensions {
   @SerializedName("originalAmount")
   private String originalAmount = null;
 
@@ -280,12 +281,15 @@ public class CreateOfferResponseOrderInformationCurrencyConversionOffer {
         Objects.equals(this.rateSource, createOfferResponseOrderInformationCurrencyConversionOffer.rateSource) &&
         Objects.equals(this.exchangeRateTimeUtc, createOfferResponseOrderInformationCurrencyConversionOffer.exchangeRateTimeUtc) &&
         Objects.equals(this.exchangeRateExpirationTimeUtc, createOfferResponseOrderInformationCurrencyConversionOffer.exchangeRateExpirationTimeUtc) &&
-        Objects.equals(this.rateId, createOfferResponseOrderInformationCurrencyConversionOffer.rateId);
+        Objects.equals(this.rateId, createOfferResponseOrderInformationCurrencyConversionOffer.rateId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(originalAmount, originalCurrency, amount, currency, exchangeRate, exchangeRateInverted, marginRate, rateSource, exchangeRateTimeUtc, exchangeRateExpirationTimeUtc, rateId);
+    int hashCode = Objects.hash(originalAmount, originalCurrency, amount, currency, exchangeRate, exchangeRateInverted, marginRate, rateSource, exchangeRateTimeUtc, exchangeRateExpirationTimeUtc, rateId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -323,6 +327,7 @@ public class CreateOfferResponseOrderInformationCurrencyConversionOffer {
     if (exchangeRateTimeUtc != null) sb.append("    exchangeRateTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("exchangeRateTimeUtc").matches() ? "[REDACTED]" : toIndentedString(exchangeRateTimeUtc)).append("\n");
     if (exchangeRateExpirationTimeUtc != null) sb.append("    exchangeRateExpirationTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("exchangeRateExpirationTimeUtc").matches() ? "[REDACTED]" : toIndentedString(exchangeRateExpirationTimeUtc)).append("\n");
     if (rateId != null) sb.append("    rateId: ").append(SENSITIVE_FIELD_PATTERN.matcher("rateId").matches() ? "[REDACTED]" : toIndentedString(rateId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class CreateOfferResponseOrderInformationCurrencyConversionOffer {
     if (exchangeRateTimeUtc != null) sb.append("    exchangeRateTimeUtc: ").append(toIndentedString(exchangeRateTimeUtc)).append("\n");
     if (exchangeRateExpirationTimeUtc != null) sb.append("    exchangeRateExpirationTimeUtc: ").append(toIndentedString(exchangeRateExpirationTimeUtc)).append("\n");
     if (rateId != null) sb.append("    rateId: ").append(toIndentedString(rateId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

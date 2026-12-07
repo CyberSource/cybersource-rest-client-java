@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsSenderInformationAccount
  */
 
-public class Ptsv2intentsSenderInformationAccount {
+public class Ptsv2intentsSenderInformationAccount extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2intentsSenderInformationAccount {
       return false;
     }
     Ptsv2intentsSenderInformationAccount ptsv2intentsSenderInformationAccount = (Ptsv2intentsSenderInformationAccount) o;
-    return Objects.equals(this.number, ptsv2intentsSenderInformationAccount.number);
+    return Objects.equals(this.number, ptsv2intentsSenderInformationAccount.number) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number);
+    int hashCode = Objects.hash(number);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2intentsSenderInformationAccount {
     sb.append("class Ptsv2intentsSenderInformationAccount {\n");
     
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2intentsSenderInformationAccount {
     sb.append("class Ptsv2intentsSenderInformationAccount {\n");
     
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

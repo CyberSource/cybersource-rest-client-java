@@ -29,12 +29,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponse
  */
 
-public class CreateQueryApiResponse {
+public class CreateQueryApiResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -206,12 +207,15 @@ public class CreateQueryApiResponse {
         Objects.equals(this.links, createQueryApiResponse.links) &&
         Objects.equals(this.transactions, createQueryApiResponse.transactions) &&
         Objects.equals(this.clientReferenceInformation, createQueryApiResponse.clientReferenceInformation) &&
-        Objects.equals(this.errorInformation, createQueryApiResponse.errorInformation);
+        Objects.equals(this.errorInformation, createQueryApiResponse.errorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, submitTimeStampUtc, links, transactions, clientReferenceInformation, errorInformation);
+    int hashCode = Objects.hash(id, status, submitTimeStampUtc, links, transactions, clientReferenceInformation, errorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -245,6 +249,7 @@ public class CreateQueryApiResponse {
     if (transactions != null) sb.append("    transactions: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactions").matches() ? "[REDACTED]" : toIndentedString(transactions)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -270,6 +275,7 @@ public class CreateQueryApiResponse {
     if (transactions != null) sb.append("    transactions: ").append(toIndentedString(transactions)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails
  */
 
-public class Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails {
+public class Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails extends ModelExtensions {
   @SerializedName("taxId")
   private String taxId = null;
 
@@ -82,12 +83,15 @@ public class Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails {
     }
     Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails ucv1sessionsDataOrderInformationAmountDetailsTaxDetails = (Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails) o;
     return Objects.equals(this.taxId, ucv1sessionsDataOrderInformationAmountDetailsTaxDetails.taxId) &&
-        Objects.equals(this.type, ucv1sessionsDataOrderInformationAmountDetailsTaxDetails.type);
+        Objects.equals(this.type, ucv1sessionsDataOrderInformationAmountDetailsTaxDetails.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(taxId, type);
+    int hashCode = Objects.hash(taxId, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails {
     
     if (taxId != null) sb.append("    taxId: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxId").matches() ? "[REDACTED]" : toIndentedString(taxId)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails {
     
     if (taxId != null) sb.append("    taxId: ").append(toIndentedString(taxId)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

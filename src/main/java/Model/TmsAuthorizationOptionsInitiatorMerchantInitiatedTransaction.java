@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction
  */
 
-public class TmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction {
+public class TmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction extends ModelExtensions {
   @SerializedName("previousTransactionId")
   private String previousTransactionId = null;
 
@@ -82,12 +83,15 @@ public class TmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction {
     }
     TmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction tmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction = (TmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction) o;
     return Objects.equals(this.previousTransactionId, tmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction.previousTransactionId) &&
-        Objects.equals(this.originalAuthorizedAmount, tmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction.originalAuthorizedAmount);
+        Objects.equals(this.originalAuthorizedAmount, tmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction.originalAuthorizedAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(previousTransactionId, originalAuthorizedAmount);
+    int hashCode = Objects.hash(previousTransactionId, originalAuthorizedAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction {
     
     if (previousTransactionId != null) sb.append("    previousTransactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("previousTransactionId").matches() ? "[REDACTED]" : toIndentedString(previousTransactionId)).append("\n");
     if (originalAuthorizedAmount != null) sb.append("    originalAuthorizedAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalAuthorizedAmount").matches() ? "[REDACTED]" : toIndentedString(originalAuthorizedAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction {
     
     if (previousTransactionId != null) sb.append("    previousTransactionId: ").append(toIndentedString(previousTransactionId)).append("\n");
     if (originalAuthorizedAmount != null) sb.append("    originalAuthorizedAmount: ").append(toIndentedString(originalAuthorizedAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

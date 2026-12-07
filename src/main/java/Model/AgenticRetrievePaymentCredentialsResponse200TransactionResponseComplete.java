@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete
  */
 
-public class AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete {
+public class AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
@@ -38,11 +39,23 @@ public class AgenticRetrievePaymentCredentialsResponse200TransactionResponseComp
   @SerializedName("status")
   private String status = null;
 
-  @SerializedName("authorization")
-  private String authorization = null;
-
   @SerializedName("signedPayload")
   private String signedPayload = null;
+
+  @SerializedName("network")
+  private String network = null;
+
+  @SerializedName("panLastFour")
+  private String panLastFour = null;
+
+  @SerializedName("panExpirationMonth")
+  private String panExpirationMonth = null;
+
+  @SerializedName("panExpirationYear")
+  private String panExpirationYear = null;
+
+  @SerializedName("paymentAccountReference")
+  private String paymentAccountReference = null;
 
   public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete clientCorrelationId(String clientCorrelationId) {
     this.clientCorrelationId = clientCorrelationId;
@@ -86,34 +99,16 @@ public class AgenticRetrievePaymentCredentialsResponse200TransactionResponseComp
   }
 
    /**
-   * Status of the Retrieve Payment Credentials request.
+   * Status of the Retrieve Payment Credentials request.   Possible values:   - &#x60;COMPLETED&#x60; - the signed payload is present and ready for use by the merchant&#39;s payment processor. 
    * @return status
   **/
-  @ApiModelProperty(value = "Status of the Retrieve Payment Credentials request.")
+  @ApiModelProperty(value = "Status of the Retrieve Payment Credentials request.   Possible values:   - `COMPLETED` - the signed payload is present and ready for use by the merchant's payment processor. ")
   public String getStatus() {
     return status;
   }
 
   public void setStatus(String status) {
     this.status = status;
-  }
-
-  public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete authorization(String authorization) {
-    this.authorization = authorization;
-    return this;
-  }
-
-   /**
-   * First Party Authorization Token/code.
-   * @return authorization
-  **/
-  @ApiModelProperty(value = "First Party Authorization Token/code.")
-  public String getAuthorization() {
-    return authorization;
-  }
-
-  public void setAuthorization(String authorization) {
-    this.authorization = authorization;
   }
 
   public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete signedPayload(String signedPayload) {
@@ -134,6 +129,96 @@ public class AgenticRetrievePaymentCredentialsResponse200TransactionResponseComp
     this.signedPayload = signedPayload;
   }
 
+  public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete network(String network) {
+    this.network = network;
+    return this;
+  }
+
+   /**
+   * Card network of the credential. Returned for purchase intents created with Credentials for instruction.
+   * @return network
+  **/
+  @ApiModelProperty(value = "Card network of the credential. Returned for purchase intents created with Credentials for instruction.")
+  public String getNetwork() {
+    return network;
+  }
+
+  public void setNetwork(String network) {
+    this.network = network;
+  }
+
+  public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete panLastFour(String panLastFour) {
+    this.panLastFour = panLastFour;
+    return this;
+  }
+
+   /**
+   * Last four digits of the card number. Returned for purchase intents created with Credentials for instruction.
+   * @return panLastFour
+  **/
+  @ApiModelProperty(value = "Last four digits of the card number. Returned for purchase intents created with Credentials for instruction.")
+  public String getPanLastFour() {
+    return panLastFour;
+  }
+
+  public void setPanLastFour(String panLastFour) {
+    this.panLastFour = panLastFour;
+  }
+
+  public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete panExpirationMonth(String panExpirationMonth) {
+    this.panExpirationMonth = panExpirationMonth;
+    return this;
+  }
+
+   /**
+   * Card expiration month, 2 digits. Returned for purchase intents created with Credentials for instruction.
+   * @return panExpirationMonth
+  **/
+  @ApiModelProperty(value = "Card expiration month, 2 digits. Returned for purchase intents created with Credentials for instruction.")
+  public String getPanExpirationMonth() {
+    return panExpirationMonth;
+  }
+
+  public void setPanExpirationMonth(String panExpirationMonth) {
+    this.panExpirationMonth = panExpirationMonth;
+  }
+
+  public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete panExpirationYear(String panExpirationYear) {
+    this.panExpirationYear = panExpirationYear;
+    return this;
+  }
+
+   /**
+   * Card expiration year, 4 digits. Returned for purchase intents created with Credentials for instruction.
+   * @return panExpirationYear
+  **/
+  @ApiModelProperty(value = "Card expiration year, 4 digits. Returned for purchase intents created with Credentials for instruction.")
+  public String getPanExpirationYear() {
+    return panExpirationYear;
+  }
+
+  public void setPanExpirationYear(String panExpirationYear) {
+    this.panExpirationYear = panExpirationYear;
+  }
+
+  public AgenticRetrievePaymentCredentialsResponse200TransactionResponseComplete paymentAccountReference(String paymentAccountReference) {
+    this.paymentAccountReference = paymentAccountReference;
+    return this;
+  }
+
+   /**
+   * Payment Account Reference, returned when available, for purchase intents created with Credentials for instruction.
+   * @return paymentAccountReference
+  **/
+  @ApiModelProperty(value = "Payment Account Reference, returned when available, for purchase intents created with Credentials for instruction.")
+  public String getPaymentAccountReference() {
+    return paymentAccountReference;
+  }
+
+  public void setPaymentAccountReference(String paymentAccountReference) {
+    this.paymentAccountReference = paymentAccountReference;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -147,13 +232,20 @@ public class AgenticRetrievePaymentCredentialsResponse200TransactionResponseComp
     return Objects.equals(this.clientCorrelationId, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.clientCorrelationId) &&
         Objects.equals(this.instructionId, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.instructionId) &&
         Objects.equals(this.status, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.status) &&
-        Objects.equals(this.authorization, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.authorization) &&
-        Objects.equals(this.signedPayload, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.signedPayload);
+        Objects.equals(this.signedPayload, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.signedPayload) &&
+        Objects.equals(this.network, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.network) &&
+        Objects.equals(this.panLastFour, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.panLastFour) &&
+        Objects.equals(this.panExpirationMonth, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.panExpirationMonth) &&
+        Objects.equals(this.panExpirationYear, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.panExpirationYear) &&
+        Objects.equals(this.paymentAccountReference, agenticRetrievePaymentCredentialsResponse200TransactionResponseComplete.paymentAccountReference) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, instructionId, status, authorization, signedPayload);
+    int hashCode = Objects.hash(clientCorrelationId, instructionId, status, signedPayload, network, panLastFour, panExpirationMonth, panExpirationYear, paymentAccountReference);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -183,8 +275,13 @@ public class AgenticRetrievePaymentCredentialsResponse200TransactionResponseComp
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientCorrelationId").matches() ? "[REDACTED]" : toIndentedString(clientCorrelationId)).append("\n");
     if (instructionId != null) sb.append("    instructionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("instructionId").matches() ? "[REDACTED]" : toIndentedString(instructionId)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
-    if (authorization != null) sb.append("    authorization: ").append(SENSITIVE_FIELD_PATTERN.matcher("authorization").matches() ? "[REDACTED]" : toIndentedString(authorization)).append("\n");
     if (signedPayload != null) sb.append("    signedPayload: ").append(SENSITIVE_FIELD_PATTERN.matcher("signedPayload").matches() ? "[REDACTED]" : toIndentedString(signedPayload)).append("\n");
+    if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
+    if (panLastFour != null) sb.append("    panLastFour: ").append(SENSITIVE_FIELD_PATTERN.matcher("panLastFour").matches() ? "[REDACTED]" : toIndentedString(panLastFour)).append("\n");
+    if (panExpirationMonth != null) sb.append("    panExpirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("panExpirationMonth").matches() ? "[REDACTED]" : toIndentedString(panExpirationMonth)).append("\n");
+    if (panExpirationYear != null) sb.append("    panExpirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("panExpirationYear").matches() ? "[REDACTED]" : toIndentedString(panExpirationYear)).append("\n");
+    if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountReference").matches() ? "[REDACTED]" : toIndentedString(paymentAccountReference)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -206,8 +303,13 @@ public class AgenticRetrievePaymentCredentialsResponse200TransactionResponseComp
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(toIndentedString(clientCorrelationId)).append("\n");
     if (instructionId != null) sb.append("    instructionId: ").append(toIndentedString(instructionId)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    if (authorization != null) sb.append("    authorization: ").append(toIndentedString(authorization)).append("\n");
     if (signedPayload != null) sb.append("    signedPayload: ").append(toIndentedString(signedPayload)).append("\n");
+    if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
+    if (panLastFour != null) sb.append("    panLastFour: ").append(toIndentedString(panLastFour)).append("\n");
+    if (panExpirationMonth != null) sb.append("    panExpirationMonth: ").append(toIndentedString(panExpirationMonth)).append("\n");
+    if (panExpirationYear != null) sb.append("    panExpirationYear: ").append(toIndentedString(panExpirationYear)).append("\n");
+    if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(toIndentedString(paymentAccountReference)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchStatusResponseBilling
  */
 
-public class BatchStatusResponseBilling {
+public class BatchStatusResponseBilling extends ModelExtensions {
   @SerializedName("nan")
   private Integer nan = null;
 
@@ -126,12 +127,15 @@ public class BatchStatusResponseBilling {
     return Objects.equals(this.nan, batchStatusResponseBilling.nan) &&
         Objects.equals(this.ned, batchStatusResponseBilling.ned) &&
         Objects.equals(this.acl, batchStatusResponseBilling.acl) &&
-        Objects.equals(this.cch, batchStatusResponseBilling.cch);
+        Objects.equals(this.cch, batchStatusResponseBilling.cch) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(nan, ned, acl, cch);
+    int hashCode = Objects.hash(nan, ned, acl, cch);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class BatchStatusResponseBilling {
     if (ned != null) sb.append("    ned: ").append(SENSITIVE_FIELD_PATTERN.matcher("ned").matches() ? "[REDACTED]" : toIndentedString(ned)).append("\n");
     if (acl != null) sb.append("    acl: ").append(SENSITIVE_FIELD_PATTERN.matcher("acl").matches() ? "[REDACTED]" : toIndentedString(acl)).append("\n");
     if (cch != null) sb.append("    cch: ").append(SENSITIVE_FIELD_PATTERN.matcher("cch").matches() ? "[REDACTED]" : toIndentedString(cch)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class BatchStatusResponseBilling {
     if (ned != null) sb.append("    ned: ").append(toIndentedString(ned)).append("\n");
     if (acl != null) sb.append("    acl: ").append(toIndentedString(acl)).append("\n");
     if (cch != null) sb.append("    cch: ").append(toIndentedString(cch)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

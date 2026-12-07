@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsOrderPost201ResponseProcessingInformation
  */
 
-public class PtsV2PaymentsOrderPost201ResponseProcessingInformation {
+public class PtsV2PaymentsOrderPost201ResponseProcessingInformation extends ModelExtensions {
   @SerializedName("intentsId")
   private String intentsId = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PaymentsOrderPost201ResponseProcessingInformation {
       return false;
     }
     PtsV2PaymentsOrderPost201ResponseProcessingInformation ptsV2PaymentsOrderPost201ResponseProcessingInformation = (PtsV2PaymentsOrderPost201ResponseProcessingInformation) o;
-    return Objects.equals(this.intentsId, ptsV2PaymentsOrderPost201ResponseProcessingInformation.intentsId);
+    return Objects.equals(this.intentsId, ptsV2PaymentsOrderPost201ResponseProcessingInformation.intentsId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(intentsId);
+    int hashCode = Objects.hash(intentsId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PaymentsOrderPost201ResponseProcessingInformation {
     sb.append("class PtsV2PaymentsOrderPost201ResponseProcessingInformation {\n");
     
     if (intentsId != null) sb.append("    intentsId: ").append(SENSITIVE_FIELD_PATTERN.matcher("intentsId").matches() ? "[REDACTED]" : toIndentedString(intentsId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PaymentsOrderPost201ResponseProcessingInformation {
     sb.append("class PtsV2PaymentsOrderPost201ResponseProcessingInformation {\n");
     
     if (intentsId != null) sb.append("    intentsId: ").append(toIndentedString(intentsId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

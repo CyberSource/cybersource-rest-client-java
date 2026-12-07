@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DeviceDeAssociateV3Response
  */
 
-public class DeviceDeAssociateV3Response {
+public class DeviceDeAssociateV3Response extends ModelExtensions {
   @SerializedName("status")
   private String status = null;
 
@@ -93,12 +94,15 @@ public class DeviceDeAssociateV3Response {
     }
     DeviceDeAssociateV3Response deviceDeAssociateV3Response = (DeviceDeAssociateV3Response) o;
     return Objects.equals(this.status, deviceDeAssociateV3Response.status) &&
-        Objects.equals(this.devices, deviceDeAssociateV3Response.devices);
+        Objects.equals(this.devices, deviceDeAssociateV3Response.devices) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, devices);
+    int hashCode = Objects.hash(status, devices);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -127,6 +131,7 @@ public class DeviceDeAssociateV3Response {
     
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (devices != null) sb.append("    devices: ").append(SENSITIVE_FIELD_PATTERN.matcher("devices").matches() ? "[REDACTED]" : toIndentedString(devices)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -147,6 +152,7 @@ public class DeviceDeAssociateV3Response {
     
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (devices != null) sb.append("    devices: ").append(toIndentedString(devices)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

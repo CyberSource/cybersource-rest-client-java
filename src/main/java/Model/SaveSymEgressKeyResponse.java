@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Egress Key Information Response 
  */
 @ApiModel(description = "Egress Key Information Response ")
 
-public class SaveSymEgressKeyResponse {
+public class SaveSymEgressKeyResponse extends ModelExtensions {
   @SerializedName("submitTimeUtc")
   private String submitTimeUtc = null;
 
@@ -129,12 +130,15 @@ public class SaveSymEgressKeyResponse {
     return Objects.equals(this.submitTimeUtc, saveSymEgressKeyResponse.submitTimeUtc) &&
         Objects.equals(this.status, saveSymEgressKeyResponse.status) &&
         Objects.equals(this.clientReferenceInformation, saveSymEgressKeyResponse.clientReferenceInformation) &&
-        Objects.equals(this.keyInformation, saveSymEgressKeyResponse.keyInformation);
+        Objects.equals(this.keyInformation, saveSymEgressKeyResponse.keyInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(submitTimeUtc, status, clientReferenceInformation, keyInformation);
+    int hashCode = Objects.hash(submitTimeUtc, status, clientReferenceInformation, keyInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -165,6 +169,7 @@ public class SaveSymEgressKeyResponse {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (keyInformation != null) sb.append("    keyInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("keyInformation").matches() ? "[REDACTED]" : toIndentedString(keyInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -187,6 +192,7 @@ public class SaveSymEgressKeyResponse {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (keyInformation != null) sb.append("    keyInformation: ").append(toIndentedString(keyInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

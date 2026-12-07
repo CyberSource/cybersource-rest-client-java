@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxOrderInformationInvoiceDetails
  */
 
-public class Vasv2taxOrderInformationInvoiceDetails {
+public class Vasv2taxOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("invoiceDate")
   private String invoiceDate = null;
 
@@ -60,12 +61,15 @@ public class Vasv2taxOrderInformationInvoiceDetails {
       return false;
     }
     Vasv2taxOrderInformationInvoiceDetails vasv2taxOrderInformationInvoiceDetails = (Vasv2taxOrderInformationInvoiceDetails) o;
-    return Objects.equals(this.invoiceDate, vasv2taxOrderInformationInvoiceDetails.invoiceDate);
+    return Objects.equals(this.invoiceDate, vasv2taxOrderInformationInvoiceDetails.invoiceDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(invoiceDate);
+    int hashCode = Objects.hash(invoiceDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Vasv2taxOrderInformationInvoiceDetails {
     sb.append("class Vasv2taxOrderInformationInvoiceDetails {\n");
     
     if (invoiceDate != null) sb.append("    invoiceDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceDate").matches() ? "[REDACTED]" : toIndentedString(invoiceDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Vasv2taxOrderInformationInvoiceDetails {
     sb.append("class Vasv2taxOrderInformationInvoiceDetails {\n");
     
     if (invoiceDate != null) sb.append("    invoiceDate: ").append(toIndentedString(invoiceDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

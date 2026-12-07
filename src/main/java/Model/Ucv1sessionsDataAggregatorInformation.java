@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataAggregatorInformation
  */
 
-public class Ucv1sessionsDataAggregatorInformation {
+public class Ucv1sessionsDataAggregatorInformation extends ModelExtensions {
   @SerializedName("aggregatorId")
   private String aggregatorId = null;
 
@@ -54,8 +55,8 @@ public class Ucv1sessionsDataAggregatorInformation {
   @SerializedName("country")
   private String country = null;
 
-  @SerializedName("serviceProvidername")
-  private String serviceProvidername = null;
+  @SerializedName("serviceProviderName")
+  private String serviceProviderName = null;
 
   public Ucv1sessionsDataAggregatorInformation aggregatorId(String aggregatorId) {
     this.aggregatorId = aggregatorId;
@@ -201,22 +202,22 @@ public class Ucv1sessionsDataAggregatorInformation {
     this.country = country;
   }
 
-  public Ucv1sessionsDataAggregatorInformation serviceProvidername(String serviceProvidername) {
-    this.serviceProvidername = serviceProvidername;
+  public Ucv1sessionsDataAggregatorInformation serviceProviderName(String serviceProviderName) {
+    this.serviceProviderName = serviceProviderName;
     return this;
   }
 
    /**
    * Contains transfer service provider name.
-   * @return serviceProvidername
+   * @return serviceProviderName
   **/
   @ApiModelProperty(value = "Contains transfer service provider name.")
-  public String getServiceProvidername() {
-    return serviceProvidername;
+  public String getServiceProviderName() {
+    return serviceProviderName;
   }
 
-  public void setServiceProvidername(String serviceProvidername) {
-    this.serviceProvidername = serviceProvidername;
+  public void setServiceProviderName(String serviceProviderName) {
+    this.serviceProviderName = serviceProviderName;
   }
 
 
@@ -237,12 +238,15 @@ public class Ucv1sessionsDataAggregatorInformation {
         Objects.equals(this.state, ucv1sessionsDataAggregatorInformation.state) &&
         Objects.equals(this.postalCode, ucv1sessionsDataAggregatorInformation.postalCode) &&
         Objects.equals(this.country, ucv1sessionsDataAggregatorInformation.country) &&
-        Objects.equals(this.serviceProvidername, ucv1sessionsDataAggregatorInformation.serviceProvidername);
+        Objects.equals(this.serviceProviderName, ucv1sessionsDataAggregatorInformation.serviceProviderName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aggregatorId, name, subMerchant, streetAddress, city, state, postalCode, country, serviceProvidername);
+    int hashCode = Objects.hash(aggregatorId, name, subMerchant, streetAddress, city, state, postalCode, country, serviceProviderName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -277,7 +281,8 @@ public class Ucv1sessionsDataAggregatorInformation {
     if (state != null) sb.append("    state: ").append(SENSITIVE_FIELD_PATTERN.matcher("state").matches() ? "[REDACTED]" : toIndentedString(state)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
-    if (serviceProvidername != null) sb.append("    serviceProvidername: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceProvidername").matches() ? "[REDACTED]" : toIndentedString(serviceProvidername)).append("\n");
+    if (serviceProviderName != null) sb.append("    serviceProviderName: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceProviderName").matches() ? "[REDACTED]" : toIndentedString(serviceProviderName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -304,7 +309,8 @@ public class Ucv1sessionsDataAggregatorInformation {
     if (state != null) sb.append("    state: ").append(toIndentedString(state)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
-    if (serviceProvidername != null) sb.append("    serviceProvidername: ").append(toIndentedString(serviceProvidername)).append("\n");
+    if (serviceProviderName != null) sb.append("    serviceProviderName: ").append(toIndentedString(serviceProviderName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

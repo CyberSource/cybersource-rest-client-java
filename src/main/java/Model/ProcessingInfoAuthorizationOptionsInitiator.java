@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ProcessingInfoAuthorizationOptionsInitiator
  */
 
-public class ProcessingInfoAuthorizationOptionsInitiator {
+public class ProcessingInfoAuthorizationOptionsInitiator extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -127,12 +128,15 @@ public class ProcessingInfoAuthorizationOptionsInitiator {
     return Objects.equals(this.type, processingInfoAuthorizationOptionsInitiator.type) &&
         Objects.equals(this.credentialStoredOnFile, processingInfoAuthorizationOptionsInitiator.credentialStoredOnFile) &&
         Objects.equals(this.storedCredentialUsed, processingInfoAuthorizationOptionsInitiator.storedCredentialUsed) &&
-        Objects.equals(this.merchantInitiatedTransaction, processingInfoAuthorizationOptionsInitiator.merchantInitiatedTransaction);
+        Objects.equals(this.merchantInitiatedTransaction, processingInfoAuthorizationOptionsInitiator.merchantInitiatedTransaction) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, credentialStoredOnFile, storedCredentialUsed, merchantInitiatedTransaction);
+    int hashCode = Objects.hash(type, credentialStoredOnFile, storedCredentialUsed, merchantInitiatedTransaction);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class ProcessingInfoAuthorizationOptionsInitiator {
     if (credentialStoredOnFile != null) sb.append("    credentialStoredOnFile: ").append(SENSITIVE_FIELD_PATTERN.matcher("credentialStoredOnFile").matches() ? "[REDACTED]" : toIndentedString(credentialStoredOnFile)).append("\n");
     if (storedCredentialUsed != null) sb.append("    storedCredentialUsed: ").append(SENSITIVE_FIELD_PATTERN.matcher("storedCredentialUsed").matches() ? "[REDACTED]" : toIndentedString(storedCredentialUsed)).append("\n");
     if (merchantInitiatedTransaction != null) sb.append("    merchantInitiatedTransaction: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInitiatedTransaction").matches() ? "[REDACTED]" : toIndentedString(merchantInitiatedTransaction)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class ProcessingInfoAuthorizationOptionsInitiator {
     if (credentialStoredOnFile != null) sb.append("    credentialStoredOnFile: ").append(toIndentedString(credentialStoredOnFile)).append("\n");
     if (storedCredentialUsed != null) sb.append("    storedCredentialUsed: ").append(toIndentedString(storedCredentialUsed)).append("\n");
     if (merchantInitiatedTransaction != null) sb.append("    merchantInitiatedTransaction: ").append(toIndentedString(merchantInitiatedTransaction)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -28,12 +28,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigFeaturesCardNotPresent
  */
 
-public class CardProcessingConfigFeaturesCardNotPresent {
+public class CardProcessingConfigFeaturesCardNotPresent extends ModelExtensions {
   @SerializedName("processors")
   private Map<String, CardProcessingConfigFeaturesCardNotPresentProcessors> processors = null;
 
@@ -161,12 +162,15 @@ public class CardProcessingConfigFeaturesCardNotPresent {
         Objects.equals(this.ignoreAddressVerificationSystem, cardProcessingConfigFeaturesCardNotPresent.ignoreAddressVerificationSystem) &&
         Objects.equals(this.visaStraightThroughProcessingOnly, cardProcessingConfigFeaturesCardNotPresent.visaStraightThroughProcessingOnly) &&
         Objects.equals(this.amexTransactionAdviceAddendum1, cardProcessingConfigFeaturesCardNotPresent.amexTransactionAdviceAddendum1) &&
-        Objects.equals(this.installment, cardProcessingConfigFeaturesCardNotPresent.installment);
+        Objects.equals(this.installment, cardProcessingConfigFeaturesCardNotPresent.installment) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processors, ignoreAddressVerificationSystem, visaStraightThroughProcessingOnly, amexTransactionAdviceAddendum1, installment);
+    int hashCode = Objects.hash(processors, ignoreAddressVerificationSystem, visaStraightThroughProcessingOnly, amexTransactionAdviceAddendum1, installment);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -198,6 +202,7 @@ public class CardProcessingConfigFeaturesCardNotPresent {
     if (visaStraightThroughProcessingOnly != null) sb.append("    visaStraightThroughProcessingOnly: ").append(SENSITIVE_FIELD_PATTERN.matcher("visaStraightThroughProcessingOnly").matches() ? "[REDACTED]" : toIndentedString(visaStraightThroughProcessingOnly)).append("\n");
     if (amexTransactionAdviceAddendum1 != null) sb.append("    amexTransactionAdviceAddendum1: ").append(SENSITIVE_FIELD_PATTERN.matcher("amexTransactionAdviceAddendum1").matches() ? "[REDACTED]" : toIndentedString(amexTransactionAdviceAddendum1)).append("\n");
     if (installment != null) sb.append("    installment: ").append(SENSITIVE_FIELD_PATTERN.matcher("installment").matches() ? "[REDACTED]" : toIndentedString(installment)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -221,6 +226,7 @@ public class CardProcessingConfigFeaturesCardNotPresent {
     if (visaStraightThroughProcessingOnly != null) sb.append("    visaStraightThroughProcessingOnly: ").append(toIndentedString(visaStraightThroughProcessingOnly)).append("\n");
     if (amexTransactionAdviceAddendum1 != null) sb.append("    amexTransactionAdviceAddendum1: ").append(toIndentedString(amexTransactionAdviceAddendum1)).append("\n");
     if (installment != null) sb.append("    installment: ").append(toIndentedString(installment)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

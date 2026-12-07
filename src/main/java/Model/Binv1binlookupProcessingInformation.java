@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Binv1binlookupProcessingInformation
  */
 
-public class Binv1binlookupProcessingInformation {
+public class Binv1binlookupProcessingInformation extends ModelExtensions {
   @SerializedName("binSource")
   private String binSource = null;
 
@@ -83,12 +84,15 @@ public class Binv1binlookupProcessingInformation {
     }
     Binv1binlookupProcessingInformation binv1binlookupProcessingInformation = (Binv1binlookupProcessingInformation) o;
     return Objects.equals(this.binSource, binv1binlookupProcessingInformation.binSource) &&
-        Objects.equals(this.payoutOptions, binv1binlookupProcessingInformation.payoutOptions);
+        Objects.equals(this.payoutOptions, binv1binlookupProcessingInformation.payoutOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(binSource, payoutOptions);
+    int hashCode = Objects.hash(binSource, payoutOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Binv1binlookupProcessingInformation {
     
     if (binSource != null) sb.append("    binSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("binSource").matches() ? "[REDACTED]" : toIndentedString(binSource)).append("\n");
     if (payoutOptions != null) sb.append("    payoutOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("payoutOptions").matches() ? "[REDACTED]" : toIndentedString(payoutOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Binv1binlookupProcessingInformation {
     
     if (binSource != null) sb.append("    binSource: ").append(toIndentedString(binSource)).append("\n");
     if (payoutOptions != null) sb.append("    payoutOptions: ").append(toIndentedString(payoutOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

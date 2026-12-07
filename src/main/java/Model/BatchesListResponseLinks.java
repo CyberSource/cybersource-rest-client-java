@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchesListResponseLinks
  */
 
-public class BatchesListResponseLinks {
+public class BatchesListResponseLinks extends ModelExtensions {
   @SerializedName("rel")
   private String rel = null;
 
@@ -82,12 +83,15 @@ public class BatchesListResponseLinks {
     }
     BatchesListResponseLinks batchesListResponseLinks = (BatchesListResponseLinks) o;
     return Objects.equals(this.rel, batchesListResponseLinks.rel) &&
-        Objects.equals(this.href, batchesListResponseLinks.href);
+        Objects.equals(this.href, batchesListResponseLinks.href) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(rel, href);
+    int hashCode = Objects.hash(rel, href);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class BatchesListResponseLinks {
     
     if (rel != null) sb.append("    rel: ").append(SENSITIVE_FIELD_PATTERN.matcher("rel").matches() ? "[REDACTED]" : toIndentedString(rel)).append("\n");
     if (href != null) sb.append("    href: ").append(SENSITIVE_FIELD_PATTERN.matcher("href").matches() ? "[REDACTED]" : toIndentedString(href)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class BatchesListResponseLinks {
     
     if (rel != null) sb.append("    rel: ").append(toIndentedString(rel)).append("\n");
     if (href != null) sb.append("    href: ").append(toIndentedString(href)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

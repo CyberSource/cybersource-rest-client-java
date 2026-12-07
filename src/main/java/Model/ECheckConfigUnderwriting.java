@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ECheckConfigUnderwriting
  */
 
-public class ECheckConfigUnderwriting {
+public class ECheckConfigUnderwriting extends ModelExtensions {
   @SerializedName("standardEntryClassCodes")
   private String standardEntryClassCodes = "CCD,PPD,TEL,WEB";
 
@@ -259,12 +260,15 @@ public class ECheckConfigUnderwriting {
         Objects.equals(this.riskReserveMethod, echeckConfigUnderwriting.riskReserveMethod) &&
         Objects.equals(this.riskReserveRate, echeckConfigUnderwriting.riskReserveRate) &&
         Objects.equals(this.riskReserveTargetAmount, echeckConfigUnderwriting.riskReserveTargetAmount) &&
-        Objects.equals(this.solutionOrganizationId, echeckConfigUnderwriting.solutionOrganizationId);
+        Objects.equals(this.solutionOrganizationId, echeckConfigUnderwriting.solutionOrganizationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(standardEntryClassCodes, enableHold, monthlyTotalTransactionAmountLimit, holdingDays, enableCredits, transactionAmountLimit, riskReserveMethod, riskReserveRate, riskReserveTargetAmount, solutionOrganizationId);
+    int hashCode = Objects.hash(standardEntryClassCodes, enableHold, monthlyTotalTransactionAmountLimit, holdingDays, enableCredits, transactionAmountLimit, riskReserveMethod, riskReserveRate, riskReserveTargetAmount, solutionOrganizationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -301,6 +305,7 @@ public class ECheckConfigUnderwriting {
     if (riskReserveRate != null) sb.append("    riskReserveRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("riskReserveRate").matches() ? "[REDACTED]" : toIndentedString(riskReserveRate)).append("\n");
     if (riskReserveTargetAmount != null) sb.append("    riskReserveTargetAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("riskReserveTargetAmount").matches() ? "[REDACTED]" : toIndentedString(riskReserveTargetAmount)).append("\n");
     if (solutionOrganizationId != null) sb.append("    solutionOrganizationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("solutionOrganizationId").matches() ? "[REDACTED]" : toIndentedString(solutionOrganizationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -329,6 +334,7 @@ public class ECheckConfigUnderwriting {
     if (riskReserveRate != null) sb.append("    riskReserveRate: ").append(toIndentedString(riskReserveRate)).append("\n");
     if (riskReserveTargetAmount != null) sb.append("    riskReserveTargetAmount: ").append(toIndentedString(riskReserveTargetAmount)).append("\n");
     if (solutionOrganizationId != null) sb.append("    solutionOrganizationId: ").append(toIndentedString(solutionOrganizationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

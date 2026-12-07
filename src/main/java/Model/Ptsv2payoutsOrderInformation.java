@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsOrderInformation
  */
 
-public class Ptsv2payoutsOrderInformation {
+public class Ptsv2payoutsOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Ptsv2payoutsOrderInformationAmountDetails amountDetails = null;
 
@@ -106,12 +107,15 @@ public class Ptsv2payoutsOrderInformation {
     Ptsv2payoutsOrderInformation ptsv2payoutsOrderInformation = (Ptsv2payoutsOrderInformation) o;
     return Objects.equals(this.amountDetails, ptsv2payoutsOrderInformation.amountDetails) &&
         Objects.equals(this.billTo, ptsv2payoutsOrderInformation.billTo) &&
-        Objects.equals(this.isCryptocurrencyPurchase, ptsv2payoutsOrderInformation.isCryptocurrencyPurchase);
+        Objects.equals(this.isCryptocurrencyPurchase, ptsv2payoutsOrderInformation.isCryptocurrencyPurchase) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, billTo, isCryptocurrencyPurchase);
+    int hashCode = Objects.hash(amountDetails, billTo, isCryptocurrencyPurchase);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -141,6 +145,7 @@ public class Ptsv2payoutsOrderInformation {
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
     if (isCryptocurrencyPurchase != null) sb.append("    isCryptocurrencyPurchase: ").append(SENSITIVE_FIELD_PATTERN.matcher("isCryptocurrencyPurchase").matches() ? "[REDACTED]" : toIndentedString(isCryptocurrencyPurchase)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -162,6 +167,7 @@ public class Ptsv2payoutsOrderInformation {
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
     if (isCryptocurrencyPurchase != null) sb.append("    isCryptocurrencyPurchase: ").append(toIndentedString(isCryptocurrencyPurchase)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

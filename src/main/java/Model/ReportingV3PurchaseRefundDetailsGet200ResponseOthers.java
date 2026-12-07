@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Other Merchant Details Values.
  */
 @ApiModel(description = "Other Merchant Details Values.")
 
-public class ReportingV3PurchaseRefundDetailsGet200ResponseOthers {
+public class ReportingV3PurchaseRefundDetailsGet200ResponseOthers extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -193,12 +194,15 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseOthers {
         Objects.equals(this.merchantData3, reportingV3PurchaseRefundDetailsGet200ResponseOthers.merchantData3) &&
         Objects.equals(this.merchantData4, reportingV3PurchaseRefundDetailsGet200ResponseOthers.merchantData4) &&
         Objects.equals(this.firstName, reportingV3PurchaseRefundDetailsGet200ResponseOthers.firstName) &&
-        Objects.equals(this.lastName, reportingV3PurchaseRefundDetailsGet200ResponseOthers.lastName);
+        Objects.equals(this.lastName, reportingV3PurchaseRefundDetailsGet200ResponseOthers.lastName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, merchantData1, merchantData2, merchantData3, merchantData4, firstName, lastName);
+    int hashCode = Objects.hash(requestId, merchantData1, merchantData2, merchantData3, merchantData4, firstName, lastName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseOthers {
     if (merchantData4 != null) sb.append("    merchantData4: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantData4").matches() ? "[REDACTED]" : toIndentedString(merchantData4)).append("\n");
     if (firstName != null) sb.append("    firstName: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstName").matches() ? "[REDACTED]" : toIndentedString(firstName)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastName").matches() ? "[REDACTED]" : toIndentedString(lastName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseOthers {
     if (merchantData4 != null) sb.append("    merchantData4: ").append(toIndentedString(merchantData4)).append("\n");
     if (firstName != null) sb.append("    firstName: ").append(toIndentedString(firstName)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

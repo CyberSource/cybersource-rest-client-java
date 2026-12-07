@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseOrderInformationAmountDetails
  */
 
-public class PtsV2PaymentsPost201ResponseOrderInformationAmountDetails {
+public class PtsV2PaymentsPost201ResponseOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -324,12 +325,15 @@ public class PtsV2PaymentsPost201ResponseOrderInformationAmountDetails {
         Objects.equals(this.exchangeRate, ptsV2PaymentsPost201ResponseOrderInformationAmountDetails.exchangeRate) &&
         Objects.equals(this.foreignCurrency, ptsV2PaymentsPost201ResponseOrderInformationAmountDetails.foreignCurrency) &&
         Objects.equals(this.foreignAmount, ptsV2PaymentsPost201ResponseOrderInformationAmountDetails.foreignAmount) &&
-        Objects.equals(this.discountAmount, ptsV2PaymentsPost201ResponseOrderInformationAmountDetails.discountAmount);
+        Objects.equals(this.discountAmount, ptsV2PaymentsPost201ResponseOrderInformationAmountDetails.discountAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, authorizedAmount, cashbackAmount, currency, settlementAmount, settlementCurrency, originalAmount, originalCurrency, processorTransactionFee, exchangeRate, foreignCurrency, foreignAmount, discountAmount);
+    int hashCode = Objects.hash(totalAmount, authorizedAmount, cashbackAmount, currency, settlementAmount, settlementCurrency, originalAmount, originalCurrency, processorTransactionFee, exchangeRate, foreignCurrency, foreignAmount, discountAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -369,6 +373,7 @@ public class PtsV2PaymentsPost201ResponseOrderInformationAmountDetails {
     if (foreignCurrency != null) sb.append("    foreignCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("foreignCurrency").matches() ? "[REDACTED]" : toIndentedString(foreignCurrency)).append("\n");
     if (foreignAmount != null) sb.append("    foreignAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("foreignAmount").matches() ? "[REDACTED]" : toIndentedString(foreignAmount)).append("\n");
     if (discountAmount != null) sb.append("    discountAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("discountAmount").matches() ? "[REDACTED]" : toIndentedString(discountAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -400,6 +405,7 @@ public class PtsV2PaymentsPost201ResponseOrderInformationAmountDetails {
     if (foreignCurrency != null) sb.append("    foreignCurrency: ").append(toIndentedString(foreignCurrency)).append("\n");
     if (foreignAmount != null) sb.append("    foreignAmount: ").append(toIndentedString(foreignAmount)).append("\n");
     if (discountAmount != null) sb.append("    discountAmount: ").append(toIndentedString(discountAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

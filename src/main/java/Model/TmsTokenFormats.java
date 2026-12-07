@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsTokenFormats
  */
 
-public class TmsTokenFormats {
+public class TmsTokenFormats extends ModelExtensions {
   @SerializedName("customer")
   private String customer = null;
 
@@ -126,12 +127,15 @@ public class TmsTokenFormats {
     return Objects.equals(this.customer, tmsTokenFormats.customer) &&
         Objects.equals(this.paymentInstrument, tmsTokenFormats.paymentInstrument) &&
         Objects.equals(this.instrumentIdentifierCard, tmsTokenFormats.instrumentIdentifierCard) &&
-        Objects.equals(this.instrumentIdentifierBankAccount, tmsTokenFormats.instrumentIdentifierBankAccount);
+        Objects.equals(this.instrumentIdentifierBankAccount, tmsTokenFormats.instrumentIdentifierBankAccount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customer, paymentInstrument, instrumentIdentifierCard, instrumentIdentifierBankAccount);
+    int hashCode = Objects.hash(customer, paymentInstrument, instrumentIdentifierCard, instrumentIdentifierBankAccount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class TmsTokenFormats {
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrument").matches() ? "[REDACTED]" : toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifierCard != null) sb.append("    instrumentIdentifierCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifierCard").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifierCard)).append("\n");
     if (instrumentIdentifierBankAccount != null) sb.append("    instrumentIdentifierBankAccount: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifierBankAccount").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifierBankAccount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class TmsTokenFormats {
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifierCard != null) sb.append("    instrumentIdentifierCard: ").append(toIndentedString(instrumentIdentifierCard)).append("\n");
     if (instrumentIdentifierBankAccount != null) sb.append("    instrumentIdentifierBankAccount: ").append(toIndentedString(instrumentIdentifierBankAccount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -29,8 +29,8 @@ import java.io.IOException;
 import java.io.InputStream;
 
 
+import Model.ErrorInfov1;
 import Model.GenerateUnifiedCheckoutV1CaptureContextRequest;
-import Model.InlineResponse4004;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -83,7 +83,7 @@ public class UnifiedCheckoutV1CaptureContextApi {
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
 
-        String inboundMLEStatus = "false";
+        String inboundMLEStatus = "optional";
 
         if (MLEUtility.checkIsMLEForAPI(apiClient.merchantConfig, inboundMLEStatus, "generateUnifiedCheckoutV1CaptureContext,generateUnifiedCheckoutV1CaptureContextAsync,generateUnifiedCheckoutV1CaptureContextWithHttpInfo,generateUnifiedCheckoutV1CaptureContextCall")) {
             try {

@@ -4,7 +4,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** | Unique identifier for the Instrument Identifier token used in the transaction. | 
+**id** | **String** | (Required) Unique identifier for the Instrument Identifier token used in the transaction. | 
 
 
 

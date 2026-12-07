@@ -16,9 +16,9 @@ package Model;
 import java.util.Objects;
 import java.util.Arrays;
 import Model.UnderwritingConfigurationBusinessDetails;
+import Model.UnderwritingConfigurationDirectorInformation;
 import Model.UnderwritingConfigurationOrganizationInformationBusinessInformationAddress;
 import Model.UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact;
-import Model.UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation;
 import Model.UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress;
 import Model.UnderwritingConfigurationOwnerInformation;
 import com.google.gson.TypeAdapter;
@@ -32,12 +32,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationOrganizationInformationBusinessInformation
  */
 
-public class UnderwritingConfigurationOrganizationInformationBusinessInformation {
+public class UnderwritingConfigurationOrganizationInformationBusinessInformation extends ModelExtensions {
   @SerializedName("businessIdentifier")
   private String businessIdentifier = null;
 
@@ -108,7 +109,7 @@ public class UnderwritingConfigurationOrganizationInformationBusinessInformation
   private List<UnderwritingConfigurationOwnerInformation> ownerInformation = null;
 
   @SerializedName("directorInformation")
-  private List<UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation> directorInformation = null;
+  private List<UnderwritingConfigurationDirectorInformation> directorInformation = null;
 
   public UnderwritingConfigurationOrganizationInformationBusinessInformation businessIdentifier(String businessIdentifier) {
     this.businessIdentifier = businessIdentifier;
@@ -540,14 +541,14 @@ public class UnderwritingConfigurationOrganizationInformationBusinessInformation
     this.ownerInformation = ownerInformation;
   }
 
-  public UnderwritingConfigurationOrganizationInformationBusinessInformation directorInformation(List<UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation> directorInformation) {
+  public UnderwritingConfigurationOrganizationInformationBusinessInformation directorInformation(List<UnderwritingConfigurationDirectorInformation> directorInformation) {
     this.directorInformation = directorInformation;
     return this;
   }
 
-  public UnderwritingConfigurationOrganizationInformationBusinessInformation addDirectorInformationItem(UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation directorInformationItem) {
+  public UnderwritingConfigurationOrganizationInformationBusinessInformation addDirectorInformationItem(UnderwritingConfigurationDirectorInformation directorInformationItem) {
     if (this.directorInformation == null) {
-      this.directorInformation = new ArrayList<UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation>();
+      this.directorInformation = new ArrayList<UnderwritingConfigurationDirectorInformation>();
     }
     this.directorInformation.add(directorInformationItem);
     return this;
@@ -558,11 +559,11 @@ public class UnderwritingConfigurationOrganizationInformationBusinessInformation
    * @return directorInformation
   **/
   @ApiModelProperty(value = "")
-  public List<UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation> getDirectorInformation() {
+  public List<UnderwritingConfigurationDirectorInformation> getDirectorInformation() {
     return directorInformation;
   }
 
-  public void setDirectorInformation(List<UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation> directorInformation) {
+  public void setDirectorInformation(List<UnderwritingConfigurationDirectorInformation> directorInformation) {
     this.directorInformation = directorInformation;
   }
 
@@ -599,12 +600,15 @@ public class UnderwritingConfigurationOrganizationInformationBusinessInformation
         Objects.equals(this.businessContact, underwritingConfigurationOrganizationInformationBusinessInformation.businessContact) &&
         Objects.equals(this.businessDetails, underwritingConfigurationOrganizationInformationBusinessInformation.businessDetails) &&
         Objects.equals(this.ownerInformation, underwritingConfigurationOrganizationInformationBusinessInformation.ownerInformation) &&
-        Objects.equals(this.directorInformation, underwritingConfigurationOrganizationInformationBusinessInformation.directorInformation);
+        Objects.equals(this.directorInformation, underwritingConfigurationOrganizationInformationBusinessInformation.directorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(businessIdentifier, countryRegistration, legalName, doingBusinessAs, businessDescription, registrationNumber, stockExchange, tickerSymbol, startDate, merchantCategoryCode, mccDescription, websiteURL, businessType, localMCC, countryPhoneNumber, phoneNumber, email, whatYourCompanyDoes, address, tradingAddress, businessContact, businessDetails, ownerInformation, directorInformation);
+    int hashCode = Objects.hash(businessIdentifier, countryRegistration, legalName, doingBusinessAs, businessDescription, registrationNumber, stockExchange, tickerSymbol, startDate, merchantCategoryCode, mccDescription, websiteURL, businessType, localMCC, countryPhoneNumber, phoneNumber, email, whatYourCompanyDoes, address, tradingAddress, businessContact, businessDetails, ownerInformation, directorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -655,6 +659,7 @@ public class UnderwritingConfigurationOrganizationInformationBusinessInformation
     if (businessDetails != null) sb.append("    businessDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessDetails").matches() ? "[REDACTED]" : toIndentedString(businessDetails)).append("\n");
     if (ownerInformation != null) sb.append("    ownerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("ownerInformation").matches() ? "[REDACTED]" : toIndentedString(ownerInformation)).append("\n");
     if (directorInformation != null) sb.append("    directorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("directorInformation").matches() ? "[REDACTED]" : toIndentedString(directorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -697,6 +702,7 @@ public class UnderwritingConfigurationOrganizationInformationBusinessInformation
     if (businessDetails != null) sb.append("    businessDetails: ").append(toIndentedString(businessDetails)).append("\n");
     if (ownerInformation != null) sb.append("    ownerInformation: ").append(toIndentedString(ownerInformation)).append("\n");
     if (directorInformation != null) sb.append("    directorInformation: ").append(toIndentedString(directorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

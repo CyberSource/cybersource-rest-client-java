@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentVerificationDigital
  */
 
-public class UnifiedriskPaymentVerificationDigital {
+public class UnifiedriskPaymentVerificationDigital extends ModelExtensions {
   @SerializedName("digitalSignature")
   private String digitalSignature = null;
 
@@ -104,12 +105,15 @@ public class UnifiedriskPaymentVerificationDigital {
     UnifiedriskPaymentVerificationDigital unifiedriskPaymentVerificationDigital = (UnifiedriskPaymentVerificationDigital) o;
     return Objects.equals(this.digitalSignature, unifiedriskPaymentVerificationDigital.digitalSignature) &&
         Objects.equals(this.cryptogram, unifiedriskPaymentVerificationDigital.cryptogram) &&
-        Objects.equals(this.tokenAuth, unifiedriskPaymentVerificationDigital.tokenAuth);
+        Objects.equals(this.tokenAuth, unifiedriskPaymentVerificationDigital.tokenAuth) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(digitalSignature, cryptogram, tokenAuth);
+    int hashCode = Objects.hash(digitalSignature, cryptogram, tokenAuth);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class UnifiedriskPaymentVerificationDigital {
     if (digitalSignature != null) sb.append("    digitalSignature: ").append(SENSITIVE_FIELD_PATTERN.matcher("digitalSignature").matches() ? "[REDACTED]" : toIndentedString(digitalSignature)).append("\n");
     if (cryptogram != null) sb.append("    cryptogram: ").append(SENSITIVE_FIELD_PATTERN.matcher("cryptogram").matches() ? "[REDACTED]" : toIndentedString(cryptogram)).append("\n");
     if (tokenAuth != null) sb.append("    tokenAuth: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenAuth").matches() ? "[REDACTED]" : toIndentedString(tokenAuth)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class UnifiedriskPaymentVerificationDigital {
     if (digitalSignature != null) sb.append("    digitalSignature: ").append(toIndentedString(digitalSignature)).append("\n");
     if (cryptogram != null) sb.append("    cryptogram: ").append(toIndentedString(cryptogram)).append("\n");
     if (tokenAuth != null) sb.append("    tokenAuth: ").append(toIndentedString(tokenAuth)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

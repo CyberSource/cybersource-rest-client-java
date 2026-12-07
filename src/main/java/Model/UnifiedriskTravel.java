@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Travel-specific information for airline/hotel transactions including routes, legs, and passenger details
  */
 @ApiModel(description = "Travel-specific information for airline/hotel transactions including routes, legs, and passenger details")
 
-public class UnifiedriskTravel {
+public class UnifiedriskTravel extends ModelExtensions {
   @SerializedName("actualFinalDestination")
   private String actualFinalDestination = null;
 
@@ -193,12 +194,15 @@ public class UnifiedriskTravel {
         Objects.equals(this.journeyType, unifiedriskTravel.journeyType) &&
         Objects.equals(this.numberOfPassengers, unifiedriskTravel.numberOfPassengers) &&
         Objects.equals(this.legs, unifiedriskTravel.legs) &&
-        Objects.equals(this.passengers, unifiedriskTravel.passengers);
+        Objects.equals(this.passengers, unifiedriskTravel.passengers) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(actualFinalDestination, completeRoute, departureTime, journeyType, numberOfPassengers, legs, passengers);
+    int hashCode = Objects.hash(actualFinalDestination, completeRoute, departureTime, journeyType, numberOfPassengers, legs, passengers);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class UnifiedriskTravel {
     if (numberOfPassengers != null) sb.append("    numberOfPassengers: ").append(SENSITIVE_FIELD_PATTERN.matcher("numberOfPassengers").matches() ? "[REDACTED]" : toIndentedString(numberOfPassengers)).append("\n");
     if (legs != null) sb.append("    legs: ").append(SENSITIVE_FIELD_PATTERN.matcher("legs").matches() ? "[REDACTED]" : toIndentedString(legs)).append("\n");
     if (passengers != null) sb.append("    passengers: ").append(SENSITIVE_FIELD_PATTERN.matcher("passengers").matches() ? "[REDACTED]" : toIndentedString(passengers)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class UnifiedriskTravel {
     if (numberOfPassengers != null) sb.append("    numberOfPassengers: ").append(toIndentedString(numberOfPassengers)).append("\n");
     if (legs != null) sb.append("    legs: ").append(toIndentedString(legs)).append("\n");
     if (passengers != null) sb.append("    passengers: ").append(toIndentedString(passengers)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

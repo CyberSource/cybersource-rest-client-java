@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Merchant Descriptor data.
  */
 @ApiModel(description = "Merchant Descriptor data.")
 
-public class IccMerchantDescriptor {
+public class IccMerchantDescriptor extends ModelExtensions {
   @SerializedName("country")
   private String country = null;
 
@@ -42,10 +43,10 @@ public class IccMerchantDescriptor {
   }
 
    /**
-   * ISO 3166-1 alpha-2 country code.
+   * (Required) ISO 3166-1 alpha-2 country code of the merchant. This is the merchant&#39;s own country — it is not derived from the consumer&#39;s IP address or device country.
    * @return country
   **/
-  @ApiModelProperty(required = true, value = "ISO 3166-1 alpha-2 country code.")
+  @ApiModelProperty(required = true, value = "(Required) ISO 3166-1 alpha-2 country code of the merchant. This is the merchant's own country — it is not derived from the consumer's IP address or device country.")
   public String getCountry() {
     return country;
   }
@@ -60,10 +61,10 @@ public class IccMerchantDescriptor {
   }
 
    /**
-   * Merchant URL.
+   * (Required) Merchant URL.
    * @return url
   **/
-  @ApiModelProperty(required = true, value = "Merchant URL.")
+  @ApiModelProperty(required = true, value = "(Required) Merchant URL.")
   public String getUrl() {
     return url;
   }
@@ -83,12 +84,15 @@ public class IccMerchantDescriptor {
     }
     IccMerchantDescriptor iccMerchantDescriptor = (IccMerchantDescriptor) o;
     return Objects.equals(this.country, iccMerchantDescriptor.country) &&
-        Objects.equals(this.url, iccMerchantDescriptor.url);
+        Objects.equals(this.url, iccMerchantDescriptor.url) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(country, url);
+    int hashCode = Objects.hash(country, url);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class IccMerchantDescriptor {
     
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class IccMerchantDescriptor {
     
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

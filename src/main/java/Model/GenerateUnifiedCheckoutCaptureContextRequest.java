@@ -30,12 +30,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GenerateUnifiedCheckoutCaptureContextRequest
  */
 
-public class GenerateUnifiedCheckoutCaptureContextRequest {
+public class GenerateUnifiedCheckoutCaptureContextRequest extends ModelExtensions {
   @SerializedName("targetOrigins")
   private List<String> targetOrigins = null;
 
@@ -311,12 +312,15 @@ public class GenerateUnifiedCheckoutCaptureContextRequest {
         Objects.equals(this.completeMandate, generateUnifiedCheckoutCaptureContextRequest.completeMandate) &&
         Objects.equals(this.transientTokenResponseOptions, generateUnifiedCheckoutCaptureContextRequest.transientTokenResponseOptions) &&
         Objects.equals(this.data, generateUnifiedCheckoutCaptureContextRequest.data) &&
-        Objects.equals(this.orderInformation, generateUnifiedCheckoutCaptureContextRequest.orderInformation);
+        Objects.equals(this.orderInformation, generateUnifiedCheckoutCaptureContextRequest.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(targetOrigins, allowedCardNetworks, allowedPaymentTypes, country, locale, buttonType, captureMandate, completeMandate, transientTokenResponseOptions, data, orderInformation);
+    int hashCode = Objects.hash(targetOrigins, allowedCardNetworks, allowedPaymentTypes, country, locale, buttonType, captureMandate, completeMandate, transientTokenResponseOptions, data, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -354,6 +358,7 @@ public class GenerateUnifiedCheckoutCaptureContextRequest {
     if (transientTokenResponseOptions != null) sb.append("    transientTokenResponseOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("transientTokenResponseOptions").matches() ? "[REDACTED]" : toIndentedString(transientTokenResponseOptions)).append("\n");
     if (data != null) sb.append("    data: ").append(SENSITIVE_FIELD_PATTERN.matcher("data").matches() ? "[REDACTED]" : toIndentedString(data)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -383,6 +388,7 @@ public class GenerateUnifiedCheckoutCaptureContextRequest {
     if (transientTokenResponseOptions != null) sb.append("    transientTokenResponseOptions: ").append(toIndentedString(transientTokenResponseOptions)).append("\n");
     if (data != null) sb.append("    data: ").append(toIndentedString(data)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

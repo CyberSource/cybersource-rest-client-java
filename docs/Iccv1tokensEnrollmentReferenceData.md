@@ -4,8 +4,8 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**enrollmentReferenceType** | **String** | Type of Enrollment Reference Data. | 
-**enrollmentReferenceProvider** | **String** | Provider of Enrollment Reference Data. |  [optional]
+**enrollmentReferenceType** | **String** | (Required) Type of Enrollment Reference Data. | 
+**enrollmentReferenceProvider** | **String** | (Optional) Provider of Enrollment Reference Data. |  [optional]
 
 
 

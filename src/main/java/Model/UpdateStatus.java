@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UpdateStatus
  */
 
-public class UpdateStatus {
+public class UpdateStatus extends ModelExtensions {
   @SerializedName("status")
   private String status = "INACTIVE";
 
@@ -60,12 +61,15 @@ public class UpdateStatus {
       return false;
     }
     UpdateStatus updateStatus = (UpdateStatus) o;
-    return Objects.equals(this.status, updateStatus.status);
+    return Objects.equals(this.status, updateStatus.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status);
+    int hashCode = Objects.hash(status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class UpdateStatus {
     sb.append("class UpdateStatus {\n");
     
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class UpdateStatus {
     sb.append("class UpdateStatus {\n");
     
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsReversalsPost201ResponseIssuerInformation
  */
 
-public class PtsV2PaymentsReversalsPost201ResponseIssuerInformation {
+public class PtsV2PaymentsReversalsPost201ResponseIssuerInformation extends ModelExtensions {
   @SerializedName("responseCode")
   private String responseCode = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PaymentsReversalsPost201ResponseIssuerInformation {
       return false;
     }
     PtsV2PaymentsReversalsPost201ResponseIssuerInformation ptsV2PaymentsReversalsPost201ResponseIssuerInformation = (PtsV2PaymentsReversalsPost201ResponseIssuerInformation) o;
-    return Objects.equals(this.responseCode, ptsV2PaymentsReversalsPost201ResponseIssuerInformation.responseCode);
+    return Objects.equals(this.responseCode, ptsV2PaymentsReversalsPost201ResponseIssuerInformation.responseCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(responseCode);
+    int hashCode = Objects.hash(responseCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PaymentsReversalsPost201ResponseIssuerInformation {
     sb.append("class PtsV2PaymentsReversalsPost201ResponseIssuerInformation {\n");
     
     if (responseCode != null) sb.append("    responseCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseCode").matches() ? "[REDACTED]" : toIndentedString(responseCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PaymentsReversalsPost201ResponseIssuerInformation {
     sb.append("class PtsV2PaymentsReversalsPost201ResponseIssuerInformation {\n");
     
     if (responseCode != null) sb.append("    responseCode: ").append(toIndentedString(responseCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidvoidsPaymentInformation
  */
 
-public class Ptsv2paymentsidvoidsPaymentInformation {
+public class Ptsv2paymentsidvoidsPaymentInformation extends ModelExtensions {
   @SerializedName("paymentType")
   private Ptsv2paymentsidrefundsPaymentInformationPaymentType paymentType = null;
 
@@ -61,12 +62,15 @@ public class Ptsv2paymentsidvoidsPaymentInformation {
       return false;
     }
     Ptsv2paymentsidvoidsPaymentInformation ptsv2paymentsidvoidsPaymentInformation = (Ptsv2paymentsidvoidsPaymentInformation) o;
-    return Objects.equals(this.paymentType, ptsv2paymentsidvoidsPaymentInformation.paymentType);
+    return Objects.equals(this.paymentType, ptsv2paymentsidvoidsPaymentInformation.paymentType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentType);
+    int hashCode = Objects.hash(paymentType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv2paymentsidvoidsPaymentInformation {
     sb.append("class Ptsv2paymentsidvoidsPaymentInformation {\n");
     
     if (paymentType != null) sb.append("    paymentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentType").matches() ? "[REDACTED]" : toIndentedString(paymentType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv2paymentsidvoidsPaymentInformation {
     sb.append("class Ptsv2paymentsidvoidsPaymentInformation {\n");
     
     if (paymentType != null) sb.append("    paymentType: ").append(toIndentedString(paymentType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

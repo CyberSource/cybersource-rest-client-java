@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsidProcessingInformation
  */
 
-public class Ptsv2billingagreementsidProcessingInformation {
+public class Ptsv2billingagreementsidProcessingInformation extends ModelExtensions {
   @SerializedName("commerceIndicator")
   private String commerceIndicator = null;
 
@@ -114,12 +115,15 @@ public class Ptsv2billingagreementsidProcessingInformation {
     Ptsv2billingagreementsidProcessingInformation ptsv2billingagreementsidProcessingInformation = (Ptsv2billingagreementsidProcessingInformation) o;
     return Objects.equals(this.commerceIndicator, ptsv2billingagreementsidProcessingInformation.commerceIndicator) &&
         Objects.equals(this.paymentCompletionTimeout, ptsv2billingagreementsidProcessingInformation.paymentCompletionTimeout) &&
-        Objects.equals(this.actionList, ptsv2billingagreementsidProcessingInformation.actionList);
+        Objects.equals(this.actionList, ptsv2billingagreementsidProcessingInformation.actionList) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(commerceIndicator, paymentCompletionTimeout, actionList);
+    int hashCode = Objects.hash(commerceIndicator, paymentCompletionTimeout, actionList);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -149,6 +153,7 @@ public class Ptsv2billingagreementsidProcessingInformation {
     if (commerceIndicator != null) sb.append("    commerceIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("commerceIndicator").matches() ? "[REDACTED]" : toIndentedString(commerceIndicator)).append("\n");
     if (paymentCompletionTimeout != null) sb.append("    paymentCompletionTimeout: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentCompletionTimeout").matches() ? "[REDACTED]" : toIndentedString(paymentCompletionTimeout)).append("\n");
     if (actionList != null) sb.append("    actionList: ").append(SENSITIVE_FIELD_PATTERN.matcher("actionList").matches() ? "[REDACTED]" : toIndentedString(actionList)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -170,6 +175,7 @@ public class Ptsv2billingagreementsidProcessingInformation {
     if (commerceIndicator != null) sb.append("    commerceIndicator: ").append(toIndentedString(commerceIndicator)).append("\n");
     if (paymentCompletionTimeout != null) sb.append("    paymentCompletionTimeout: ").append(toIndentedString(paymentCompletionTimeout)).append("\n");
     if (actionList != null) sb.append("    actionList: ").append(toIndentedString(actionList)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsDocumentInformation
  */
 
-public class Boardingv1registrationsDocumentInformation {
+public class Boardingv1registrationsDocumentInformation extends ModelExtensions {
   @SerializedName("signedDocuments")
   private List<Boardingv1registrationsDocumentInformationSignedDocuments> signedDocuments = null;
 
@@ -71,12 +72,15 @@ public class Boardingv1registrationsDocumentInformation {
       return false;
     }
     Boardingv1registrationsDocumentInformation boardingv1registrationsDocumentInformation = (Boardingv1registrationsDocumentInformation) o;
-    return Objects.equals(this.signedDocuments, boardingv1registrationsDocumentInformation.signedDocuments);
+    return Objects.equals(this.signedDocuments, boardingv1registrationsDocumentInformation.signedDocuments) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(signedDocuments);
+    int hashCode = Objects.hash(signedDocuments);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class Boardingv1registrationsDocumentInformation {
     sb.append("class Boardingv1registrationsDocumentInformation {\n");
     
     if (signedDocuments != null) sb.append("    signedDocuments: ").append(SENSITIVE_FIELD_PATTERN.matcher("signedDocuments").matches() ? "[REDACTED]" : toIndentedString(signedDocuments)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class Boardingv1registrationsDocumentInformation {
     sb.append("class Boardingv1registrationsDocumentInformation {\n");
     
     if (signedDocuments != null) sb.append("    signedDocuments: ").append(toIndentedString(signedDocuments)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

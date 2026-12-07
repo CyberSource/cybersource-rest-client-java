@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors
  */
 
-public class PaymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors {
+public class PaymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors extends ModelExtensions {
   @SerializedName("provider")
   private String provider = null;
 
@@ -104,12 +105,15 @@ public class PaymentsProductsCurrencyConversionConfigurationInformationConfigura
     PaymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors paymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors = (PaymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors) o;
     return Objects.equals(this.provider, paymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors.provider) &&
         Objects.equals(this.merchantId, paymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors.merchantId) &&
-        Objects.equals(this.acquirerId, paymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors.acquirerId);
+        Objects.equals(this.acquirerId, paymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors.acquirerId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(provider, merchantId, acquirerId);
+    int hashCode = Objects.hash(provider, merchantId, acquirerId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PaymentsProductsCurrencyConversionConfigurationInformationConfigura
     if (provider != null) sb.append("    provider: ").append(SENSITIVE_FIELD_PATTERN.matcher("provider").matches() ? "[REDACTED]" : toIndentedString(provider)).append("\n");
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (acquirerId != null) sb.append("    acquirerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerId").matches() ? "[REDACTED]" : toIndentedString(acquirerId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PaymentsProductsCurrencyConversionConfigurationInformationConfigura
     if (provider != null) sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (acquirerId != null) sb.append("    acquirerId: ").append(toIndentedString(acquirerId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

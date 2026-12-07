@@ -31,12 +31,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataOrderInformation
  */
 
-public class Ucv1sessionsDataOrderInformation {
+public class Ucv1sessionsDataOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Ucv1sessionsDataOrderInformationAmountDetails amountDetails = null;
 
@@ -186,12 +187,15 @@ public class Ucv1sessionsDataOrderInformation {
         Objects.equals(this.shipTo, ucv1sessionsDataOrderInformation.shipTo) &&
         Objects.equals(this.lineItems, ucv1sessionsDataOrderInformation.lineItems) &&
         Objects.equals(this.invoiceDetails, ucv1sessionsDataOrderInformation.invoiceDetails) &&
-        Objects.equals(this.shippingDetails, ucv1sessionsDataOrderInformation.shippingDetails);
+        Objects.equals(this.shippingDetails, ucv1sessionsDataOrderInformation.shippingDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, billTo, shipTo, lineItems, invoiceDetails, shippingDetails);
+    int hashCode = Objects.hash(amountDetails, billTo, shipTo, lineItems, invoiceDetails, shippingDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -224,6 +228,7 @@ public class Ucv1sessionsDataOrderInformation {
     if (lineItems != null) sb.append("    lineItems: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItems").matches() ? "[REDACTED]" : toIndentedString(lineItems)).append("\n");
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceDetails").matches() ? "[REDACTED]" : toIndentedString(invoiceDetails)).append("\n");
     if (shippingDetails != null) sb.append("    shippingDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingDetails").matches() ? "[REDACTED]" : toIndentedString(shippingDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -248,6 +253,7 @@ public class Ucv1sessionsDataOrderInformation {
     if (lineItems != null) sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(toIndentedString(invoiceDetails)).append("\n");
     if (shippingDetails != null) sb.append("    shippingDetails: ").append(toIndentedString(shippingDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

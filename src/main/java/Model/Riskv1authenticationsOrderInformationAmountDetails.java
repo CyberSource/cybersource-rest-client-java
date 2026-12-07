@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains &#x60;currency&#x60; and &#x60;totalAmount&#x60; for this order.
  */
 @ApiModel(description = "Contains `currency` and `totalAmount` for this order.")
 
-public class Riskv1authenticationsOrderInformationAmountDetails {
+public class Riskv1authenticationsOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("currency")
   private String currency = null;
 
@@ -83,12 +84,15 @@ public class Riskv1authenticationsOrderInformationAmountDetails {
     }
     Riskv1authenticationsOrderInformationAmountDetails riskv1authenticationsOrderInformationAmountDetails = (Riskv1authenticationsOrderInformationAmountDetails) o;
     return Objects.equals(this.currency, riskv1authenticationsOrderInformationAmountDetails.currency) &&
-        Objects.equals(this.totalAmount, riskv1authenticationsOrderInformationAmountDetails.totalAmount);
+        Objects.equals(this.totalAmount, riskv1authenticationsOrderInformationAmountDetails.totalAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(currency, totalAmount);
+    int hashCode = Objects.hash(currency, totalAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Riskv1authenticationsOrderInformationAmountDetails {
     
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
     if (totalAmount != null) sb.append("    totalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalAmount").matches() ? "[REDACTED]" : toIndentedString(totalAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Riskv1authenticationsOrderInformationAmountDetails {
     
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     if (totalAmount != null) sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

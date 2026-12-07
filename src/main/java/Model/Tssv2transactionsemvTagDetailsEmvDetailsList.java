@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tssv2transactionsemvTagDetailsEmvDetailsList
  */
 
-public class Tssv2transactionsemvTagDetailsEmvDetailsList {
+public class Tssv2transactionsemvTagDetailsEmvDetailsList extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -82,12 +83,15 @@ public class Tssv2transactionsemvTagDetailsEmvDetailsList {
     }
     Tssv2transactionsemvTagDetailsEmvDetailsList tssv2transactionsemvTagDetailsEmvDetailsList = (Tssv2transactionsemvTagDetailsEmvDetailsList) o;
     return Objects.equals(this.requestId, tssv2transactionsemvTagDetailsEmvDetailsList.requestId) &&
-        Objects.equals(this.emvRequestCombinedTags, tssv2transactionsemvTagDetailsEmvDetailsList.emvRequestCombinedTags);
+        Objects.equals(this.emvRequestCombinedTags, tssv2transactionsemvTagDetailsEmvDetailsList.emvRequestCombinedTags) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, emvRequestCombinedTags);
+    int hashCode = Objects.hash(requestId, emvRequestCombinedTags);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Tssv2transactionsemvTagDetailsEmvDetailsList {
     
     if (requestId != null) sb.append("    requestId: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestId").matches() ? "[REDACTED]" : toIndentedString(requestId)).append("\n");
     if (emvRequestCombinedTags != null) sb.append("    emvRequestCombinedTags: ").append(SENSITIVE_FIELD_PATTERN.matcher("emvRequestCombinedTags").matches() ? "[REDACTED]" : toIndentedString(emvRequestCombinedTags)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Tssv2transactionsemvTagDetailsEmvDetailsList {
     
     if (requestId != null) sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     if (emvRequestCombinedTags != null) sb.append("    emvRequestCombinedTags: ").append(toIndentedString(emvRequestCombinedTags)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

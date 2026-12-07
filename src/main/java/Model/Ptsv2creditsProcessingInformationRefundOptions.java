@@ -23,17 +23,21 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2creditsProcessingInformationRefundOptions
  */
 
-public class Ptsv2creditsProcessingInformationRefundOptions {
+public class Ptsv2creditsProcessingInformationRefundOptions extends ModelExtensions {
   @SerializedName("reason")
   private String reason = null;
 
   @SerializedName("reconciliationIdAlternate")
   private String reconciliationIdAlternate = null;
+
+  @SerializedName("skipFastRefund")
+  private Boolean skipFastRefund = null;
 
   public Ptsv2creditsProcessingInformationRefundOptions reason(String reason) {
     this.reason = reason;
@@ -71,6 +75,24 @@ public class Ptsv2creditsProcessingInformationRefundOptions {
     this.reconciliationIdAlternate = reconciliationIdAlternate;
   }
 
+  public Ptsv2creditsProcessingInformationRefundOptions skipFastRefund(Boolean skipFastRefund) {
+    this.skipFastRefund = skipFastRefund;
+    return this;
+  }
+
+   /**
+   * Indicates whether to skip fast refund processing for this credit request.  Applicable to follow-on refunds for merchants in India that use VPC processors.  Possible values: - &#x60;true&#x60;: Process the refund as a standard batch file refund. - &#x60;false&#x60;: Process the refund as a fast refund. 
+   * @return skipFastRefund
+  **/
+  @ApiModelProperty(value = "Indicates whether to skip fast refund processing for this credit request.  Applicable to follow-on refunds for merchants in India that use VPC processors.  Possible values: - `true`: Process the refund as a standard batch file refund. - `false`: Process the refund as a fast refund. ")
+  public Boolean SkipFastRefund() {
+    return skipFastRefund;
+  }
+
+  public void setSkipFastRefund(Boolean skipFastRefund) {
+    this.skipFastRefund = skipFastRefund;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -82,12 +104,16 @@ public class Ptsv2creditsProcessingInformationRefundOptions {
     }
     Ptsv2creditsProcessingInformationRefundOptions ptsv2creditsProcessingInformationRefundOptions = (Ptsv2creditsProcessingInformationRefundOptions) o;
     return Objects.equals(this.reason, ptsv2creditsProcessingInformationRefundOptions.reason) &&
-        Objects.equals(this.reconciliationIdAlternate, ptsv2creditsProcessingInformationRefundOptions.reconciliationIdAlternate);
+        Objects.equals(this.reconciliationIdAlternate, ptsv2creditsProcessingInformationRefundOptions.reconciliationIdAlternate) &&
+        Objects.equals(this.skipFastRefund, ptsv2creditsProcessingInformationRefundOptions.skipFastRefund) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason, reconciliationIdAlternate);
+    int hashCode = Objects.hash(reason, reconciliationIdAlternate, skipFastRefund);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +142,8 @@ public class Ptsv2creditsProcessingInformationRefundOptions {
     
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (reconciliationIdAlternate != null) sb.append("    reconciliationIdAlternate: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationIdAlternate").matches() ? "[REDACTED]" : toIndentedString(reconciliationIdAlternate)).append("\n");
+    if (skipFastRefund != null) sb.append("    skipFastRefund: ").append(SENSITIVE_FIELD_PATTERN.matcher("skipFastRefund").matches() ? "[REDACTED]" : toIndentedString(skipFastRefund)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +164,8 @@ public class Ptsv2creditsProcessingInformationRefundOptions {
     
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (reconciliationIdAlternate != null) sb.append("    reconciliationIdAlternate: ").append(toIndentedString(reconciliationIdAlternate)).append("\n");
+    if (skipFastRefund != null) sb.append("    skipFastRefund: ").append(toIndentedString(skipFastRefund)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

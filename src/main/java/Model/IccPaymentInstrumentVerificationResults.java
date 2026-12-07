@@ -23,12 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * IccPaymentInstrumentVerificationResults
+ * (Optional)
  */
+@ApiModel(description = "(Optional)")
 
-public class IccPaymentInstrumentVerificationResults {
+public class IccPaymentInstrumentVerificationResults extends ModelExtensions {
   @SerializedName("cvv2VerificationCode")
   private String cvv2VerificationCode = null;
 
@@ -41,10 +43,10 @@ public class IccPaymentInstrumentVerificationResults {
   }
 
    /**
-   * Cvv2 verification result
+   * (Optional) Cvv2 verification result
    * @return cvv2VerificationCode
   **/
-  @ApiModelProperty(value = "Cvv2 verification result")
+  @ApiModelProperty(value = "(Optional) Cvv2 verification result")
   public String getCvv2VerificationCode() {
     return cvv2VerificationCode;
   }
@@ -59,10 +61,10 @@ public class IccPaymentInstrumentVerificationResults {
   }
 
    /**
-   * Address verification result
+   * (Optional) Address verification result
    * @return addressVerificationCode
   **/
-  @ApiModelProperty(value = "Address verification result")
+  @ApiModelProperty(value = "(Optional) Address verification result")
   public String getAddressVerificationCode() {
     return addressVerificationCode;
   }
@@ -82,12 +84,15 @@ public class IccPaymentInstrumentVerificationResults {
     }
     IccPaymentInstrumentVerificationResults iccPaymentInstrumentVerificationResults = (IccPaymentInstrumentVerificationResults) o;
     return Objects.equals(this.cvv2VerificationCode, iccPaymentInstrumentVerificationResults.cvv2VerificationCode) &&
-        Objects.equals(this.addressVerificationCode, iccPaymentInstrumentVerificationResults.addressVerificationCode);
+        Objects.equals(this.addressVerificationCode, iccPaymentInstrumentVerificationResults.addressVerificationCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cvv2VerificationCode, addressVerificationCode);
+    int hashCode = Objects.hash(cvv2VerificationCode, addressVerificationCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +121,7 @@ public class IccPaymentInstrumentVerificationResults {
     
     if (cvv2VerificationCode != null) sb.append("    cvv2VerificationCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("cvv2VerificationCode").matches() ? "[REDACTED]" : toIndentedString(cvv2VerificationCode)).append("\n");
     if (addressVerificationCode != null) sb.append("    addressVerificationCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("addressVerificationCode").matches() ? "[REDACTED]" : toIndentedString(addressVerificationCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +142,7 @@ public class IccPaymentInstrumentVerificationResults {
     
     if (cvv2VerificationCode != null) sb.append("    cvv2VerificationCode: ").append(toIndentedString(cvv2VerificationCode)).append("\n");
     if (addressVerificationCode != null) sb.append("    addressVerificationCode: ").append(toIndentedString(addressVerificationCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

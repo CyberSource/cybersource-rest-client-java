@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsSenderInformationAccount
  */
 
-public class Ptsv2payoutsSenderInformationAccount {
+public class Ptsv2payoutsSenderInformationAccount extends ModelExtensions {
   @SerializedName("fundsSource")
   private String fundsSource = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2payoutsSenderInformationAccount {
     }
     Ptsv2payoutsSenderInformationAccount ptsv2payoutsSenderInformationAccount = (Ptsv2payoutsSenderInformationAccount) o;
     return Objects.equals(this.fundsSource, ptsv2payoutsSenderInformationAccount.fundsSource) &&
-        Objects.equals(this.number, ptsv2payoutsSenderInformationAccount.number);
+        Objects.equals(this.number, ptsv2payoutsSenderInformationAccount.number) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fundsSource, number);
+    int hashCode = Objects.hash(fundsSource, number);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2payoutsSenderInformationAccount {
     
     if (fundsSource != null) sb.append("    fundsSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundsSource").matches() ? "[REDACTED]" : toIndentedString(fundsSource)).append("\n");
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2payoutsSenderInformationAccount {
     
     if (fundsSource != null) sb.append("    fundsSource: ").append(toIndentedString(fundsSource)).append("\n");
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

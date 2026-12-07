@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderInformationBillTo
  */
 
-public class Ptsv2paymentsOrderInformationBillTo {
+public class Ptsv2paymentsOrderInformationBillTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -567,12 +568,15 @@ public class Ptsv2paymentsOrderInformationBillTo {
         Objects.equals(this.phoneType, ptsv2paymentsOrderInformationBillTo.phoneType) &&
         Objects.equals(this.verificationStatus, ptsv2paymentsOrderInformationBillTo.verificationStatus) &&
         Objects.equals(this.alternatePhoneNumber, ptsv2paymentsOrderInformationBillTo.alternatePhoneNumber) &&
-        Objects.equals(this.alternateEmail, ptsv2paymentsOrderInformationBillTo.alternateEmail);
+        Objects.equals(this.alternateEmail, ptsv2paymentsOrderInformationBillTo.alternateEmail) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, middleName, nameSuffix, title, company, address1, address2, address3, address4, locality, administrativeArea, postalCode, county, country, district, buildingNumber, email, emailDomain, phoneNumber, phoneType, verificationStatus, alternatePhoneNumber, alternateEmail);
+    int hashCode = Objects.hash(firstName, lastName, middleName, nameSuffix, title, company, address1, address2, address3, address4, locality, administrativeArea, postalCode, county, country, district, buildingNumber, email, emailDomain, phoneNumber, phoneType, verificationStatus, alternatePhoneNumber, alternateEmail);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -623,6 +627,7 @@ public class Ptsv2paymentsOrderInformationBillTo {
     if (verificationStatus != null) sb.append("    verificationStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("verificationStatus").matches() ? "[REDACTED]" : toIndentedString(verificationStatus)).append("\n");
     if (alternatePhoneNumber != null) sb.append("    alternatePhoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("alternatePhoneNumber").matches() ? "[REDACTED]" : toIndentedString(alternatePhoneNumber)).append("\n");
     if (alternateEmail != null) sb.append("    alternateEmail: ").append(SENSITIVE_FIELD_PATTERN.matcher("alternateEmail").matches() ? "[REDACTED]" : toIndentedString(alternateEmail)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -665,6 +670,7 @@ public class Ptsv2paymentsOrderInformationBillTo {
     if (verificationStatus != null) sb.append("    verificationStatus: ").append(toIndentedString(verificationStatus)).append("\n");
     if (alternatePhoneNumber != null) sb.append("    alternatePhoneNumber: ").append(toIndentedString(alternatePhoneNumber)).append("\n");
     if (alternateEmail != null) sb.append("    alternateEmail: ").append(toIndentedString(alternateEmail)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

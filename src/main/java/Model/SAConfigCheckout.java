@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SAConfigCheckout
  */
 
-public class SAConfigCheckout {
+public class SAConfigCheckout extends ModelExtensions {
   @SerializedName("displayTaxAmount")
   private Boolean displayTaxAmount = null;
 
@@ -104,12 +105,15 @@ public class SAConfigCheckout {
     SAConfigCheckout saConfigCheckout = (SAConfigCheckout) o;
     return Objects.equals(this.displayTaxAmount, saConfigCheckout.displayTaxAmount) &&
         Objects.equals(this.templateType, saConfigCheckout.templateType) &&
-        Objects.equals(this.returnToMerchantSiteUrl, saConfigCheckout.returnToMerchantSiteUrl);
+        Objects.equals(this.returnToMerchantSiteUrl, saConfigCheckout.returnToMerchantSiteUrl) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(displayTaxAmount, templateType, returnToMerchantSiteUrl);
+    int hashCode = Objects.hash(displayTaxAmount, templateType, returnToMerchantSiteUrl);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class SAConfigCheckout {
     if (displayTaxAmount != null) sb.append("    displayTaxAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("displayTaxAmount").matches() ? "[REDACTED]" : toIndentedString(displayTaxAmount)).append("\n");
     if (templateType != null) sb.append("    templateType: ").append(SENSITIVE_FIELD_PATTERN.matcher("templateType").matches() ? "[REDACTED]" : toIndentedString(templateType)).append("\n");
     if (returnToMerchantSiteUrl != null) sb.append("    returnToMerchantSiteUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("returnToMerchantSiteUrl").matches() ? "[REDACTED]" : toIndentedString(returnToMerchantSiteUrl)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class SAConfigCheckout {
     if (displayTaxAmount != null) sb.append("    displayTaxAmount: ").append(toIndentedString(displayTaxAmount)).append("\n");
     if (templateType != null) sb.append("    templateType: ").append(toIndentedString(templateType)).append("\n");
     if (returnToMerchantSiteUrl != null) sb.append("    returnToMerchantSiteUrl: ").append(toIndentedString(returnToMerchantSiteUrl)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

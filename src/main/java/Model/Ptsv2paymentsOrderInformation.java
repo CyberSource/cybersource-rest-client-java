@@ -33,12 +33,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderInformation
  */
 
-public class Ptsv2paymentsOrderInformation {
+public class Ptsv2paymentsOrderInformation extends ModelExtensions {
   @SerializedName("extensionDays")
   private String extensionDays = null;
 
@@ -416,12 +417,15 @@ public class Ptsv2paymentsOrderInformation {
         Objects.equals(this.preOrder, ptsv2paymentsOrderInformation.preOrder) &&
         Objects.equals(this.preOrderDate, ptsv2paymentsOrderInformation.preOrderDate) &&
         Objects.equals(this.reordered, ptsv2paymentsOrderInformation.reordered) &&
-        Objects.equals(this.totalOffersCount, ptsv2paymentsOrderInformation.totalOffersCount);
+        Objects.equals(this.totalOffersCount, ptsv2paymentsOrderInformation.totalOffersCount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(extensionDays, amountDetails, billTo, shipTo, lineItems, invoiceDetails, vouchers, shippingDetails, digitalCurrency, returnsAccepted, isCryptocurrencyPurchase, cutoffDateTime, preOrder, preOrderDate, reordered, totalOffersCount);
+    int hashCode = Objects.hash(extensionDays, amountDetails, billTo, shipTo, lineItems, invoiceDetails, vouchers, shippingDetails, digitalCurrency, returnsAccepted, isCryptocurrencyPurchase, cutoffDateTime, preOrder, preOrderDate, reordered, totalOffersCount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -464,6 +468,7 @@ public class Ptsv2paymentsOrderInformation {
     if (preOrderDate != null) sb.append("    preOrderDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("preOrderDate").matches() ? "[REDACTED]" : toIndentedString(preOrderDate)).append("\n");
     if (reordered != null) sb.append("    reordered: ").append(SENSITIVE_FIELD_PATTERN.matcher("reordered").matches() ? "[REDACTED]" : toIndentedString(reordered)).append("\n");
     if (totalOffersCount != null) sb.append("    totalOffersCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalOffersCount").matches() ? "[REDACTED]" : toIndentedString(totalOffersCount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -498,6 +503,7 @@ public class Ptsv2paymentsOrderInformation {
     if (preOrderDate != null) sb.append("    preOrderDate: ").append(toIndentedString(preOrderDate)).append("\n");
     if (reordered != null) sb.append("    reordered: ").append(toIndentedString(reordered)).append("\n");
     if (totalOffersCount != null) sb.append("    totalOffersCount: ").append(toIndentedString(totalOffersCount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetFollowOnSubscriptionResponsePaymentInstrumentBankAccount
  */
 
-public class GetFollowOnSubscriptionResponsePaymentInstrumentBankAccount {
+public class GetFollowOnSubscriptionResponsePaymentInstrumentBankAccount extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -104,12 +105,15 @@ public class GetFollowOnSubscriptionResponsePaymentInstrumentBankAccount {
     GetFollowOnSubscriptionResponsePaymentInstrumentBankAccount getFollowOnSubscriptionResponsePaymentInstrumentBankAccount = (GetFollowOnSubscriptionResponsePaymentInstrumentBankAccount) o;
     return Objects.equals(this.type, getFollowOnSubscriptionResponsePaymentInstrumentBankAccount.type) &&
         Objects.equals(this.number, getFollowOnSubscriptionResponsePaymentInstrumentBankAccount.number) &&
-        Objects.equals(this.routingNumber, getFollowOnSubscriptionResponsePaymentInstrumentBankAccount.routingNumber);
+        Objects.equals(this.routingNumber, getFollowOnSubscriptionResponsePaymentInstrumentBankAccount.routingNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, number, routingNumber);
+    int hashCode = Objects.hash(type, number, routingNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class GetFollowOnSubscriptionResponsePaymentInstrumentBankAccount {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
     if (routingNumber != null) sb.append("    routingNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("routingNumber").matches() ? "[REDACTED]" : toIndentedString(routingNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class GetFollowOnSubscriptionResponsePaymentInstrumentBankAccount {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
     if (routingNumber != null) sb.append("    routingNumber: ").append(toIndentedString(routingNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

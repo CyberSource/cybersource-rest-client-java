@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesMerchantInformation
  */
 
-public class Ptsv2paymentsidcapturesMerchantInformation {
+public class Ptsv2paymentsidcapturesMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private Ptsv2paymentsMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -173,12 +174,15 @@ public class Ptsv2paymentsidcapturesMerchantInformation {
         Objects.equals(this.categoryCode, ptsv2paymentsidcapturesMerchantInformation.categoryCode) &&
         Objects.equals(this.vatRegistrationNumber, ptsv2paymentsidcapturesMerchantInformation.vatRegistrationNumber) &&
         Objects.equals(this.serviceFeeDescriptor, ptsv2paymentsidcapturesMerchantInformation.serviceFeeDescriptor) &&
-        Objects.equals(this.taxId, ptsv2paymentsidcapturesMerchantInformation.taxId);
+        Objects.equals(this.taxId, ptsv2paymentsidcapturesMerchantInformation.taxId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor, cardAcceptorReferenceNumber, categoryCode, vatRegistrationNumber, serviceFeeDescriptor, taxId);
+    int hashCode = Objects.hash(merchantDescriptor, cardAcceptorReferenceNumber, categoryCode, vatRegistrationNumber, serviceFeeDescriptor, taxId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -211,6 +215,7 @@ public class Ptsv2paymentsidcapturesMerchantInformation {
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("vatRegistrationNumber").matches() ? "[REDACTED]" : toIndentedString(vatRegistrationNumber)).append("\n");
     if (serviceFeeDescriptor != null) sb.append("    serviceFeeDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceFeeDescriptor").matches() ? "[REDACTED]" : toIndentedString(serviceFeeDescriptor)).append("\n");
     if (taxId != null) sb.append("    taxId: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxId").matches() ? "[REDACTED]" : toIndentedString(taxId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -235,6 +240,7 @@ public class Ptsv2paymentsidcapturesMerchantInformation {
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(toIndentedString(vatRegistrationNumber)).append("\n");
     if (serviceFeeDescriptor != null) sb.append("    serviceFeeDescriptor: ").append(toIndentedString(serviceFeeDescriptor)).append("\n");
     if (taxId != null) sb.append("    taxId: ").append(toIndentedString(taxId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

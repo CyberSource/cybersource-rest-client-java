@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DefaultShippingAddressMetadata
  */
 
-public class DefaultShippingAddressMetadata {
+public class DefaultShippingAddressMetadata extends ModelExtensions {
   @SerializedName("creator")
   private String creator = null;
 
@@ -51,12 +52,15 @@ public class DefaultShippingAddressMetadata {
       return false;
     }
     DefaultShippingAddressMetadata defaultShippingAddressMetadata = (DefaultShippingAddressMetadata) o;
-    return Objects.equals(this.creator, defaultShippingAddressMetadata.creator);
+    return Objects.equals(this.creator, defaultShippingAddressMetadata.creator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(creator);
+    int hashCode = Objects.hash(creator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -84,6 +88,7 @@ public class DefaultShippingAddressMetadata {
     sb.append("class DefaultShippingAddressMetadata {\n");
     
     if (creator != null) sb.append("    creator: ").append(SENSITIVE_FIELD_PATTERN.matcher("creator").matches() ? "[REDACTED]" : toIndentedString(creator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -103,6 +108,7 @@ public class DefaultShippingAddressMetadata {
     sb.append("class DefaultShippingAddressMetadata {\n");
     
     if (creator != null) sb.append("    creator: ").append(toIndentedString(creator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

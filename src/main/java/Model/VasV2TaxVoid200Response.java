@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VasV2TaxVoid200Response
  */
 
-public class VasV2TaxVoid200Response {
+public class VasV2TaxVoid200Response extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -150,12 +151,15 @@ public class VasV2TaxVoid200Response {
         Objects.equals(this.submitTimeUtc, vasV2TaxVoid200Response.submitTimeUtc) &&
         Objects.equals(this.status, vasV2TaxVoid200Response.status) &&
         Objects.equals(this.clientReferenceInformation, vasV2TaxVoid200Response.clientReferenceInformation) &&
-        Objects.equals(this.voidAmountDetails, vasV2TaxVoid200Response.voidAmountDetails);
+        Objects.equals(this.voidAmountDetails, vasV2TaxVoid200Response.voidAmountDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submitTimeUtc, status, clientReferenceInformation, voidAmountDetails);
+    int hashCode = Objects.hash(id, submitTimeUtc, status, clientReferenceInformation, voidAmountDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class VasV2TaxVoid200Response {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (voidAmountDetails != null) sb.append("    voidAmountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("voidAmountDetails").matches() ? "[REDACTED]" : toIndentedString(voidAmountDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class VasV2TaxVoid200Response {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (voidAmountDetails != null) sb.append("    voidAmountDetails: ").append(toIndentedString(voidAmountDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxOrderInformationShipTo
  */
 
-public class Vasv2taxOrderInformationShipTo {
+public class Vasv2taxOrderInformationShipTo extends ModelExtensions {
   @SerializedName("country")
   private String country = null;
 
@@ -192,12 +193,15 @@ public class Vasv2taxOrderInformationShipTo {
         Objects.equals(this.postalCode, vasv2taxOrderInformationShipTo.postalCode) &&
         Objects.equals(this.address1, vasv2taxOrderInformationShipTo.address1) &&
         Objects.equals(this.address2, vasv2taxOrderInformationShipTo.address2) &&
-        Objects.equals(this.address3, vasv2taxOrderInformationShipTo.address3);
+        Objects.equals(this.address3, vasv2taxOrderInformationShipTo.address3) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(country, administrativeArea, locality, postalCode, address1, address2, address3);
+    int hashCode = Objects.hash(country, administrativeArea, locality, postalCode, address1, address2, address3);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class Vasv2taxOrderInformationShipTo {
     if (address1 != null) sb.append("    address1: ").append(SENSITIVE_FIELD_PATTERN.matcher("address1").matches() ? "[REDACTED]" : toIndentedString(address1)).append("\n");
     if (address2 != null) sb.append("    address2: ").append(SENSITIVE_FIELD_PATTERN.matcher("address2").matches() ? "[REDACTED]" : toIndentedString(address2)).append("\n");
     if (address3 != null) sb.append("    address3: ").append(SENSITIVE_FIELD_PATTERN.matcher("address3").matches() ? "[REDACTED]" : toIndentedString(address3)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class Vasv2taxOrderInformationShipTo {
     if (address1 != null) sb.append("    address1: ").append(toIndentedString(address1)).append("\n");
     if (address2 != null) sb.append("    address2: ").append(toIndentedString(address2)).append("\n");
     if (address3 != null) sb.append("    address3: ").append(toIndentedString(address3)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

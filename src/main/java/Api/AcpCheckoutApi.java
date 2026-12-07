@@ -35,7 +35,7 @@ import Model.AcpUpdateCheckoutSessionRequest;
 import Model.CancelCheckoutResponse;
 import Model.CheckoutSessionResponse;
 import Model.CompleteCheckoutResponse;
-import Model.InlineResponse4007;
+import Model.InlineResponse4006;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;

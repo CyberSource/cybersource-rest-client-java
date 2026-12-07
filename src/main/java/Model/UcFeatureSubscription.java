@@ -44,12 +44,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UcFeatureSubscription
  */
 
-public class UcFeatureSubscription {
+public class UcFeatureSubscription extends ModelExtensions {
   @SerializedName("pazeForUnifiedCheckout")
   private UcFeatureSubscriptionPazeForUnifiedCheckout pazeForUnifiedCheckout = null;
 
@@ -521,12 +522,15 @@ public class UcFeatureSubscription {
         Objects.equals(this.bancontact, ucFeatureSubscription.bancontact) &&
         Objects.equals(this.clickToPay, ucFeatureSubscription.clickToPay) &&
         Objects.equals(this.unifiedClickToPaySDK, ucFeatureSubscription.unifiedClickToPaySDK) &&
-        Objects.equals(this.portfolioAccessofSensitiveData, ucFeatureSubscription.portfolioAccessofSensitiveData);
+        Objects.equals(this.portfolioAccessofSensitiveData, ucFeatureSubscription.portfolioAccessofSensitiveData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pazeForUnifiedCheckout, tokenManagement, payPal, venmo, applePay, googlePay, tinkPayByBank, eCheck, p24, myBank, konbini, dragonPay, decisionManager, payerAuthentication, afterPay, ideal, multibanco, bancontact, clickToPay, unifiedClickToPaySDK, portfolioAccessofSensitiveData);
+    int hashCode = Objects.hash(pazeForUnifiedCheckout, tokenManagement, payPal, venmo, applePay, googlePay, tinkPayByBank, eCheck, p24, myBank, konbini, dragonPay, decisionManager, payerAuthentication, afterPay, ideal, multibanco, bancontact, clickToPay, unifiedClickToPaySDK, portfolioAccessofSensitiveData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -574,6 +578,7 @@ public class UcFeatureSubscription {
     if (clickToPay != null) sb.append("    clickToPay: ").append(SENSITIVE_FIELD_PATTERN.matcher("clickToPay").matches() ? "[REDACTED]" : toIndentedString(clickToPay)).append("\n");
     if (unifiedClickToPaySDK != null) sb.append("    unifiedClickToPaySDK: ").append(SENSITIVE_FIELD_PATTERN.matcher("unifiedClickToPaySDK").matches() ? "[REDACTED]" : toIndentedString(unifiedClickToPaySDK)).append("\n");
     if (portfolioAccessofSensitiveData != null) sb.append("    portfolioAccessofSensitiveData: ").append(SENSITIVE_FIELD_PATTERN.matcher("portfolioAccessofSensitiveData").matches() ? "[REDACTED]" : toIndentedString(portfolioAccessofSensitiveData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -613,6 +618,7 @@ public class UcFeatureSubscription {
     if (clickToPay != null) sb.append("    clickToPay: ").append(toIndentedString(clickToPay)).append("\n");
     if (unifiedClickToPaySDK != null) sb.append("    unifiedClickToPaySDK: ").append(toIndentedString(unifiedClickToPaySDK)).append("\n");
     if (portfolioAccessofSensitiveData != null) sb.append("    portfolioAccessofSensitiveData: ").append(toIndentedString(portfolioAccessofSensitiveData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

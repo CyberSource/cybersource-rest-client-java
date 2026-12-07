@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentBankAccountFinancialInstitution
  */
 
-public class UnifiedriskPaymentBankAccountFinancialInstitution {
+public class UnifiedriskPaymentBankAccountFinancialInstitution extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -104,12 +105,15 @@ public class UnifiedriskPaymentBankAccountFinancialInstitution {
     UnifiedriskPaymentBankAccountFinancialInstitution unifiedriskPaymentBankAccountFinancialInstitution = (UnifiedriskPaymentBankAccountFinancialInstitution) o;
     return Objects.equals(this.id, unifiedriskPaymentBankAccountFinancialInstitution.id) &&
         Objects.equals(this.name, unifiedriskPaymentBankAccountFinancialInstitution.name) &&
-        Objects.equals(this.brand, unifiedriskPaymentBankAccountFinancialInstitution.brand);
+        Objects.equals(this.brand, unifiedriskPaymentBankAccountFinancialInstitution.brand) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, brand);
+    int hashCode = Objects.hash(id, name, brand);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class UnifiedriskPaymentBankAccountFinancialInstitution {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (brand != null) sb.append("    brand: ").append(SENSITIVE_FIELD_PATTERN.matcher("brand").matches() ? "[REDACTED]" : toIndentedString(brand)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class UnifiedriskPaymentBankAccountFinancialInstitution {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (brand != null) sb.append("    brand: ").append(toIndentedString(brand)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

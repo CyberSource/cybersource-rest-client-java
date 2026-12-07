@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Egress Asymmetric Key Information Response. 
  */
 @ApiModel(description = "Egress Asymmetric Key Information Response. ")
 
-public class SaveAsymEgressKeyResponse {
+public class SaveAsymEgressKeyResponse extends ModelExtensions {
   @SerializedName("submitTimeUtc")
   private String submitTimeUtc = null;
 
@@ -83,12 +84,15 @@ public class SaveAsymEgressKeyResponse {
     }
     SaveAsymEgressKeyResponse saveAsymEgressKeyResponse = (SaveAsymEgressKeyResponse) o;
     return Objects.equals(this.submitTimeUtc, saveAsymEgressKeyResponse.submitTimeUtc) &&
-        Objects.equals(this.status, saveAsymEgressKeyResponse.status);
+        Objects.equals(this.status, saveAsymEgressKeyResponse.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(submitTimeUtc, status);
+    int hashCode = Objects.hash(submitTimeUtc, status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class SaveAsymEgressKeyResponse {
     
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class SaveAsymEgressKeyResponse {
     
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

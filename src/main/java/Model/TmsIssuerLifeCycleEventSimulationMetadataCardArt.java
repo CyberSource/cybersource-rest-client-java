@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsIssuerLifeCycleEventSimulationMetadataCardArt
  */
 
-public class TmsIssuerLifeCycleEventSimulationMetadataCardArt {
+public class TmsIssuerLifeCycleEventSimulationMetadataCardArt extends ModelExtensions {
   @SerializedName("combinedAsset")
   private TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset combinedAsset = null;
 
@@ -61,12 +62,15 @@ public class TmsIssuerLifeCycleEventSimulationMetadataCardArt {
       return false;
     }
     TmsIssuerLifeCycleEventSimulationMetadataCardArt tmsIssuerLifeCycleEventSimulationMetadataCardArt = (TmsIssuerLifeCycleEventSimulationMetadataCardArt) o;
-    return Objects.equals(this.combinedAsset, tmsIssuerLifeCycleEventSimulationMetadataCardArt.combinedAsset);
+    return Objects.equals(this.combinedAsset, tmsIssuerLifeCycleEventSimulationMetadataCardArt.combinedAsset) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(combinedAsset);
+    int hashCode = Objects.hash(combinedAsset);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TmsIssuerLifeCycleEventSimulationMetadataCardArt {
     sb.append("class TmsIssuerLifeCycleEventSimulationMetadataCardArt {\n");
     
     if (combinedAsset != null) sb.append("    combinedAsset: ").append(SENSITIVE_FIELD_PATTERN.matcher("combinedAsset").matches() ? "[REDACTED]" : toIndentedString(combinedAsset)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TmsIssuerLifeCycleEventSimulationMetadataCardArt {
     sb.append("class TmsIssuerLifeCycleEventSimulationMetadataCardArt {\n");
     
     if (combinedAsset != null) sb.append("    combinedAsset: ").append(toIndentedString(combinedAsset)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

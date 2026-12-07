@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchReportResponseResponseRecordAdditionalUpdates
  */
 
-public class BatchReportResponseResponseRecordAdditionalUpdates {
+public class BatchReportResponseResponseRecordAdditionalUpdates extends ModelExtensions {
   @SerializedName("customerId")
   private String customerId = null;
 
@@ -148,12 +149,15 @@ public class BatchReportResponseResponseRecordAdditionalUpdates {
         Objects.equals(this.paymentInstrumentId, batchReportResponseResponseRecordAdditionalUpdates.paymentInstrumentId) &&
         Objects.equals(this.creator, batchReportResponseResponseRecordAdditionalUpdates.creator) &&
         Objects.equals(this.state, batchReportResponseResponseRecordAdditionalUpdates.state) &&
-        Objects.equals(this.message, batchReportResponseResponseRecordAdditionalUpdates.message);
+        Objects.equals(this.message, batchReportResponseResponseRecordAdditionalUpdates.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerId, paymentInstrumentId, creator, state, message);
+    int hashCode = Objects.hash(customerId, paymentInstrumentId, creator, state, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class BatchReportResponseResponseRecordAdditionalUpdates {
     if (creator != null) sb.append("    creator: ").append(SENSITIVE_FIELD_PATTERN.matcher("creator").matches() ? "[REDACTED]" : toIndentedString(creator)).append("\n");
     if (state != null) sb.append("    state: ").append(SENSITIVE_FIELD_PATTERN.matcher("state").matches() ? "[REDACTED]" : toIndentedString(state)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class BatchReportResponseResponseRecordAdditionalUpdates {
     if (creator != null) sb.append("    creator: ").append(toIndentedString(creator)).append("\n");
     if (state != null) sb.append("    state: ").append(toIndentedString(state)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

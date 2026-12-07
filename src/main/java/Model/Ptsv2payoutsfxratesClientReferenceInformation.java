@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsfxratesClientReferenceInformation
  */
 
-public class Ptsv2payoutsfxratesClientReferenceInformation {
+public class Ptsv2payoutsfxratesClientReferenceInformation extends ModelExtensions {
   @SerializedName("applicationName")
   private String applicationName = null;
 
@@ -149,12 +150,15 @@ public class Ptsv2payoutsfxratesClientReferenceInformation {
         Objects.equals(this.applicationVersion, ptsv2payoutsfxratesClientReferenceInformation.applicationVersion) &&
         Objects.equals(this.applicationUser, ptsv2payoutsfxratesClientReferenceInformation.applicationUser) &&
         Objects.equals(this.code, ptsv2payoutsfxratesClientReferenceInformation.code) &&
-        Objects.equals(this.partner, ptsv2payoutsfxratesClientReferenceInformation.partner);
+        Objects.equals(this.partner, ptsv2payoutsfxratesClientReferenceInformation.partner) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(applicationName, applicationVersion, applicationUser, code, partner);
+    int hashCode = Objects.hash(applicationName, applicationVersion, applicationUser, code, partner);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Ptsv2payoutsfxratesClientReferenceInformation {
     if (applicationUser != null) sb.append("    applicationUser: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationUser").matches() ? "[REDACTED]" : toIndentedString(applicationUser)).append("\n");
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Ptsv2payoutsfxratesClientReferenceInformation {
     if (applicationUser != null) sb.append("    applicationUser: ").append(toIndentedString(applicationUser)).append("\n");
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

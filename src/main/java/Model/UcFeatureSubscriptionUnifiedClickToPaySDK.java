@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Enabling Unified Click to Pay SDK under Unified Checkout
  */
 @ApiModel(description = "Enabling Unified Click to Pay SDK under Unified Checkout")
 
-public class UcFeatureSubscriptionUnifiedClickToPaySDK {
+public class UcFeatureSubscriptionUnifiedClickToPaySDK extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -61,12 +62,15 @@ public class UcFeatureSubscriptionUnifiedClickToPaySDK {
       return false;
     }
     UcFeatureSubscriptionUnifiedClickToPaySDK ucFeatureSubscriptionUnifiedClickToPaySDK = (UcFeatureSubscriptionUnifiedClickToPaySDK) o;
-    return Objects.equals(this.enabled, ucFeatureSubscriptionUnifiedClickToPaySDK.enabled);
+    return Objects.equals(this.enabled, ucFeatureSubscriptionUnifiedClickToPaySDK.enabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled);
+    int hashCode = Objects.hash(enabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class UcFeatureSubscriptionUnifiedClickToPaySDK {
     sb.append("class UcFeatureSubscriptionUnifiedClickToPaySDK {\n");
     
     if (enabled != null) sb.append("    enabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabled").matches() ? "[REDACTED]" : toIndentedString(enabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class UcFeatureSubscriptionUnifiedClickToPaySDK {
     sb.append("class UcFeatureSubscriptionUnifiedClickToPaySDK {\n");
     
     if (enabled != null) sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

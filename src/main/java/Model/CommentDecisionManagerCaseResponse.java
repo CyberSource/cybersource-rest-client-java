@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CommentDecisionManagerCaseResponse
  */
 
-public class CommentDecisionManagerCaseResponse {
+public class CommentDecisionManagerCaseResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -104,12 +105,15 @@ public class CommentDecisionManagerCaseResponse {
     CommentDecisionManagerCaseResponse commentDecisionManagerCaseResponse = (CommentDecisionManagerCaseResponse) o;
     return Objects.equals(this.id, commentDecisionManagerCaseResponse.id) &&
         Objects.equals(this.submitTimeUtc, commentDecisionManagerCaseResponse.submitTimeUtc) &&
-        Objects.equals(this.status, commentDecisionManagerCaseResponse.status);
+        Objects.equals(this.status, commentDecisionManagerCaseResponse.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submitTimeUtc, status);
+    int hashCode = Objects.hash(id, submitTimeUtc, status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class CommentDecisionManagerCaseResponse {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class CommentDecisionManagerCaseResponse {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

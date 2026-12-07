@@ -26,13 +26,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * If you need to include any fields within the data object, you must use the orderInformation object that is nested inside the data object. This ensures proper structure and compliance with the Unified Checkout schema. This top-level orderInformation field is not intended for use when working with the data object.
  */
 @ApiModel(description = "If you need to include any fields within the data object, you must use the orderInformation object that is nested inside the data object. This ensures proper structure and compliance with the Unified Checkout schema. This top-level orderInformation field is not intended for use when working with the data object.")
 
-public class Upv1capturecontextsOrderInformation {
+public class Upv1capturecontextsOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Upv1capturecontextsOrderInformationAmountDetails amountDetails = null;
 
@@ -108,12 +109,15 @@ public class Upv1capturecontextsOrderInformation {
     Upv1capturecontextsOrderInformation upv1capturecontextsOrderInformation = (Upv1capturecontextsOrderInformation) o;
     return Objects.equals(this.amountDetails, upv1capturecontextsOrderInformation.amountDetails) &&
         Objects.equals(this.billTo, upv1capturecontextsOrderInformation.billTo) &&
-        Objects.equals(this.shipTo, upv1capturecontextsOrderInformation.shipTo);
+        Objects.equals(this.shipTo, upv1capturecontextsOrderInformation.shipTo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, billTo, shipTo);
+    int hashCode = Objects.hash(amountDetails, billTo, shipTo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -143,6 +147,7 @@ public class Upv1capturecontextsOrderInformation {
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -164,6 +169,7 @@ public class Upv1capturecontextsOrderInformation {
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

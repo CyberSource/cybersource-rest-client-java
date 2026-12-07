@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInformation
  */
 
-public class RiskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInformation {
+public class RiskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("acsRenderingType")
   private String acsRenderingType = null;
 
@@ -720,12 +721,15 @@ public class RiskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInf
         Objects.equals(this.whiteListStatus, riskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInformation.whiteListStatus) &&
         Objects.equals(this.whiteListStatusSource, riskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInformation.whiteListStatusSource) &&
         Objects.equals(this.xid, riskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInformation.xid) &&
-        Objects.equals(this.directoryServerTransactionId, riskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInformation.directoryServerTransactionId);
+        Objects.equals(this.directoryServerTransactionId, riskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInformation.directoryServerTransactionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acsRenderingType, acsReferenceNumber, acsTransactionId, acsOperatorID, authenticationResult, authenticationType, authenticationStatusMsg, authenticationTransactionId, authenticationTransactionContextId, transactionToken, authorizationPayload, cavv, cavvAlgorithm, challengeCancelCode, directoryServerErrorCode, directoryServerErrorDescription, effectiveAuthenticationType, indicator, interactionCounter, eci, eciRaw, paresStatus, sdkTransactionId, specificationVersion, threeDSServerTransactionId, ucafAuthenticationData, ucafCollectionIndicator, whiteListStatus, whiteListStatusSource, xid, directoryServerTransactionId);
+    int hashCode = Objects.hash(acsRenderingType, acsReferenceNumber, acsTransactionId, acsOperatorID, authenticationResult, authenticationType, authenticationStatusMsg, authenticationTransactionId, authenticationTransactionContextId, transactionToken, authorizationPayload, cavv, cavvAlgorithm, challengeCancelCode, directoryServerErrorCode, directoryServerErrorDescription, effectiveAuthenticationType, indicator, interactionCounter, eci, eciRaw, paresStatus, sdkTransactionId, specificationVersion, threeDSServerTransactionId, ucafAuthenticationData, ucafCollectionIndicator, whiteListStatus, whiteListStatusSource, xid, directoryServerTransactionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -783,6 +787,7 @@ public class RiskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInf
     if (whiteListStatusSource != null) sb.append("    whiteListStatusSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("whiteListStatusSource").matches() ? "[REDACTED]" : toIndentedString(whiteListStatusSource)).append("\n");
     if (xid != null) sb.append("    xid: ").append(SENSITIVE_FIELD_PATTERN.matcher("xid").matches() ? "[REDACTED]" : toIndentedString(xid)).append("\n");
     if (directoryServerTransactionId != null) sb.append("    directoryServerTransactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("directoryServerTransactionId").matches() ? "[REDACTED]" : toIndentedString(directoryServerTransactionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -832,6 +837,7 @@ public class RiskV1AuthenticationResultsPost201ResponseConsumerAuthenticationInf
     if (whiteListStatusSource != null) sb.append("    whiteListStatusSource: ").append(toIndentedString(whiteListStatusSource)).append("\n");
     if (xid != null) sb.append("    xid: ").append(toIndentedString(xid)).append("\n");
     if (directoryServerTransactionId != null) sb.append("    directoryServerTransactionId: ").append(toIndentedString(directoryServerTransactionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

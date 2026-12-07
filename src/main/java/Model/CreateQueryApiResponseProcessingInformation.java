@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponseProcessingInformation
  */
 
-public class CreateQueryApiResponseProcessingInformation {
+public class CreateQueryApiResponseProcessingInformation extends ModelExtensions {
   @SerializedName("businessApplicationId")
   private String businessApplicationId = null;
 
@@ -127,12 +128,15 @@ public class CreateQueryApiResponseProcessingInformation {
     return Objects.equals(this.businessApplicationId, createQueryApiResponseProcessingInformation.businessApplicationId) &&
         Objects.equals(this.commerceIndicator, createQueryApiResponseProcessingInformation.commerceIndicator) &&
         Objects.equals(this.payoutsOptions, createQueryApiResponseProcessingInformation.payoutsOptions) &&
-        Objects.equals(this.reconciliationId, createQueryApiResponseProcessingInformation.reconciliationId);
+        Objects.equals(this.reconciliationId, createQueryApiResponseProcessingInformation.reconciliationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(businessApplicationId, commerceIndicator, payoutsOptions, reconciliationId);
+    int hashCode = Objects.hash(businessApplicationId, commerceIndicator, payoutsOptions, reconciliationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class CreateQueryApiResponseProcessingInformation {
     if (commerceIndicator != null) sb.append("    commerceIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("commerceIndicator").matches() ? "[REDACTED]" : toIndentedString(commerceIndicator)).append("\n");
     if (payoutsOptions != null) sb.append("    payoutsOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("payoutsOptions").matches() ? "[REDACTED]" : toIndentedString(payoutsOptions)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class CreateQueryApiResponseProcessingInformation {
     if (commerceIndicator != null) sb.append("    commerceIndicator: ").append(toIndentedString(commerceIndicator)).append("\n");
     if (payoutsOptions != null) sb.append("    payoutsOptions: ").append(toIndentedString(payoutsOptions)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

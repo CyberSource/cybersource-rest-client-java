@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseIssuerInformation
  */
 
-public class PtsV2PaymentsPost201ResponseIssuerInformation {
+public class PtsV2PaymentsPost201ResponseIssuerInformation extends ModelExtensions {
   @SerializedName("country")
   private String country = null;
 
@@ -148,12 +149,15 @@ public class PtsV2PaymentsPost201ResponseIssuerInformation {
         Objects.equals(this.discretionaryData, ptsV2PaymentsPost201ResponseIssuerInformation.discretionaryData) &&
         Objects.equals(this.countrySpecificDiscretionaryData, ptsV2PaymentsPost201ResponseIssuerInformation.countrySpecificDiscretionaryData) &&
         Objects.equals(this.responseCode, ptsV2PaymentsPost201ResponseIssuerInformation.responseCode) &&
-        Objects.equals(this.pinRequestIndicator, ptsV2PaymentsPost201ResponseIssuerInformation.pinRequestIndicator);
+        Objects.equals(this.pinRequestIndicator, ptsV2PaymentsPost201ResponseIssuerInformation.pinRequestIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(country, discretionaryData, countrySpecificDiscretionaryData, responseCode, pinRequestIndicator);
+    int hashCode = Objects.hash(country, discretionaryData, countrySpecificDiscretionaryData, responseCode, pinRequestIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class PtsV2PaymentsPost201ResponseIssuerInformation {
     if (countrySpecificDiscretionaryData != null) sb.append("    countrySpecificDiscretionaryData: ").append(SENSITIVE_FIELD_PATTERN.matcher("countrySpecificDiscretionaryData").matches() ? "[REDACTED]" : toIndentedString(countrySpecificDiscretionaryData)).append("\n");
     if (responseCode != null) sb.append("    responseCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseCode").matches() ? "[REDACTED]" : toIndentedString(responseCode)).append("\n");
     if (pinRequestIndicator != null) sb.append("    pinRequestIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("pinRequestIndicator").matches() ? "[REDACTED]" : toIndentedString(pinRequestIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class PtsV2PaymentsPost201ResponseIssuerInformation {
     if (countrySpecificDiscretionaryData != null) sb.append("    countrySpecificDiscretionaryData: ").append(toIndentedString(countrySpecificDiscretionaryData)).append("\n");
     if (responseCode != null) sb.append("    responseCode: ").append(toIndentedString(responseCode)).append("\n");
     if (pinRequestIndicator != null) sb.append("    pinRequestIndicator: ").append(toIndentedString(pinRequestIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Invoicingv2invoicesMerchantDefinedFieldValues
  */
 
-public class Invoicingv2invoicesMerchantDefinedFieldValues {
+public class Invoicingv2invoicesMerchantDefinedFieldValues extends ModelExtensions {
   @SerializedName("definitionId")
   private Long definitionId = null;
 
@@ -82,12 +83,15 @@ public class Invoicingv2invoicesMerchantDefinedFieldValues {
     }
     Invoicingv2invoicesMerchantDefinedFieldValues invoicingv2invoicesMerchantDefinedFieldValues = (Invoicingv2invoicesMerchantDefinedFieldValues) o;
     return Objects.equals(this.definitionId, invoicingv2invoicesMerchantDefinedFieldValues.definitionId) &&
-        Objects.equals(this.value, invoicingv2invoicesMerchantDefinedFieldValues.value);
+        Objects.equals(this.value, invoicingv2invoicesMerchantDefinedFieldValues.value) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(definitionId, value);
+    int hashCode = Objects.hash(definitionId, value);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Invoicingv2invoicesMerchantDefinedFieldValues {
     
     if (definitionId != null) sb.append("    definitionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("definitionId").matches() ? "[REDACTED]" : toIndentedString(definitionId)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Invoicingv2invoicesMerchantDefinedFieldValues {
     
     if (definitionId != null) sb.append("    definitionId: ").append(toIndentedString(definitionId)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchStatusResponse
  */
 
-public class BatchStatusResponse {
+public class BatchStatusResponse extends ModelExtensions {
   @SerializedName("_links")
   private BatchStatusResponseLinks links = null;
 
@@ -261,12 +262,15 @@ public class BatchStatusResponse {
         Objects.equals(this.status, batchStatusResponse.status) &&
         Objects.equals(this.totals, batchStatusResponse.totals) &&
         Objects.equals(this.billing, batchStatusResponse.billing) &&
-        Objects.equals(this.description, batchStatusResponse.description);
+        Objects.equals(this.description, batchStatusResponse.description) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, batchId, batchCreatedDate, batchSource, merchantReference, batchCaEndpoints, status, totals, billing, description);
+    int hashCode = Objects.hash(links, batchId, batchCreatedDate, batchSource, merchantReference, batchCaEndpoints, status, totals, billing, description);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -303,6 +307,7 @@ public class BatchStatusResponse {
     if (totals != null) sb.append("    totals: ").append(SENSITIVE_FIELD_PATTERN.matcher("totals").matches() ? "[REDACTED]" : toIndentedString(totals)).append("\n");
     if (billing != null) sb.append("    billing: ").append(SENSITIVE_FIELD_PATTERN.matcher("billing").matches() ? "[REDACTED]" : toIndentedString(billing)).append("\n");
     if (description != null) sb.append("    description: ").append(SENSITIVE_FIELD_PATTERN.matcher("description").matches() ? "[REDACTED]" : toIndentedString(description)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -331,6 +336,7 @@ public class BatchStatusResponse {
     if (totals != null) sb.append("    totals: ").append(toIndentedString(totals)).append("\n");
     if (billing != null) sb.append("    billing: ").append(toIndentedString(billing)).append("\n");
     if (description != null) sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

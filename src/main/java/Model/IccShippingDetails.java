@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Shipping Details data.
+ * (Optional) Ignored for purchase intents created with Credentials for instruction.
  */
-@ApiModel(description = "Shipping Details data.")
+@ApiModel(description = "(Optional) Ignored for purchase intents created with Credentials for instruction.")
 
-public class IccShippingDetails {
+public class IccShippingDetails extends ModelExtensions {
   @SerializedName("shippingMethod")
   private String shippingMethod = null;
 
@@ -39,10 +40,10 @@ public class IccShippingDetails {
   }
 
    /**
-   * Method of shipping (e.g., Standard, Express)
+   * (Optional) Method of shipping (e.g., Standard, Express)
    * @return shippingMethod
   **/
-  @ApiModelProperty(value = "Method of shipping (e.g., Standard, Express)")
+  @ApiModelProperty(value = "(Optional) Method of shipping (e.g., Standard, Express)")
   public String getShippingMethod() {
     return shippingMethod;
   }
@@ -61,12 +62,15 @@ public class IccShippingDetails {
       return false;
     }
     IccShippingDetails iccShippingDetails = (IccShippingDetails) o;
-    return Objects.equals(this.shippingMethod, iccShippingDetails.shippingMethod);
+    return Objects.equals(this.shippingMethod, iccShippingDetails.shippingMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(shippingMethod);
+    int hashCode = Objects.hash(shippingMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class IccShippingDetails {
     sb.append("class IccShippingDetails {\n");
     
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingMethod").matches() ? "[REDACTED]" : toIndentedString(shippingMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class IccShippingDetails {
     sb.append("class IccShippingDetails {\n");
     
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(toIndentedString(shippingMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

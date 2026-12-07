@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CommerceSolutionsProductsBinLookupConfigurationInformation
  */
 
-public class CommerceSolutionsProductsBinLookupConfigurationInformation {
+public class CommerceSolutionsProductsBinLookupConfigurationInformation extends ModelExtensions {
   @SerializedName("configurations")
   private CommerceSolutionsProductsBinLookupConfigurationInformationConfigurations configurations = null;
 
@@ -61,12 +62,15 @@ public class CommerceSolutionsProductsBinLookupConfigurationInformation {
       return false;
     }
     CommerceSolutionsProductsBinLookupConfigurationInformation commerceSolutionsProductsBinLookupConfigurationInformation = (CommerceSolutionsProductsBinLookupConfigurationInformation) o;
-    return Objects.equals(this.configurations, commerceSolutionsProductsBinLookupConfigurationInformation.configurations);
+    return Objects.equals(this.configurations, commerceSolutionsProductsBinLookupConfigurationInformation.configurations) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(configurations);
+    int hashCode = Objects.hash(configurations);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class CommerceSolutionsProductsBinLookupConfigurationInformation {
     sb.append("class CommerceSolutionsProductsBinLookupConfigurationInformation {\n");
     
     if (configurations != null) sb.append("    configurations: ").append(SENSITIVE_FIELD_PATTERN.matcher("configurations").matches() ? "[REDACTED]" : toIndentedString(configurations)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class CommerceSolutionsProductsBinLookupConfigurationInformation {
     sb.append("class CommerceSolutionsProductsBinLookupConfigurationInformation {\n");
     
     if (configurations != null) sb.append("    configurations: ").append(toIndentedString(configurations)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

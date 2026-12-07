@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostPaymentCredentialsResponseTokenizedCard
  */
 
-public class PostPaymentCredentialsResponseTokenizedCard {
+public class PostPaymentCredentialsResponseTokenizedCard extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -323,12 +324,15 @@ public class PostPaymentCredentialsResponseTokenizedCard {
         Objects.equals(this.paymentAccountReference, postPaymentCredentialsResponseTokenizedCard.paymentAccountReference) &&
         Objects.equals(this.applicationTransactionCounter, postPaymentCredentialsResponseTokenizedCard.applicationTransactionCounter) &&
         Objects.equals(this.card, postPaymentCredentialsResponseTokenizedCard.card) &&
-        Objects.equals(this.verificationResults, postPaymentCredentialsResponseTokenizedCard.verificationResults);
+        Objects.equals(this.verificationResults, postPaymentCredentialsResponseTokenizedCard.verificationResults) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, object, source, state, enrollmentId, tokenReferenceId, number, expirationMonth, expirationYear, type, reason, cryptogram, securityCode, eci, requestorId, paymentAccountReference, applicationTransactionCounter, card, verificationResults);
+    int hashCode = Objects.hash(id, object, source, state, enrollmentId, tokenReferenceId, number, expirationMonth, expirationYear, type, reason, cryptogram, securityCode, eci, requestorId, paymentAccountReference, applicationTransactionCounter, card, verificationResults);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -374,6 +378,7 @@ public class PostPaymentCredentialsResponseTokenizedCard {
     if (applicationTransactionCounter != null) sb.append("    applicationTransactionCounter: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationTransactionCounter").matches() ? "[REDACTED]" : toIndentedString(applicationTransactionCounter)).append("\n");
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
     if (verificationResults != null) sb.append("    verificationResults: ").append(SENSITIVE_FIELD_PATTERN.matcher("verificationResults").matches() ? "[REDACTED]" : toIndentedString(verificationResults)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -411,6 +416,7 @@ public class PostPaymentCredentialsResponseTokenizedCard {
     if (applicationTransactionCounter != null) sb.append("    applicationTransactionCounter: ").append(toIndentedString(applicationTransactionCounter)).append("\n");
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
     if (verificationResults != null) sb.append("    verificationResults: ").append(toIndentedString(verificationResults)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsHealthCareInformationAmountDetails
  */
 
-public class Ptsv2paymentsHealthCareInformationAmountDetails {
+public class Ptsv2paymentsHealthCareInformationAmountDetails extends ModelExtensions {
   @SerializedName("amountType")
   private String amountType = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsHealthCareInformationAmountDetails {
     }
     Ptsv2paymentsHealthCareInformationAmountDetails ptsv2paymentsHealthCareInformationAmountDetails = (Ptsv2paymentsHealthCareInformationAmountDetails) o;
     return Objects.equals(this.amountType, ptsv2paymentsHealthCareInformationAmountDetails.amountType) &&
-        Objects.equals(this.amount, ptsv2paymentsHealthCareInformationAmountDetails.amount);
+        Objects.equals(this.amount, ptsv2paymentsHealthCareInformationAmountDetails.amount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountType, amount);
+    int hashCode = Objects.hash(amountType, amount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsHealthCareInformationAmountDetails {
     
     if (amountType != null) sb.append("    amountType: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountType").matches() ? "[REDACTED]" : toIndentedString(amountType)).append("\n");
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsHealthCareInformationAmountDetails {
     
     if (amountType != null) sb.append("    amountType: ").append(toIndentedString(amountType)).append("\n");
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

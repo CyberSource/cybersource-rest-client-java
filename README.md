@@ -110,6 +110,16 @@ Logging framework has been introduced in the SDK which makes use of log4j2 and s
 
 More information about this new logging framework can be found in this file : [Logging.md](Logging.md)
 
+### Network Event Logging
+
+The SDK can log the network lifecycle of each HTTP call (DNS lookup, TCP connect, TLS handshake, request, response) and any connection-level failures. This is useful for diagnosing latency, connection reuse and connection retries. It is **disabled by default**. To enable it, add the following property to the merchant configuration:
+
+```java
+props.setProperty("enableNetworkEventLogging", "true");
+```
+
+Each HTTP call is logged with its own `callId` and an `elapsedMs` value measured from the start of that call. Routine events are logged at `DEBUG`; failures are logged at `WARN`/`ERROR`. See [Logging.md](Logging.md#network-event-logging) for the log4j2 logger configuration.
+
 ## Features
 
 ### Message Level Encryption (MLE) Feature

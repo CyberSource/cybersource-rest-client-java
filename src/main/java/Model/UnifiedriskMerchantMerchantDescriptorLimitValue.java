@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The monetary limit applied to the merchant based on the limitType, used for transaction controls and risk management
  */
 @ApiModel(description = "The monetary limit applied to the merchant based on the limitType, used for transaction controls and risk management")
 
-public class UnifiedriskMerchantMerchantDescriptorLimitValue {
+public class UnifiedriskMerchantMerchantDescriptorLimitValue extends ModelExtensions {
   @SerializedName("baseCurrency")
   private String baseCurrency = null;
 
@@ -193,12 +194,15 @@ public class UnifiedriskMerchantMerchantDescriptorLimitValue {
         Objects.equals(this.merchantCurrency, unifiedriskMerchantMerchantDescriptorLimitValue.merchantCurrency) &&
         Objects.equals(this.merchantValue, unifiedriskMerchantMerchantDescriptorLimitValue.merchantValue) &&
         Objects.equals(this.value, unifiedriskMerchantMerchantDescriptorLimitValue.value) &&
-        Objects.equals(this.expectedMonthlyVolume, unifiedriskMerchantMerchantDescriptorLimitValue.expectedMonthlyVolume);
+        Objects.equals(this.expectedMonthlyVolume, unifiedriskMerchantMerchantDescriptorLimitValue.expectedMonthlyVolume) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseCurrency, baseValue, currency, merchantCurrency, merchantValue, value, expectedMonthlyVolume);
+    int hashCode = Objects.hash(baseCurrency, baseValue, currency, merchantCurrency, merchantValue, value, expectedMonthlyVolume);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class UnifiedriskMerchantMerchantDescriptorLimitValue {
     if (merchantValue != null) sb.append("    merchantValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantValue").matches() ? "[REDACTED]" : toIndentedString(merchantValue)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
     if (expectedMonthlyVolume != null) sb.append("    expectedMonthlyVolume: ").append(SENSITIVE_FIELD_PATTERN.matcher("expectedMonthlyVolume").matches() ? "[REDACTED]" : toIndentedString(expectedMonthlyVolume)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class UnifiedriskMerchantMerchantDescriptorLimitValue {
     if (merchantValue != null) sb.append("    merchantValue: ").append(toIndentedString(merchantValue)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
     if (expectedMonthlyVolume != null) sb.append("    expectedMonthlyVolume: ").append(toIndentedString(expectedMonthlyVolume)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

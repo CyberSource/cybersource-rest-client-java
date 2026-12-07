@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PullFundsReversal201ResponseLinks
  */
 
-public class PullFundsReversal201ResponseLinks {
+public class PullFundsReversal201ResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private PtsV2PaymentsPost201ResponseLinksSelf11 self = null;
 
@@ -61,12 +62,15 @@ public class PullFundsReversal201ResponseLinks {
       return false;
     }
     PullFundsReversal201ResponseLinks pullFundsReversal201ResponseLinks = (PullFundsReversal201ResponseLinks) o;
-    return Objects.equals(this.self, pullFundsReversal201ResponseLinks.self);
+    return Objects.equals(this.self, pullFundsReversal201ResponseLinks.self) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self);
+    int hashCode = Objects.hash(self);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PullFundsReversal201ResponseLinks {
     sb.append("class PullFundsReversal201ResponseLinks {\n");
     
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PullFundsReversal201ResponseLinks {
     sb.append("class PullFundsReversal201ResponseLinks {\n");
     
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3NotificationofChangesGet200Response
  */
 
-public class ReportingV3NotificationofChangesGet200Response {
+public class ReportingV3NotificationofChangesGet200Response extends ModelExtensions {
   @SerializedName("notificationOfChanges")
   private List<ReportingV3NotificationofChangesGet200ResponseNotificationOfChanges> notificationOfChanges = null;
 
@@ -71,12 +72,15 @@ public class ReportingV3NotificationofChangesGet200Response {
       return false;
     }
     ReportingV3NotificationofChangesGet200Response reportingV3NotificationofChangesGet200Response = (ReportingV3NotificationofChangesGet200Response) o;
-    return Objects.equals(this.notificationOfChanges, reportingV3NotificationofChangesGet200Response.notificationOfChanges);
+    return Objects.equals(this.notificationOfChanges, reportingV3NotificationofChangesGet200Response.notificationOfChanges) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(notificationOfChanges);
+    int hashCode = Objects.hash(notificationOfChanges);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class ReportingV3NotificationofChangesGet200Response {
     sb.append("class ReportingV3NotificationofChangesGet200Response {\n");
     
     if (notificationOfChanges != null) sb.append("    notificationOfChanges: ").append(SENSITIVE_FIELD_PATTERN.matcher("notificationOfChanges").matches() ? "[REDACTED]" : toIndentedString(notificationOfChanges)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class ReportingV3NotificationofChangesGet200Response {
     sb.append("class ReportingV3NotificationofChangesGet200Response {\n");
     
     if (notificationOfChanges != null) sb.append("    notificationOfChanges: ").append(toIndentedString(notificationOfChanges)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

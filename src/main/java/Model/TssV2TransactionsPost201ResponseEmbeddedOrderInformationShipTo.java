@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo {
+public class TssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -148,12 +149,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo {
         Objects.equals(this.lastName, tssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo.lastName) &&
         Objects.equals(this.address1, tssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo.address1) &&
         Objects.equals(this.country, tssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo.country) &&
-        Objects.equals(this.phoneNumber, tssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo.phoneNumber);
+        Objects.equals(this.phoneNumber, tssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo.phoneNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, address1, country, phoneNumber);
+    int hashCode = Objects.hash(firstName, lastName, address1, country, phoneNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo {
     if (address1 != null) sb.append("    address1: ").append(SENSITIVE_FIELD_PATTERN.matcher("address1").matches() ? "[REDACTED]" : toIndentedString(address1)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedOrderInformationShipTo {
     if (address1 != null) sb.append("    address1: ").append(toIndentedString(address1)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

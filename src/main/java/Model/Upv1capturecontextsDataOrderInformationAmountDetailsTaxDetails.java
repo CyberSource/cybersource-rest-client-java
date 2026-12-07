@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails
  */
 
-public class Upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails {
+public class Upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails extends ModelExtensions {
   @SerializedName("taxId")
   private String taxId = null;
 
@@ -82,12 +83,15 @@ public class Upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails {
     }
     Upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails = (Upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails) o;
     return Objects.equals(this.taxId, upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails.taxId) &&
-        Objects.equals(this.type, upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails.type);
+        Objects.equals(this.type, upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(taxId, type);
+    int hashCode = Objects.hash(taxId, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails {
     
     if (taxId != null) sb.append("    taxId: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxId").matches() ? "[REDACTED]" : toIndentedString(taxId)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Upv1capturecontextsDataOrderInformationAmountDetailsTaxDetails {
     
     if (taxId != null) sb.append("    taxId: ").append(toIndentedString(taxId)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

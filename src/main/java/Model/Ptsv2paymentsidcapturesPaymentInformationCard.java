@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesPaymentInformationCard
  */
 
-public class Ptsv2paymentsidcapturesPaymentInformationCard {
+public class Ptsv2paymentsidcapturesPaymentInformationCard extends ModelExtensions {
   @SerializedName("sourceAccountType")
   private String sourceAccountType = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsidcapturesPaymentInformationCard {
     }
     Ptsv2paymentsidcapturesPaymentInformationCard ptsv2paymentsidcapturesPaymentInformationCard = (Ptsv2paymentsidcapturesPaymentInformationCard) o;
     return Objects.equals(this.sourceAccountType, ptsv2paymentsidcapturesPaymentInformationCard.sourceAccountType) &&
-        Objects.equals(this.sourceAccountTypeDetails, ptsv2paymentsidcapturesPaymentInformationCard.sourceAccountTypeDetails);
+        Objects.equals(this.sourceAccountTypeDetails, ptsv2paymentsidcapturesPaymentInformationCard.sourceAccountTypeDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sourceAccountType, sourceAccountTypeDetails);
+    int hashCode = Objects.hash(sourceAccountType, sourceAccountTypeDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsidcapturesPaymentInformationCard {
     
     if (sourceAccountType != null) sb.append("    sourceAccountType: ").append(SENSITIVE_FIELD_PATTERN.matcher("sourceAccountType").matches() ? "[REDACTED]" : toIndentedString(sourceAccountType)).append("\n");
     if (sourceAccountTypeDetails != null) sb.append("    sourceAccountTypeDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("sourceAccountTypeDetails").matches() ? "[REDACTED]" : toIndentedString(sourceAccountTypeDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsidcapturesPaymentInformationCard {
     
     if (sourceAccountType != null) sb.append("    sourceAccountType: ").append(toIndentedString(sourceAccountType)).append("\n");
     if (sourceAccountTypeDetails != null) sb.append("    sourceAccountTypeDetails: ").append(toIndentedString(sourceAccountTypeDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

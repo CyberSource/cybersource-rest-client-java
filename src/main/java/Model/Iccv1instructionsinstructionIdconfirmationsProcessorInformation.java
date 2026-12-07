@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment/Transaction Confirmation Data provided by the payment processor/acquirer.
  */
 @ApiModel(description = "Payment/Transaction Confirmation Data provided by the payment processor/acquirer.")
 
-public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
+public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation extends ModelExtensions {
   @SerializedName("dynamicDataId")
   private String dynamicDataId = null;
 
@@ -74,10 +75,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * A unique reference ID that represents the dynamic data associated with a transaction
+   * (Optional) A unique reference ID that represents the dynamic data associated with a transaction. Ignored for purchase intents created with Credentials for instruction.
    * @return dynamicDataId
   **/
-  @ApiModelProperty(value = "A unique reference ID that represents the dynamic data associated with a transaction")
+  @ApiModelProperty(value = "(Optional) A unique reference ID that represents the dynamic data associated with a transaction. Ignored for purchase intents created with Credentials for instruction.")
   public String getDynamicDataId() {
     return dynamicDataId;
   }
@@ -92,10 +93,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * Type of payment transaction Possible values:   - &#39;PURCHASE&#39;   - &#39;AUTHORIZATION&#39;   - &#39;CAPTURE&#39;   - &#39;REFUND&#39;   - &#39;REVERSAL&#39;   - &#39;VERIFICATION&#39;   - &#39;CHARGEBACK&#39;   - &#39;FRAUD&#39; 
+   * (Conditional) Type of payment transaction. Required for other purchase intents; ignored for purchase intents created with Credentials for instruction. Purchase intents created with Credentials for instruction are those whose instruction was created by /icc/v1/credentials-for-instruction (the VIC V2 bundle API), which has no transaction type.   Possible values:   - &#39;PURCHASE&#39;   - &#39;AUTHORIZATION&#39;   - &#39;CAPTURE&#39;   - &#39;REFUND&#39;   - &#39;REVERSAL&#39;   - &#39;VERIFICATION&#39;   - &#39;CHARGEBACK&#39;   - &#39;FRAUD&#39; 
    * @return transactionType
   **/
-  @ApiModelProperty(required = true, value = "Type of payment transaction Possible values:   - 'PURCHASE'   - 'AUTHORIZATION'   - 'CAPTURE'   - 'REFUND'   - 'REVERSAL'   - 'VERIFICATION'   - 'CHARGEBACK'   - 'FRAUD' ")
+  @ApiModelProperty(value = "(Conditional) Type of payment transaction. Required for other purchase intents; ignored for purchase intents created with Credentials for instruction. Purchase intents created with Credentials for instruction are those whose instruction was created by /icc/v1/credentials-for-instruction (the VIC V2 bundle API), which has no transaction type.   Possible values:   - 'PURCHASE'   - 'AUTHORIZATION'   - 'CAPTURE'   - 'REFUND'   - 'REVERSAL'   - 'VERIFICATION'   - 'CHARGEBACK'   - 'FRAUD' ")
   public String getTransactionType() {
     return transactionType;
   }
@@ -110,10 +111,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * Status of payment transaction Possible values:   - &#39;APPROVED&#39;   - &#39;DECLINED&#39;   - &#39;PENDING&#39;   - &#39;ERROR&#39;   - &#39;CANCELLED&#39; 
+   * (Required) Status of payment transaction   Possible values:   - &#39;APPROVED&#39;   - &#39;DECLINED&#39;   - &#39;PENDING&#39;   - &#39;ERROR&#39;   - &#39;CANCELLED&#39;    For purchase intents created with Credentials for instruction, only &#x60;APPROVED&#x60;, &#x60;DECLINED&#x60;, and &#x60;CANCELLED&#x60; are accepted. 
    * @return transactionStatus
   **/
-  @ApiModelProperty(required = true, value = "Status of payment transaction Possible values:   - 'APPROVED'   - 'DECLINED'   - 'PENDING'   - 'ERROR'   - 'CANCELLED' ")
+  @ApiModelProperty(required = true, value = "(Required) Status of payment transaction   Possible values:   - 'APPROVED'   - 'DECLINED'   - 'PENDING'   - 'ERROR'   - 'CANCELLED'    For purchase intents created with Credentials for instruction, only `APPROVED`, `DECLINED`, and `CANCELLED` are accepted. ")
   public String getTransactionStatus() {
     return transactionStatus;
   }
@@ -128,10 +129,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * 2 Digit Response code sent directly from the payment processor
+   * (Optional) 2 Digit Response code sent directly from the payment processor. Ignored for purchase intents created with Credentials for instruction.
    * @return responseCode
   **/
-  @ApiModelProperty(value = "2 Digit Response code sent directly from the payment processor")
+  @ApiModelProperty(value = "(Optional) 2 Digit Response code sent directly from the payment processor. Ignored for purchase intents created with Credentials for instruction.")
   public String getResponseCode() {
     return responseCode;
   }
@@ -146,10 +147,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * Date and time of the transaction (UTC time in Epoch format)
+   * (Required) Date and time of the transaction (UTC time in Epoch format)
    * @return transactionTimestamp
   **/
-  @ApiModelProperty(value = "Date and time of the transaction (UTC time in Epoch format)")
+  @ApiModelProperty(required = true, value = "(Required) Date and time of the transaction (UTC time in Epoch format)")
   public String getTransactionTimestamp() {
     return transactionTimestamp;
   }
@@ -164,10 +165,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * Authorization code. Returned when the processor returns this value
+   * (Optional) Authorization code. Returned when the processor returns this value. Ignored for purchase intents created with Credentials for instruction.
    * @return approvalCode
   **/
-  @ApiModelProperty(value = "Authorization code. Returned when the processor returns this value")
+  @ApiModelProperty(value = "(Optional) Authorization code. Returned when the processor returns this value. Ignored for purchase intents created with Credentials for instruction.")
   public String getApprovalCode() {
     return approvalCode;
   }
@@ -182,10 +183,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction
+   * (Optional) Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction. Ignored for purchase intents created with Credentials for instruction.
    * @return retrievalReferenceNumber
   **/
-  @ApiModelProperty(value = "Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction")
+  @ApiModelProperty(value = "(Optional) Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction. Ignored for purchase intents created with Credentials for instruction.")
   public String getRetrievalReferenceNumber() {
     return retrievalReferenceNumber;
   }
@@ -200,10 +201,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * System Trace Audit Number. Audit number assigned by the payment network
+   * (Optional) System Trace Audit Number. Audit number assigned by the payment network. Ignored for purchase intents created with Credentials for instruction.
    * @return systemTraceAuditNumber
   **/
-  @ApiModelProperty(value = "System Trace Audit Number. Audit number assigned by the payment network")
+  @ApiModelProperty(value = "(Optional) System Trace Audit Number. Audit number assigned by the payment network. Ignored for purchase intents created with Credentials for instruction.")
   public String getSystemTraceAuditNumber() {
     return systemTraceAuditNumber;
   }
@@ -218,10 +219,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * Acquirer Reference Number. Reference number assigned by the acquirer
+   * (Optional) Acquirer Reference Number. Reference number assigned by the acquirer. Ignored for purchase intents created with Credentials for instruction.
    * @return acquirerReferenceNumber
   **/
-  @ApiModelProperty(value = "Acquirer Reference Number. Reference number assigned by the acquirer")
+  @ApiModelProperty(value = "(Optional) Acquirer Reference Number. Reference number assigned by the acquirer. Ignored for purchase intents created with Credentials for instruction.")
   public String getAcquirerReferenceNumber() {
     return acquirerReferenceNumber;
   }
@@ -254,10 +255,10 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
   }
 
    /**
-   * Method of entering payment card information Possible values:     - &#39;EMV&#39;   - &#39;CONTACTLESS&#39;   - &#39;MANUAL&#39;   - &#39;ECOMMERCE&#39;   - &#39;WALLET&#39; 
+   * (Optional) Method of entering payment card information   Possible values:     - &#39;EMV&#39;   - &#39;CONTACTLESS&#39;   - &#39;MANUAL&#39;   - &#39;ECOMMERCE&#39;   - &#39;WALLET&#39;    Ignored for purchase intents created with Credentials for instruction. 
    * @return entryMode
   **/
-  @ApiModelProperty(value = "Method of entering payment card information Possible values:     - 'EMV'   - 'CONTACTLESS'   - 'MANUAL'   - 'ECOMMERCE'   - 'WALLET' ")
+  @ApiModelProperty(value = "(Optional) Method of entering payment card information   Possible values:     - 'EMV'   - 'CONTACTLESS'   - 'MANUAL'   - 'ECOMMERCE'   - 'WALLET'    Ignored for purchase intents created with Credentials for instruction. ")
   public String getEntryMode() {
     return entryMode;
   }
@@ -305,12 +306,15 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
         Objects.equals(this.acquirerReferenceNumber, iccv1instructionsinstructionIdconfirmationsProcessorInformation.acquirerReferenceNumber) &&
         Objects.equals(this.amountDetail, iccv1instructionsinstructionIdconfirmationsProcessorInformation.amountDetail) &&
         Objects.equals(this.entryMode, iccv1instructionsinstructionIdconfirmationsProcessorInformation.entryMode) &&
-        Objects.equals(this.paymentInstrument, iccv1instructionsinstructionIdconfirmationsProcessorInformation.paymentInstrument);
+        Objects.equals(this.paymentInstrument, iccv1instructionsinstructionIdconfirmationsProcessorInformation.paymentInstrument) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(dynamicDataId, transactionType, transactionStatus, responseCode, transactionTimestamp, approvalCode, retrievalReferenceNumber, systemTraceAuditNumber, acquirerReferenceNumber, amountDetail, entryMode, paymentInstrument);
+    int hashCode = Objects.hash(dynamicDataId, transactionType, transactionStatus, responseCode, transactionTimestamp, approvalCode, retrievalReferenceNumber, systemTraceAuditNumber, acquirerReferenceNumber, amountDetail, entryMode, paymentInstrument);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -349,6 +353,7 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
     if (amountDetail != null) sb.append("    amountDetail: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetail").matches() ? "[REDACTED]" : toIndentedString(amountDetail)).append("\n");
     if (entryMode != null) sb.append("    entryMode: ").append(SENSITIVE_FIELD_PATTERN.matcher("entryMode").matches() ? "[REDACTED]" : toIndentedString(entryMode)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrument").matches() ? "[REDACTED]" : toIndentedString(paymentInstrument)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -379,6 +384,7 @@ public class Iccv1instructionsinstructionIdconfirmationsProcessorInformation {
     if (amountDetail != null) sb.append("    amountDetail: ").append(toIndentedString(amountDetail)).append("\n");
     if (entryMode != null) sb.append("    entryMode: ").append(toIndentedString(entryMode)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(toIndentedString(paymentInstrument)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

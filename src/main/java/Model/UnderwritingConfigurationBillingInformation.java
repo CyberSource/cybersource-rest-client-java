@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationBillingInformation
  */
 
-public class UnderwritingConfigurationBillingInformation {
+public class UnderwritingConfigurationBillingInformation extends ModelExtensions {
   @SerializedName("bankAccountInformation")
   private UnderwritingConfigurationBillingInformationBankAccountInformation bankAccountInformation = null;
 
@@ -61,12 +62,15 @@ public class UnderwritingConfigurationBillingInformation {
       return false;
     }
     UnderwritingConfigurationBillingInformation underwritingConfigurationBillingInformation = (UnderwritingConfigurationBillingInformation) o;
-    return Objects.equals(this.bankAccountInformation, underwritingConfigurationBillingInformation.bankAccountInformation);
+    return Objects.equals(this.bankAccountInformation, underwritingConfigurationBillingInformation.bankAccountInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bankAccountInformation);
+    int hashCode = Objects.hash(bankAccountInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class UnderwritingConfigurationBillingInformation {
     sb.append("class UnderwritingConfigurationBillingInformation {\n");
     
     if (bankAccountInformation != null) sb.append("    bankAccountInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("bankAccountInformation").matches() ? "[REDACTED]" : toIndentedString(bankAccountInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class UnderwritingConfigurationBillingInformation {
     sb.append("class UnderwritingConfigurationBillingInformation {\n");
     
     if (bankAccountInformation != null) sb.append("    bankAccountInformation: ").append(toIndentedString(bankAccountInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

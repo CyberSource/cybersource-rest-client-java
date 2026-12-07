@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Rbsv1subscriptionsidPlanInformation
  */
 
-public class Rbsv1subscriptionsidPlanInformation {
+public class Rbsv1subscriptionsidPlanInformation extends ModelExtensions {
   @SerializedName("billingCycles")
   private Rbsv1plansPlanInformationBillingCycles billingCycles = null;
 
@@ -61,12 +62,15 @@ public class Rbsv1subscriptionsidPlanInformation {
       return false;
     }
     Rbsv1subscriptionsidPlanInformation rbsv1subscriptionsidPlanInformation = (Rbsv1subscriptionsidPlanInformation) o;
-    return Objects.equals(this.billingCycles, rbsv1subscriptionsidPlanInformation.billingCycles);
+    return Objects.equals(this.billingCycles, rbsv1subscriptionsidPlanInformation.billingCycles) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billingCycles);
+    int hashCode = Objects.hash(billingCycles);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Rbsv1subscriptionsidPlanInformation {
     sb.append("class Rbsv1subscriptionsidPlanInformation {\n");
     
     if (billingCycles != null) sb.append("    billingCycles: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingCycles").matches() ? "[REDACTED]" : toIndentedString(billingCycles)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Rbsv1subscriptionsidPlanInformation {
     sb.append("class Rbsv1subscriptionsidPlanInformation {\n");
     
     if (billingCycles != null) sb.append("    billingCycles: ").append(toIndentedString(billingCycles)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

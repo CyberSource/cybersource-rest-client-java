@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsSenderInformation
  */
 
-public class Ptsv2payoutsSenderInformation {
+public class Ptsv2payoutsSenderInformation extends ModelExtensions {
   @SerializedName("referenceNumber")
   private String referenceNumber = null;
 
@@ -457,12 +458,15 @@ public class Ptsv2payoutsSenderInformation {
         Objects.equals(this.personalIdType, ptsv2payoutsSenderInformation.personalIdType) &&
         Objects.equals(this.type, ptsv2payoutsSenderInformation.type) &&
         Objects.equals(this.identificationNumber, ptsv2payoutsSenderInformation.identificationNumber) &&
-        Objects.equals(this.aliasName, ptsv2payoutsSenderInformation.aliasName);
+        Objects.equals(this.aliasName, ptsv2payoutsSenderInformation.aliasName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(referenceNumber, account, firstName, middleInitial, middleName, lastName, name, address1, locality, administrativeArea, countryCode, postalCode, phoneNumber, dateOfBirth, vatRegistrationNumber, personalIdType, type, identificationNumber, aliasName);
+    int hashCode = Objects.hash(referenceNumber, account, firstName, middleInitial, middleName, lastName, name, address1, locality, administrativeArea, countryCode, postalCode, phoneNumber, dateOfBirth, vatRegistrationNumber, personalIdType, type, identificationNumber, aliasName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -508,6 +512,7 @@ public class Ptsv2payoutsSenderInformation {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (identificationNumber != null) sb.append("    identificationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("identificationNumber").matches() ? "[REDACTED]" : toIndentedString(identificationNumber)).append("\n");
     if (aliasName != null) sb.append("    aliasName: ").append(SENSITIVE_FIELD_PATTERN.matcher("aliasName").matches() ? "[REDACTED]" : toIndentedString(aliasName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -545,6 +550,7 @@ public class Ptsv2payoutsSenderInformation {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (identificationNumber != null) sb.append("    identificationNumber: ").append(toIndentedString(identificationNumber)).append("\n");
     if (aliasName != null) sb.append("    aliasName: ").append(toIndentedString(aliasName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CaseManagementActionsResponse
  */
 
-public class CaseManagementActionsResponse {
+public class CaseManagementActionsResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -127,12 +128,15 @@ public class CaseManagementActionsResponse {
     return Objects.equals(this.id, caseManagementActionsResponse.id) &&
         Objects.equals(this.submitTimeUtc, caseManagementActionsResponse.submitTimeUtc) &&
         Objects.equals(this.status, caseManagementActionsResponse.status) &&
-        Objects.equals(this.embedded, caseManagementActionsResponse.embedded);
+        Objects.equals(this.embedded, caseManagementActionsResponse.embedded) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submitTimeUtc, status, embedded);
+    int hashCode = Objects.hash(id, submitTimeUtc, status, embedded);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class CaseManagementActionsResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(SENSITIVE_FIELD_PATTERN.matcher("embedded").matches() ? "[REDACTED]" : toIndentedString(embedded)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class CaseManagementActionsResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(toIndentedString(embedded)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

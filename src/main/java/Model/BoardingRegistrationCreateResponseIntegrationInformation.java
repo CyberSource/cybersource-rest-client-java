@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingRegistrationCreateResponseIntegrationInformation
  */
 
-public class BoardingRegistrationCreateResponseIntegrationInformation {
+public class BoardingRegistrationCreateResponseIntegrationInformation extends ModelExtensions {
   @SerializedName("tenantConfigurations")
   private List<BoardingRegistrationCreateResponseIntegrationInformationTenantConfigurations> tenantConfigurations = null;
 
@@ -71,12 +72,15 @@ public class BoardingRegistrationCreateResponseIntegrationInformation {
       return false;
     }
     BoardingRegistrationCreateResponseIntegrationInformation boardingRegistrationCreateResponseIntegrationInformation = (BoardingRegistrationCreateResponseIntegrationInformation) o;
-    return Objects.equals(this.tenantConfigurations, boardingRegistrationCreateResponseIntegrationInformation.tenantConfigurations);
+    return Objects.equals(this.tenantConfigurations, boardingRegistrationCreateResponseIntegrationInformation.tenantConfigurations) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tenantConfigurations);
+    int hashCode = Objects.hash(tenantConfigurations);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class BoardingRegistrationCreateResponseIntegrationInformation {
     sb.append("class BoardingRegistrationCreateResponseIntegrationInformation {\n");
     
     if (tenantConfigurations != null) sb.append("    tenantConfigurations: ").append(SENSITIVE_FIELD_PATTERN.matcher("tenantConfigurations").matches() ? "[REDACTED]" : toIndentedString(tenantConfigurations)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class BoardingRegistrationCreateResponseIntegrationInformation {
     sb.append("class BoardingRegistrationCreateResponseIntegrationInformation {\n");
     
     if (tenantConfigurations != null) sb.append("    tenantConfigurations: ").append(toIndentedString(tenantConfigurations)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

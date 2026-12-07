@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Represents the Card Art Asset associated to the Network Token. 
  */
 @ApiModel(description = "Represents the Card Art Asset associated to the Network Token. ")
 
-public class CardArtAssetResponse {
+public class CardArtAssetResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -138,12 +139,15 @@ public class CardArtAssetResponse {
     return Objects.equals(this.id, cardArtAssetResponse.id) &&
         Objects.equals(this.type, cardArtAssetResponse.type) &&
         Objects.equals(this.provider, cardArtAssetResponse.provider) &&
-        Objects.equals(this.content, cardArtAssetResponse.content);
+        Objects.equals(this.content, cardArtAssetResponse.content) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, provider, content);
+    int hashCode = Objects.hash(id, type, provider, content);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class CardArtAssetResponse {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (provider != null) sb.append("    provider: ").append(SENSITIVE_FIELD_PATTERN.matcher("provider").matches() ? "[REDACTED]" : toIndentedString(provider)).append("\n");
     if (content != null) sb.append("    content: ").append(SENSITIVE_FIELD_PATTERN.matcher("content").matches() ? "[REDACTED]" : toIndentedString(content)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +201,7 @@ public class CardArtAssetResponse {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (provider != null) sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
     if (content != null) sb.append("    content: ").append(toIndentedString(content)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

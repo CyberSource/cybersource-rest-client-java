@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsOrderInformationLineItems
  */
 
-public class Riskv1decisionsOrderInformationLineItems {
+public class Riskv1decisionsOrderInformationLineItems extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -433,12 +434,15 @@ public class Riskv1decisionsOrderInformationLineItems {
         Objects.equals(this.shippingDestinationTypes, riskv1decisionsOrderInformationLineItems.shippingDestinationTypes) &&
         Objects.equals(this.taxAmount, riskv1decisionsOrderInformationLineItems.taxAmount) &&
         Objects.equals(this.allowedExportCountries, riskv1decisionsOrderInformationLineItems.allowedExportCountries) &&
-        Objects.equals(this.restrictedExportCountries, riskv1decisionsOrderInformationLineItems.restrictedExportCountries);
+        Objects.equals(this.restrictedExportCountries, riskv1decisionsOrderInformationLineItems.restrictedExportCountries) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, unitPrice, quantity, giftCardCurrency, productSKU, productRisk, productDescription, productName, productCode, gift, distributorProductSku, productType, passenger, shippingDestinationTypes, taxAmount, allowedExportCountries, restrictedExportCountries);
+    int hashCode = Objects.hash(totalAmount, unitPrice, quantity, giftCardCurrency, productSKU, productRisk, productDescription, productName, productCode, gift, distributorProductSku, productType, passenger, shippingDestinationTypes, taxAmount, allowedExportCountries, restrictedExportCountries);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -482,6 +486,7 @@ public class Riskv1decisionsOrderInformationLineItems {
     if (taxAmount != null) sb.append("    taxAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxAmount").matches() ? "[REDACTED]" : toIndentedString(taxAmount)).append("\n");
     if (allowedExportCountries != null) sb.append("    allowedExportCountries: ").append(SENSITIVE_FIELD_PATTERN.matcher("allowedExportCountries").matches() ? "[REDACTED]" : toIndentedString(allowedExportCountries)).append("\n");
     if (restrictedExportCountries != null) sb.append("    restrictedExportCountries: ").append(SENSITIVE_FIELD_PATTERN.matcher("restrictedExportCountries").matches() ? "[REDACTED]" : toIndentedString(restrictedExportCountries)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -517,6 +522,7 @@ public class Riskv1decisionsOrderInformationLineItems {
     if (taxAmount != null) sb.append("    taxAmount: ").append(toIndentedString(taxAmount)).append("\n");
     if (allowedExportCountries != null) sb.append("    allowedExportCountries: ").append(toIndentedString(allowedExportCountries)).append("\n");
     if (restrictedExportCountries != null) sb.append("    restrictedExportCountries: ").append(toIndentedString(restrictedExportCountries)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

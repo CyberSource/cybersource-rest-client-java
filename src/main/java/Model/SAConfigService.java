@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SAConfigService
  */
 
-public class SAConfigService {
+public class SAConfigService extends ModelExtensions {
   @SerializedName("decisionManagerVerboseEnabled")
   private Boolean decisionManagerVerboseEnabled = null;
 
@@ -193,12 +194,15 @@ public class SAConfigService {
         Objects.equals(this.tokenizationEnabled, saConfigService.tokenizationEnabled) &&
         Objects.equals(this.reverseAuthOnAddressVerificationSystemFailure, saConfigService.reverseAuthOnAddressVerificationSystemFailure) &&
         Objects.equals(this.deviceFingerprintEnabled, saConfigService.deviceFingerprintEnabled) &&
-        Objects.equals(this.reverseAuthOnCardVerificationNumberFailure, saConfigService.reverseAuthOnCardVerificationNumberFailure);
+        Objects.equals(this.reverseAuthOnCardVerificationNumberFailure, saConfigService.reverseAuthOnCardVerificationNumberFailure) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(decisionManagerVerboseEnabled, declinedRetryLimit, decisionManagerEnabled, tokenizationEnabled, reverseAuthOnAddressVerificationSystemFailure, deviceFingerprintEnabled, reverseAuthOnCardVerificationNumberFailure);
+    int hashCode = Objects.hash(decisionManagerVerboseEnabled, declinedRetryLimit, decisionManagerEnabled, tokenizationEnabled, reverseAuthOnAddressVerificationSystemFailure, deviceFingerprintEnabled, reverseAuthOnCardVerificationNumberFailure);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class SAConfigService {
     if (reverseAuthOnAddressVerificationSystemFailure != null) sb.append("    reverseAuthOnAddressVerificationSystemFailure: ").append(SENSITIVE_FIELD_PATTERN.matcher("reverseAuthOnAddressVerificationSystemFailure").matches() ? "[REDACTED]" : toIndentedString(reverseAuthOnAddressVerificationSystemFailure)).append("\n");
     if (deviceFingerprintEnabled != null) sb.append("    deviceFingerprintEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceFingerprintEnabled").matches() ? "[REDACTED]" : toIndentedString(deviceFingerprintEnabled)).append("\n");
     if (reverseAuthOnCardVerificationNumberFailure != null) sb.append("    reverseAuthOnCardVerificationNumberFailure: ").append(SENSITIVE_FIELD_PATTERN.matcher("reverseAuthOnCardVerificationNumberFailure").matches() ? "[REDACTED]" : toIndentedString(reverseAuthOnCardVerificationNumberFailure)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class SAConfigService {
     if (reverseAuthOnAddressVerificationSystemFailure != null) sb.append("    reverseAuthOnAddressVerificationSystemFailure: ").append(toIndentedString(reverseAuthOnAddressVerificationSystemFailure)).append("\n");
     if (deviceFingerprintEnabled != null) sb.append("    deviceFingerprintEnabled: ").append(toIndentedString(deviceFingerprintEnabled)).append("\n");
     if (reverseAuthOnCardVerificationNumberFailure != null) sb.append("    reverseAuthOnCardVerificationNumberFailure: ").append(toIndentedString(reverseAuthOnCardVerificationNumberFailure)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

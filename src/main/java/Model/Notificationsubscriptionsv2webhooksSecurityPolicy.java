@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The security option to authenticate with your API or client server.
  */
 @ApiModel(description = "The security option to authenticate with your API or client server.")
 
-public class Notificationsubscriptionsv2webhooksSecurityPolicy {
+public class Notificationsubscriptionsv2webhooksSecurityPolicy extends ModelExtensions {
   @SerializedName("securityType")
   private String securityType = null;
 
@@ -84,12 +85,15 @@ public class Notificationsubscriptionsv2webhooksSecurityPolicy {
     }
     Notificationsubscriptionsv2webhooksSecurityPolicy notificationsubscriptionsv2webhooksSecurityPolicy = (Notificationsubscriptionsv2webhooksSecurityPolicy) o;
     return Objects.equals(this.securityType, notificationsubscriptionsv2webhooksSecurityPolicy.securityType) &&
-        Objects.equals(this.config, notificationsubscriptionsv2webhooksSecurityPolicy.config);
+        Objects.equals(this.config, notificationsubscriptionsv2webhooksSecurityPolicy.config) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(securityType, config);
+    int hashCode = Objects.hash(securityType, config);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Notificationsubscriptionsv2webhooksSecurityPolicy {
     
     if (securityType != null) sb.append("    securityType: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityType").matches() ? "[REDACTED]" : toIndentedString(securityType)).append("\n");
     if (config != null) sb.append("    config: ").append(SENSITIVE_FIELD_PATTERN.matcher("config").matches() ? "[REDACTED]" : toIndentedString(config)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Notificationsubscriptionsv2webhooksSecurityPolicy {
     
     if (securityType != null) sb.append("    securityType: ").append(toIndentedString(securityType)).append("\n");
     if (config != null) sb.append("    config: ").append(toIndentedString(config)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedProcessorInformation
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedProcessorInformation {
+public class TssV2TransactionsPost201ResponseEmbeddedProcessorInformation extends ModelExtensions {
   @SerializedName("processor")
   private TssV2TransactionsGet200ResponseProcessorInformationProcessor processor = null;
 
@@ -149,12 +150,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedProcessorInformation {
         Objects.equals(this.providerTransactionId, tssV2TransactionsPost201ResponseEmbeddedProcessorInformation.providerTransactionId) &&
         Objects.equals(this.approvalCode, tssV2TransactionsPost201ResponseEmbeddedProcessorInformation.approvalCode) &&
         Objects.equals(this.eventStatus, tssV2TransactionsPost201ResponseEmbeddedProcessorInformation.eventStatus) &&
-        Objects.equals(this.retrievalReferenceNumber, tssV2TransactionsPost201ResponseEmbeddedProcessorInformation.retrievalReferenceNumber);
+        Objects.equals(this.retrievalReferenceNumber, tssV2TransactionsPost201ResponseEmbeddedProcessorInformation.retrievalReferenceNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processor, providerTransactionId, approvalCode, eventStatus, retrievalReferenceNumber);
+    int hashCode = Objects.hash(processor, providerTransactionId, approvalCode, eventStatus, retrievalReferenceNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedProcessorInformation {
     if (approvalCode != null) sb.append("    approvalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("approvalCode").matches() ? "[REDACTED]" : toIndentedString(approvalCode)).append("\n");
     if (eventStatus != null) sb.append("    eventStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("eventStatus").matches() ? "[REDACTED]" : toIndentedString(eventStatus)).append("\n");
     if (retrievalReferenceNumber != null) sb.append("    retrievalReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("retrievalReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(retrievalReferenceNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedProcessorInformation {
     if (approvalCode != null) sb.append("    approvalCode: ").append(toIndentedString(approvalCode)).append("\n");
     if (eventStatus != null) sb.append("    eventStatus: ").append(toIndentedString(eventStatus)).append("\n");
     if (retrievalReferenceNumber != null) sb.append("    retrievalReferenceNumber: ").append(toIndentedString(retrievalReferenceNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

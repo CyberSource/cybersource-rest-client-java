@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Binv1binlookupTokenInformation
  */
 
-public class Binv1binlookupTokenInformation {
+public class Binv1binlookupTokenInformation extends ModelExtensions {
   @SerializedName("jti")
   private String jti = null;
 
@@ -82,12 +83,15 @@ public class Binv1binlookupTokenInformation {
     }
     Binv1binlookupTokenInformation binv1binlookupTokenInformation = (Binv1binlookupTokenInformation) o;
     return Objects.equals(this.jti, binv1binlookupTokenInformation.jti) &&
-        Objects.equals(this.transientTokenJwt, binv1binlookupTokenInformation.transientTokenJwt);
+        Objects.equals(this.transientTokenJwt, binv1binlookupTokenInformation.transientTokenJwt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(jti, transientTokenJwt);
+    int hashCode = Objects.hash(jti, transientTokenJwt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Binv1binlookupTokenInformation {
     
     if (jti != null) sb.append("    jti: ").append(SENSITIVE_FIELD_PATTERN.matcher("jti").matches() ? "[REDACTED]" : toIndentedString(jti)).append("\n");
     if (transientTokenJwt != null) sb.append("    transientTokenJwt: ").append(SENSITIVE_FIELD_PATTERN.matcher("transientTokenJwt").matches() ? "[REDACTED]" : toIndentedString(transientTokenJwt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Binv1binlookupTokenInformation {
     
     if (jti != null) sb.append("    jti: ").append(toIndentedString(jti)).append("\n");
     if (transientTokenJwt != null) sb.append("    transientTokenJwt: ").append(toIndentedString(transientTokenJwt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

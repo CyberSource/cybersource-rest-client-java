@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Schema for updating an agent. Only name, domain, description, contactEmail, and agentMetadata can be updated. Extra fields (keys, tokenRequestorId, etc.) will cause a 422 Validation Error.
  */
 @ApiModel(description = "Schema for updating an agent. Only name, domain, description, contactEmail, and agentMetadata can be updated. Extra fields (keys, tokenRequestorId, etc.) will cause a 422 Validation Error.")
 
-public class AgentUpdate {
+public class AgentUpdate extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -149,12 +150,15 @@ public class AgentUpdate {
         Objects.equals(this.domain, agentUpdate.domain) &&
         Objects.equals(this.description, agentUpdate.description) &&
         Objects.equals(this.contactEmail, agentUpdate.contactEmail) &&
-        Objects.equals(this.agentMetadata, agentUpdate.agentMetadata);
+        Objects.equals(this.agentMetadata, agentUpdate.agentMetadata) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, domain, description, contactEmail, agentMetadata);
+    int hashCode = Objects.hash(name, domain, description, contactEmail, agentMetadata);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class AgentUpdate {
     if (description != null) sb.append("    description: ").append(SENSITIVE_FIELD_PATTERN.matcher("description").matches() ? "[REDACTED]" : toIndentedString(description)).append("\n");
     if (contactEmail != null) sb.append("    contactEmail: ").append(SENSITIVE_FIELD_PATTERN.matcher("contactEmail").matches() ? "[REDACTED]" : toIndentedString(contactEmail)).append("\n");
     if (agentMetadata != null) sb.append("    agentMetadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("agentMetadata").matches() ? "[REDACTED]" : toIndentedString(agentMetadata)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class AgentUpdate {
     if (description != null) sb.append("    description: ").append(toIndentedString(description)).append("\n");
     if (contactEmail != null) sb.append("    contactEmail: ").append(toIndentedString(contactEmail)).append("\n");
     if (agentMetadata != null) sb.append("    agentMetadata: ").append(toIndentedString(agentMetadata)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

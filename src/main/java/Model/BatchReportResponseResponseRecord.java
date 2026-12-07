@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchReportResponseResponseRecord
  */
 
-public class BatchReportResponseResponseRecord {
+public class BatchReportResponseResponseRecord extends ModelExtensions {
   @SerializedName("response")
   private String response = null;
 
@@ -269,12 +270,15 @@ public class BatchReportResponseResponseRecord {
         Objects.equals(this.cardExpiryMonth, batchReportResponseResponseRecord.cardExpiryMonth) &&
         Objects.equals(this.cardExpiryYear, batchReportResponseResponseRecord.cardExpiryYear) &&
         Objects.equals(this.cardType, batchReportResponseResponseRecord.cardType) &&
-        Objects.equals(this.additionalUpdates, batchReportResponseResponseRecord.additionalUpdates);
+        Objects.equals(this.additionalUpdates, batchReportResponseResponseRecord.additionalUpdates) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(response, reason, token, instrumentIdentifierId, instrumentIdentifierCreated, cardNumber, cardExpiryMonth, cardExpiryYear, cardType, additionalUpdates);
+    int hashCode = Objects.hash(response, reason, token, instrumentIdentifierId, instrumentIdentifierCreated, cardNumber, cardExpiryMonth, cardExpiryYear, cardType, additionalUpdates);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -311,6 +315,7 @@ public class BatchReportResponseResponseRecord {
     if (cardExpiryYear != null) sb.append("    cardExpiryYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardExpiryYear").matches() ? "[REDACTED]" : toIndentedString(cardExpiryYear)).append("\n");
     if (cardType != null) sb.append("    cardType: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardType").matches() ? "[REDACTED]" : toIndentedString(cardType)).append("\n");
     if (additionalUpdates != null) sb.append("    additionalUpdates: ").append(SENSITIVE_FIELD_PATTERN.matcher("additionalUpdates").matches() ? "[REDACTED]" : toIndentedString(additionalUpdates)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -339,6 +344,7 @@ public class BatchReportResponseResponseRecord {
     if (cardExpiryYear != null) sb.append("    cardExpiryYear: ").append(toIndentedString(cardExpiryYear)).append("\n");
     if (cardType != null) sb.append("    cardType: ").append(toIndentedString(cardType)).append("\n");
     if (additionalUpdates != null) sb.append("    additionalUpdates: ").append(toIndentedString(additionalUpdates)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

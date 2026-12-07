@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsWatchlistScreeningInformation
  */
 
-public class Ptsv2paymentsWatchlistScreeningInformation {
+public class Ptsv2paymentsWatchlistScreeningInformation extends ModelExtensions {
   @SerializedName("addressOperator")
   private String addressOperator = null;
 
@@ -137,12 +138,15 @@ public class Ptsv2paymentsWatchlistScreeningInformation {
     return Objects.equals(this.addressOperator, ptsv2paymentsWatchlistScreeningInformation.addressOperator) &&
         Objects.equals(this.weights, ptsv2paymentsWatchlistScreeningInformation.weights) &&
         Objects.equals(this.sanctionLists, ptsv2paymentsWatchlistScreeningInformation.sanctionLists) &&
-        Objects.equals(this.proceedOnMatch, ptsv2paymentsWatchlistScreeningInformation.proceedOnMatch);
+        Objects.equals(this.proceedOnMatch, ptsv2paymentsWatchlistScreeningInformation.proceedOnMatch) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressOperator, weights, sanctionLists, proceedOnMatch);
+    int hashCode = Objects.hash(addressOperator, weights, sanctionLists, proceedOnMatch);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -173,6 +177,7 @@ public class Ptsv2paymentsWatchlistScreeningInformation {
     if (weights != null) sb.append("    weights: ").append(SENSITIVE_FIELD_PATTERN.matcher("weights").matches() ? "[REDACTED]" : toIndentedString(weights)).append("\n");
     if (sanctionLists != null) sb.append("    sanctionLists: ").append(SENSITIVE_FIELD_PATTERN.matcher("sanctionLists").matches() ? "[REDACTED]" : toIndentedString(sanctionLists)).append("\n");
     if (proceedOnMatch != null) sb.append("    proceedOnMatch: ").append(SENSITIVE_FIELD_PATTERN.matcher("proceedOnMatch").matches() ? "[REDACTED]" : toIndentedString(proceedOnMatch)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -195,6 +200,7 @@ public class Ptsv2paymentsWatchlistScreeningInformation {
     if (weights != null) sb.append("    weights: ").append(toIndentedString(weights)).append("\n");
     if (sanctionLists != null) sb.append("    sanctionLists: ").append(toIndentedString(sanctionLists)).append("\n");
     if (proceedOnMatch != null) sb.append("    proceedOnMatch: ").append(toIndentedString(proceedOnMatch)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

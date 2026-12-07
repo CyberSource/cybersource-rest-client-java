@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UmsV1UsersGet200Response
  */
 
-public class UmsV1UsersGet200Response {
+public class UmsV1UsersGet200Response extends ModelExtensions {
   @SerializedName("users")
   private List<UmsV1UsersGet200ResponseUsers> users = null;
 
@@ -71,12 +72,15 @@ public class UmsV1UsersGet200Response {
       return false;
     }
     UmsV1UsersGet200Response umsV1UsersGet200Response = (UmsV1UsersGet200Response) o;
-    return Objects.equals(this.users, umsV1UsersGet200Response.users);
+    return Objects.equals(this.users, umsV1UsersGet200Response.users) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(users);
+    int hashCode = Objects.hash(users);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class UmsV1UsersGet200Response {
     sb.append("class UmsV1UsersGet200Response {\n");
     
     if (users != null) sb.append("    users: ").append(SENSITIVE_FIELD_PATTERN.matcher("users").matches() ? "[REDACTED]" : toIndentedString(users)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class UmsV1UsersGet200Response {
     sb.append("class UmsV1UsersGet200Response {\n");
     
     if (users != null) sb.append("    users: ").append(toIndentedString(users)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

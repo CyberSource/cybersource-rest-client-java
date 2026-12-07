@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Microformv2sessionsTransientTokenResponseOptions
  */
 
-public class Microformv2sessionsTransientTokenResponseOptions {
+public class Microformv2sessionsTransientTokenResponseOptions extends ModelExtensions {
   @SerializedName("includeCardPrefix")
   private Boolean includeCardPrefix = null;
 
@@ -60,12 +61,15 @@ public class Microformv2sessionsTransientTokenResponseOptions {
       return false;
     }
     Microformv2sessionsTransientTokenResponseOptions microformv2sessionsTransientTokenResponseOptions = (Microformv2sessionsTransientTokenResponseOptions) o;
-    return Objects.equals(this.includeCardPrefix, microformv2sessionsTransientTokenResponseOptions.includeCardPrefix);
+    return Objects.equals(this.includeCardPrefix, microformv2sessionsTransientTokenResponseOptions.includeCardPrefix) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(includeCardPrefix);
+    int hashCode = Objects.hash(includeCardPrefix);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Microformv2sessionsTransientTokenResponseOptions {
     sb.append("class Microformv2sessionsTransientTokenResponseOptions {\n");
     
     if (includeCardPrefix != null) sb.append("    includeCardPrefix: ").append(SENSITIVE_FIELD_PATTERN.matcher("includeCardPrefix").matches() ? "[REDACTED]" : toIndentedString(includeCardPrefix)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Microformv2sessionsTransientTokenResponseOptions {
     sb.append("class Microformv2sessionsTransientTokenResponseOptions {\n");
     
     if (includeCardPrefix != null) sb.append("    includeCardPrefix: ").append(toIndentedString(includeCardPrefix)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

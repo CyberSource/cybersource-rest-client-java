@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Customer&#39;s bank account details
  */
 @ApiModel(description = "Customer's bank account details")
 
-public class Riskv1liststypeentriesPaymentInformationBank {
+public class Riskv1liststypeentriesPaymentInformationBank extends ModelExtensions {
   @SerializedName("accountNumber")
   private String accountNumber = null;
 
@@ -127,12 +128,15 @@ public class Riskv1liststypeentriesPaymentInformationBank {
     return Objects.equals(this.accountNumber, riskv1liststypeentriesPaymentInformationBank.accountNumber) &&
         Objects.equals(this.code, riskv1liststypeentriesPaymentInformationBank.code) &&
         Objects.equals(this.country, riskv1liststypeentriesPaymentInformationBank.country) &&
-        Objects.equals(this.iban, riskv1liststypeentriesPaymentInformationBank.iban);
+        Objects.equals(this.iban, riskv1liststypeentriesPaymentInformationBank.iban) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountNumber, code, country, iban);
+    int hashCode = Objects.hash(accountNumber, code, country, iban);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Riskv1liststypeentriesPaymentInformationBank {
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (iban != null) sb.append("    iban: ").append(SENSITIVE_FIELD_PATTERN.matcher("iban").matches() ? "[REDACTED]" : toIndentedString(iban)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Riskv1liststypeentriesPaymentInformationBank {
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (iban != null) sb.append("    iban: ").append(toIndentedString(iban)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

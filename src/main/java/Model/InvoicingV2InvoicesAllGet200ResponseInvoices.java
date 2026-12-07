@@ -27,13 +27,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A list of invoices.
  */
 @ApiModel(description = "A list of invoices.")
 
-public class InvoicingV2InvoicesAllGet200ResponseInvoices {
+public class InvoicingV2InvoicesAllGet200ResponseInvoices extends ModelExtensions {
   @SerializedName("_links")
   private InvoicingV2InvoicesAllGet200ResponseLinks links = null;
 
@@ -197,12 +198,15 @@ public class InvoicingV2InvoicesAllGet200ResponseInvoices {
         Objects.equals(this.createdDate, invoicingV2InvoicesAllGet200ResponseInvoices.createdDate) &&
         Objects.equals(this.customerInformation, invoicingV2InvoicesAllGet200ResponseInvoices.customerInformation) &&
         Objects.equals(this.invoiceInformation, invoicingV2InvoicesAllGet200ResponseInvoices.invoiceInformation) &&
-        Objects.equals(this.orderInformation, invoicingV2InvoicesAllGet200ResponseInvoices.orderInformation);
+        Objects.equals(this.orderInformation, invoicingV2InvoicesAllGet200ResponseInvoices.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, status, createdDate, customerInformation, invoiceInformation, orderInformation);
+    int hashCode = Objects.hash(links, id, status, createdDate, customerInformation, invoiceInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -236,6 +240,7 @@ public class InvoicingV2InvoicesAllGet200ResponseInvoices {
     if (customerInformation != null) sb.append("    customerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerInformation").matches() ? "[REDACTED]" : toIndentedString(customerInformation)).append("\n");
     if (invoiceInformation != null) sb.append("    invoiceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceInformation").matches() ? "[REDACTED]" : toIndentedString(invoiceInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -261,6 +266,7 @@ public class InvoicingV2InvoicesAllGet200ResponseInvoices {
     if (customerInformation != null) sb.append("    customerInformation: ").append(toIndentedString(customerInformation)).append("\n");
     if (invoiceInformation != null) sb.append("    invoiceInformation: ").append(toIndentedString(invoiceInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

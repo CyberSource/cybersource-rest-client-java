@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The object containing the secure data that the merchant defines. 
  */
 @ApiModel(description = "The object containing the secure data that the merchant defines. ")
 
-public class Ptsv2paymentsMerchantDefinedSecureInformation {
+public class Ptsv2paymentsMerchantDefinedSecureInformation extends ModelExtensions {
   @SerializedName("secure1")
   private String secure1 = null;
 
@@ -127,12 +128,15 @@ public class Ptsv2paymentsMerchantDefinedSecureInformation {
     return Objects.equals(this.secure1, ptsv2paymentsMerchantDefinedSecureInformation.secure1) &&
         Objects.equals(this.secure2, ptsv2paymentsMerchantDefinedSecureInformation.secure2) &&
         Objects.equals(this.secure3, ptsv2paymentsMerchantDefinedSecureInformation.secure3) &&
-        Objects.equals(this.secure4, ptsv2paymentsMerchantDefinedSecureInformation.secure4);
+        Objects.equals(this.secure4, ptsv2paymentsMerchantDefinedSecureInformation.secure4) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(secure1, secure2, secure3, secure4);
+    int hashCode = Objects.hash(secure1, secure2, secure3, secure4);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Ptsv2paymentsMerchantDefinedSecureInformation {
     if (secure2 != null) sb.append("    secure2: ").append(SENSITIVE_FIELD_PATTERN.matcher("secure2").matches() ? "[REDACTED]" : toIndentedString(secure2)).append("\n");
     if (secure3 != null) sb.append("    secure3: ").append(SENSITIVE_FIELD_PATTERN.matcher("secure3").matches() ? "[REDACTED]" : toIndentedString(secure3)).append("\n");
     if (secure4 != null) sb.append("    secure4: ").append(SENSITIVE_FIELD_PATTERN.matcher("secure4").matches() ? "[REDACTED]" : toIndentedString(secure4)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Ptsv2paymentsMerchantDefinedSecureInformation {
     if (secure2 != null) sb.append("    secure2: ").append(toIndentedString(secure2)).append("\n");
     if (secure3 != null) sb.append("    secure3: ").append(toIndentedString(secure3)).append("\n");
     if (secure4 != null) sb.append("    secure4: ").append(toIndentedString(secure4)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

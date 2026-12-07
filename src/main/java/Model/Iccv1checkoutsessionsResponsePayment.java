@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment instruments and handlers associated with this session.
  */
 @ApiModel(description = "Payment instruments and handlers associated with this session.")
 
-public class Iccv1checkoutsessionsResponsePayment {
+public class Iccv1checkoutsessionsResponsePayment extends ModelExtensions {
   @SerializedName("instruments")
   private List<Iccv1checkoutsessionsPaymentInstruments> instruments = null;
 
@@ -125,12 +126,15 @@ public class Iccv1checkoutsessionsResponsePayment {
     Iccv1checkoutsessionsResponsePayment iccv1checkoutsessionsResponsePayment = (Iccv1checkoutsessionsResponsePayment) o;
     return Objects.equals(this.instruments, iccv1checkoutsessionsResponsePayment.instruments) &&
         Objects.equals(this.handlers, iccv1checkoutsessionsResponsePayment.handlers) &&
-        Objects.equals(this.selectedInstrumentId, iccv1checkoutsessionsResponsePayment.selectedInstrumentId);
+        Objects.equals(this.selectedInstrumentId, iccv1checkoutsessionsResponsePayment.selectedInstrumentId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(instruments, handlers, selectedInstrumentId);
+    int hashCode = Objects.hash(instruments, handlers, selectedInstrumentId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -160,6 +164,7 @@ public class Iccv1checkoutsessionsResponsePayment {
     if (instruments != null) sb.append("    instruments: ").append(SENSITIVE_FIELD_PATTERN.matcher("instruments").matches() ? "[REDACTED]" : toIndentedString(instruments)).append("\n");
     if (handlers != null) sb.append("    handlers: ").append(SENSITIVE_FIELD_PATTERN.matcher("handlers").matches() ? "[REDACTED]" : toIndentedString(handlers)).append("\n");
     if (selectedInstrumentId != null) sb.append("    selectedInstrumentId: ").append(SENSITIVE_FIELD_PATTERN.matcher("selectedInstrumentId").matches() ? "[REDACTED]" : toIndentedString(selectedInstrumentId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -181,6 +186,7 @@ public class Iccv1checkoutsessionsResponsePayment {
     if (instruments != null) sb.append("    instruments: ").append(toIndentedString(instruments)).append("\n");
     if (handlers != null) sb.append("    handlers: ").append(toIndentedString(handlers)).append("\n");
     if (selectedInstrumentId != null) sb.append("    selectedInstrumentId: ").append(toIndentedString(selectedInstrumentId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

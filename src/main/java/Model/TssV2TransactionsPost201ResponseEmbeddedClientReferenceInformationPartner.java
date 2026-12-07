@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner {
+public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner extends ModelExtensions {
   @SerializedName("solutionId")
   private String solutionId = null;
 
@@ -60,12 +61,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationP
       return false;
     }
     TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner tssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner = (TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner) o;
-    return Objects.equals(this.solutionId, tssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner.solutionId);
+    return Objects.equals(this.solutionId, tssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner.solutionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(solutionId);
+    int hashCode = Objects.hash(solutionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationP
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner {\n");
     
     if (solutionId != null) sb.append("    solutionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("solutionId").matches() ? "[REDACTED]" : toIndentedString(solutionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationP
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformationPartner {\n");
     
     if (solutionId != null) sb.append("    solutionId: ").append(toIndentedString(solutionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

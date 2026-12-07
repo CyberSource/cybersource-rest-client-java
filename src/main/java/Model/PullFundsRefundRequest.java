@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PullFundsRefundRequest
  */
 
-public class PullFundsRefundRequest {
+public class PullFundsRefundRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv1pullfundstransferClientReferenceInformation clientReferenceInformation = null;
 
@@ -84,12 +85,15 @@ public class PullFundsRefundRequest {
     }
     PullFundsRefundRequest pullFundsRefundRequest = (PullFundsRefundRequest) o;
     return Objects.equals(this.clientReferenceInformation, pullFundsRefundRequest.clientReferenceInformation) &&
-        Objects.equals(this.orderInformation, pullFundsRefundRequest.orderInformation);
+        Objects.equals(this.orderInformation, pullFundsRefundRequest.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, orderInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PullFundsRefundRequest {
     
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PullFundsRefundRequest {
     
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

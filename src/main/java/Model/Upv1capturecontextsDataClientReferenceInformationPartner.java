@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataClientReferenceInformationPartner
  */
 
-public class Upv1capturecontextsDataClientReferenceInformationPartner {
+public class Upv1capturecontextsDataClientReferenceInformationPartner extends ModelExtensions {
   @SerializedName("developerId")
   private String developerId = null;
 
@@ -82,12 +83,15 @@ public class Upv1capturecontextsDataClientReferenceInformationPartner {
     }
     Upv1capturecontextsDataClientReferenceInformationPartner upv1capturecontextsDataClientReferenceInformationPartner = (Upv1capturecontextsDataClientReferenceInformationPartner) o;
     return Objects.equals(this.developerId, upv1capturecontextsDataClientReferenceInformationPartner.developerId) &&
-        Objects.equals(this.solutionId, upv1capturecontextsDataClientReferenceInformationPartner.solutionId);
+        Objects.equals(this.solutionId, upv1capturecontextsDataClientReferenceInformationPartner.solutionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(developerId, solutionId);
+    int hashCode = Objects.hash(developerId, solutionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Upv1capturecontextsDataClientReferenceInformationPartner {
     
     if (developerId != null) sb.append("    developerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("developerId").matches() ? "[REDACTED]" : toIndentedString(developerId)).append("\n");
     if (solutionId != null) sb.append("    solutionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("solutionId").matches() ? "[REDACTED]" : toIndentedString(solutionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Upv1capturecontextsDataClientReferenceInformationPartner {
     
     if (developerId != null) sb.append("    developerId: ").append(toIndentedString(developerId)).append("\n");
     if (solutionId != null) sb.append("    solutionId: ").append(toIndentedString(solutionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

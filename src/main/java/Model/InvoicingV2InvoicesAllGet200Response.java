@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoicesAllGet200Response
  */
 
-public class InvoicingV2InvoicesAllGet200Response {
+public class InvoicingV2InvoicesAllGet200Response extends ModelExtensions {
   @SerializedName("_links")
   private InvoicingV2InvoicesAllGet200ResponseLinks links = null;
 
@@ -138,12 +139,15 @@ public class InvoicingV2InvoicesAllGet200Response {
     return Objects.equals(this.links, invoicingV2InvoicesAllGet200Response.links) &&
         Objects.equals(this.submitTimeUtc, invoicingV2InvoicesAllGet200Response.submitTimeUtc) &&
         Objects.equals(this.totalInvoices, invoicingV2InvoicesAllGet200Response.totalInvoices) &&
-        Objects.equals(this.invoices, invoicingV2InvoicesAllGet200Response.invoices);
+        Objects.equals(this.invoices, invoicingV2InvoicesAllGet200Response.invoices) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, submitTimeUtc, totalInvoices, invoices);
+    int hashCode = Objects.hash(links, submitTimeUtc, totalInvoices, invoices);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class InvoicingV2InvoicesAllGet200Response {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (totalInvoices != null) sb.append("    totalInvoices: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalInvoices").matches() ? "[REDACTED]" : toIndentedString(totalInvoices)).append("\n");
     if (invoices != null) sb.append("    invoices: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoices").matches() ? "[REDACTED]" : toIndentedString(invoices)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +201,7 @@ public class InvoicingV2InvoicesAllGet200Response {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (totalInvoices != null) sb.append("    totalInvoices: ").append(toIndentedString(totalInvoices)).append("\n");
     if (invoices != null) sb.append("    invoices: ").append(toIndentedString(invoices)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

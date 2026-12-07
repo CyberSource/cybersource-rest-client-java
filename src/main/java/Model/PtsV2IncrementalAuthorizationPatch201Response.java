@@ -29,12 +29,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2IncrementalAuthorizationPatch201Response
  */
 
-public class PtsV2IncrementalAuthorizationPatch201Response {
+public class PtsV2IncrementalAuthorizationPatch201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -264,12 +265,15 @@ public class PtsV2IncrementalAuthorizationPatch201Response {
         Objects.equals(this.clientReferenceInformation, ptsV2IncrementalAuthorizationPatch201Response.clientReferenceInformation) &&
         Objects.equals(this.processorInformation, ptsV2IncrementalAuthorizationPatch201Response.processorInformation) &&
         Objects.equals(this.paymentInformation, ptsV2IncrementalAuthorizationPatch201Response.paymentInformation) &&
-        Objects.equals(this.orderInformation, ptsV2IncrementalAuthorizationPatch201Response.orderInformation);
+        Objects.equals(this.orderInformation, ptsV2IncrementalAuthorizationPatch201Response.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, reconciliationId, errorInformation, clientReferenceInformation, processorInformation, paymentInformation, orderInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, reconciliationId, errorInformation, clientReferenceInformation, processorInformation, paymentInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -306,6 +310,7 @@ public class PtsV2IncrementalAuthorizationPatch201Response {
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -334,6 +339,7 @@ public class PtsV2IncrementalAuthorizationPatch201Response {
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

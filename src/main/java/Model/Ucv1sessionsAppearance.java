@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Controls the Unified Checkout UI appearance.
  */
 @ApiModel(description = "Controls the Unified Checkout UI appearance.")
 
-public class Ucv1sessionsAppearance {
+public class Ucv1sessionsAppearance extends ModelExtensions {
   @SerializedName("theme")
   private String theme = null;
 
@@ -84,12 +85,15 @@ public class Ucv1sessionsAppearance {
     }
     Ucv1sessionsAppearance ucv1sessionsAppearance = (Ucv1sessionsAppearance) o;
     return Objects.equals(this.theme, ucv1sessionsAppearance.theme) &&
-        Objects.equals(this.variables, ucv1sessionsAppearance.variables);
+        Objects.equals(this.variables, ucv1sessionsAppearance.variables) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(theme, variables);
+    int hashCode = Objects.hash(theme, variables);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Ucv1sessionsAppearance {
     
     if (theme != null) sb.append("    theme: ").append(SENSITIVE_FIELD_PATTERN.matcher("theme").matches() ? "[REDACTED]" : toIndentedString(theme)).append("\n");
     if (variables != null) sb.append("    variables: ").append(SENSITIVE_FIELD_PATTERN.matcher("variables").matches() ? "[REDACTED]" : toIndentedString(variables)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Ucv1sessionsAppearance {
     
     if (theme != null) sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
     if (variables != null) sb.append("    variables: ").append(toIndentedString(variables)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

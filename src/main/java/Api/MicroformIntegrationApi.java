@@ -83,7 +83,7 @@ public class MicroformIntegrationApi {
         };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
 
-        String inboundMLEStatus = "false";
+        String inboundMLEStatus = "optional";
 
         if (MLEUtility.checkIsMLEForAPI(apiClient.merchantConfig, inboundMLEStatus, "generateCaptureContext,generateCaptureContextAsync,generateCaptureContextWithHttpInfo,generateCaptureContextCall")) {
             try {

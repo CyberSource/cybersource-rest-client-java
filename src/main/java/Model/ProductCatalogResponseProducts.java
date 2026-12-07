@@ -27,13 +27,14 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Product record as stored in the ACG catalog. Only the fields listed here are persisted — the full ingest payload (&#x60;ProductInput&#x60;) contains additional fields that are validated and forwarded to protocol backends but are not retained in the catalog store. 
  */
 @ApiModel(description = "Product record as stored in the ACG catalog. Only the fields listed here are persisted — the full ingest payload (`ProductInput`) contains additional fields that are validated and forwarded to protocol backends but are not retained in the catalog store. ")
 
-public class ProductCatalogResponseProducts {
+public class ProductCatalogResponseProducts extends ModelExtensions {
   @SerializedName("item_id")
   private String itemId = null;
 
@@ -645,12 +646,15 @@ public class ProductCatalogResponseProducts {
         Objects.equals(this.targetCountries, productCatalogResponseProducts.targetCountries) &&
         Objects.equals(this.storeCountry, productCatalogResponseProducts.storeCountry) &&
         Objects.equals(this.createdAt, productCatalogResponseProducts.createdAt) &&
-        Objects.equals(this.updatedAt, productCatalogResponseProducts.updatedAt);
+        Objects.equals(this.updatedAt, productCatalogResponseProducts.updatedAt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(itemId, isEligibleSearch, isEligibleCheckout, title, description, url, imageUrl, productCategory, brand, material, weight, price, currency, availability, color, gender, ageGroup, shippingPrice, groupId, listingHasVariations, sellerName, sellerUrl, returnPolicy, targetCountries, storeCountry, createdAt, updatedAt);
+    int hashCode = Objects.hash(itemId, isEligibleSearch, isEligibleCheckout, title, description, url, imageUrl, productCategory, brand, material, weight, price, currency, availability, color, gender, ageGroup, shippingPrice, groupId, listingHasVariations, sellerName, sellerUrl, returnPolicy, targetCountries, storeCountry, createdAt, updatedAt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -704,6 +708,7 @@ public class ProductCatalogResponseProducts {
     if (storeCountry != null) sb.append("    storeCountry: ").append(SENSITIVE_FIELD_PATTERN.matcher("storeCountry").matches() ? "[REDACTED]" : toIndentedString(storeCountry)).append("\n");
     if (createdAt != null) sb.append("    createdAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("createdAt").matches() ? "[REDACTED]" : toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("updatedAt").matches() ? "[REDACTED]" : toIndentedString(updatedAt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -749,6 +754,7 @@ public class ProductCatalogResponseProducts {
     if (storeCountry != null) sb.append("    storeCountry: ").append(toIndentedString(storeCountry)).append("\n");
     if (createdAt != null) sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

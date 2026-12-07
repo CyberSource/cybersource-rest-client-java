@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2refreshpaymentstatusidPaymentInformationCustomer
  */
 
-public class Ptsv2refreshpaymentstatusidPaymentInformationCustomer {
+public class Ptsv2refreshpaymentstatusidPaymentInformationCustomer extends ModelExtensions {
   @SerializedName("customerId")
   private String customerId = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2refreshpaymentstatusidPaymentInformationCustomer {
       return false;
     }
     Ptsv2refreshpaymentstatusidPaymentInformationCustomer ptsv2refreshpaymentstatusidPaymentInformationCustomer = (Ptsv2refreshpaymentstatusidPaymentInformationCustomer) o;
-    return Objects.equals(this.customerId, ptsv2refreshpaymentstatusidPaymentInformationCustomer.customerId);
+    return Objects.equals(this.customerId, ptsv2refreshpaymentstatusidPaymentInformationCustomer.customerId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerId);
+    int hashCode = Objects.hash(customerId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2refreshpaymentstatusidPaymentInformationCustomer {
     sb.append("class Ptsv2refreshpaymentstatusidPaymentInformationCustomer {\n");
     
     if (customerId != null) sb.append("    customerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerId").matches() ? "[REDACTED]" : toIndentedString(customerId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2refreshpaymentstatusidPaymentInformationCustomer {
     sb.append("class Ptsv2refreshpaymentstatusidPaymentInformationCustomer {\n");
     
     if (customerId != null) sb.append("    customerId: ").append(toIndentedString(customerId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

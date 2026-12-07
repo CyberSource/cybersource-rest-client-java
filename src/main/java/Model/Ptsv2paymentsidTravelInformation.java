@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidTravelInformation
  */
 
-public class Ptsv2paymentsidTravelInformation {
+public class Ptsv2paymentsidTravelInformation extends ModelExtensions {
   @SerializedName("duration")
   private String duration = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsidTravelInformation {
       return false;
     }
     Ptsv2paymentsidTravelInformation ptsv2paymentsidTravelInformation = (Ptsv2paymentsidTravelInformation) o;
-    return Objects.equals(this.duration, ptsv2paymentsidTravelInformation.duration);
+    return Objects.equals(this.duration, ptsv2paymentsidTravelInformation.duration) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(duration);
+    int hashCode = Objects.hash(duration);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsidTravelInformation {
     sb.append("class Ptsv2paymentsidTravelInformation {\n");
     
     if (duration != null) sb.append("    duration: ").append(SENSITIVE_FIELD_PATTERN.matcher("duration").matches() ? "[REDACTED]" : toIndentedString(duration)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsidTravelInformation {
     sb.append("class Ptsv2paymentsidTravelInformation {\n");
     
     if (duration != null) sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

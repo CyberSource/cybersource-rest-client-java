@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsSenderInformationAccount
  */
 
-public class Riskv1decisionsSenderInformationAccount {
+public class Riskv1decisionsSenderInformationAccount extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -104,12 +105,15 @@ public class Riskv1decisionsSenderInformationAccount {
     Riskv1decisionsSenderInformationAccount riskv1decisionsSenderInformationAccount = (Riskv1decisionsSenderInformationAccount) o;
     return Objects.equals(this.type, riskv1decisionsSenderInformationAccount.type) &&
         Objects.equals(this.number, riskv1decisionsSenderInformationAccount.number) &&
-        Objects.equals(this.fundsSource, riskv1decisionsSenderInformationAccount.fundsSource);
+        Objects.equals(this.fundsSource, riskv1decisionsSenderInformationAccount.fundsSource) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, number, fundsSource);
+    int hashCode = Objects.hash(type, number, fundsSource);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Riskv1decisionsSenderInformationAccount {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
     if (fundsSource != null) sb.append("    fundsSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundsSource").matches() ? "[REDACTED]" : toIndentedString(fundsSource)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Riskv1decisionsSenderInformationAccount {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
     if (fundsSource != null) sb.append("    fundsSource: ").append(toIndentedString(fundsSource)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

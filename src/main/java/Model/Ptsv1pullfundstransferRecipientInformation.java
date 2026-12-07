@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferRecipientInformation
  */
 
-public class Ptsv1pullfundstransferRecipientInformation {
+public class Ptsv1pullfundstransferRecipientInformation extends ModelExtensions {
   @SerializedName("administrativeArea")
   private String administrativeArea = null;
 
@@ -567,12 +568,15 @@ public class Ptsv1pullfundstransferRecipientInformation {
         Objects.equals(this.email, ptsv1pullfundstransferRecipientInformation.email) &&
         Objects.equals(this.nationality, ptsv1pullfundstransferRecipientInformation.nationality) &&
         Objects.equals(this.occupation, ptsv1pullfundstransferRecipientInformation.occupation) &&
-        Objects.equals(this.streetName, ptsv1pullfundstransferRecipientInformation.streetName);
+        Objects.equals(this.streetName, ptsv1pullfundstransferRecipientInformation.streetName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(administrativeArea, postalCode, country, personalIdentification, firstName, middleInitial, middleName, lastName, address1, address2, buildingNumber, locality, identificationNumber, type, descriptor, accountId, accountType, aliasName, countryOfBirth, dateOfBirth, email, nationality, occupation, streetName);
+    int hashCode = Objects.hash(administrativeArea, postalCode, country, personalIdentification, firstName, middleInitial, middleName, lastName, address1, address2, buildingNumber, locality, identificationNumber, type, descriptor, accountId, accountType, aliasName, countryOfBirth, dateOfBirth, email, nationality, occupation, streetName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -623,6 +627,7 @@ public class Ptsv1pullfundstransferRecipientInformation {
     if (nationality != null) sb.append("    nationality: ").append(SENSITIVE_FIELD_PATTERN.matcher("nationality").matches() ? "[REDACTED]" : toIndentedString(nationality)).append("\n");
     if (occupation != null) sb.append("    occupation: ").append(SENSITIVE_FIELD_PATTERN.matcher("occupation").matches() ? "[REDACTED]" : toIndentedString(occupation)).append("\n");
     if (streetName != null) sb.append("    streetName: ").append(SENSITIVE_FIELD_PATTERN.matcher("streetName").matches() ? "[REDACTED]" : toIndentedString(streetName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -665,6 +670,7 @@ public class Ptsv1pullfundstransferRecipientInformation {
     if (nationality != null) sb.append("    nationality: ").append(toIndentedString(nationality)).append("\n");
     if (occupation != null) sb.append("    occupation: ").append(toIndentedString(occupation)).append("\n");
     if (streetName != null) sb.append("    streetName: ").append(toIndentedString(streetName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

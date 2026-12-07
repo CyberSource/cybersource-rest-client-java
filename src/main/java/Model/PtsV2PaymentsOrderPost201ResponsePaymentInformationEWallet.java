@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsOrderPost201ResponsePaymentInformationEWallet
  */
 
-public class PtsV2PaymentsOrderPost201ResponsePaymentInformationEWallet {
+public class PtsV2PaymentsOrderPost201ResponsePaymentInformationEWallet extends ModelExtensions {
   @SerializedName("accountId")
   private String accountId = null;
 
@@ -126,12 +127,15 @@ public class PtsV2PaymentsOrderPost201ResponsePaymentInformationEWallet {
     return Objects.equals(this.accountId, ptsV2PaymentsOrderPost201ResponsePaymentInformationEWallet.accountId) &&
         Objects.equals(this.fundingSource, ptsV2PaymentsOrderPost201ResponsePaymentInformationEWallet.fundingSource) &&
         Objects.equals(this.fundingSourceSale, ptsV2PaymentsOrderPost201ResponsePaymentInformationEWallet.fundingSourceSale) &&
-        Objects.equals(this.userName, ptsV2PaymentsOrderPost201ResponsePaymentInformationEWallet.userName);
+        Objects.equals(this.userName, ptsV2PaymentsOrderPost201ResponsePaymentInformationEWallet.userName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, fundingSource, fundingSourceSale, userName);
+    int hashCode = Objects.hash(accountId, fundingSource, fundingSourceSale, userName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class PtsV2PaymentsOrderPost201ResponsePaymentInformationEWallet {
     if (fundingSource != null) sb.append("    fundingSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundingSource").matches() ? "[REDACTED]" : toIndentedString(fundingSource)).append("\n");
     if (fundingSourceSale != null) sb.append("    fundingSourceSale: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundingSourceSale").matches() ? "[REDACTED]" : toIndentedString(fundingSourceSale)).append("\n");
     if (userName != null) sb.append("    userName: ").append(SENSITIVE_FIELD_PATTERN.matcher("userName").matches() ? "[REDACTED]" : toIndentedString(userName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class PtsV2PaymentsOrderPost201ResponsePaymentInformationEWallet {
     if (fundingSource != null) sb.append("    fundingSource: ").append(toIndentedString(fundingSource)).append("\n");
     if (fundingSourceSale != null) sb.append("    fundingSourceSale: ").append(toIndentedString(fundingSourceSale)).append("\n");
     if (userName != null) sb.append("    userName: ").append(toIndentedString(userName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

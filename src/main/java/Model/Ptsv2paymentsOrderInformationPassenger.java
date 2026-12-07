@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains travel-related passenger details used by DM service only.
  */
 @ApiModel(description = "Contains travel-related passenger details used by DM service only.")
 
-public class Ptsv2paymentsOrderInformationPassenger {
+public class Ptsv2paymentsOrderInformationPassenger extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -215,12 +216,15 @@ public class Ptsv2paymentsOrderInformationPassenger {
         Objects.equals(this.lastName, ptsv2paymentsOrderInformationPassenger.lastName) &&
         Objects.equals(this.id, ptsv2paymentsOrderInformationPassenger.id) &&
         Objects.equals(this.email, ptsv2paymentsOrderInformationPassenger.email) &&
-        Objects.equals(this.nationality, ptsv2paymentsOrderInformationPassenger.nationality);
+        Objects.equals(this.nationality, ptsv2paymentsOrderInformationPassenger.nationality) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, status, phone, firstName, lastName, id, email, nationality);
+    int hashCode = Objects.hash(type, status, phone, firstName, lastName, id, email, nationality);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -255,6 +259,7 @@ public class Ptsv2paymentsOrderInformationPassenger {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (nationality != null) sb.append("    nationality: ").append(SENSITIVE_FIELD_PATTERN.matcher("nationality").matches() ? "[REDACTED]" : toIndentedString(nationality)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -281,6 +286,7 @@ public class Ptsv2paymentsOrderInformationPassenger {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (nationality != null) sb.append("    nationality: ").append(toIndentedString(nationality)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

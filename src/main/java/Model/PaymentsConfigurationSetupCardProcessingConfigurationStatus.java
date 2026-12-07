@@ -26,12 +26,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsConfigurationSetupCardProcessingConfigurationStatus
  */
 
-public class PaymentsConfigurationSetupCardProcessingConfigurationStatus {
+public class PaymentsConfigurationSetupCardProcessingConfigurationStatus extends ModelExtensions {
   @SerializedName("configurationId")
   private String configurationId = null;
 
@@ -203,12 +204,15 @@ public class PaymentsConfigurationSetupCardProcessingConfigurationStatus {
         Objects.equals(this.status, paymentsConfigurationSetupCardProcessingConfigurationStatus.status) &&
         Objects.equals(this.reason, paymentsConfigurationSetupCardProcessingConfigurationStatus.reason) &&
         Objects.equals(this.details, paymentsConfigurationSetupCardProcessingConfigurationStatus.details) &&
-        Objects.equals(this.message, paymentsConfigurationSetupCardProcessingConfigurationStatus.message);
+        Objects.equals(this.message, paymentsConfigurationSetupCardProcessingConfigurationStatus.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(configurationId, version, submitTimeUtc, status, reason, details, message);
+    int hashCode = Objects.hash(configurationId, version, submitTimeUtc, status, reason, details, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -242,6 +246,7 @@ public class PaymentsConfigurationSetupCardProcessingConfigurationStatus {
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -267,6 +272,7 @@ public class PaymentsConfigurationSetupCardProcessingConfigurationStatus {
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

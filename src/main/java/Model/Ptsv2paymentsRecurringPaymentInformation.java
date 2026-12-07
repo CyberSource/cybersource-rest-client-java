@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * This object contains recurring payment information.
  */
 @ApiModel(description = "This object contains recurring payment information.")
 
-public class Ptsv2paymentsRecurringPaymentInformation {
+public class Ptsv2paymentsRecurringPaymentInformation extends ModelExtensions {
   @SerializedName("endDate")
   private String endDate = null;
 
@@ -281,12 +282,15 @@ public class Ptsv2paymentsRecurringPaymentInformation {
         Objects.equals(this.validationIndicator, ptsv2paymentsRecurringPaymentInformation.validationIndicator) &&
         Objects.equals(this.amountType, ptsv2paymentsRecurringPaymentInformation.amountType) &&
         Objects.equals(this.maximumAmount, ptsv2paymentsRecurringPaymentInformation.maximumAmount) &&
-        Objects.equals(this.referenceNumber, ptsv2paymentsRecurringPaymentInformation.referenceNumber);
+        Objects.equals(this.referenceNumber, ptsv2paymentsRecurringPaymentInformation.referenceNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(endDate, frequency, numberOfPayments, originalPurchaseDate, sequenceNumber, type, occurrence, validationIndicator, amountType, maximumAmount, referenceNumber);
+    int hashCode = Objects.hash(endDate, frequency, numberOfPayments, originalPurchaseDate, sequenceNumber, type, occurrence, validationIndicator, amountType, maximumAmount, referenceNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -324,6 +328,7 @@ public class Ptsv2paymentsRecurringPaymentInformation {
     if (amountType != null) sb.append("    amountType: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountType").matches() ? "[REDACTED]" : toIndentedString(amountType)).append("\n");
     if (maximumAmount != null) sb.append("    maximumAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("maximumAmount").matches() ? "[REDACTED]" : toIndentedString(maximumAmount)).append("\n");
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("referenceNumber").matches() ? "[REDACTED]" : toIndentedString(referenceNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -353,6 +358,7 @@ public class Ptsv2paymentsRecurringPaymentInformation {
     if (amountType != null) sb.append("    amountType: ").append(toIndentedString(amountType)).append("\n");
     if (maximumAmount != null) sb.append("    maximumAmount: ").append(toIndentedString(maximumAmount)).append("\n");
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(toIndentedString(referenceNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

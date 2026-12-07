@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsReversalsPost201ResponseReversalAmountDetails
  */
 
-public class PtsV2PaymentsReversalsPost201ResponseReversalAmountDetails {
+public class PtsV2PaymentsReversalsPost201ResponseReversalAmountDetails extends ModelExtensions {
   @SerializedName("reversedAmount")
   private String reversedAmount = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsReversalsPost201ResponseReversalAmountDetails {
     PtsV2PaymentsReversalsPost201ResponseReversalAmountDetails ptsV2PaymentsReversalsPost201ResponseReversalAmountDetails = (PtsV2PaymentsReversalsPost201ResponseReversalAmountDetails) o;
     return Objects.equals(this.reversedAmount, ptsV2PaymentsReversalsPost201ResponseReversalAmountDetails.reversedAmount) &&
         Objects.equals(this.originalTransactionAmount, ptsV2PaymentsReversalsPost201ResponseReversalAmountDetails.originalTransactionAmount) &&
-        Objects.equals(this.currency, ptsV2PaymentsReversalsPost201ResponseReversalAmountDetails.currency);
+        Objects.equals(this.currency, ptsV2PaymentsReversalsPost201ResponseReversalAmountDetails.currency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reversedAmount, originalTransactionAmount, currency);
+    int hashCode = Objects.hash(reversedAmount, originalTransactionAmount, currency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsReversalsPost201ResponseReversalAmountDetails {
     if (reversedAmount != null) sb.append("    reversedAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("reversedAmount").matches() ? "[REDACTED]" : toIndentedString(reversedAmount)).append("\n");
     if (originalTransactionAmount != null) sb.append("    originalTransactionAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalTransactionAmount").matches() ? "[REDACTED]" : toIndentedString(originalTransactionAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsReversalsPost201ResponseReversalAmountDetails {
     if (reversedAmount != null) sb.append("    reversedAmount: ").append(toIndentedString(reversedAmount)).append("\n");
     if (originalTransactionAmount != null) sb.append("    originalTransactionAmount: ").append(toIndentedString(originalTransactionAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -28,13 +28,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Allows a single Token Management Service (TMS) token to be presented within the Unified Checkout user interface. This enables customers to complete a payment using an existing stored credential.  Supported token types: - customer - instrumentIdentifiers - paymentInstruments&lt;br&gt;&lt;br&gt;  The allowedPaymentTypes field must also include TMS_TOKEN as shown below for the token to show in Unified Checkout:    \&quot;allowedPaymentTypes\&quot;: [\&quot;TMS-TOKEN\&quot;] &lt;br&gt;&lt;br&gt;  **Important note:** If a customer token ID is provided and token creation (tokenCreate) is enabled for a paymentInstrument or instrumentIdentifier within the Complete Mandate, Unified Checkout will create a new payment instrument or instrument identifier and associate it with the specified customer token. 
  */
 @ApiModel(description = "Allows a single Token Management Service (TMS) token to be presented within the Unified Checkout user interface. This enables customers to complete a payment using an existing stored credential.  Supported token types: - customer - instrumentIdentifiers - paymentInstruments<br><br>  The allowedPaymentTypes field must also include TMS_TOKEN as shown below for the token to show in Unified Checkout:    \"allowedPaymentTypes\": [\"TMS-TOKEN\"] <br><br>  **Important note:** If a customer token ID is provided and token creation (tokenCreate) is enabled for a paymentInstrument or instrumentIdentifier within the Complete Mandate, Unified Checkout will create a new payment instrument or instrument identifier and associate it with the specified customer token. ")
 
-public class Ucv1sessionsPaymentConfigurationsTMSTOKEN {
+public class Ucv1sessionsPaymentConfigurationsTMSTOKEN extends ModelExtensions {
   @SerializedName("customer")
   private Ucv1sessionsPaymentConfigurationsTMSTOKENCustomer customer = null;
 
@@ -126,12 +127,15 @@ public class Ucv1sessionsPaymentConfigurationsTMSTOKEN {
     Ucv1sessionsPaymentConfigurationsTMSTOKEN ucv1sessionsPaymentConfigurationsTMSTOKEN = (Ucv1sessionsPaymentConfigurationsTMSTOKEN) o;
     return Objects.equals(this.customer, ucv1sessionsPaymentConfigurationsTMSTOKEN.customer) &&
         Objects.equals(this.paymentInstruments, ucv1sessionsPaymentConfigurationsTMSTOKEN.paymentInstruments) &&
-        Objects.equals(this.instrumentIdentifiers, ucv1sessionsPaymentConfigurationsTMSTOKEN.instrumentIdentifiers);
+        Objects.equals(this.instrumentIdentifiers, ucv1sessionsPaymentConfigurationsTMSTOKEN.instrumentIdentifiers) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customer, paymentInstruments, instrumentIdentifiers);
+    int hashCode = Objects.hash(customer, paymentInstruments, instrumentIdentifiers);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -161,6 +165,7 @@ public class Ucv1sessionsPaymentConfigurationsTMSTOKEN {
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstruments").matches() ? "[REDACTED]" : toIndentedString(paymentInstruments)).append("\n");
     if (instrumentIdentifiers != null) sb.append("    instrumentIdentifiers: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifiers").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifiers)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -182,6 +187,7 @@ public class Ucv1sessionsPaymentConfigurationsTMSTOKEN {
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(toIndentedString(paymentInstruments)).append("\n");
     if (instrumentIdentifiers != null) sb.append("    instrumentIdentifiers: ").append(toIndentedString(instrumentIdentifiers)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

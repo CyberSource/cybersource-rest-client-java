@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AccountUpdaterConfigurationsMasterCard
  */
 
-public class AccountUpdaterConfigurationsMasterCard {
+public class AccountUpdaterConfigurationsMasterCard extends ModelExtensions {
   @SerializedName("merchantId")
   private String merchantId = null;
 
@@ -104,12 +105,15 @@ public class AccountUpdaterConfigurationsMasterCard {
     AccountUpdaterConfigurationsMasterCard accountUpdaterConfigurationsMasterCard = (AccountUpdaterConfigurationsMasterCard) o;
     return Objects.equals(this.merchantId, accountUpdaterConfigurationsMasterCard.merchantId) &&
         Objects.equals(this.interbankCardAssociationNumber, accountUpdaterConfigurationsMasterCard.interbankCardAssociationNumber) &&
-        Objects.equals(this.active, accountUpdaterConfigurationsMasterCard.active);
+        Objects.equals(this.active, accountUpdaterConfigurationsMasterCard.active) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantId, interbankCardAssociationNumber, active);
+    int hashCode = Objects.hash(merchantId, interbankCardAssociationNumber, active);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class AccountUpdaterConfigurationsMasterCard {
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (interbankCardAssociationNumber != null) sb.append("    interbankCardAssociationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("interbankCardAssociationNumber").matches() ? "[REDACTED]" : toIndentedString(interbankCardAssociationNumber)).append("\n");
     if (active != null) sb.append("    active: ").append(SENSITIVE_FIELD_PATTERN.matcher("active").matches() ? "[REDACTED]" : toIndentedString(active)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class AccountUpdaterConfigurationsMasterCard {
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (interbankCardAssociationNumber != null) sb.append("    interbankCardAssociationNumber: ").append(toIndentedString(interbankCardAssociationNumber)).append("\n");
     if (active != null) sb.append("    active: ").append(toIndentedString(active)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

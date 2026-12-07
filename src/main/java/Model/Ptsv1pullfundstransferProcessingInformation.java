@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferProcessingInformation
  */
 
-public class Ptsv1pullfundstransferProcessingInformation {
+public class Ptsv1pullfundstransferProcessingInformation extends ModelExtensions {
   @SerializedName("commerceIndicator")
   private String commerceIndicator = null;
 
@@ -227,12 +228,15 @@ public class Ptsv1pullfundstransferProcessingInformation {
         Objects.equals(this.purposeOfPayment, ptsv1pullfundstransferProcessingInformation.purposeOfPayment) &&
         Objects.equals(this.payoutsOptions, ptsv1pullfundstransferProcessingInformation.payoutsOptions) &&
         Objects.equals(this.languageCode, ptsv1pullfundstransferProcessingInformation.languageCode) &&
-        Objects.equals(this.accountVerificationCode, ptsv1pullfundstransferProcessingInformation.accountVerificationCode);
+        Objects.equals(this.accountVerificationCode, ptsv1pullfundstransferProcessingInformation.accountVerificationCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(commerceIndicator, fundingOptions, recurringOptions, businessApplicationId, purposeOfPayment, payoutsOptions, languageCode, accountVerificationCode);
+    int hashCode = Objects.hash(commerceIndicator, fundingOptions, recurringOptions, businessApplicationId, purposeOfPayment, payoutsOptions, languageCode, accountVerificationCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -267,6 +271,7 @@ public class Ptsv1pullfundstransferProcessingInformation {
     if (payoutsOptions != null) sb.append("    payoutsOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("payoutsOptions").matches() ? "[REDACTED]" : toIndentedString(payoutsOptions)).append("\n");
     if (languageCode != null) sb.append("    languageCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("languageCode").matches() ? "[REDACTED]" : toIndentedString(languageCode)).append("\n");
     if (accountVerificationCode != null) sb.append("    accountVerificationCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountVerificationCode").matches() ? "[REDACTED]" : toIndentedString(accountVerificationCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -293,6 +298,7 @@ public class Ptsv1pullfundstransferProcessingInformation {
     if (payoutsOptions != null) sb.append("    payoutsOptions: ").append(toIndentedString(payoutsOptions)).append("\n");
     if (languageCode != null) sb.append("    languageCode: ").append(toIndentedString(languageCode)).append("\n");
     if (accountVerificationCode != null) sb.append("    accountVerificationCode: ").append(toIndentedString(accountVerificationCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

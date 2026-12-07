@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAllSubscriptionsResponseOrderInformation
  */
 
-public class GetAllSubscriptionsResponseOrderInformation {
+public class GetAllSubscriptionsResponseOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private GetAllSubscriptionsResponseOrderInformationAmountDetails amountDetails = null;
 
@@ -84,12 +85,15 @@ public class GetAllSubscriptionsResponseOrderInformation {
     }
     GetAllSubscriptionsResponseOrderInformation getAllSubscriptionsResponseOrderInformation = (GetAllSubscriptionsResponseOrderInformation) o;
     return Objects.equals(this.amountDetails, getAllSubscriptionsResponseOrderInformation.amountDetails) &&
-        Objects.equals(this.billTo, getAllSubscriptionsResponseOrderInformation.billTo);
+        Objects.equals(this.billTo, getAllSubscriptionsResponseOrderInformation.billTo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, billTo);
+    int hashCode = Objects.hash(amountDetails, billTo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class GetAllSubscriptionsResponseOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class GetAllSubscriptionsResponseOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

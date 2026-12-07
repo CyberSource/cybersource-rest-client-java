@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidreversalsOrderInformationAmountDetails
  */
 
-public class Ptsv2paymentsidreversalsOrderInformationAmountDetails {
+public class Ptsv2paymentsidreversalsOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("serviceFeeAmount")
   private String serviceFeeAmount = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsidreversalsOrderInformationAmountDetails {
       return false;
     }
     Ptsv2paymentsidreversalsOrderInformationAmountDetails ptsv2paymentsidreversalsOrderInformationAmountDetails = (Ptsv2paymentsidreversalsOrderInformationAmountDetails) o;
-    return Objects.equals(this.serviceFeeAmount, ptsv2paymentsidreversalsOrderInformationAmountDetails.serviceFeeAmount);
+    return Objects.equals(this.serviceFeeAmount, ptsv2paymentsidreversalsOrderInformationAmountDetails.serviceFeeAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(serviceFeeAmount);
+    int hashCode = Objects.hash(serviceFeeAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsidreversalsOrderInformationAmountDetails {
     sb.append("class Ptsv2paymentsidreversalsOrderInformationAmountDetails {\n");
     
     if (serviceFeeAmount != null) sb.append("    serviceFeeAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceFeeAmount").matches() ? "[REDACTED]" : toIndentedString(serviceFeeAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsidreversalsOrderInformationAmountDetails {
     sb.append("class Ptsv2paymentsidreversalsOrderInformationAmountDetails {\n");
     
     if (serviceFeeAmount != null) sb.append("    serviceFeeAmount: ").append(toIndentedString(serviceFeeAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

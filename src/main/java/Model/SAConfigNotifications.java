@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SAConfigNotifications
  */
 
-public class SAConfigNotifications {
+public class SAConfigNotifications extends ModelExtensions {
   @SerializedName("merchantNotifications")
   private SAConfigNotificationsMerchantNotifications merchantNotifications = null;
 
@@ -84,12 +85,15 @@ public class SAConfigNotifications {
     }
     SAConfigNotifications saConfigNotifications = (SAConfigNotifications) o;
     return Objects.equals(this.merchantNotifications, saConfigNotifications.merchantNotifications) &&
-        Objects.equals(this.customerNotifications, saConfigNotifications.customerNotifications);
+        Objects.equals(this.customerNotifications, saConfigNotifications.customerNotifications) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantNotifications, customerNotifications);
+    int hashCode = Objects.hash(merchantNotifications, customerNotifications);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class SAConfigNotifications {
     
     if (merchantNotifications != null) sb.append("    merchantNotifications: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantNotifications").matches() ? "[REDACTED]" : toIndentedString(merchantNotifications)).append("\n");
     if (customerNotifications != null) sb.append("    customerNotifications: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerNotifications").matches() ? "[REDACTED]" : toIndentedString(customerNotifications)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class SAConfigNotifications {
     
     if (merchantNotifications != null) sb.append("    merchantNotifications: ").append(toIndentedString(merchantNotifications)).append("\n");
     if (customerNotifications != null) sb.append("    customerNotifications: ").append(toIndentedString(customerNotifications)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

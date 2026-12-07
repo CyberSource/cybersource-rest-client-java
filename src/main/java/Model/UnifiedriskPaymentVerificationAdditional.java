@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentVerificationAdditional
  */
 
-public class UnifiedriskPaymentVerificationAdditional {
+public class UnifiedriskPaymentVerificationAdditional extends ModelExtensions {
   @SerializedName("signature")
   private String signature = null;
 
@@ -192,12 +193,15 @@ public class UnifiedriskPaymentVerificationAdditional {
         Objects.equals(this.cardholderIdData, unifiedriskPaymentVerificationAdditional.cardholderIdData) &&
         Objects.equals(this.passiveAuth, unifiedriskPaymentVerificationAdditional.passiveAuth) &&
         Objects.equals(this.simSwap, unifiedriskPaymentVerificationAdditional.simSwap) &&
-        Objects.equals(this.secureCorpPaymentIndicator, unifiedriskPaymentVerificationAdditional.secureCorpPaymentIndicator);
+        Objects.equals(this.secureCorpPaymentIndicator, unifiedriskPaymentVerificationAdditional.secureCorpPaymentIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(signature, accountHolderAuth, authenticationToken, cardholderIdData, passiveAuth, simSwap, secureCorpPaymentIndicator);
+    int hashCode = Objects.hash(signature, accountHolderAuth, authenticationToken, cardholderIdData, passiveAuth, simSwap, secureCorpPaymentIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class UnifiedriskPaymentVerificationAdditional {
     if (passiveAuth != null) sb.append("    passiveAuth: ").append(SENSITIVE_FIELD_PATTERN.matcher("passiveAuth").matches() ? "[REDACTED]" : toIndentedString(passiveAuth)).append("\n");
     if (simSwap != null) sb.append("    simSwap: ").append(SENSITIVE_FIELD_PATTERN.matcher("simSwap").matches() ? "[REDACTED]" : toIndentedString(simSwap)).append("\n");
     if (secureCorpPaymentIndicator != null) sb.append("    secureCorpPaymentIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("secureCorpPaymentIndicator").matches() ? "[REDACTED]" : toIndentedString(secureCorpPaymentIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class UnifiedriskPaymentVerificationAdditional {
     if (passiveAuth != null) sb.append("    passiveAuth: ").append(toIndentedString(passiveAuth)).append("\n");
     if (simSwap != null) sb.append("    simSwap: ").append(toIndentedString(simSwap)).append("\n");
     if (secureCorpPaymentIndicator != null) sb.append("    secureCorpPaymentIndicator: ").append(toIndentedString(secureCorpPaymentIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

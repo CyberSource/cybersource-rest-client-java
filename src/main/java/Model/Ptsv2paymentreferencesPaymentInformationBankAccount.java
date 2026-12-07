@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesPaymentInformationBankAccount
  */
 
-public class Ptsv2paymentreferencesPaymentInformationBankAccount {
+public class Ptsv2paymentreferencesPaymentInformationBankAccount extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentreferencesPaymentInformationBankAccount {
     }
     Ptsv2paymentreferencesPaymentInformationBankAccount ptsv2paymentreferencesPaymentInformationBankAccount = (Ptsv2paymentreferencesPaymentInformationBankAccount) o;
     return Objects.equals(this.number, ptsv2paymentreferencesPaymentInformationBankAccount.number) &&
-        Objects.equals(this.iban, ptsv2paymentreferencesPaymentInformationBankAccount.iban);
+        Objects.equals(this.iban, ptsv2paymentreferencesPaymentInformationBankAccount.iban) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, iban);
+    int hashCode = Objects.hash(number, iban);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentreferencesPaymentInformationBankAccount {
     
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
     if (iban != null) sb.append("    iban: ").append(SENSITIVE_FIELD_PATTERN.matcher("iban").matches() ? "[REDACTED]" : toIndentedString(iban)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentreferencesPaymentInformationBankAccount {
     
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
     if (iban != null) sb.append("    iban: ").append(toIndentedString(iban)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

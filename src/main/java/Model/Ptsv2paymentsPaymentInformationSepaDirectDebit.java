@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPaymentInformationSepaDirectDebit
  */
 
-public class Ptsv2paymentsPaymentInformationSepaDirectDebit {
+public class Ptsv2paymentsPaymentInformationSepaDirectDebit extends ModelExtensions {
   @SerializedName("reference")
   private String reference = null;
 
@@ -126,12 +127,15 @@ public class Ptsv2paymentsPaymentInformationSepaDirectDebit {
     return Objects.equals(this.reference, ptsv2paymentsPaymentInformationSepaDirectDebit.reference) &&
         Objects.equals(this.signatureDate, ptsv2paymentsPaymentInformationSepaDirectDebit.signatureDate) &&
         Objects.equals(this.url, ptsv2paymentsPaymentInformationSepaDirectDebit.url) &&
-        Objects.equals(this.type, ptsv2paymentsPaymentInformationSepaDirectDebit.type);
+        Objects.equals(this.type, ptsv2paymentsPaymentInformationSepaDirectDebit.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reference, signatureDate, url, type);
+    int hashCode = Objects.hash(reference, signatureDate, url, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv2paymentsPaymentInformationSepaDirectDebit {
     if (signatureDate != null) sb.append("    signatureDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("signatureDate").matches() ? "[REDACTED]" : toIndentedString(signatureDate)).append("\n");
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv2paymentsPaymentInformationSepaDirectDebit {
     if (signatureDate != null) sb.append("    signatureDate: ").append(toIndentedString(signatureDate)).append("\n");
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

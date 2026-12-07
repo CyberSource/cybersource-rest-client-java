@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedOrderInformation
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedOrderInformation {
+public class TssV2TransactionsPost201ResponseEmbeddedOrderInformation extends ModelExtensions {
   @SerializedName("billTo")
   private TssV2TransactionsPost201ResponseEmbeddedOrderInformationBillTo billTo = null;
 
@@ -107,12 +108,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedOrderInformation {
     TssV2TransactionsPost201ResponseEmbeddedOrderInformation tssV2TransactionsPost201ResponseEmbeddedOrderInformation = (TssV2TransactionsPost201ResponseEmbeddedOrderInformation) o;
     return Objects.equals(this.billTo, tssV2TransactionsPost201ResponseEmbeddedOrderInformation.billTo) &&
         Objects.equals(this.shipTo, tssV2TransactionsPost201ResponseEmbeddedOrderInformation.shipTo) &&
-        Objects.equals(this.amountDetails, tssV2TransactionsPost201ResponseEmbeddedOrderInformation.amountDetails);
+        Objects.equals(this.amountDetails, tssV2TransactionsPost201ResponseEmbeddedOrderInformation.amountDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billTo, shipTo, amountDetails);
+    int hashCode = Objects.hash(billTo, shipTo, amountDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedOrderInformation {
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedOrderInformation {
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

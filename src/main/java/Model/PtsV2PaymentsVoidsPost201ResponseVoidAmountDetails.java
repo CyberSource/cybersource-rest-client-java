@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsVoidsPost201ResponseVoidAmountDetails
  */
 
-public class PtsV2PaymentsVoidsPost201ResponseVoidAmountDetails {
+public class PtsV2PaymentsVoidsPost201ResponseVoidAmountDetails extends ModelExtensions {
   @SerializedName("voidAmount")
   private String voidAmount = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsVoidsPost201ResponseVoidAmountDetails {
     PtsV2PaymentsVoidsPost201ResponseVoidAmountDetails ptsV2PaymentsVoidsPost201ResponseVoidAmountDetails = (PtsV2PaymentsVoidsPost201ResponseVoidAmountDetails) o;
     return Objects.equals(this.voidAmount, ptsV2PaymentsVoidsPost201ResponseVoidAmountDetails.voidAmount) &&
         Objects.equals(this.originalTransactionAmount, ptsV2PaymentsVoidsPost201ResponseVoidAmountDetails.originalTransactionAmount) &&
-        Objects.equals(this.currency, ptsV2PaymentsVoidsPost201ResponseVoidAmountDetails.currency);
+        Objects.equals(this.currency, ptsV2PaymentsVoidsPost201ResponseVoidAmountDetails.currency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(voidAmount, originalTransactionAmount, currency);
+    int hashCode = Objects.hash(voidAmount, originalTransactionAmount, currency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsVoidsPost201ResponseVoidAmountDetails {
     if (voidAmount != null) sb.append("    voidAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("voidAmount").matches() ? "[REDACTED]" : toIndentedString(voidAmount)).append("\n");
     if (originalTransactionAmount != null) sb.append("    originalTransactionAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalTransactionAmount").matches() ? "[REDACTED]" : toIndentedString(originalTransactionAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsVoidsPost201ResponseVoidAmountDetails {
     if (voidAmount != null) sb.append("    voidAmount: ").append(toIndentedString(voidAmount)).append("\n");
     if (originalTransactionAmount != null) sb.append("    originalTransactionAmount: ").append(toIndentedString(originalTransactionAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

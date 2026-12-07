@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Container for return or refund classification labels applied post-transaction for dispute management and fraud pattern analysis
  */
 @ApiModel(description = "Container for return or refund classification labels applied post-transaction for dispute management and fraud pattern analysis")
 
-public class UnifiedriskLabelsReturn {
+public class UnifiedriskLabelsReturn extends ModelExtensions {
   @SerializedName("returnType")
   private String returnType = null;
 
@@ -83,12 +84,15 @@ public class UnifiedriskLabelsReturn {
     }
     UnifiedriskLabelsReturn unifiedriskLabelsReturn = (UnifiedriskLabelsReturn) o;
     return Objects.equals(this.returnType, unifiedriskLabelsReturn.returnType) &&
-        Objects.equals(this.returnSubtype, unifiedriskLabelsReturn.returnSubtype);
+        Objects.equals(this.returnSubtype, unifiedriskLabelsReturn.returnSubtype) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(returnType, returnSubtype);
+    int hashCode = Objects.hash(returnType, returnSubtype);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class UnifiedriskLabelsReturn {
     
     if (returnType != null) sb.append("    returnType: ").append(SENSITIVE_FIELD_PATTERN.matcher("returnType").matches() ? "[REDACTED]" : toIndentedString(returnType)).append("\n");
     if (returnSubtype != null) sb.append("    returnSubtype: ").append(SENSITIVE_FIELD_PATTERN.matcher("returnSubtype").matches() ? "[REDACTED]" : toIndentedString(returnSubtype)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class UnifiedriskLabelsReturn {
     
     if (returnType != null) sb.append("    returnType: ").append(toIndentedString(returnType)).append("\n");
     if (returnSubtype != null) sb.append("    returnSubtype: ").append(toIndentedString(returnSubtype)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

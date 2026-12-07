@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2creditsProcessingInformationJapanPaymentOptions
  */
 
-public class Ptsv2creditsProcessingInformationJapanPaymentOptions {
+public class Ptsv2creditsProcessingInformationJapanPaymentOptions extends ModelExtensions {
   @SerializedName("paymentMethod")
   private String paymentMethod = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2creditsProcessingInformationJapanPaymentOptions {
     }
     Ptsv2creditsProcessingInformationJapanPaymentOptions ptsv2creditsProcessingInformationJapanPaymentOptions = (Ptsv2creditsProcessingInformationJapanPaymentOptions) o;
     return Objects.equals(this.paymentMethod, ptsv2creditsProcessingInformationJapanPaymentOptions.paymentMethod) &&
-        Objects.equals(this.installments, ptsv2creditsProcessingInformationJapanPaymentOptions.installments);
+        Objects.equals(this.installments, ptsv2creditsProcessingInformationJapanPaymentOptions.installments) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentMethod, installments);
+    int hashCode = Objects.hash(paymentMethod, installments);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2creditsProcessingInformationJapanPaymentOptions {
     
     if (paymentMethod != null) sb.append("    paymentMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentMethod").matches() ? "[REDACTED]" : toIndentedString(paymentMethod)).append("\n");
     if (installments != null) sb.append("    installments: ").append(SENSITIVE_FIELD_PATTERN.matcher("installments").matches() ? "[REDACTED]" : toIndentedString(installments)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2creditsProcessingInformationJapanPaymentOptions {
     
     if (paymentMethod != null) sb.append("    paymentMethod: ").append(toIndentedString(paymentMethod)).append("\n");
     if (installments != null) sb.append("    installments: ").append(toIndentedString(installments)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

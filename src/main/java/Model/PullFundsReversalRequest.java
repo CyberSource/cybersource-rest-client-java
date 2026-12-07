@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PullFundsReversalRequest
  */
 
-public class PullFundsReversalRequest {
+public class PullFundsReversalRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv1pullfundstransferClientReferenceInformation clientReferenceInformation = null;
 
@@ -84,12 +85,15 @@ public class PullFundsReversalRequest {
     }
     PullFundsReversalRequest pullFundsReversalRequest = (PullFundsReversalRequest) o;
     return Objects.equals(this.clientReferenceInformation, pullFundsReversalRequest.clientReferenceInformation) &&
-        Objects.equals(this.reversalInformation, pullFundsReversalRequest.reversalInformation);
+        Objects.equals(this.reversalInformation, pullFundsReversalRequest.reversalInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, reversalInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, reversalInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PullFundsReversalRequest {
     
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (reversalInformation != null) sb.append("    reversalInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("reversalInformation").matches() ? "[REDACTED]" : toIndentedString(reversalInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PullFundsReversalRequest {
     
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (reversalInformation != null) sb.append("    reversalInformation: ").append(toIndentedString(reversalInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

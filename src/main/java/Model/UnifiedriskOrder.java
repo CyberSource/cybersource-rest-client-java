@@ -28,13 +28,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * E-commerce order details including line items, billing/shipping addresses, and shipping preferences
  */
 @ApiModel(description = "E-commerce order details including line items, billing/shipping addresses, and shipping preferences")
 
-public class UnifiedriskOrder {
+public class UnifiedriskOrder extends ModelExtensions {
   @SerializedName("totalItemsCount")
   private Integer totalItemsCount = null;
 
@@ -206,12 +207,15 @@ public class UnifiedriskOrder {
         Objects.equals(this.shipping, unifiedriskOrder.shipping) &&
         Objects.equals(this.billing, unifiedriskOrder.billing) &&
         Objects.equals(this.orderId, unifiedriskOrder.orderId) &&
-        Objects.equals(this.orderDescription, unifiedriskOrder.orderDescription);
+        Objects.equals(this.orderDescription, unifiedriskOrder.orderDescription) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalItemsCount, returnsAccepted, lineItems, shipping, billing, orderId, orderDescription);
+    int hashCode = Objects.hash(totalItemsCount, returnsAccepted, lineItems, shipping, billing, orderId, orderDescription);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -245,6 +249,7 @@ public class UnifiedriskOrder {
     if (billing != null) sb.append("    billing: ").append(SENSITIVE_FIELD_PATTERN.matcher("billing").matches() ? "[REDACTED]" : toIndentedString(billing)).append("\n");
     if (orderId != null) sb.append("    orderId: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderId").matches() ? "[REDACTED]" : toIndentedString(orderId)).append("\n");
     if (orderDescription != null) sb.append("    orderDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderDescription").matches() ? "[REDACTED]" : toIndentedString(orderDescription)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -270,6 +275,7 @@ public class UnifiedriskOrder {
     if (billing != null) sb.append("    billing: ").append(toIndentedString(billing)).append("\n");
     if (orderId != null) sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
     if (orderDescription != null) sb.append("    orderDescription: ").append(toIndentedString(orderDescription)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

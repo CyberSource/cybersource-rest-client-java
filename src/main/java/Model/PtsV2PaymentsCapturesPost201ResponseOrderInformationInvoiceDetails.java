@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails
  */
 
-public class PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails {
+public class PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("level3TransmissionStatus")
   private String level3TransmissionStatus = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails 
       return false;
     }
     PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails ptsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails = (PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails) o;
-    return Objects.equals(this.level3TransmissionStatus, ptsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails.level3TransmissionStatus);
+    return Objects.equals(this.level3TransmissionStatus, ptsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails.level3TransmissionStatus) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(level3TransmissionStatus);
+    int hashCode = Objects.hash(level3TransmissionStatus);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails 
     sb.append("class PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails {\n");
     
     if (level3TransmissionStatus != null) sb.append("    level3TransmissionStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("level3TransmissionStatus").matches() ? "[REDACTED]" : toIndentedString(level3TransmissionStatus)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails 
     sb.append("class PtsV2PaymentsCapturesPost201ResponseOrderInformationInvoiceDetails {\n");
     
     if (level3TransmissionStatus != null) sb.append("    level3TransmissionStatus: ").append(toIndentedString(level3TransmissionStatus)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

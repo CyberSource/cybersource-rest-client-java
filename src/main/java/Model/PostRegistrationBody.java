@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostRegistrationBody
  */
 
-public class PostRegistrationBody {
+public class PostRegistrationBody extends ModelExtensions {
   @SerializedName("registrationInformation")
   private Boardingv1registrationsRegistrationInformation registrationInformation = null;
 
@@ -153,12 +154,15 @@ public class PostRegistrationBody {
         Objects.equals(this.integrationInformation, postRegistrationBody.integrationInformation) &&
         Objects.equals(this.organizationInformation, postRegistrationBody.organizationInformation) &&
         Objects.equals(this.productInformation, postRegistrationBody.productInformation) &&
-        Objects.equals(this.documentInformation, postRegistrationBody.documentInformation);
+        Objects.equals(this.documentInformation, postRegistrationBody.documentInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(registrationInformation, integrationInformation, organizationInformation, productInformation, documentInformation);
+    int hashCode = Objects.hash(registrationInformation, integrationInformation, organizationInformation, productInformation, documentInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class PostRegistrationBody {
     if (organizationInformation != null) sb.append("    organizationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("organizationInformation").matches() ? "[REDACTED]" : toIndentedString(organizationInformation)).append("\n");
     if (productInformation != null) sb.append("    productInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("productInformation").matches() ? "[REDACTED]" : toIndentedString(productInformation)).append("\n");
     if (documentInformation != null) sb.append("    documentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("documentInformation").matches() ? "[REDACTED]" : toIndentedString(documentInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class PostRegistrationBody {
     if (organizationInformation != null) sb.append("    organizationInformation: ").append(toIndentedString(organizationInformation)).append("\n");
     if (productInformation != null) sb.append("    productInformation: ").append(toIndentedString(productInformation)).append("\n");
     if (documentInformation != null) sb.append("    documentInformation: ").append(toIndentedString(documentInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VirtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields
  */
 
-public class VirtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields {
+public class VirtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields extends ModelExtensions {
   @SerializedName("displayMerchantDefinedData1")
   private Boolean displayMerchantDefinedData1 = null;
 
@@ -588,12 +589,15 @@ public class VirtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields {
         Objects.equals(this.merchantDefinedData2DisplayOnReceipt, virtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields.merchantDefinedData2DisplayOnReceipt) &&
         Objects.equals(this.merchantDefinedData3DisplayOnReceipt, virtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields.merchantDefinedData3DisplayOnReceipt) &&
         Objects.equals(this.merchantDefinedData4DisplayOnReceipt, virtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields.merchantDefinedData4DisplayOnReceipt) &&
-        Objects.equals(this.merchantDefinedData5DisplayOnReceipt, virtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields.merchantDefinedData5DisplayOnReceipt);
+        Objects.equals(this.merchantDefinedData5DisplayOnReceipt, virtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields.merchantDefinedData5DisplayOnReceipt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(displayMerchantDefinedData1, displayMerchantDefinedData2, displayMerchantDefinedData3, displayMerchantDefinedData4, displayMerchantDefinedData5, merchantDefinedData1DefaultValue, merchantDefinedData1Label, requireMerchantDefinedData1, merchantDefinedData2DefaultValue, merchantDefinedData2Label, requireMerchantDefinedData2, merchantDefinedData3DefaultValue, merchantDefinedData3Label, requireMerchantDefinedData3, merchantDefinedData4DefaultValue, merchantDefinedData4Label, requireMerchantDefinedData4, merchantDefinedData5DefaultValue, merchantDefinedData5Label, requireMerchantDefinedData5, merchantDefinedData1DisplayOnReceipt, merchantDefinedData2DisplayOnReceipt, merchantDefinedData3DisplayOnReceipt, merchantDefinedData4DisplayOnReceipt, merchantDefinedData5DisplayOnReceipt);
+    int hashCode = Objects.hash(displayMerchantDefinedData1, displayMerchantDefinedData2, displayMerchantDefinedData3, displayMerchantDefinedData4, displayMerchantDefinedData5, merchantDefinedData1DefaultValue, merchantDefinedData1Label, requireMerchantDefinedData1, merchantDefinedData2DefaultValue, merchantDefinedData2Label, requireMerchantDefinedData2, merchantDefinedData3DefaultValue, merchantDefinedData3Label, requireMerchantDefinedData3, merchantDefinedData4DefaultValue, merchantDefinedData4Label, requireMerchantDefinedData4, merchantDefinedData5DefaultValue, merchantDefinedData5Label, requireMerchantDefinedData5, merchantDefinedData1DisplayOnReceipt, merchantDefinedData2DisplayOnReceipt, merchantDefinedData3DisplayOnReceipt, merchantDefinedData4DisplayOnReceipt, merchantDefinedData5DisplayOnReceipt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -645,6 +649,7 @@ public class VirtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields {
     if (merchantDefinedData3DisplayOnReceipt != null) sb.append("    merchantDefinedData3DisplayOnReceipt: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedData3DisplayOnReceipt").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedData3DisplayOnReceipt)).append("\n");
     if (merchantDefinedData4DisplayOnReceipt != null) sb.append("    merchantDefinedData4DisplayOnReceipt: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedData4DisplayOnReceipt").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedData4DisplayOnReceipt)).append("\n");
     if (merchantDefinedData5DisplayOnReceipt != null) sb.append("    merchantDefinedData5DisplayOnReceipt: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedData5DisplayOnReceipt").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedData5DisplayOnReceipt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -688,6 +693,7 @@ public class VirtualTerminalGlobalPaymentSettingsMerchantDefinedDataFields {
     if (merchantDefinedData3DisplayOnReceipt != null) sb.append("    merchantDefinedData3DisplayOnReceipt: ").append(toIndentedString(merchantDefinedData3DisplayOnReceipt)).append("\n");
     if (merchantDefinedData4DisplayOnReceipt != null) sb.append("    merchantDefinedData4DisplayOnReceipt: ").append(toIndentedString(merchantDefinedData4DisplayOnReceipt)).append("\n");
     if (merchantDefinedData5DisplayOnReceipt != null) sb.append("    merchantDefinedData5DisplayOnReceipt: ").append(toIndentedString(merchantDefinedData5DisplayOnReceipt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

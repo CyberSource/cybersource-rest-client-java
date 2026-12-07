@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPaymentInformationPaymentType
  */
 
-public class Ptsv2paymentsPaymentInformationPaymentType {
+public class Ptsv2paymentsPaymentInformationPaymentType extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -105,12 +106,15 @@ public class Ptsv2paymentsPaymentInformationPaymentType {
     Ptsv2paymentsPaymentInformationPaymentType ptsv2paymentsPaymentInformationPaymentType = (Ptsv2paymentsPaymentInformationPaymentType) o;
     return Objects.equals(this.name, ptsv2paymentsPaymentInformationPaymentType.name) &&
         Objects.equals(this.subTypeName, ptsv2paymentsPaymentInformationPaymentType.subTypeName) &&
-        Objects.equals(this.method, ptsv2paymentsPaymentInformationPaymentType.method);
+        Objects.equals(this.method, ptsv2paymentsPaymentInformationPaymentType.method) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, subTypeName, method);
+    int hashCode = Objects.hash(name, subTypeName, method);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Ptsv2paymentsPaymentInformationPaymentType {
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (subTypeName != null) sb.append("    subTypeName: ").append(SENSITIVE_FIELD_PATTERN.matcher("subTypeName").matches() ? "[REDACTED]" : toIndentedString(subTypeName)).append("\n");
     if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Ptsv2paymentsPaymentInformationPaymentType {
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (subTypeName != null) sb.append("    subTypeName: ").append(toIndentedString(subTypeName)).append("\n");
     if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

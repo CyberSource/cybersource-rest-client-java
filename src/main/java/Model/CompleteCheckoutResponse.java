@@ -33,12 +33,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CompleteCheckoutResponse
  */
 
-public class CompleteCheckoutResponse {
+public class CompleteCheckoutResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -337,12 +338,15 @@ public class CompleteCheckoutResponse {
         Objects.equals(this.totals, completeCheckoutResponse.totals) &&
         Objects.equals(this.order, completeCheckoutResponse.order) &&
         Objects.equals(this.messages, completeCheckoutResponse.messages) &&
-        Objects.equals(this.links, completeCheckoutResponse.links);
+        Objects.equals(this.links, completeCheckoutResponse.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, currency, buyer, lineItems, fulfillmentAddress, fulfillmentOptions, fulfillmentOptionId, totals, order, messages, links);
+    int hashCode = Objects.hash(id, status, currency, buyer, lineItems, fulfillmentAddress, fulfillmentOptions, fulfillmentOptionId, totals, order, messages, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -381,6 +385,7 @@ public class CompleteCheckoutResponse {
     if (order != null) sb.append("    order: ").append(SENSITIVE_FIELD_PATTERN.matcher("order").matches() ? "[REDACTED]" : toIndentedString(order)).append("\n");
     if (messages != null) sb.append("    messages: ").append(SENSITIVE_FIELD_PATTERN.matcher("messages").matches() ? "[REDACTED]" : toIndentedString(messages)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -411,6 +416,7 @@ public class CompleteCheckoutResponse {
     if (order != null) sb.append("    order: ").append(toIndentedString(order)).append("\n");
     if (messages != null) sb.append("    messages: ").append(toIndentedString(messages)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

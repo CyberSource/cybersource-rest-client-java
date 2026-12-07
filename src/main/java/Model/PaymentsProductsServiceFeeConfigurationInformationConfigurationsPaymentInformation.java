@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation
  */
 
-public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation {
+public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation extends ModelExtensions {
   @SerializedName("paymentType")
   private String paymentType = null;
 
@@ -149,12 +150,15 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsPay
         Objects.equals(this.feeType, paymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation.feeType) &&
         Objects.equals(this.feeAmount, paymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation.feeAmount) &&
         Objects.equals(this.percentage, paymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation.percentage) &&
-        Objects.equals(this.feeCap, paymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation.feeCap);
+        Objects.equals(this.feeCap, paymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation.feeCap) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentType, feeType, feeAmount, percentage, feeCap);
+    int hashCode = Objects.hash(paymentType, feeType, feeAmount, percentage, feeCap);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsPay
     if (feeAmount != null) sb.append("    feeAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("feeAmount").matches() ? "[REDACTED]" : toIndentedString(feeAmount)).append("\n");
     if (percentage != null) sb.append("    percentage: ").append(SENSITIVE_FIELD_PATTERN.matcher("percentage").matches() ? "[REDACTED]" : toIndentedString(percentage)).append("\n");
     if (feeCap != null) sb.append("    feeCap: ").append(SENSITIVE_FIELD_PATTERN.matcher("feeCap").matches() ? "[REDACTED]" : toIndentedString(feeCap)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsPay
     if (feeAmount != null) sb.append("    feeAmount: ").append(toIndentedString(feeAmount)).append("\n");
     if (percentage != null) sb.append("    percentage: ").append(toIndentedString(percentage)).append("\n");
     if (feeCap != null) sb.append("    feeCap: ").append(toIndentedString(feeCap)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

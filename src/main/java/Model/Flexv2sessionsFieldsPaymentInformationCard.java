@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Flexv2sessionsFieldsPaymentInformationCard
  */
 
-public class Flexv2sessionsFieldsPaymentInformationCard {
+public class Flexv2sessionsFieldsPaymentInformationCard extends ModelExtensions {
   @SerializedName("number")
   private Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount number = null;
 
@@ -149,12 +150,15 @@ public class Flexv2sessionsFieldsPaymentInformationCard {
         Objects.equals(this.type, flexv2sessionsFieldsPaymentInformationCard.type) &&
         Objects.equals(this.securityCode, flexv2sessionsFieldsPaymentInformationCard.securityCode) &&
         Objects.equals(this.expirationMonth, flexv2sessionsFieldsPaymentInformationCard.expirationMonth) &&
-        Objects.equals(this.expirationYear, flexv2sessionsFieldsPaymentInformationCard.expirationYear);
+        Objects.equals(this.expirationYear, flexv2sessionsFieldsPaymentInformationCard.expirationYear) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, type, securityCode, expirationMonth, expirationYear);
+    int hashCode = Objects.hash(number, type, securityCode, expirationMonth, expirationYear);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Flexv2sessionsFieldsPaymentInformationCard {
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationMonth").matches() ? "[REDACTED]" : toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Flexv2sessionsFieldsPaymentInformationCard {
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

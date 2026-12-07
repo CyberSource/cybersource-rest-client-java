@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AftFundingOptions
  */
 
-public class AftFundingOptions {
+public class AftFundingOptions extends ModelExtensions {
   @SerializedName("initiator")
   private AftFundingOptionsInitiator initiator = null;
 
@@ -61,12 +62,15 @@ public class AftFundingOptions {
       return false;
     }
     AftFundingOptions aftFundingOptions = (AftFundingOptions) o;
-    return Objects.equals(this.initiator, aftFundingOptions.initiator);
+    return Objects.equals(this.initiator, aftFundingOptions.initiator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(initiator);
+    int hashCode = Objects.hash(initiator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class AftFundingOptions {
     sb.append("class AftFundingOptions {\n");
     
     if (initiator != null) sb.append("    initiator: ").append(SENSITIVE_FIELD_PATTERN.matcher("initiator").matches() ? "[REDACTED]" : toIndentedString(initiator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class AftFundingOptions {
     sb.append("class AftFundingOptions {\n");
     
     if (initiator != null) sb.append("    initiator: ").append(toIndentedString(initiator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

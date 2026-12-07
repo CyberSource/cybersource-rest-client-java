@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment Processing connection used to support eCheck, aka ACH, payment methods. Example - \&quot;bofaach\&quot;
  */
 @ApiModel(description = "Payment Processing connection used to support eCheck, aka ACH, payment methods. Example - \"bofaach\"")
 
-public class ECheckConfigCommonProcessors {
+public class ECheckConfigCommonProcessors extends ModelExtensions {
   @SerializedName("companyEntryDescription")
   private String companyEntryDescription = null;
 
@@ -171,12 +172,15 @@ public class ECheckConfigCommonProcessors {
         Objects.equals(this.batchGroup, echeckConfigCommonProcessors.batchGroup) &&
         Objects.equals(this.enableAccuityForAvs, echeckConfigCommonProcessors.enableAccuityForAvs) &&
         Objects.equals(this.accuityCheckType, echeckConfigCommonProcessors.accuityCheckType) &&
-        Objects.equals(this.setCompletedState, echeckConfigCommonProcessors.setCompletedState);
+        Objects.equals(this.setCompletedState, echeckConfigCommonProcessors.setCompletedState) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(companyEntryDescription, companyId, batchGroup, enableAccuityForAvs, accuityCheckType, setCompletedState);
+    int hashCode = Objects.hash(companyEntryDescription, companyId, batchGroup, enableAccuityForAvs, accuityCheckType, setCompletedState);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class ECheckConfigCommonProcessors {
     if (enableAccuityForAvs != null) sb.append("    enableAccuityForAvs: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableAccuityForAvs").matches() ? "[REDACTED]" : toIndentedString(enableAccuityForAvs)).append("\n");
     if (accuityCheckType != null) sb.append("    accuityCheckType: ").append(SENSITIVE_FIELD_PATTERN.matcher("accuityCheckType").matches() ? "[REDACTED]" : toIndentedString(accuityCheckType)).append("\n");
     if (setCompletedState != null) sb.append("    setCompletedState: ").append(SENSITIVE_FIELD_PATTERN.matcher("setCompletedState").matches() ? "[REDACTED]" : toIndentedString(setCompletedState)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class ECheckConfigCommonProcessors {
     if (enableAccuityForAvs != null) sb.append("    enableAccuityForAvs: ").append(toIndentedString(enableAccuityForAvs)).append("\n");
     if (accuityCheckType != null) sb.append("    accuityCheckType: ").append(toIndentedString(accuityCheckType)).append("\n");
     if (setCompletedState != null) sb.append("    setCompletedState: ").append(toIndentedString(setCompletedState)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

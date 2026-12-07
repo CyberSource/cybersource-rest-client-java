@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseRiskInformationVelocityMorphing
  */
 
-public class PtsV2PaymentsPost201ResponseRiskInformationVelocityMorphing {
+public class PtsV2PaymentsPost201ResponseRiskInformationVelocityMorphing extends ModelExtensions {
   @SerializedName("count")
   private Integer count = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationVelocityMorphing {
     PtsV2PaymentsPost201ResponseRiskInformationVelocityMorphing ptsV2PaymentsPost201ResponseRiskInformationVelocityMorphing = (PtsV2PaymentsPost201ResponseRiskInformationVelocityMorphing) o;
     return Objects.equals(this.count, ptsV2PaymentsPost201ResponseRiskInformationVelocityMorphing.count) &&
         Objects.equals(this.fieldName, ptsV2PaymentsPost201ResponseRiskInformationVelocityMorphing.fieldName) &&
-        Objects.equals(this.informationCode, ptsV2PaymentsPost201ResponseRiskInformationVelocityMorphing.informationCode);
+        Objects.equals(this.informationCode, ptsV2PaymentsPost201ResponseRiskInformationVelocityMorphing.informationCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, fieldName, informationCode);
+    int hashCode = Objects.hash(count, fieldName, informationCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationVelocityMorphing {
     if (count != null) sb.append("    count: ").append(SENSITIVE_FIELD_PATTERN.matcher("count").matches() ? "[REDACTED]" : toIndentedString(count)).append("\n");
     if (fieldName != null) sb.append("    fieldName: ").append(SENSITIVE_FIELD_PATTERN.matcher("fieldName").matches() ? "[REDACTED]" : toIndentedString(fieldName)).append("\n");
     if (informationCode != null) sb.append("    informationCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("informationCode").matches() ? "[REDACTED]" : toIndentedString(informationCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationVelocityMorphing {
     if (count != null) sb.append("    count: ").append(toIndentedString(count)).append("\n");
     if (fieldName != null) sb.append("    fieldName: ").append(toIndentedString(fieldName)).append("\n");
     if (informationCode != null) sb.append("    informationCode: ").append(toIndentedString(informationCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

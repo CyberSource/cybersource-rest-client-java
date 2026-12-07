@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskAddressVerificationInformation
  */
 
-public class RiskAddressVerificationInformation {
+public class RiskAddressVerificationInformation extends ModelExtensions {
   @SerializedName("addressType")
   private String addressType = null;
 
@@ -216,12 +217,15 @@ public class RiskAddressVerificationInformation {
         Objects.equals(this.statusCode, riskAddressVerificationInformation.statusCode) &&
         Objects.equals(this.careOf, riskAddressVerificationInformation.careOf) &&
         Objects.equals(this.matchScore, riskAddressVerificationInformation.matchScore) &&
-        Objects.equals(this.standardAddress, riskAddressVerificationInformation.standardAddress);
+        Objects.equals(this.standardAddress, riskAddressVerificationInformation.standardAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressType, barCode, applicableRegion, errorCode, statusCode, careOf, matchScore, standardAddress);
+    int hashCode = Objects.hash(addressType, barCode, applicableRegion, errorCode, statusCode, careOf, matchScore, standardAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -256,6 +260,7 @@ public class RiskAddressVerificationInformation {
     if (careOf != null) sb.append("    careOf: ").append(SENSITIVE_FIELD_PATTERN.matcher("careOf").matches() ? "[REDACTED]" : toIndentedString(careOf)).append("\n");
     if (matchScore != null) sb.append("    matchScore: ").append(SENSITIVE_FIELD_PATTERN.matcher("matchScore").matches() ? "[REDACTED]" : toIndentedString(matchScore)).append("\n");
     if (standardAddress != null) sb.append("    standardAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("standardAddress").matches() ? "[REDACTED]" : toIndentedString(standardAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -282,6 +287,7 @@ public class RiskAddressVerificationInformation {
     if (careOf != null) sb.append("    careOf: ").append(toIndentedString(careOf)).append("\n");
     if (matchScore != null) sb.append("    matchScore: ").append(toIndentedString(matchScore)).append("\n");
     if (standardAddress != null) sb.append("    standardAddress: ").append(toIndentedString(standardAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

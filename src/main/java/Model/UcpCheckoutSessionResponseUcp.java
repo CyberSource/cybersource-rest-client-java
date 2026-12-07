@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UCP protocol version and active capabilities for this session.
  */
 @ApiModel(description = "UCP protocol version and active capabilities for this session.")
 
-public class UcpCheckoutSessionResponseUcp {
+public class UcpCheckoutSessionResponseUcp extends ModelExtensions {
   @SerializedName("version")
   private String version = null;
 
@@ -94,12 +95,15 @@ public class UcpCheckoutSessionResponseUcp {
     }
     UcpCheckoutSessionResponseUcp ucpCheckoutSessionResponseUcp = (UcpCheckoutSessionResponseUcp) o;
     return Objects.equals(this.version, ucpCheckoutSessionResponseUcp.version) &&
-        Objects.equals(this.capabilities, ucpCheckoutSessionResponseUcp.capabilities);
+        Objects.equals(this.capabilities, ucpCheckoutSessionResponseUcp.capabilities) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(version, capabilities);
+    int hashCode = Objects.hash(version, capabilities);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -128,6 +132,7 @@ public class UcpCheckoutSessionResponseUcp {
     
     if (version != null) sb.append("    version: ").append(SENSITIVE_FIELD_PATTERN.matcher("version").matches() ? "[REDACTED]" : toIndentedString(version)).append("\n");
     if (capabilities != null) sb.append("    capabilities: ").append(SENSITIVE_FIELD_PATTERN.matcher("capabilities").matches() ? "[REDACTED]" : toIndentedString(capabilities)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -148,6 +153,7 @@ public class UcpCheckoutSessionResponseUcp {
     
     if (version != null) sb.append("    version: ").append(toIndentedString(version)).append("\n");
     if (capabilities != null) sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

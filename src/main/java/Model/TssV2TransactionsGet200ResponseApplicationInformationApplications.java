@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseApplicationInformationApplications
  */
 
-public class TssV2TransactionsGet200ResponseApplicationInformationApplications {
+public class TssV2TransactionsGet200ResponseApplicationInformationApplications extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -214,12 +215,15 @@ public class TssV2TransactionsGet200ResponseApplicationInformationApplications {
         Objects.equals(this.rFlag, tssV2TransactionsGet200ResponseApplicationInformationApplications.rFlag) &&
         Objects.equals(this.reconciliationId, tssV2TransactionsGet200ResponseApplicationInformationApplications.reconciliationId) &&
         Objects.equals(this.rMessage, tssV2TransactionsGet200ResponseApplicationInformationApplications.rMessage) &&
-        Objects.equals(this.returnCode, tssV2TransactionsGet200ResponseApplicationInformationApplications.returnCode);
+        Objects.equals(this.returnCode, tssV2TransactionsGet200ResponseApplicationInformationApplications.returnCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, status, reasonCode, rCode, rFlag, reconciliationId, rMessage, returnCode);
+    int hashCode = Objects.hash(name, status, reasonCode, rCode, rFlag, reconciliationId, rMessage, returnCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class TssV2TransactionsGet200ResponseApplicationInformationApplications {
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
     if (rMessage != null) sb.append("    rMessage: ").append(SENSITIVE_FIELD_PATTERN.matcher("rMessage").matches() ? "[REDACTED]" : toIndentedString(rMessage)).append("\n");
     if (returnCode != null) sb.append("    returnCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("returnCode").matches() ? "[REDACTED]" : toIndentedString(returnCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class TssV2TransactionsGet200ResponseApplicationInformationApplications {
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
     if (rMessage != null) sb.append("    rMessage: ").append(toIndentedString(rMessage)).append("\n");
     if (returnCode != null) sb.append("    returnCode: ").append(toIndentedString(returnCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

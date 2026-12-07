@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidProcessingInformation
  */
 
-public class Ptsv2paymentsidProcessingInformation {
+public class Ptsv2paymentsidProcessingInformation extends ModelExtensions {
   @SerializedName("authorizationOptions")
   private Ptsv2paymentsidProcessingInformationAuthorizationOptions authorizationOptions = null;
 
@@ -84,12 +85,15 @@ public class Ptsv2paymentsidProcessingInformation {
     }
     Ptsv2paymentsidProcessingInformation ptsv2paymentsidProcessingInformation = (Ptsv2paymentsidProcessingInformation) o;
     return Objects.equals(this.authorizationOptions, ptsv2paymentsidProcessingInformation.authorizationOptions) &&
-        Objects.equals(this.network, ptsv2paymentsidProcessingInformation.network);
+        Objects.equals(this.network, ptsv2paymentsidProcessingInformation.network) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authorizationOptions, network);
+    int hashCode = Objects.hash(authorizationOptions, network);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Ptsv2paymentsidProcessingInformation {
     
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("authorizationOptions").matches() ? "[REDACTED]" : toIndentedString(authorizationOptions)).append("\n");
     if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Ptsv2paymentsidProcessingInformation {
     
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(toIndentedString(authorizationOptions)).append("\n");
     if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

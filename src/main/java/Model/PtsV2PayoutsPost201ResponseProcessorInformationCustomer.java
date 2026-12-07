@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PayoutsPost201ResponseProcessorInformationCustomer
  */
 
-public class PtsV2PayoutsPost201ResponseProcessorInformationCustomer {
+public class PtsV2PayoutsPost201ResponseProcessorInformationCustomer extends ModelExtensions {
   @SerializedName("personalIdResult")
   private String personalIdResult = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PayoutsPost201ResponseProcessorInformationCustomer {
       return false;
     }
     PtsV2PayoutsPost201ResponseProcessorInformationCustomer ptsV2PayoutsPost201ResponseProcessorInformationCustomer = (PtsV2PayoutsPost201ResponseProcessorInformationCustomer) o;
-    return Objects.equals(this.personalIdResult, ptsV2PayoutsPost201ResponseProcessorInformationCustomer.personalIdResult);
+    return Objects.equals(this.personalIdResult, ptsV2PayoutsPost201ResponseProcessorInformationCustomer.personalIdResult) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(personalIdResult);
+    int hashCode = Objects.hash(personalIdResult);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PayoutsPost201ResponseProcessorInformationCustomer {
     sb.append("class PtsV2PayoutsPost201ResponseProcessorInformationCustomer {\n");
     
     if (personalIdResult != null) sb.append("    personalIdResult: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdResult").matches() ? "[REDACTED]" : toIndentedString(personalIdResult)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PayoutsPost201ResponseProcessorInformationCustomer {
     sb.append("class PtsV2PayoutsPost201ResponseProcessorInformationCustomer {\n");
     
     if (personalIdResult != null) sb.append("    personalIdResult: ").append(toIndentedString(personalIdResult)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

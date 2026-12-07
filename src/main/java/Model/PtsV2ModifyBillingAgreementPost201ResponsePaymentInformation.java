@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2ModifyBillingAgreementPost201ResponsePaymentInformation
  */
 
-public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformation {
+public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformation extends ModelExtensions {
   @SerializedName("eWallet")
   private PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet eWallet = null;
 
@@ -84,12 +85,15 @@ public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformation {
     }
     PtsV2ModifyBillingAgreementPost201ResponsePaymentInformation ptsV2ModifyBillingAgreementPost201ResponsePaymentInformation = (PtsV2ModifyBillingAgreementPost201ResponsePaymentInformation) o;
     return Objects.equals(this.eWallet, ptsV2ModifyBillingAgreementPost201ResponsePaymentInformation.eWallet) &&
-        Objects.equals(this.bank, ptsV2ModifyBillingAgreementPost201ResponsePaymentInformation.bank);
+        Objects.equals(this.bank, ptsV2ModifyBillingAgreementPost201ResponsePaymentInformation.bank) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(eWallet, bank);
+    int hashCode = Objects.hash(eWallet, bank);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformation {
     
     if (eWallet != null) sb.append("    eWallet: ").append(SENSITIVE_FIELD_PATTERN.matcher("eWallet").matches() ? "[REDACTED]" : toIndentedString(eWallet)).append("\n");
     if (bank != null) sb.append("    bank: ").append(SENSITIVE_FIELD_PATTERN.matcher("bank").matches() ? "[REDACTED]" : toIndentedString(bank)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformation {
     
     if (eWallet != null) sb.append("    eWallet: ").append(toIndentedString(eWallet)).append("\n");
     if (bank != null) sb.append("    bank: ").append(toIndentedString(bank)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Response for GET /icc/v1/agents/{agentId}/keys - agent info at top level with keys array
  */
 @ApiModel(description = "Response for GET /icc/v1/agents/{agentId}/keys - agent info at top level with keys array")
 
-public class ListAgentKeysResponse200 {
+public class ListAgentKeysResponse200 extends ModelExtensions {
   @SerializedName("agentId")
   private String agentId = null;
 
@@ -136,12 +137,15 @@ public class ListAgentKeysResponse200 {
     return Objects.equals(this.agentId, listAgentKeysResponse200.agentId) &&
         Objects.equals(this.agentName, listAgentKeysResponse200.agentName) &&
         Objects.equals(this.keys, listAgentKeysResponse200.keys) &&
-        Objects.equals(this.pagination, listAgentKeysResponse200.pagination);
+        Objects.equals(this.pagination, listAgentKeysResponse200.pagination) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(agentId, agentName, keys, pagination);
+    int hashCode = Objects.hash(agentId, agentName, keys, pagination);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -172,6 +176,7 @@ public class ListAgentKeysResponse200 {
     if (agentName != null) sb.append("    agentName: ").append(SENSITIVE_FIELD_PATTERN.matcher("agentName").matches() ? "[REDACTED]" : toIndentedString(agentName)).append("\n");
     if (keys != null) sb.append("    keys: ").append(SENSITIVE_FIELD_PATTERN.matcher("keys").matches() ? "[REDACTED]" : toIndentedString(keys)).append("\n");
     if (pagination != null) sb.append("    pagination: ").append(SENSITIVE_FIELD_PATTERN.matcher("pagination").matches() ? "[REDACTED]" : toIndentedString(pagination)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -194,6 +199,7 @@ public class ListAgentKeysResponse200 {
     if (agentName != null) sb.append("    agentName: ").append(toIndentedString(agentName)).append("\n");
     if (keys != null) sb.append("    keys: ").append(toIndentedString(keys)).append("\n");
     if (pagination != null) sb.append("    pagination: ").append(toIndentedString(pagination)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

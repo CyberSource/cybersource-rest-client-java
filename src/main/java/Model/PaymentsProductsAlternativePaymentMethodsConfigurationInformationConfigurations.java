@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsAlternativePaymentMethodsConfigurationInformationConfigurations
  */
 
-public class PaymentsProductsAlternativePaymentMethodsConfigurationInformationConfigurations {
+public class PaymentsProductsAlternativePaymentMethodsConfigurationInformationConfigurations extends ModelExtensions {
   @SerializedName("merchantCategoryCode")
   private String merchantCategoryCode = null;
 
@@ -94,12 +95,15 @@ public class PaymentsProductsAlternativePaymentMethodsConfigurationInformationCo
     }
     PaymentsProductsAlternativePaymentMethodsConfigurationInformationConfigurations paymentsProductsAlternativePaymentMethodsConfigurationInformationConfigurations = (PaymentsProductsAlternativePaymentMethodsConfigurationInformationConfigurations) o;
     return Objects.equals(this.merchantCategoryCode, paymentsProductsAlternativePaymentMethodsConfigurationInformationConfigurations.merchantCategoryCode) &&
-        Objects.equals(this.processors, paymentsProductsAlternativePaymentMethodsConfigurationInformationConfigurations.processors);
+        Objects.equals(this.processors, paymentsProductsAlternativePaymentMethodsConfigurationInformationConfigurations.processors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCategoryCode, processors);
+    int hashCode = Objects.hash(merchantCategoryCode, processors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -128,6 +132,7 @@ public class PaymentsProductsAlternativePaymentMethodsConfigurationInformationCo
     
     if (merchantCategoryCode != null) sb.append("    merchantCategoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCategoryCode").matches() ? "[REDACTED]" : toIndentedString(merchantCategoryCode)).append("\n");
     if (processors != null) sb.append("    processors: ").append(SENSITIVE_FIELD_PATTERN.matcher("processors").matches() ? "[REDACTED]" : toIndentedString(processors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -148,6 +153,7 @@ public class PaymentsProductsAlternativePaymentMethodsConfigurationInformationCo
     
     if (merchantCategoryCode != null) sb.append("    merchantCategoryCode: ").append(toIndentedString(merchantCategoryCode)).append("\n");
     if (processors != null) sb.append("    processors: ").append(toIndentedString(processors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

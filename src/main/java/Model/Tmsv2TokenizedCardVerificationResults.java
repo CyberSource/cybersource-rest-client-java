@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Verification results returned by the issuer during the provisioning when Security Code or Billing Address data is provided on the request. Supported only for VTS tokens. 
  */
 @ApiModel(description = "Verification results returned by the issuer during the provisioning when Security Code or Billing Address data is provided on the request. Supported only for VTS tokens. ")
 
-public class Tmsv2TokenizedCardVerificationResults {
+public class Tmsv2TokenizedCardVerificationResults extends ModelExtensions {
   @SerializedName("securityCode")
   private String securityCode = null;
 
@@ -65,12 +66,15 @@ public class Tmsv2TokenizedCardVerificationResults {
     }
     Tmsv2TokenizedCardVerificationResults tmsv2TokenizedCardVerificationResults = (Tmsv2TokenizedCardVerificationResults) o;
     return Objects.equals(this.securityCode, tmsv2TokenizedCardVerificationResults.securityCode) &&
-        Objects.equals(this.address, tmsv2TokenizedCardVerificationResults.address);
+        Objects.equals(this.address, tmsv2TokenizedCardVerificationResults.address) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(securityCode, address);
+    int hashCode = Objects.hash(securityCode, address);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -99,6 +103,7 @@ public class Tmsv2TokenizedCardVerificationResults {
     
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
     if (address != null) sb.append("    address: ").append(SENSITIVE_FIELD_PATTERN.matcher("address").matches() ? "[REDACTED]" : toIndentedString(address)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -119,6 +124,7 @@ public class Tmsv2TokenizedCardVerificationResults {
     
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
     if (address != null) sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

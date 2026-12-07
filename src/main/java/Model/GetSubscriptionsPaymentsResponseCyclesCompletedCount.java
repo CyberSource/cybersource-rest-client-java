@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * An object containing the count of completed payment cycles by status.
  */
 @ApiModel(description = "An object containing the count of completed payment cycles by status.")
 
-public class GetSubscriptionsPaymentsResponseCyclesCompletedCount {
+public class GetSubscriptionsPaymentsResponseCyclesCompletedCount extends ModelExtensions {
   @SerializedName("paid")
   private Integer paid = null;
 
@@ -61,12 +62,15 @@ public class GetSubscriptionsPaymentsResponseCyclesCompletedCount {
       return false;
     }
     GetSubscriptionsPaymentsResponseCyclesCompletedCount getSubscriptionsPaymentsResponseCyclesCompletedCount = (GetSubscriptionsPaymentsResponseCyclesCompletedCount) o;
-    return Objects.equals(this.paid, getSubscriptionsPaymentsResponseCyclesCompletedCount.paid);
+    return Objects.equals(this.paid, getSubscriptionsPaymentsResponseCyclesCompletedCount.paid) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paid);
+    int hashCode = Objects.hash(paid);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class GetSubscriptionsPaymentsResponseCyclesCompletedCount {
     sb.append("class GetSubscriptionsPaymentsResponseCyclesCompletedCount {\n");
     
     if (paid != null) sb.append("    paid: ").append(SENSITIVE_FIELD_PATTERN.matcher("paid").matches() ? "[REDACTED]" : toIndentedString(paid)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class GetSubscriptionsPaymentsResponseCyclesCompletedCount {
     sb.append("class GetSubscriptionsPaymentsResponseCyclesCompletedCount {\n");
     
     if (paid != null) sb.append("    paid: ").append(toIndentedString(paid)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

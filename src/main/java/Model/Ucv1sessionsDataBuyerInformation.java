@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataBuyerInformation
  */
 
-public class Ucv1sessionsDataBuyerInformation {
+public class Ucv1sessionsDataBuyerInformation extends ModelExtensions {
   @SerializedName("personalIdentification")
   private List<Ucv1sessionsDataBuyerInformationPersonalIdentification> personalIdentification = null;
 
@@ -159,12 +160,15 @@ public class Ucv1sessionsDataBuyerInformation {
         Objects.equals(this.merchantCustomerId, ucv1sessionsDataBuyerInformation.merchantCustomerId) &&
         Objects.equals(this.companyTaxId, ucv1sessionsDataBuyerInformation.companyTaxId) &&
         Objects.equals(this.dateOfBirth, ucv1sessionsDataBuyerInformation.dateOfBirth) &&
-        Objects.equals(this.language, ucv1sessionsDataBuyerInformation.language);
+        Objects.equals(this.language, ucv1sessionsDataBuyerInformation.language) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(personalIdentification, merchantCustomerId, companyTaxId, dateOfBirth, language);
+    int hashCode = Objects.hash(personalIdentification, merchantCustomerId, companyTaxId, dateOfBirth, language);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -196,6 +200,7 @@ public class Ucv1sessionsDataBuyerInformation {
     if (companyTaxId != null) sb.append("    companyTaxId: ").append(SENSITIVE_FIELD_PATTERN.matcher("companyTaxId").matches() ? "[REDACTED]" : toIndentedString(companyTaxId)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(SENSITIVE_FIELD_PATTERN.matcher("dateOfBirth").matches() ? "[REDACTED]" : toIndentedString(dateOfBirth)).append("\n");
     if (language != null) sb.append("    language: ").append(SENSITIVE_FIELD_PATTERN.matcher("language").matches() ? "[REDACTED]" : toIndentedString(language)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -219,6 +224,7 @@ public class Ucv1sessionsDataBuyerInformation {
     if (companyTaxId != null) sb.append("    companyTaxId: ").append(toIndentedString(companyTaxId)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(toIndentedString(dateOfBirth)).append("\n");
     if (language != null) sb.append("    language: ").append(toIndentedString(language)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

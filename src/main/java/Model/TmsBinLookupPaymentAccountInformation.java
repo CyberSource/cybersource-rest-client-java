@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsBinLookupPaymentAccountInformation
  */
 
-public class TmsBinLookupPaymentAccountInformation {
+public class TmsBinLookupPaymentAccountInformation extends ModelExtensions {
   @SerializedName("card")
   private TmsBinLookupPaymentAccountInformationCard card = null;
 
@@ -107,12 +108,15 @@ public class TmsBinLookupPaymentAccountInformation {
     TmsBinLookupPaymentAccountInformation tmsBinLookupPaymentAccountInformation = (TmsBinLookupPaymentAccountInformation) o;
     return Objects.equals(this.card, tmsBinLookupPaymentAccountInformation.card) &&
         Objects.equals(this.features, tmsBinLookupPaymentAccountInformation.features) &&
-        Objects.equals(this.network, tmsBinLookupPaymentAccountInformation.network);
+        Objects.equals(this.network, tmsBinLookupPaymentAccountInformation.network) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, features, network);
+    int hashCode = Objects.hash(card, features, network);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class TmsBinLookupPaymentAccountInformation {
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
     if (features != null) sb.append("    features: ").append(SENSITIVE_FIELD_PATTERN.matcher("features").matches() ? "[REDACTED]" : toIndentedString(features)).append("\n");
     if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class TmsBinLookupPaymentAccountInformation {
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
     if (features != null) sb.append("    features: ").append(toIndentedString(features)).append("\n");
     if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

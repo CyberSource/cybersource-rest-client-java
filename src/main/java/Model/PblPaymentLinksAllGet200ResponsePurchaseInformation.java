@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains link specific detail.
  */
 @ApiModel(description = "Contains link specific detail.")
 
-public class PblPaymentLinksAllGet200ResponsePurchaseInformation {
+public class PblPaymentLinksAllGet200ResponsePurchaseInformation extends ModelExtensions {
   @SerializedName("purchaseNumber")
   private String purchaseNumber = null;
 
@@ -83,12 +84,15 @@ public class PblPaymentLinksAllGet200ResponsePurchaseInformation {
     }
     PblPaymentLinksAllGet200ResponsePurchaseInformation pblPaymentLinksAllGet200ResponsePurchaseInformation = (PblPaymentLinksAllGet200ResponsePurchaseInformation) o;
     return Objects.equals(this.purchaseNumber, pblPaymentLinksAllGet200ResponsePurchaseInformation.purchaseNumber) &&
-        Objects.equals(this.paymentLink, pblPaymentLinksAllGet200ResponsePurchaseInformation.paymentLink);
+        Objects.equals(this.paymentLink, pblPaymentLinksAllGet200ResponsePurchaseInformation.paymentLink) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(purchaseNumber, paymentLink);
+    int hashCode = Objects.hash(purchaseNumber, paymentLink);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class PblPaymentLinksAllGet200ResponsePurchaseInformation {
     
     if (purchaseNumber != null) sb.append("    purchaseNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("purchaseNumber").matches() ? "[REDACTED]" : toIndentedString(purchaseNumber)).append("\n");
     if (paymentLink != null) sb.append("    paymentLink: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentLink").matches() ? "[REDACTED]" : toIndentedString(paymentLink)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class PblPaymentLinksAllGet200ResponsePurchaseInformation {
     
     if (purchaseNumber != null) sb.append("    purchaseNumber: ").append(toIndentedString(purchaseNumber)).append("\n");
     if (paymentLink != null) sb.append("    paymentLink: ").append(toIndentedString(paymentLink)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

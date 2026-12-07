@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank {
+public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank extends ModelExtensions {
   @SerializedName("account")
   private TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount account = null;
 
@@ -61,12 +62,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank {
       return false;
     }
     TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank tssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank = (TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank) o;
-    return Objects.equals(this.account, tssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank.account);
+    return Objects.equals(this.account, tssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank.account) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(account);
+    int hashCode = Objects.hash(account);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank {\n");
     
     if (account != null) sb.append("    account: ").append(SENSITIVE_FIELD_PATTERN.matcher("account").matches() ? "[REDACTED]" : toIndentedString(account)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBank {\n");
     
     if (account != null) sb.append("    account: ").append(toIndentedString(account)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

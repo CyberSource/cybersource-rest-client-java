@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A merchant descriptor is the line of copy that identifies transactions on a cardholder&#39;s account activity and statement. If this information is not populated, the data will be retrieved from OMS.
  */
 @ApiModel(description = "A merchant descriptor is the line of copy that identifies transactions on a cardholder's account activity and statement. If this information is not populated, the data will be retrieved from OMS.")
 
-public class CardProcessingConfigCommonMerchantDescriptorInformation {
+public class CardProcessingConfigCommonMerchantDescriptorInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -237,12 +238,15 @@ public class CardProcessingConfigCommonMerchantDescriptorInformation {
         Objects.equals(this.street, cardProcessingConfigCommonMerchantDescriptorInformation.street) &&
         Objects.equals(this.zip, cardProcessingConfigCommonMerchantDescriptorInformation.zip) &&
         Objects.equals(this.url, cardProcessingConfigCommonMerchantDescriptorInformation.url) &&
-        Objects.equals(this.countryOfOrigin, cardProcessingConfigCommonMerchantDescriptorInformation.countryOfOrigin);
+        Objects.equals(this.countryOfOrigin, cardProcessingConfigCommonMerchantDescriptorInformation.countryOfOrigin) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, city, country, phone, state, street, zip, url, countryOfOrigin);
+    int hashCode = Objects.hash(name, city, country, phone, state, street, zip, url, countryOfOrigin);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class CardProcessingConfigCommonMerchantDescriptorInformation {
     if (zip != null) sb.append("    zip: ").append(SENSITIVE_FIELD_PATTERN.matcher("zip").matches() ? "[REDACTED]" : toIndentedString(zip)).append("\n");
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
     if (countryOfOrigin != null) sb.append("    countryOfOrigin: ").append(SENSITIVE_FIELD_PATTERN.matcher("countryOfOrigin").matches() ? "[REDACTED]" : toIndentedString(countryOfOrigin)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class CardProcessingConfigCommonMerchantDescriptorInformation {
     if (zip != null) sb.append("    zip: ").append(toIndentedString(zip)).append("\n");
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
     if (countryOfOrigin != null) sb.append("    countryOfOrigin: ").append(toIndentedString(countryOfOrigin)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

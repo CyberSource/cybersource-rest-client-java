@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsProcessingInformationPayoutsOptions
  */
 
-public class Ptsv2payoutsProcessingInformationPayoutsOptions {
+public class Ptsv2payoutsProcessingInformationPayoutsOptions extends ModelExtensions {
   @SerializedName("acquirerMerchantId")
   private String acquirerMerchantId = null;
 
@@ -148,12 +149,15 @@ public class Ptsv2payoutsProcessingInformationPayoutsOptions {
         Objects.equals(this.acquirerBin, ptsv2payoutsProcessingInformationPayoutsOptions.acquirerBin) &&
         Objects.equals(this.retrievalReferenceNumber, ptsv2payoutsProcessingInformationPayoutsOptions.retrievalReferenceNumber) &&
         Objects.equals(this.accountFundingReferenceId, ptsv2payoutsProcessingInformationPayoutsOptions.accountFundingReferenceId) &&
-        Objects.equals(this.deferredDateTime, ptsv2payoutsProcessingInformationPayoutsOptions.deferredDateTime);
+        Objects.equals(this.deferredDateTime, ptsv2payoutsProcessingInformationPayoutsOptions.deferredDateTime) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerMerchantId, acquirerBin, retrievalReferenceNumber, accountFundingReferenceId, deferredDateTime);
+    int hashCode = Objects.hash(acquirerMerchantId, acquirerBin, retrievalReferenceNumber, accountFundingReferenceId, deferredDateTime);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ptsv2payoutsProcessingInformationPayoutsOptions {
     if (retrievalReferenceNumber != null) sb.append("    retrievalReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("retrievalReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(retrievalReferenceNumber)).append("\n");
     if (accountFundingReferenceId != null) sb.append("    accountFundingReferenceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountFundingReferenceId").matches() ? "[REDACTED]" : toIndentedString(accountFundingReferenceId)).append("\n");
     if (deferredDateTime != null) sb.append("    deferredDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("deferredDateTime").matches() ? "[REDACTED]" : toIndentedString(deferredDateTime)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ptsv2payoutsProcessingInformationPayoutsOptions {
     if (retrievalReferenceNumber != null) sb.append("    retrievalReferenceNumber: ").append(toIndentedString(retrievalReferenceNumber)).append("\n");
     if (accountFundingReferenceId != null) sb.append("    accountFundingReferenceId: ").append(toIndentedString(accountFundingReferenceId)).append("\n");
     if (deferredDateTime != null) sb.append("    deferredDateTime: ").append(toIndentedString(deferredDateTime)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains link specific detail.
  */
 @ApiModel(description = "Contains link specific detail.")
 
-public class PblPaymentLinksPost201ResponsePurchaseInformation {
+public class PblPaymentLinksPost201ResponsePurchaseInformation extends ModelExtensions {
   @SerializedName("purchaseNumber")
   private String purchaseNumber = null;
 
@@ -194,12 +195,15 @@ public class PblPaymentLinksPost201ResponsePurchaseInformation {
         Objects.equals(this.expirationAmount, pblPaymentLinksPost201ResponsePurchaseInformation.expirationAmount) &&
         Objects.equals(this.expirationQuantity, pblPaymentLinksPost201ResponsePurchaseInformation.expirationQuantity) &&
         Objects.equals(this.createdDate, pblPaymentLinksPost201ResponsePurchaseInformation.createdDate) &&
-        Objects.equals(this.paymentLink, pblPaymentLinksPost201ResponsePurchaseInformation.paymentLink);
+        Objects.equals(this.paymentLink, pblPaymentLinksPost201ResponsePurchaseInformation.paymentLink) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(purchaseNumber, transactionReferenceNumber, expirationDate, expirationAmount, expirationQuantity, createdDate, paymentLink);
+    int hashCode = Objects.hash(purchaseNumber, transactionReferenceNumber, expirationDate, expirationAmount, expirationQuantity, createdDate, paymentLink);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -233,6 +237,7 @@ public class PblPaymentLinksPost201ResponsePurchaseInformation {
     if (expirationQuantity != null) sb.append("    expirationQuantity: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationQuantity").matches() ? "[REDACTED]" : toIndentedString(expirationQuantity)).append("\n");
     if (createdDate != null) sb.append("    createdDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("createdDate").matches() ? "[REDACTED]" : toIndentedString(createdDate)).append("\n");
     if (paymentLink != null) sb.append("    paymentLink: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentLink").matches() ? "[REDACTED]" : toIndentedString(paymentLink)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -258,6 +263,7 @@ public class PblPaymentLinksPost201ResponsePurchaseInformation {
     if (expirationQuantity != null) sb.append("    expirationQuantity: ").append(toIndentedString(expirationQuantity)).append("\n");
     if (createdDate != null) sb.append("    createdDate: ").append(toIndentedString(createdDate)).append("\n");
     if (paymentLink != null) sb.append("    paymentLink: ").append(toIndentedString(paymentLink)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

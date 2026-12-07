@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesUserInterface
  */
 
-public class Ptsv2paymentreferencesUserInterface {
+public class Ptsv2paymentreferencesUserInterface extends ModelExtensions {
   @SerializedName("borderRadius")
   private String borderRadius = null;
 
@@ -105,12 +106,15 @@ public class Ptsv2paymentreferencesUserInterface {
     Ptsv2paymentreferencesUserInterface ptsv2paymentreferencesUserInterface = (Ptsv2paymentreferencesUserInterface) o;
     return Objects.equals(this.borderRadius, ptsv2paymentreferencesUserInterface.borderRadius) &&
         Objects.equals(this.theme, ptsv2paymentreferencesUserInterface.theme) &&
-        Objects.equals(this.color, ptsv2paymentreferencesUserInterface.color);
+        Objects.equals(this.color, ptsv2paymentreferencesUserInterface.color) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(borderRadius, theme, color);
+    int hashCode = Objects.hash(borderRadius, theme, color);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Ptsv2paymentreferencesUserInterface {
     if (borderRadius != null) sb.append("    borderRadius: ").append(SENSITIVE_FIELD_PATTERN.matcher("borderRadius").matches() ? "[REDACTED]" : toIndentedString(borderRadius)).append("\n");
     if (theme != null) sb.append("    theme: ").append(SENSITIVE_FIELD_PATTERN.matcher("theme").matches() ? "[REDACTED]" : toIndentedString(theme)).append("\n");
     if (color != null) sb.append("    color: ").append(SENSITIVE_FIELD_PATTERN.matcher("color").matches() ? "[REDACTED]" : toIndentedString(color)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Ptsv2paymentreferencesUserInterface {
     if (borderRadius != null) sb.append("    borderRadius: ").append(toIndentedString(borderRadius)).append("\n");
     if (theme != null) sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
     if (color != null) sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

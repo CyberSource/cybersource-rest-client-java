@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsOrganizationInformationKYC
  */
 
-public class Boardingv1registrationsOrganizationInformationKYC {
+public class Boardingv1registrationsOrganizationInformationKYC extends ModelExtensions {
   @SerializedName("whenIsCustomerCharged")
   private String whenIsCustomerCharged = null;
 
@@ -304,12 +305,15 @@ public class Boardingv1registrationsOrganizationInformationKYC {
         Objects.equals(this.estimatedMonthlySales, boardingv1registrationsOrganizationInformationKYC.estimatedMonthlySales) &&
         Objects.equals(this.averageOrderAmount, boardingv1registrationsOrganizationInformationKYC.averageOrderAmount) &&
         Objects.equals(this.largestExpectedOrderAmount, boardingv1registrationsOrganizationInformationKYC.largestExpectedOrderAmount) &&
-        Objects.equals(this.depositBankAccount, boardingv1registrationsOrganizationInformationKYC.depositBankAccount);
+        Objects.equals(this.depositBankAccount, boardingv1registrationsOrganizationInformationKYC.depositBankAccount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(whenIsCustomerCharged, whenIsCustomerChargedDescription, offerSubscriptions, monthlySubscriptionPercent, quarterlySubscriptionPercent, semiAnnualSubscriptionPercent, annualSubscriptionPercent, timeToProductDelivery, estimatedMonthlySales, averageOrderAmount, largestExpectedOrderAmount, depositBankAccount);
+    int hashCode = Objects.hash(whenIsCustomerCharged, whenIsCustomerChargedDescription, offerSubscriptions, monthlySubscriptionPercent, quarterlySubscriptionPercent, semiAnnualSubscriptionPercent, annualSubscriptionPercent, timeToProductDelivery, estimatedMonthlySales, averageOrderAmount, largestExpectedOrderAmount, depositBankAccount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -348,6 +352,7 @@ public class Boardingv1registrationsOrganizationInformationKYC {
     if (averageOrderAmount != null) sb.append("    averageOrderAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("averageOrderAmount").matches() ? "[REDACTED]" : toIndentedString(averageOrderAmount)).append("\n");
     if (largestExpectedOrderAmount != null) sb.append("    largestExpectedOrderAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("largestExpectedOrderAmount").matches() ? "[REDACTED]" : toIndentedString(largestExpectedOrderAmount)).append("\n");
     if (depositBankAccount != null) sb.append("    depositBankAccount: ").append(SENSITIVE_FIELD_PATTERN.matcher("depositBankAccount").matches() ? "[REDACTED]" : toIndentedString(depositBankAccount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -378,6 +383,7 @@ public class Boardingv1registrationsOrganizationInformationKYC {
     if (averageOrderAmount != null) sb.append("    averageOrderAmount: ").append(toIndentedString(averageOrderAmount)).append("\n");
     if (largestExpectedOrderAmount != null) sb.append("    largestExpectedOrderAmount: ").append(toIndentedString(largestExpectedOrderAmount)).append("\n");
     if (depositBankAccount != null) sb.append("    depositBankAccount: ").append(toIndentedString(depositBankAccount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

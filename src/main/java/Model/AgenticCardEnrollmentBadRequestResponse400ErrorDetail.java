@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Additional details about the error.
  */
 @ApiModel(description = "Additional details about the error.")
 
-public class AgenticCardEnrollmentBadRequestResponse400ErrorDetail {
+public class AgenticCardEnrollmentBadRequestResponse400ErrorDetail extends ModelExtensions {
   @SerializedName("reason")
   private String reason = null;
 
@@ -127,12 +128,15 @@ public class AgenticCardEnrollmentBadRequestResponse400ErrorDetail {
     return Objects.equals(this.reason, agenticCardEnrollmentBadRequestResponse400ErrorDetail.reason) &&
         Objects.equals(this.source, agenticCardEnrollmentBadRequestResponse400ErrorDetail.source) &&
         Objects.equals(this.sourceType, agenticCardEnrollmentBadRequestResponse400ErrorDetail.sourceType) &&
-        Objects.equals(this.message, agenticCardEnrollmentBadRequestResponse400ErrorDetail.message);
+        Objects.equals(this.message, agenticCardEnrollmentBadRequestResponse400ErrorDetail.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason, source, sourceType, message);
+    int hashCode = Objects.hash(reason, source, sourceType, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class AgenticCardEnrollmentBadRequestResponse400ErrorDetail {
     if (source != null) sb.append("    source: ").append(SENSITIVE_FIELD_PATTERN.matcher("source").matches() ? "[REDACTED]" : toIndentedString(source)).append("\n");
     if (sourceType != null) sb.append("    sourceType: ").append(SENSITIVE_FIELD_PATTERN.matcher("sourceType").matches() ? "[REDACTED]" : toIndentedString(sourceType)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class AgenticCardEnrollmentBadRequestResponse400ErrorDetail {
     if (source != null) sb.append("    source: ").append(toIndentedString(source)).append("\n");
     if (sourceType != null) sb.append("    sourceType: ").append(toIndentedString(sourceType)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

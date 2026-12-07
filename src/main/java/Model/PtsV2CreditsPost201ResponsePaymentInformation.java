@@ -29,12 +29,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreditsPost201ResponsePaymentInformation
  */
 
-public class PtsV2CreditsPost201ResponsePaymentInformation {
+public class PtsV2CreditsPost201ResponsePaymentInformation extends ModelExtensions {
   @SerializedName("bank")
   private PtsV2PaymentsPost201ResponsePaymentInformationBank bank = null;
 
@@ -176,12 +177,15 @@ public class PtsV2CreditsPost201ResponsePaymentInformation {
         Objects.equals(this.paymentInstrument, ptsV2CreditsPost201ResponsePaymentInformation.paymentInstrument) &&
         Objects.equals(this.instrumentIdentifier, ptsV2CreditsPost201ResponsePaymentInformation.instrumentIdentifier) &&
         Objects.equals(this.shippingAddress, ptsV2CreditsPost201ResponsePaymentInformation.shippingAddress) &&
-        Objects.equals(this.accountFeatures, ptsV2CreditsPost201ResponsePaymentInformation.accountFeatures);
+        Objects.equals(this.accountFeatures, ptsV2CreditsPost201ResponsePaymentInformation.accountFeatures) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bank, customer, paymentInstrument, instrumentIdentifier, shippingAddress, accountFeatures);
+    int hashCode = Objects.hash(bank, customer, paymentInstrument, instrumentIdentifier, shippingAddress, accountFeatures);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -214,6 +218,7 @@ public class PtsV2CreditsPost201ResponsePaymentInformation {
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingAddress").matches() ? "[REDACTED]" : toIndentedString(shippingAddress)).append("\n");
     if (accountFeatures != null) sb.append("    accountFeatures: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountFeatures").matches() ? "[REDACTED]" : toIndentedString(accountFeatures)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -238,6 +243,7 @@ public class PtsV2CreditsPost201ResponsePaymentInformation {
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(toIndentedString(shippingAddress)).append("\n");
     if (accountFeatures != null) sb.append("    accountFeatures: ").append(toIndentedString(accountFeatures)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

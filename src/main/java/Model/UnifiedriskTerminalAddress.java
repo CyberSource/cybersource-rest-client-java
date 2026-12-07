@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Physical address of the terminal (branch, ATM, or POS device), used for geographic risk analysis and distance-to-home fraud detection
  */
 @ApiModel(description = "Physical address of the terminal (branch, ATM, or POS device), used for geographic risk analysis and distance-to-home fraud detection")
 
-public class UnifiedriskTerminalAddress {
+public class UnifiedriskTerminalAddress extends ModelExtensions {
   @SerializedName("addressLine1")
   private String addressLine1 = null;
 
@@ -282,12 +283,15 @@ public class UnifiedriskTerminalAddress {
         Objects.equals(this.longitude, unifiedriskTerminalAddress.longitude) &&
         Objects.equals(this.postalCode, unifiedriskTerminalAddress.postalCode) &&
         Objects.equals(this.locality, unifiedriskTerminalAddress.locality) &&
-        Objects.equals(this.fullAddress, unifiedriskTerminalAddress.fullAddress);
+        Objects.equals(this.fullAddress, unifiedriskTerminalAddress.fullAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressLine1, addressLine2, addressLine3, addressType, country, administrativeArea, latitude, longitude, postalCode, locality, fullAddress);
+    int hashCode = Objects.hash(addressLine1, addressLine2, addressLine3, addressType, country, administrativeArea, latitude, longitude, postalCode, locality, fullAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -325,6 +329,7 @@ public class UnifiedriskTerminalAddress {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (fullAddress != null) sb.append("    fullAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("fullAddress").matches() ? "[REDACTED]" : toIndentedString(fullAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -354,6 +359,7 @@ public class UnifiedriskTerminalAddress {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (fullAddress != null) sb.append("    fullAddress: ").append(toIndentedString(fullAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

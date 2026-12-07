@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusResponseOrderInformationAmountDetails
  */
 
-public class RefreshPaymentStatusResponseOrderInformationAmountDetails {
+public class RefreshPaymentStatusResponseOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("refundBalance")
   private String refundBalance = null;
 
@@ -60,12 +61,15 @@ public class RefreshPaymentStatusResponseOrderInformationAmountDetails {
       return false;
     }
     RefreshPaymentStatusResponseOrderInformationAmountDetails refreshPaymentStatusResponseOrderInformationAmountDetails = (RefreshPaymentStatusResponseOrderInformationAmountDetails) o;
-    return Objects.equals(this.refundBalance, refreshPaymentStatusResponseOrderInformationAmountDetails.refundBalance);
+    return Objects.equals(this.refundBalance, refreshPaymentStatusResponseOrderInformationAmountDetails.refundBalance) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(refundBalance);
+    int hashCode = Objects.hash(refundBalance);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class RefreshPaymentStatusResponseOrderInformationAmountDetails {
     sb.append("class RefreshPaymentStatusResponseOrderInformationAmountDetails {\n");
     
     if (refundBalance != null) sb.append("    refundBalance: ").append(SENSITIVE_FIELD_PATTERN.matcher("refundBalance").matches() ? "[REDACTED]" : toIndentedString(refundBalance)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class RefreshPaymentStatusResponseOrderInformationAmountDetails {
     sb.append("class RefreshPaymentStatusResponseOrderInformationAmountDetails {\n");
     
     if (refundBalance != null) sb.append("    refundBalance: ").append(toIndentedString(refundBalance)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

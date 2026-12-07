@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskAddressVerificationInformationBarCode
  */
 
-public class RiskAddressVerificationInformationBarCode {
+public class RiskAddressVerificationInformationBarCode extends ModelExtensions {
   @SerializedName("value")
   private String value = null;
 
@@ -83,12 +84,15 @@ public class RiskAddressVerificationInformationBarCode {
     }
     RiskAddressVerificationInformationBarCode riskAddressVerificationInformationBarCode = (RiskAddressVerificationInformationBarCode) o;
     return Objects.equals(this.value, riskAddressVerificationInformationBarCode.value) &&
-        Objects.equals(this.checkDigit, riskAddressVerificationInformationBarCode.checkDigit);
+        Objects.equals(this.checkDigit, riskAddressVerificationInformationBarCode.checkDigit) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, checkDigit);
+    int hashCode = Objects.hash(value, checkDigit);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class RiskAddressVerificationInformationBarCode {
     
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
     if (checkDigit != null) sb.append("    checkDigit: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkDigit").matches() ? "[REDACTED]" : toIndentedString(checkDigit)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class RiskAddressVerificationInformationBarCode {
     
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
     if (checkDigit != null) sb.append("    checkDigit: ").append(toIndentedString(checkDigit)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

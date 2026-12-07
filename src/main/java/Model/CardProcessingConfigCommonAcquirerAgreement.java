@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains information about the acquirer agreement. The payload will have acquirerCode (example \&quot;Sumitomo\&quot;) and its object containing all the acquirerAgreement fields.
  */
 @ApiModel(description = "Contains information about the acquirer agreement. The payload will have acquirerCode (example \"Sumitomo\") and its object containing all the acquirerAgreement fields.")
 
-public class CardProcessingConfigCommonAcquirerAgreement {
+public class CardProcessingConfigCommonAcquirerAgreement extends ModelExtensions {
   @SerializedName("acquirerCode")
   private BoardingAcquirerDetails acquirerCode = null;
 
@@ -62,12 +63,15 @@ public class CardProcessingConfigCommonAcquirerAgreement {
       return false;
     }
     CardProcessingConfigCommonAcquirerAgreement cardProcessingConfigCommonAcquirerAgreement = (CardProcessingConfigCommonAcquirerAgreement) o;
-    return Objects.equals(this.acquirerCode, cardProcessingConfigCommonAcquirerAgreement.acquirerCode);
+    return Objects.equals(this.acquirerCode, cardProcessingConfigCommonAcquirerAgreement.acquirerCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerCode);
+    int hashCode = Objects.hash(acquirerCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -95,6 +99,7 @@ public class CardProcessingConfigCommonAcquirerAgreement {
     sb.append("class CardProcessingConfigCommonAcquirerAgreement {\n");
     
     if (acquirerCode != null) sb.append("    acquirerCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerCode").matches() ? "[REDACTED]" : toIndentedString(acquirerCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -114,6 +119,7 @@ public class CardProcessingConfigCommonAcquirerAgreement {
     sb.append("class CardProcessingConfigCommonAcquirerAgreement {\n");
     
     if (acquirerCode != null) sb.append("    acquirerCode: ").append(toIndentedString(acquirerCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

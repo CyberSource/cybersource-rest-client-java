@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessorInformationElectronicVerificationResults
  */
 
-public class PtsV2PaymentsPost201ResponseProcessorInformationElectronicVerificationResults {
+public class PtsV2PaymentsPost201ResponseProcessorInformationElectronicVerificationResults extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -434,12 +435,15 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationElectronicVerificat
         Objects.equals(this.middleNameRaw, ptsV2PaymentsPost201ResponseProcessorInformationElectronicVerificationResults.middleNameRaw) &&
         Objects.equals(this.middleName, ptsV2PaymentsPost201ResponseProcessorInformationElectronicVerificationResults.middleName) &&
         Objects.equals(this.lastNameRaw, ptsV2PaymentsPost201ResponseProcessorInformationElectronicVerificationResults.lastNameRaw) &&
-        Objects.equals(this.lastName, ptsV2PaymentsPost201ResponseProcessorInformationElectronicVerificationResults.lastName);
+        Objects.equals(this.lastName, ptsV2PaymentsPost201ResponseProcessorInformationElectronicVerificationResults.lastName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, codeRaw, email, emailRaw, phoneNumber, phoneNumberRaw, postalCode, postalCodeRaw, street, streetRaw, name, nameRaw, firstNameRaw, firstName, middleNameRaw, middleName, lastNameRaw, lastName);
+    int hashCode = Objects.hash(code, codeRaw, email, emailRaw, phoneNumber, phoneNumberRaw, postalCode, postalCodeRaw, street, streetRaw, name, nameRaw, firstNameRaw, firstName, middleNameRaw, middleName, lastNameRaw, lastName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -484,6 +488,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationElectronicVerificat
     if (middleName != null) sb.append("    middleName: ").append(SENSITIVE_FIELD_PATTERN.matcher("middleName").matches() ? "[REDACTED]" : toIndentedString(middleName)).append("\n");
     if (lastNameRaw != null) sb.append("    lastNameRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastNameRaw").matches() ? "[REDACTED]" : toIndentedString(lastNameRaw)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastName").matches() ? "[REDACTED]" : toIndentedString(lastName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -520,6 +525,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationElectronicVerificat
     if (middleName != null) sb.append("    middleName: ").append(toIndentedString(middleName)).append("\n");
     if (lastNameRaw != null) sb.append("    lastNameRaw: ").append(toIndentedString(lastNameRaw)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

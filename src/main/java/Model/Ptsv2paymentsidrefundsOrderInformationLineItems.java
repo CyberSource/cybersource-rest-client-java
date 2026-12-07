@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsOrderInformationLineItems
  */
 
-public class Ptsv2paymentsidrefundsOrderInformationLineItems {
+public class Ptsv2paymentsidrefundsOrderInformationLineItems extends ModelExtensions {
   @SerializedName("productCode")
   private String productCode = null;
 
@@ -491,12 +492,15 @@ public class Ptsv2paymentsidrefundsOrderInformationLineItems {
         Objects.equals(this.discountApplied, ptsv2paymentsidrefundsOrderInformationLineItems.discountApplied) &&
         Objects.equals(this.discountRate, ptsv2paymentsidrefundsOrderInformationLineItems.discountRate) &&
         Objects.equals(this.invoiceNumber, ptsv2paymentsidrefundsOrderInformationLineItems.invoiceNumber) &&
-        Objects.equals(this.taxDetails, ptsv2paymentsidrefundsOrderInformationLineItems.taxDetails);
+        Objects.equals(this.taxDetails, ptsv2paymentsidrefundsOrderInformationLineItems.taxDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productCode, productName, productSku, quantity, unitPrice, unitOfMeasure, totalAmount, taxAmount, taxRate, taxAppliedAfterDiscount, taxStatusIndicator, taxTypeCode, amountIncludesTax, typeOfSupply, commodityCode, discountAmount, discountApplied, discountRate, invoiceNumber, taxDetails);
+    int hashCode = Objects.hash(productCode, productName, productSku, quantity, unitPrice, unitOfMeasure, totalAmount, taxAmount, taxRate, taxAppliedAfterDiscount, taxStatusIndicator, taxTypeCode, amountIncludesTax, typeOfSupply, commodityCode, discountAmount, discountApplied, discountRate, invoiceNumber, taxDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -543,6 +547,7 @@ public class Ptsv2paymentsidrefundsOrderInformationLineItems {
     if (discountRate != null) sb.append("    discountRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("discountRate").matches() ? "[REDACTED]" : toIndentedString(discountRate)).append("\n");
     if (invoiceNumber != null) sb.append("    invoiceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceNumber").matches() ? "[REDACTED]" : toIndentedString(invoiceNumber)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxDetails").matches() ? "[REDACTED]" : toIndentedString(taxDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -581,6 +586,7 @@ public class Ptsv2paymentsidrefundsOrderInformationLineItems {
     if (discountRate != null) sb.append("    discountRate: ").append(toIndentedString(discountRate)).append("\n");
     if (invoiceNumber != null) sb.append("    invoiceNumber: ").append(toIndentedString(invoiceNumber)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(toIndentedString(taxDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

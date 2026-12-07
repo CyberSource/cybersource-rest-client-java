@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseLinks
  */
 
-public class TssV2TransactionsGet200ResponseLinks {
+public class TssV2TransactionsGet200ResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private PtsV2PaymentsPost201ResponseLinksSelf self = null;
 
@@ -93,12 +94,15 @@ public class TssV2TransactionsGet200ResponseLinks {
     }
     TssV2TransactionsGet200ResponseLinks tssV2TransactionsGet200ResponseLinks = (TssV2TransactionsGet200ResponseLinks) o;
     return Objects.equals(this.self, tssV2TransactionsGet200ResponseLinks.self) &&
-        Objects.equals(this.relatedTransactions, tssV2TransactionsGet200ResponseLinks.relatedTransactions);
+        Objects.equals(this.relatedTransactions, tssV2TransactionsGet200ResponseLinks.relatedTransactions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, relatedTransactions);
+    int hashCode = Objects.hash(self, relatedTransactions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -127,6 +131,7 @@ public class TssV2TransactionsGet200ResponseLinks {
     
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
     if (relatedTransactions != null) sb.append("    relatedTransactions: ").append(SENSITIVE_FIELD_PATTERN.matcher("relatedTransactions").matches() ? "[REDACTED]" : toIndentedString(relatedTransactions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -147,6 +152,7 @@ public class TssV2TransactionsGet200ResponseLinks {
     
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
     if (relatedTransactions != null) sb.append("    relatedTransactions: ").append(toIndentedString(relatedTransactions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

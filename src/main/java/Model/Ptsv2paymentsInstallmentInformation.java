@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsInstallmentInformation
  */
 
-public class Ptsv2paymentsInstallmentInformation {
+public class Ptsv2paymentsInstallmentInformation extends ModelExtensions {
   @SerializedName("amount")
   private String amount = null;
 
@@ -436,12 +437,15 @@ public class Ptsv2paymentsInstallmentInformation {
         Objects.equals(this.identifier, ptsv2paymentsInstallmentInformation.identifier) &&
         Objects.equals(this.annualInterestRate, ptsv2paymentsInstallmentInformation.annualInterestRate) &&
         Objects.equals(this.interestIndicator, ptsv2paymentsInstallmentInformation.interestIndicator) &&
-        Objects.equals(this.isGovernmentPlan, ptsv2paymentsInstallmentInformation.isGovernmentPlan);
+        Objects.equals(this.isGovernmentPlan, ptsv2paymentsInstallmentInformation.isGovernmentPlan) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, frequency, planType, sequence, totalAmount, totalCount, firstInstallmentDate, invoiceData, paymentType, eligibilityInquiry, gracePeriodDuration, gracePeriodDurationType, firstInstallmentAmount, validationIndicator, identifier, annualInterestRate, interestIndicator, isGovernmentPlan);
+    int hashCode = Objects.hash(amount, frequency, planType, sequence, totalAmount, totalCount, firstInstallmentDate, invoiceData, paymentType, eligibilityInquiry, gracePeriodDuration, gracePeriodDurationType, firstInstallmentAmount, validationIndicator, identifier, annualInterestRate, interestIndicator, isGovernmentPlan);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -486,6 +490,7 @@ public class Ptsv2paymentsInstallmentInformation {
     if (annualInterestRate != null) sb.append("    annualInterestRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("annualInterestRate").matches() ? "[REDACTED]" : toIndentedString(annualInterestRate)).append("\n");
     if (interestIndicator != null) sb.append("    interestIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("interestIndicator").matches() ? "[REDACTED]" : toIndentedString(interestIndicator)).append("\n");
     if (isGovernmentPlan != null) sb.append("    isGovernmentPlan: ").append(SENSITIVE_FIELD_PATTERN.matcher("isGovernmentPlan").matches() ? "[REDACTED]" : toIndentedString(isGovernmentPlan)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -522,6 +527,7 @@ public class Ptsv2paymentsInstallmentInformation {
     if (annualInterestRate != null) sb.append("    annualInterestRate: ").append(toIndentedString(annualInterestRate)).append("\n");
     if (interestIndicator != null) sb.append("    interestIndicator: ").append(toIndentedString(interestIndicator)).append("\n");
     if (isGovernmentPlan != null) sb.append("    isGovernmentPlan: ").append(toIndentedString(isGovernmentPlan)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

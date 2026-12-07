@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions
  */
 
-public class PtsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions {
+public class PtsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions extends ModelExtensions {
   @SerializedName("settlementMethod")
   private String settlementMethod = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationBankTransferOption
     }
     PtsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions ptsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions = (PtsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions) o;
     return Objects.equals(this.settlementMethod, ptsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions.settlementMethod) &&
-        Objects.equals(this.fraudScreeningLevel, ptsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions.fraudScreeningLevel);
+        Objects.equals(this.fraudScreeningLevel, ptsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions.fraudScreeningLevel) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(settlementMethod, fraudScreeningLevel);
+    int hashCode = Objects.hash(settlementMethod, fraudScreeningLevel);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationBankTransferOption
     
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementMethod").matches() ? "[REDACTED]" : toIndentedString(settlementMethod)).append("\n");
     if (fraudScreeningLevel != null) sb.append("    fraudScreeningLevel: ").append(SENSITIVE_FIELD_PATTERN.matcher("fraudScreeningLevel").matches() ? "[REDACTED]" : toIndentedString(fraudScreeningLevel)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationBankTransferOption
     
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(toIndentedString(settlementMethod)).append("\n");
     if (fraudScreeningLevel != null) sb.append("    fraudScreeningLevel: ").append(toIndentedString(fraudScreeningLevel)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

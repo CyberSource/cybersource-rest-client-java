@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesOrderInformationInvoiceDetails
  */
 
-public class Ptsv2paymentreferencesOrderInformationInvoiceDetails {
+public class Ptsv2paymentreferencesOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("costCenter")
   private String costCenter = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentreferencesOrderInformationInvoiceDetails {
     }
     Ptsv2paymentreferencesOrderInformationInvoiceDetails ptsv2paymentreferencesOrderInformationInvoiceDetails = (Ptsv2paymentreferencesOrderInformationInvoiceDetails) o;
     return Objects.equals(this.costCenter, ptsv2paymentreferencesOrderInformationInvoiceDetails.costCenter) &&
-        Objects.equals(this.productDescription, ptsv2paymentreferencesOrderInformationInvoiceDetails.productDescription);
+        Objects.equals(this.productDescription, ptsv2paymentreferencesOrderInformationInvoiceDetails.productDescription) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(costCenter, productDescription);
+    int hashCode = Objects.hash(costCenter, productDescription);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentreferencesOrderInformationInvoiceDetails {
     
     if (costCenter != null) sb.append("    costCenter: ").append(SENSITIVE_FIELD_PATTERN.matcher("costCenter").matches() ? "[REDACTED]" : toIndentedString(costCenter)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("productDescription").matches() ? "[REDACTED]" : toIndentedString(productDescription)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentreferencesOrderInformationInvoiceDetails {
     
     if (costCenter != null) sb.append("    costCenter: ").append(toIndentedString(costCenter)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(toIndentedString(productDescription)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

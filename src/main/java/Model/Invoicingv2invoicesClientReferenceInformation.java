@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Invoicingv2invoicesClientReferenceInformation
  */
 
-public class Invoicingv2invoicesClientReferenceInformation {
+public class Invoicingv2invoicesClientReferenceInformation extends ModelExtensions {
   @SerializedName("partner")
   private Invoicingv2invoicesClientReferenceInformationPartner partner = null;
 
@@ -61,12 +62,15 @@ public class Invoicingv2invoicesClientReferenceInformation {
       return false;
     }
     Invoicingv2invoicesClientReferenceInformation invoicingv2invoicesClientReferenceInformation = (Invoicingv2invoicesClientReferenceInformation) o;
-    return Objects.equals(this.partner, invoicingv2invoicesClientReferenceInformation.partner);
+    return Objects.equals(this.partner, invoicingv2invoicesClientReferenceInformation.partner) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(partner);
+    int hashCode = Objects.hash(partner);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Invoicingv2invoicesClientReferenceInformation {
     sb.append("class Invoicingv2invoicesClientReferenceInformation {\n");
     
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Invoicingv2invoicesClientReferenceInformation {
     sb.append("class Invoicingv2invoicesClientReferenceInformation {\n");
     
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

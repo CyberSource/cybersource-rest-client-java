@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigThirdpartyProviderTargusCredentials
  */
 
-public class DmConfigThirdpartyProviderTargusCredentials {
+public class DmConfigThirdpartyProviderTargusCredentials extends ModelExtensions {
   @SerializedName("username")
   private String username = null;
 
@@ -104,12 +105,15 @@ public class DmConfigThirdpartyProviderTargusCredentials {
     DmConfigThirdpartyProviderTargusCredentials dmConfigThirdpartyProviderTargusCredentials = (DmConfigThirdpartyProviderTargusCredentials) o;
     return Objects.equals(this.username, dmConfigThirdpartyProviderTargusCredentials.username) &&
         Objects.equals(this.password, dmConfigThirdpartyProviderTargusCredentials.password) &&
-        Objects.equals(this.serviceId, dmConfigThirdpartyProviderTargusCredentials.serviceId);
+        Objects.equals(this.serviceId, dmConfigThirdpartyProviderTargusCredentials.serviceId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(username, password, serviceId);
+    int hashCode = Objects.hash(username, password, serviceId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class DmConfigThirdpartyProviderTargusCredentials {
     if (username != null) sb.append("    username: ").append(SENSITIVE_FIELD_PATTERN.matcher("username").matches() ? "[REDACTED]" : toIndentedString(username)).append("\n");
     if (password != null) sb.append("    password: ").append(SENSITIVE_FIELD_PATTERN.matcher("password").matches() ? "[REDACTED]" : toIndentedString(password)).append("\n");
     if (serviceId != null) sb.append("    serviceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceId").matches() ? "[REDACTED]" : toIndentedString(serviceId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class DmConfigThirdpartyProviderTargusCredentials {
     if (username != null) sb.append("    username: ").append(toIndentedString(username)).append("\n");
     if (password != null) sb.append("    password: ").append(toIndentedString(password)).append("\n");
     if (serviceId != null) sb.append("    serviceId: ").append(toIndentedString(serviceId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Description of the vaulted payment method shown to the buyer during checkout and in their PayPal account. 
  */
 @ApiModel(description = "Description of the vaulted payment method shown to the buyer during checkout and in their PayPal account. ")
 
-public class Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod {
+public class Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod extends ModelExtensions {
   @SerializedName("usageType")
   private String usageType = null;
 
@@ -105,12 +106,15 @@ public class Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod {
     Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod = (Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod) o;
     return Objects.equals(this.usageType, ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod.usageType) &&
         Objects.equals(this.usagePattern, ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod.usagePattern) &&
-        Objects.equals(this.allowMultipleTokens, ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod.allowMultipleTokens);
+        Objects.equals(this.allowMultipleTokens, ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod.allowMultipleTokens) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(usageType, usagePattern, allowMultipleTokens);
+    int hashCode = Objects.hash(usageType, usagePattern, allowMultipleTokens);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod {
     if (usageType != null) sb.append("    usageType: ").append(SENSITIVE_FIELD_PATTERN.matcher("usageType").matches() ? "[REDACTED]" : toIndentedString(usageType)).append("\n");
     if (usagePattern != null) sb.append("    usagePattern: ").append(SENSITIVE_FIELD_PATTERN.matcher("usagePattern").matches() ? "[REDACTED]" : toIndentedString(usagePattern)).append("\n");
     if (allowMultipleTokens != null) sb.append("    allowMultipleTokens: ").append(SENSITIVE_FIELD_PATTERN.matcher("allowMultipleTokens").matches() ? "[REDACTED]" : toIndentedString(allowMultipleTokens)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod {
     if (usageType != null) sb.append("    usageType: ").append(toIndentedString(usageType)).append("\n");
     if (usagePattern != null) sb.append("    usagePattern: ").append(toIndentedString(usagePattern)).append("\n");
     if (allowMultipleTokens != null) sb.append("    allowMultipleTokens: ").append(toIndentedString(allowMultipleTokens)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

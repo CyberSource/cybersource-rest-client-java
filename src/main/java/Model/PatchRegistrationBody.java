@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PatchRegistrationBody
  */
 
-public class PatchRegistrationBody {
+public class PatchRegistrationBody extends ModelExtensions {
   @SerializedName("registrationInformation")
   private Boardingv1registrationsRegistrationInformation registrationInformation = null;
 
@@ -153,12 +154,15 @@ public class PatchRegistrationBody {
         Objects.equals(this.integrationInformation, patchRegistrationBody.integrationInformation) &&
         Objects.equals(this.organizationInformation, patchRegistrationBody.organizationInformation) &&
         Objects.equals(this.productInformation, patchRegistrationBody.productInformation) &&
-        Objects.equals(this.documentInformation, patchRegistrationBody.documentInformation);
+        Objects.equals(this.documentInformation, patchRegistrationBody.documentInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(registrationInformation, integrationInformation, organizationInformation, productInformation, documentInformation);
+    int hashCode = Objects.hash(registrationInformation, integrationInformation, organizationInformation, productInformation, documentInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class PatchRegistrationBody {
     if (organizationInformation != null) sb.append("    organizationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("organizationInformation").matches() ? "[REDACTED]" : toIndentedString(organizationInformation)).append("\n");
     if (productInformation != null) sb.append("    productInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("productInformation").matches() ? "[REDACTED]" : toIndentedString(productInformation)).append("\n");
     if (documentInformation != null) sb.append("    documentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("documentInformation").matches() ? "[REDACTED]" : toIndentedString(documentInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class PatchRegistrationBody {
     if (organizationInformation != null) sb.append("    organizationInformation: ").append(toIndentedString(organizationInformation)).append("\n");
     if (productInformation != null) sb.append("    productInformation: ").append(toIndentedString(productInformation)).append("\n");
     if (documentInformation != null) sb.append("    documentInformation: ").append(toIndentedString(documentInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

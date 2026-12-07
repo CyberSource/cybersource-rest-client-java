@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Rbsv1plansPlanInformation
  */
 
-public class Rbsv1plansPlanInformation {
+public class Rbsv1plansPlanInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -172,12 +173,15 @@ public class Rbsv1plansPlanInformation {
         Objects.equals(this.description, rbsv1plansPlanInformation.description) &&
         Objects.equals(this.status, rbsv1plansPlanInformation.status) &&
         Objects.equals(this.billingPeriod, rbsv1plansPlanInformation.billingPeriod) &&
-        Objects.equals(this.billingCycles, rbsv1plansPlanInformation.billingCycles);
+        Objects.equals(this.billingCycles, rbsv1plansPlanInformation.billingCycles) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, name, description, status, billingPeriod, billingCycles);
+    int hashCode = Objects.hash(code, name, description, status, billingPeriod, billingCycles);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -210,6 +214,7 @@ public class Rbsv1plansPlanInformation {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (billingPeriod != null) sb.append("    billingPeriod: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingPeriod").matches() ? "[REDACTED]" : toIndentedString(billingPeriod)).append("\n");
     if (billingCycles != null) sb.append("    billingCycles: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingCycles").matches() ? "[REDACTED]" : toIndentedString(billingCycles)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -234,6 +239,7 @@ public class Rbsv1plansPlanInformation {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (billingPeriod != null) sb.append("    billingPeriod: ").append(toIndentedString(billingPeriod)).append("\n");
     if (billingCycles != null) sb.append("    billingCycles: ").append(toIndentedString(billingCycles)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

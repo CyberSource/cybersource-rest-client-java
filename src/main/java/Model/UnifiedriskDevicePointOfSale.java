@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskDevicePointOfSale
  */
 
-public class UnifiedriskDevicePointOfSale {
+public class UnifiedriskDevicePointOfSale extends ModelExtensions {
   @SerializedName("attendedIndicator")
   private Boolean attendedIndicator = null;
 
@@ -368,12 +369,15 @@ public class UnifiedriskDevicePointOfSale {
         Objects.equals(this.partialApprovalSupported, unifiedriskDevicePointOfSale.partialApprovalSupported) &&
         Objects.equals(this.securityCharacteristics, unifiedriskDevicePointOfSale.securityCharacteristics) &&
         Objects.equals(this.storageLocation, unifiedriskDevicePointOfSale.storageLocation) &&
-        Objects.equals(this.unattendedLevelCategory, unifiedriskDevicePointOfSale.unattendedLevelCategory);
+        Objects.equals(this.unattendedLevelCategory, unifiedriskDevicePointOfSale.unattendedLevelCategory) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(attendedIndicator, cardDataEntryMode, cardPresent, cardholderActivated, cardholderPresent, eCommerceData, eCommerceIndicator, iccFallbackIndicator, ipAddress, magneticStripeFallbackIndicator, motoIndicator, partialApprovalSupported, securityCharacteristics, storageLocation, unattendedLevelCategory);
+    int hashCode = Objects.hash(attendedIndicator, cardDataEntryMode, cardPresent, cardholderActivated, cardholderPresent, eCommerceData, eCommerceIndicator, iccFallbackIndicator, ipAddress, magneticStripeFallbackIndicator, motoIndicator, partialApprovalSupported, securityCharacteristics, storageLocation, unattendedLevelCategory);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -415,6 +419,7 @@ public class UnifiedriskDevicePointOfSale {
     if (securityCharacteristics != null) sb.append("    securityCharacteristics: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCharacteristics").matches() ? "[REDACTED]" : toIndentedString(securityCharacteristics)).append("\n");
     if (storageLocation != null) sb.append("    storageLocation: ").append(SENSITIVE_FIELD_PATTERN.matcher("storageLocation").matches() ? "[REDACTED]" : toIndentedString(storageLocation)).append("\n");
     if (unattendedLevelCategory != null) sb.append("    unattendedLevelCategory: ").append(SENSITIVE_FIELD_PATTERN.matcher("unattendedLevelCategory").matches() ? "[REDACTED]" : toIndentedString(unattendedLevelCategory)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -448,6 +453,7 @@ public class UnifiedriskDevicePointOfSale {
     if (securityCharacteristics != null) sb.append("    securityCharacteristics: ").append(toIndentedString(securityCharacteristics)).append("\n");
     if (storageLocation != null) sb.append("    storageLocation: ").append(toIndentedString(storageLocation)).append("\n");
     if (unattendedLevelCategory != null) sb.append("    unattendedLevelCategory: ").append(toIndentedString(unattendedLevelCategory)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

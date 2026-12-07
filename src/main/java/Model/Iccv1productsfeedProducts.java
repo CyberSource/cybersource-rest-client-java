@@ -28,13 +28,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single product to add to or update in the merchant&#39;s ACG catalog.
  */
 @ApiModel(description = "A single product to add to or update in the merchant's ACG catalog.")
 
-public class Iccv1productsfeedProducts {
+public class Iccv1productsfeedProducts extends ModelExtensions {
   @SerializedName("item_id")
   private String itemId = null;
 
@@ -1885,12 +1886,15 @@ public class Iccv1productsfeedProducts {
         Objects.equals(this.storeCountry, iccv1productsfeedProducts.storeCountry) &&
         Objects.equals(this.qAndA, iccv1productsfeedProducts.qAndA) &&
         Objects.equals(this.qandA, iccv1productsfeedProducts.qandA) &&
-        Objects.equals(this.reviews, iccv1productsfeedProducts.reviews);
+        Objects.equals(this.reviews, iccv1productsfeedProducts.reviews) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(itemId, title, description, url, imageUrl, additionalImageUrls, videoUrl, model3dUrl, availability, availabilityDate, expirationDate, price, currency, salePrice, salePriceStartDate, salePriceEndDate, unitPricingMeasure, baseMeasure, pricingTrend, geoPrice, geoAvailability, brand, gtin, mpn, productCategory, condition, material, weight, dimensions, length, width, height, dimensionsUnit, itemWeightUnit, ageGroup, color, size, sizeSystem, gender, groupId, listingHasVariations, itemGroupTitle, offerId, variantDict, customVariant1Category, customVariant1Option, customVariant2Category, customVariant2Option, customVariant3Category, customVariant3Option, sellerName, sellerUrl, marketplaceSeller, sellerPrivacyPolicy, sellerTos, shippingPrice, deliveryEstimate, pickupMethod, pickupSla, isDigital, returnPolicy, acceptsReturns, returnDeadlineInDays, acceptsExchanges, isEligibleSearch, isEligibleCheckout, popularityScore, returnRate, warning, warningUrl, ageRestriction, reviewCount, starRating, storeReviewCount, storeStarRating, relatedProductId, relationshipType, targetCountries, storeCountry, qAndA, qandA, reviews);
+    int hashCode = Objects.hash(itemId, title, description, url, imageUrl, additionalImageUrls, videoUrl, model3dUrl, availability, availabilityDate, expirationDate, price, currency, salePrice, salePriceStartDate, salePriceEndDate, unitPricingMeasure, baseMeasure, pricingTrend, geoPrice, geoAvailability, brand, gtin, mpn, productCategory, condition, material, weight, dimensions, length, width, height, dimensionsUnit, itemWeightUnit, ageGroup, color, size, sizeSystem, gender, groupId, listingHasVariations, itemGroupTitle, offerId, variantDict, customVariant1Category, customVariant1Option, customVariant2Category, customVariant2Option, customVariant3Category, customVariant3Option, sellerName, sellerUrl, marketplaceSeller, sellerPrivacyPolicy, sellerTos, shippingPrice, deliveryEstimate, pickupMethod, pickupSla, isDigital, returnPolicy, acceptsReturns, returnDeadlineInDays, acceptsExchanges, isEligibleSearch, isEligibleCheckout, popularityScore, returnRate, warning, warningUrl, ageRestriction, reviewCount, starRating, storeReviewCount, storeStarRating, relatedProductId, relationshipType, targetCountries, storeCountry, qAndA, qandA, reviews);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1999,6 +2003,7 @@ public class Iccv1productsfeedProducts {
     if (qAndA != null) sb.append("    qAndA: ").append(SENSITIVE_FIELD_PATTERN.matcher("qAndA").matches() ? "[REDACTED]" : toIndentedString(qAndA)).append("\n");
     if (qandA != null) sb.append("    qandA: ").append(SENSITIVE_FIELD_PATTERN.matcher("qandA").matches() ? "[REDACTED]" : toIndentedString(qandA)).append("\n");
     if (reviews != null) sb.append("    reviews: ").append(SENSITIVE_FIELD_PATTERN.matcher("reviews").matches() ? "[REDACTED]" : toIndentedString(reviews)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -2099,6 +2104,7 @@ public class Iccv1productsfeedProducts {
     if (qAndA != null) sb.append("    qAndA: ").append(toIndentedString(qAndA)).append("\n");
     if (qandA != null) sb.append("    qandA: ").append(toIndentedString(qandA)).append("\n");
     if (reviews != null) sb.append("    reviews: ").append(toIndentedString(reviews)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

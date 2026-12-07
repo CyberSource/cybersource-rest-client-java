@@ -26,13 +26,14 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * REST/GraphQL API integration configuration for a merchant checkout flow.
  */
 @ApiModel(description = "REST/GraphQL API integration configuration for a merchant checkout flow.")
 
-public class MerchantRegistrationResponse201ApiIntegrations {
+public class MerchantRegistrationResponse201ApiIntegrations extends ModelExtensions {
   @SerializedName("integrationSpec")
   private String integrationSpec = null;
 
@@ -116,12 +117,15 @@ public class MerchantRegistrationResponse201ApiIntegrations {
     MerchantRegistrationResponse201ApiIntegrations merchantRegistrationResponse201ApiIntegrations = (MerchantRegistrationResponse201ApiIntegrations) o;
     return Objects.equals(this.integrationSpec, merchantRegistrationResponse201ApiIntegrations.integrationSpec) &&
         Objects.equals(this.url, merchantRegistrationResponse201ApiIntegrations.url) &&
-        Objects.equals(this.metadata, merchantRegistrationResponse201ApiIntegrations.metadata);
+        Objects.equals(this.metadata, merchantRegistrationResponse201ApiIntegrations.metadata) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(integrationSpec, url, metadata);
+    int hashCode = Objects.hash(integrationSpec, url, metadata);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -151,6 +155,7 @@ public class MerchantRegistrationResponse201ApiIntegrations {
     if (integrationSpec != null) sb.append("    integrationSpec: ").append(SENSITIVE_FIELD_PATTERN.matcher("integrationSpec").matches() ? "[REDACTED]" : toIndentedString(integrationSpec)).append("\n");
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("metadata").matches() ? "[REDACTED]" : toIndentedString(metadata)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -172,6 +177,7 @@ public class MerchantRegistrationResponse201ApiIntegrations {
     if (integrationSpec != null) sb.append("    integrationSpec: ").append(toIndentedString(integrationSpec)).append("\n");
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

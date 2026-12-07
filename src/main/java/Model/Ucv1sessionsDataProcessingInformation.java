@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataProcessingInformation
  */
 
-public class Ucv1sessionsDataProcessingInformation {
+public class Ucv1sessionsDataProcessingInformation extends ModelExtensions {
   @SerializedName("reconciliationId")
   private String reconciliationId = null;
 
@@ -217,12 +218,15 @@ public class Ucv1sessionsDataProcessingInformation {
         Objects.equals(this.bankTransferOptions, ucv1sessionsDataProcessingInformation.bankTransferOptions) &&
         Objects.equals(this.businessApplicationId, ucv1sessionsDataProcessingInformation.businessApplicationId) &&
         Objects.equals(this.commerceIndicator, ucv1sessionsDataProcessingInformation.commerceIndicator) &&
-        Objects.equals(this.processingInstruction, ucv1sessionsDataProcessingInformation.processingInstruction);
+        Objects.equals(this.processingInstruction, ucv1sessionsDataProcessingInformation.processingInstruction) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reconciliationId, purposeOfPayment, authorizationOptions, recurringOptions, bankTransferOptions, businessApplicationId, commerceIndicator, processingInstruction);
+    int hashCode = Objects.hash(reconciliationId, purposeOfPayment, authorizationOptions, recurringOptions, bankTransferOptions, businessApplicationId, commerceIndicator, processingInstruction);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -257,6 +261,7 @@ public class Ucv1sessionsDataProcessingInformation {
     if (businessApplicationId != null) sb.append("    businessApplicationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessApplicationId").matches() ? "[REDACTED]" : toIndentedString(businessApplicationId)).append("\n");
     if (commerceIndicator != null) sb.append("    commerceIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("commerceIndicator").matches() ? "[REDACTED]" : toIndentedString(commerceIndicator)).append("\n");
     if (processingInstruction != null) sb.append("    processingInstruction: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInstruction").matches() ? "[REDACTED]" : toIndentedString(processingInstruction)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -283,6 +288,7 @@ public class Ucv1sessionsDataProcessingInformation {
     if (businessApplicationId != null) sb.append("    businessApplicationId: ").append(toIndentedString(businessApplicationId)).append("\n");
     if (commerceIndicator != null) sb.append("    commerceIndicator: ").append(toIndentedString(commerceIndicator)).append("\n");
     if (processingInstruction != null) sb.append("    processingInstruction: ").append(toIndentedString(processingInstruction)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

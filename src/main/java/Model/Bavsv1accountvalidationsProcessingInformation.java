@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Bavsv1accountvalidationsProcessingInformation
  */
 
-public class Bavsv1accountvalidationsProcessingInformation {
+public class Bavsv1accountvalidationsProcessingInformation extends ModelExtensions {
   @SerializedName("validationLevel")
   private Integer validationLevel = null;
 
@@ -60,12 +61,15 @@ public class Bavsv1accountvalidationsProcessingInformation {
       return false;
     }
     Bavsv1accountvalidationsProcessingInformation bavsv1accountvalidationsProcessingInformation = (Bavsv1accountvalidationsProcessingInformation) o;
-    return Objects.equals(this.validationLevel, bavsv1accountvalidationsProcessingInformation.validationLevel);
+    return Objects.equals(this.validationLevel, bavsv1accountvalidationsProcessingInformation.validationLevel) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(validationLevel);
+    int hashCode = Objects.hash(validationLevel);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Bavsv1accountvalidationsProcessingInformation {
     sb.append("class Bavsv1accountvalidationsProcessingInformation {\n");
     
     if (validationLevel != null) sb.append("    validationLevel: ").append(SENSITIVE_FIELD_PATTERN.matcher("validationLevel").matches() ? "[REDACTED]" : toIndentedString(validationLevel)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Bavsv1accountvalidationsProcessingInformation {
     sb.append("class Bavsv1accountvalidationsProcessingInformation {\n");
     
     if (validationLevel != null) sb.append("    validationLevel: ").append(toIndentedString(validationLevel)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

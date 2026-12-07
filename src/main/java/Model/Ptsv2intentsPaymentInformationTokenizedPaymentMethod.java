@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsPaymentInformationTokenizedPaymentMethod
  */
 
-public class Ptsv2intentsPaymentInformationTokenizedPaymentMethod {
+public class Ptsv2intentsPaymentInformationTokenizedPaymentMethod extends ModelExtensions {
   @SerializedName("description")
   private String description = null;
 
@@ -126,12 +127,15 @@ public class Ptsv2intentsPaymentInformationTokenizedPaymentMethod {
     return Objects.equals(this.description, ptsv2intentsPaymentInformationTokenizedPaymentMethod.description) &&
         Objects.equals(this.usagePattern, ptsv2intentsPaymentInformationTokenizedPaymentMethod.usagePattern) &&
         Objects.equals(this.usageType, ptsv2intentsPaymentInformationTokenizedPaymentMethod.usageType) &&
-        Objects.equals(this.allowMultipleTokens, ptsv2intentsPaymentInformationTokenizedPaymentMethod.allowMultipleTokens);
+        Objects.equals(this.allowMultipleTokens, ptsv2intentsPaymentInformationTokenizedPaymentMethod.allowMultipleTokens) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, usagePattern, usageType, allowMultipleTokens);
+    int hashCode = Objects.hash(description, usagePattern, usageType, allowMultipleTokens);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv2intentsPaymentInformationTokenizedPaymentMethod {
     if (usagePattern != null) sb.append("    usagePattern: ").append(SENSITIVE_FIELD_PATTERN.matcher("usagePattern").matches() ? "[REDACTED]" : toIndentedString(usagePattern)).append("\n");
     if (usageType != null) sb.append("    usageType: ").append(SENSITIVE_FIELD_PATTERN.matcher("usageType").matches() ? "[REDACTED]" : toIndentedString(usageType)).append("\n");
     if (allowMultipleTokens != null) sb.append("    allowMultipleTokens: ").append(SENSITIVE_FIELD_PATTERN.matcher("allowMultipleTokens").matches() ? "[REDACTED]" : toIndentedString(allowMultipleTokens)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv2intentsPaymentInformationTokenizedPaymentMethod {
     if (usagePattern != null) sb.append("    usagePattern: ").append(toIndentedString(usagePattern)).append("\n");
     if (usageType != null) sb.append("    usageType: ").append(toIndentedString(usageType)).append("\n");
     if (allowMultipleTokens != null) sb.append("    allowMultipleTokens: ").append(toIndentedString(allowMultipleTokens)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsCapturesPost201ResponseProcessingInformation
  */
 
-public class PtsV2PaymentsCapturesPost201ResponseProcessingInformation {
+public class PtsV2PaymentsCapturesPost201ResponseProcessingInformation extends ModelExtensions {
   @SerializedName("enhancedDataEnabled")
   private Boolean enhancedDataEnabled = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PaymentsCapturesPost201ResponseProcessingInformation {
       return false;
     }
     PtsV2PaymentsCapturesPost201ResponseProcessingInformation ptsV2PaymentsCapturesPost201ResponseProcessingInformation = (PtsV2PaymentsCapturesPost201ResponseProcessingInformation) o;
-    return Objects.equals(this.enhancedDataEnabled, ptsV2PaymentsCapturesPost201ResponseProcessingInformation.enhancedDataEnabled);
+    return Objects.equals(this.enhancedDataEnabled, ptsV2PaymentsCapturesPost201ResponseProcessingInformation.enhancedDataEnabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enhancedDataEnabled);
+    int hashCode = Objects.hash(enhancedDataEnabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PaymentsCapturesPost201ResponseProcessingInformation {
     sb.append("class PtsV2PaymentsCapturesPost201ResponseProcessingInformation {\n");
     
     if (enhancedDataEnabled != null) sb.append("    enhancedDataEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enhancedDataEnabled").matches() ? "[REDACTED]" : toIndentedString(enhancedDataEnabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PaymentsCapturesPost201ResponseProcessingInformation {
     sb.append("class PtsV2PaymentsCapturesPost201ResponseProcessingInformation {\n");
     
     if (enhancedDataEnabled != null) sb.append("    enhancedDataEnabled: ").append(toIndentedString(enhancedDataEnabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RetrieveOrDeletePaymentTokenResponseOrderInformationShipTo
  */
 
-public class RetrieveOrDeletePaymentTokenResponseOrderInformationShipTo {
+public class RetrieveOrDeletePaymentTokenResponseOrderInformationShipTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -214,12 +215,15 @@ public class RetrieveOrDeletePaymentTokenResponseOrderInformationShipTo {
         Objects.equals(this.administrativeArea, retrieveOrDeletePaymentTokenResponseOrderInformationShipTo.administrativeArea) &&
         Objects.equals(this.locality, retrieveOrDeletePaymentTokenResponseOrderInformationShipTo.locality) &&
         Objects.equals(this.postalCode, retrieveOrDeletePaymentTokenResponseOrderInformationShipTo.postalCode) &&
-        Objects.equals(this.country, retrieveOrDeletePaymentTokenResponseOrderInformationShipTo.country);
+        Objects.equals(this.country, retrieveOrDeletePaymentTokenResponseOrderInformationShipTo.country) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, address1, address2, administrativeArea, locality, postalCode, country);
+    int hashCode = Objects.hash(firstName, lastName, address1, address2, administrativeArea, locality, postalCode, country);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class RetrieveOrDeletePaymentTokenResponseOrderInformationShipTo {
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class RetrieveOrDeletePaymentTokenResponseOrderInformationShipTo {
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

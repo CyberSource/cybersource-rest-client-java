@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsPaymentInformationTokenizedCard
  */
 
-public class Riskv1authenticationsPaymentInformationTokenizedCard {
+public class Riskv1authenticationsPaymentInformationTokenizedCard extends ModelExtensions {
   @SerializedName("transactionType")
   private String transactionType = null;
 
@@ -192,12 +193,15 @@ public class Riskv1authenticationsPaymentInformationTokenizedCard {
         Objects.equals(this.expirationYear, riskv1authenticationsPaymentInformationTokenizedCard.expirationYear) &&
         Objects.equals(this.cryptogram, riskv1authenticationsPaymentInformationTokenizedCard.cryptogram) &&
         Objects.equals(this.securityCode, riskv1authenticationsPaymentInformationTokenizedCard.securityCode) &&
-        Objects.equals(this.number, riskv1authenticationsPaymentInformationTokenizedCard.number);
+        Objects.equals(this.number, riskv1authenticationsPaymentInformationTokenizedCard.number) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionType, type, expirationMonth, expirationYear, cryptogram, securityCode, number);
+    int hashCode = Objects.hash(transactionType, type, expirationMonth, expirationYear, cryptogram, securityCode, number);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class Riskv1authenticationsPaymentInformationTokenizedCard {
     if (cryptogram != null) sb.append("    cryptogram: ").append(SENSITIVE_FIELD_PATTERN.matcher("cryptogram").matches() ? "[REDACTED]" : toIndentedString(cryptogram)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class Riskv1authenticationsPaymentInformationTokenizedCard {
     if (cryptogram != null) sb.append("    cryptogram: ").append(toIndentedString(cryptogram)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

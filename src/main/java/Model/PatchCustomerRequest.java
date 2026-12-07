@@ -34,12 +34,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PatchCustomerRequest
  */
 
-public class PatchCustomerRequest {
+public class PatchCustomerRequest extends ModelExtensions {
   @SerializedName("_links")
   private Tmsv2tokenizeTokenInformationCustomerLinks links = null;
 
@@ -277,12 +278,15 @@ public class PatchCustomerRequest {
         Objects.equals(this.defaultPaymentInstrument, patchCustomerRequest.defaultPaymentInstrument) &&
         Objects.equals(this.defaultShippingAddress, patchCustomerRequest.defaultShippingAddress) &&
         Objects.equals(this.metadata, patchCustomerRequest.metadata) &&
-        Objects.equals(this.embedded, patchCustomerRequest.embedded);
+        Objects.equals(this.embedded, patchCustomerRequest.embedded) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, objectInformation, buyerInformation, clientReferenceInformation, merchantDefinedInformation, defaultPaymentInstrument, defaultShippingAddress, metadata, embedded);
+    int hashCode = Objects.hash(links, id, objectInformation, buyerInformation, clientReferenceInformation, merchantDefinedInformation, defaultPaymentInstrument, defaultShippingAddress, metadata, embedded);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -319,6 +323,7 @@ public class PatchCustomerRequest {
     if (defaultShippingAddress != null) sb.append("    defaultShippingAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("defaultShippingAddress").matches() ? "[REDACTED]" : toIndentedString(defaultShippingAddress)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("metadata").matches() ? "[REDACTED]" : toIndentedString(metadata)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(SENSITIVE_FIELD_PATTERN.matcher("embedded").matches() ? "[REDACTED]" : toIndentedString(embedded)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -347,6 +352,7 @@ public class PatchCustomerRequest {
     if (defaultShippingAddress != null) sb.append("    defaultShippingAddress: ").append(toIndentedString(defaultShippingAddress)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(toIndentedString(embedded)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

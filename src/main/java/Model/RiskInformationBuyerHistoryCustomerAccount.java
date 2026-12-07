@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskInformationBuyerHistoryCustomerAccount
  */
 
-public class RiskInformationBuyerHistoryCustomerAccount {
+public class RiskInformationBuyerHistoryCustomerAccount extends ModelExtensions {
   @SerializedName("lastChangeDate")
   private String lastChangeDate = null;
 
@@ -170,12 +171,15 @@ public class RiskInformationBuyerHistoryCustomerAccount {
         Objects.equals(this.modificationHistory, riskInformationBuyerHistoryCustomerAccount.modificationHistory) &&
         Objects.equals(this.passwordHistory, riskInformationBuyerHistoryCustomerAccount.passwordHistory) &&
         Objects.equals(this.createDate, riskInformationBuyerHistoryCustomerAccount.createDate) &&
-        Objects.equals(this.passwordChangeDate, riskInformationBuyerHistoryCustomerAccount.passwordChangeDate);
+        Objects.equals(this.passwordChangeDate, riskInformationBuyerHistoryCustomerAccount.passwordChangeDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(lastChangeDate, creationHistory, modificationHistory, passwordHistory, createDate, passwordChangeDate);
+    int hashCode = Objects.hash(lastChangeDate, creationHistory, modificationHistory, passwordHistory, createDate, passwordChangeDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class RiskInformationBuyerHistoryCustomerAccount {
     if (passwordHistory != null) sb.append("    passwordHistory: ").append(SENSITIVE_FIELD_PATTERN.matcher("passwordHistory").matches() ? "[REDACTED]" : toIndentedString(passwordHistory)).append("\n");
     if (createDate != null) sb.append("    createDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("createDate").matches() ? "[REDACTED]" : toIndentedString(createDate)).append("\n");
     if (passwordChangeDate != null) sb.append("    passwordChangeDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("passwordChangeDate").matches() ? "[REDACTED]" : toIndentedString(passwordChangeDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class RiskInformationBuyerHistoryCustomerAccount {
     if (passwordHistory != null) sb.append("    passwordHistory: ").append(toIndentedString(passwordHistory)).append("\n");
     if (createDate != null) sb.append("    createDate: ").append(toIndentedString(createDate)).append("\n");
     if (passwordChangeDate != null) sb.append("    passwordChangeDate: ").append(toIndentedString(passwordChangeDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

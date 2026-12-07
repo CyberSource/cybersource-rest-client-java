@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentAccountInformation
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentAccountInformation {
+public class PtsV2PaymentsPost201ResponsePaymentAccountInformation extends ModelExtensions {
   @SerializedName("card")
   private PtsV2PaymentsPost201ResponsePaymentAccountInformationCard card = null;
 
@@ -84,12 +85,15 @@ public class PtsV2PaymentsPost201ResponsePaymentAccountInformation {
     }
     PtsV2PaymentsPost201ResponsePaymentAccountInformation ptsV2PaymentsPost201ResponsePaymentAccountInformation = (PtsV2PaymentsPost201ResponsePaymentAccountInformation) o;
     return Objects.equals(this.card, ptsV2PaymentsPost201ResponsePaymentAccountInformation.card) &&
-        Objects.equals(this.tokenizedCard, ptsV2PaymentsPost201ResponsePaymentAccountInformation.tokenizedCard);
+        Objects.equals(this.tokenizedCard, ptsV2PaymentsPost201ResponsePaymentAccountInformation.tokenizedCard) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, tokenizedCard);
+    int hashCode = Objects.hash(card, tokenizedCard);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PtsV2PaymentsPost201ResponsePaymentAccountInformation {
     
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCard").matches() ? "[REDACTED]" : toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PtsV2PaymentsPost201ResponsePaymentAccountInformation {
     
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

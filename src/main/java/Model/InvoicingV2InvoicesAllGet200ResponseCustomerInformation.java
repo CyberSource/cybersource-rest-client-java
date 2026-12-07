@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoicesAllGet200ResponseCustomerInformation
  */
 
-public class InvoicingV2InvoicesAllGet200ResponseCustomerInformation {
+public class InvoicingV2InvoicesAllGet200ResponseCustomerInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -82,12 +83,15 @@ public class InvoicingV2InvoicesAllGet200ResponseCustomerInformation {
     }
     InvoicingV2InvoicesAllGet200ResponseCustomerInformation invoicingV2InvoicesAllGet200ResponseCustomerInformation = (InvoicingV2InvoicesAllGet200ResponseCustomerInformation) o;
     return Objects.equals(this.name, invoicingV2InvoicesAllGet200ResponseCustomerInformation.name) &&
-        Objects.equals(this.merchantCustomerId, invoicingV2InvoicesAllGet200ResponseCustomerInformation.merchantCustomerId);
+        Objects.equals(this.merchantCustomerId, invoicingV2InvoicesAllGet200ResponseCustomerInformation.merchantCustomerId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, merchantCustomerId);
+    int hashCode = Objects.hash(name, merchantCustomerId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class InvoicingV2InvoicesAllGet200ResponseCustomerInformation {
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCustomerId").matches() ? "[REDACTED]" : toIndentedString(merchantCustomerId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class InvoicingV2InvoicesAllGet200ResponseCustomerInformation {
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(toIndentedString(merchantCustomerId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

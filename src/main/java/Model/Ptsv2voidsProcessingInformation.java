@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2voidsProcessingInformation
  */
 
-public class Ptsv2voidsProcessingInformation {
+public class Ptsv2voidsProcessingInformation extends ModelExtensions {
   @SerializedName("paymentId")
   private String paymentId = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2voidsProcessingInformation {
       return false;
     }
     Ptsv2voidsProcessingInformation ptsv2voidsProcessingInformation = (Ptsv2voidsProcessingInformation) o;
-    return Objects.equals(this.paymentId, ptsv2voidsProcessingInformation.paymentId);
+    return Objects.equals(this.paymentId, ptsv2voidsProcessingInformation.paymentId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentId);
+    int hashCode = Objects.hash(paymentId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2voidsProcessingInformation {
     sb.append("class Ptsv2voidsProcessingInformation {\n");
     
     if (paymentId != null) sb.append("    paymentId: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentId").matches() ? "[REDACTED]" : toIndentedString(paymentId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2voidsProcessingInformation {
     sb.append("class Ptsv2voidsProcessingInformation {\n");
     
     if (paymentId != null) sb.append("    paymentId: ").append(toIndentedString(paymentId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidreversalsClientReferenceInformationPartner
  */
 
-public class Ptsv2paymentsidreversalsClientReferenceInformationPartner {
+public class Ptsv2paymentsidreversalsClientReferenceInformationPartner extends ModelExtensions {
   @SerializedName("developerId")
   private String developerId = null;
 
@@ -104,12 +105,15 @@ public class Ptsv2paymentsidreversalsClientReferenceInformationPartner {
     Ptsv2paymentsidreversalsClientReferenceInformationPartner ptsv2paymentsidreversalsClientReferenceInformationPartner = (Ptsv2paymentsidreversalsClientReferenceInformationPartner) o;
     return Objects.equals(this.developerId, ptsv2paymentsidreversalsClientReferenceInformationPartner.developerId) &&
         Objects.equals(this.solutionId, ptsv2paymentsidreversalsClientReferenceInformationPartner.solutionId) &&
-        Objects.equals(this.thirdPartyCertificationNumber, ptsv2paymentsidreversalsClientReferenceInformationPartner.thirdPartyCertificationNumber);
+        Objects.equals(this.thirdPartyCertificationNumber, ptsv2paymentsidreversalsClientReferenceInformationPartner.thirdPartyCertificationNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(developerId, solutionId, thirdPartyCertificationNumber);
+    int hashCode = Objects.hash(developerId, solutionId, thirdPartyCertificationNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Ptsv2paymentsidreversalsClientReferenceInformationPartner {
     if (developerId != null) sb.append("    developerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("developerId").matches() ? "[REDACTED]" : toIndentedString(developerId)).append("\n");
     if (solutionId != null) sb.append("    solutionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("solutionId").matches() ? "[REDACTED]" : toIndentedString(solutionId)).append("\n");
     if (thirdPartyCertificationNumber != null) sb.append("    thirdPartyCertificationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("thirdPartyCertificationNumber").matches() ? "[REDACTED]" : toIndentedString(thirdPartyCertificationNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Ptsv2paymentsidreversalsClientReferenceInformationPartner {
     if (developerId != null) sb.append("    developerId: ").append(toIndentedString(developerId)).append("\n");
     if (solutionId != null) sb.append("    solutionId: ").append(toIndentedString(solutionId)).append("\n");
     if (thirdPartyCertificationNumber != null) sb.append("    thirdPartyCertificationNumber: ").append(toIndentedString(thirdPartyCertificationNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

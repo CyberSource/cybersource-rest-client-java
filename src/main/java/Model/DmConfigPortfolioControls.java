@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigPortfolioControls
  */
 
-public class DmConfigPortfolioControls {
+public class DmConfigPortfolioControls extends ModelExtensions {
   @SerializedName("hideRiskMenus")
   private Boolean hideRiskMenus = null;
 
@@ -82,12 +83,15 @@ public class DmConfigPortfolioControls {
     }
     DmConfigPortfolioControls dmConfigPortfolioControls = (DmConfigPortfolioControls) o;
     return Objects.equals(this.hideRiskMenus, dmConfigPortfolioControls.hideRiskMenus) &&
-        Objects.equals(this.hideRiskTransactionData, dmConfigPortfolioControls.hideRiskTransactionData);
+        Objects.equals(this.hideRiskTransactionData, dmConfigPortfolioControls.hideRiskTransactionData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(hideRiskMenus, hideRiskTransactionData);
+    int hashCode = Objects.hash(hideRiskMenus, hideRiskTransactionData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class DmConfigPortfolioControls {
     
     if (hideRiskMenus != null) sb.append("    hideRiskMenus: ").append(SENSITIVE_FIELD_PATTERN.matcher("hideRiskMenus").matches() ? "[REDACTED]" : toIndentedString(hideRiskMenus)).append("\n");
     if (hideRiskTransactionData != null) sb.append("    hideRiskTransactionData: ").append(SENSITIVE_FIELD_PATTERN.matcher("hideRiskTransactionData").matches() ? "[REDACTED]" : toIndentedString(hideRiskTransactionData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class DmConfigPortfolioControls {
     
     if (hideRiskMenus != null) sb.append("    hideRiskMenus: ").append(toIndentedString(hideRiskMenus)).append("\n");
     if (hideRiskTransactionData != null) sb.append("    hideRiskTransactionData: ").append(toIndentedString(hideRiskTransactionData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

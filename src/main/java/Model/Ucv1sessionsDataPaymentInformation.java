@@ -16,6 +16,7 @@ package Model;
 import java.util.Objects;
 import java.util.Arrays;
 import Model.Ucv1sessionsDataPaymentInformationCard;
+import Model.Upv1capturecontextsDataPaymentInformationEWallet;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -24,14 +25,18 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataPaymentInformation
  */
 
-public class Ucv1sessionsDataPaymentInformation {
+public class Ucv1sessionsDataPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Ucv1sessionsDataPaymentInformationCard card = null;
+
+  @SerializedName("eWallet")
+  private Upv1capturecontextsDataPaymentInformationEWallet eWallet = null;
 
   public Ucv1sessionsDataPaymentInformation card(Ucv1sessionsDataPaymentInformationCard card) {
     this.card = card;
@@ -51,6 +56,24 @@ public class Ucv1sessionsDataPaymentInformation {
     this.card = card;
   }
 
+  public Ucv1sessionsDataPaymentInformation eWallet(Upv1capturecontextsDataPaymentInformationEWallet eWallet) {
+    this.eWallet = eWallet;
+    return this;
+  }
+
+   /**
+   * Get eWallet
+   * @return eWallet
+  **/
+  @ApiModelProperty(value = "")
+  public Upv1capturecontextsDataPaymentInformationEWallet getEWallet() {
+    return eWallet;
+  }
+
+  public void setEWallet(Upv1capturecontextsDataPaymentInformationEWallet eWallet) {
+    this.eWallet = eWallet;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -61,12 +84,16 @@ public class Ucv1sessionsDataPaymentInformation {
       return false;
     }
     Ucv1sessionsDataPaymentInformation ucv1sessionsDataPaymentInformation = (Ucv1sessionsDataPaymentInformation) o;
-    return Objects.equals(this.card, ucv1sessionsDataPaymentInformation.card);
+    return Objects.equals(this.card, ucv1sessionsDataPaymentInformation.card) &&
+        Objects.equals(this.eWallet, ucv1sessionsDataPaymentInformation.eWallet) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card);
+    int hashCode = Objects.hash(card, eWallet);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +121,8 @@ public class Ucv1sessionsDataPaymentInformation {
     sb.append("class Ucv1sessionsDataPaymentInformation {\n");
     
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
+    if (eWallet != null) sb.append("    eWallet: ").append(SENSITIVE_FIELD_PATTERN.matcher("eWallet").matches() ? "[REDACTED]" : toIndentedString(eWallet)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +142,8 @@ public class Ucv1sessionsDataPaymentInformation {
     sb.append("class Ucv1sessionsDataPaymentInformation {\n");
     
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
+    if (eWallet != null) sb.append("    eWallet: ").append(toIndentedString(eWallet)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

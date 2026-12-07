@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPaymentInformationFluidData
  */
 
-public class Ptsv2paymentsPaymentInformationFluidData {
+public class Ptsv2paymentsPaymentInformationFluidData extends ModelExtensions {
   @SerializedName("keySerialNumber")
   private String keySerialNumber = null;
 
@@ -126,12 +127,15 @@ public class Ptsv2paymentsPaymentInformationFluidData {
     return Objects.equals(this.keySerialNumber, ptsv2paymentsPaymentInformationFluidData.keySerialNumber) &&
         Objects.equals(this.descriptor, ptsv2paymentsPaymentInformationFluidData.descriptor) &&
         Objects.equals(this.value, ptsv2paymentsPaymentInformationFluidData.value) &&
-        Objects.equals(this.encoding, ptsv2paymentsPaymentInformationFluidData.encoding);
+        Objects.equals(this.encoding, ptsv2paymentsPaymentInformationFluidData.encoding) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(keySerialNumber, descriptor, value, encoding);
+    int hashCode = Objects.hash(keySerialNumber, descriptor, value, encoding);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv2paymentsPaymentInformationFluidData {
     if (descriptor != null) sb.append("    descriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("descriptor").matches() ? "[REDACTED]" : toIndentedString(descriptor)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
     if (encoding != null) sb.append("    encoding: ").append(SENSITIVE_FIELD_PATTERN.matcher("encoding").matches() ? "[REDACTED]" : toIndentedString(encoding)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv2paymentsPaymentInformationFluidData {
     if (descriptor != null) sb.append("    descriptor: ").append(toIndentedString(descriptor)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
     if (encoding != null) sb.append("    encoding: ").append(toIndentedString(encoding)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

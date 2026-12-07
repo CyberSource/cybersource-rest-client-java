@@ -26,13 +26,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Plan list.
  */
 @ApiModel(description = "Plan list.")
 
-public class GetAllPlansResponsePlans {
+public class GetAllPlansResponsePlans extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -130,12 +131,15 @@ public class GetAllPlansResponsePlans {
     return Objects.equals(this.links, getAllPlansResponsePlans.links) &&
         Objects.equals(this.id, getAllPlansResponsePlans.id) &&
         Objects.equals(this.planInformation, getAllPlansResponsePlans.planInformation) &&
-        Objects.equals(this.orderInformation, getAllPlansResponsePlans.orderInformation);
+        Objects.equals(this.orderInformation, getAllPlansResponsePlans.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, planInformation, orderInformation);
+    int hashCode = Objects.hash(links, id, planInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class GetAllPlansResponsePlans {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (planInformation != null) sb.append("    planInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("planInformation").matches() ? "[REDACTED]" : toIndentedString(planInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class GetAllPlansResponsePlans {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (planInformation != null) sb.append("    planInformation: ").append(toIndentedString(planInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

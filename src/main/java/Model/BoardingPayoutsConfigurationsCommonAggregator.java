@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingPayoutsConfigurationsCommonAggregator
  */
 
-public class BoardingPayoutsConfigurationsCommonAggregator {
+public class BoardingPayoutsConfigurationsCommonAggregator extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -104,12 +105,15 @@ public class BoardingPayoutsConfigurationsCommonAggregator {
     BoardingPayoutsConfigurationsCommonAggregator boardingPayoutsConfigurationsCommonAggregator = (BoardingPayoutsConfigurationsCommonAggregator) o;
     return Objects.equals(this.id, boardingPayoutsConfigurationsCommonAggregator.id) &&
         Objects.equals(this.name, boardingPayoutsConfigurationsCommonAggregator.name) &&
-        Objects.equals(this.subMerchantId, boardingPayoutsConfigurationsCommonAggregator.subMerchantId);
+        Objects.equals(this.subMerchantId, boardingPayoutsConfigurationsCommonAggregator.subMerchantId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, subMerchantId);
+    int hashCode = Objects.hash(id, name, subMerchantId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class BoardingPayoutsConfigurationsCommonAggregator {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (subMerchantId != null) sb.append("    subMerchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("subMerchantId").matches() ? "[REDACTED]" : toIndentedString(subMerchantId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class BoardingPayoutsConfigurationsCommonAggregator {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (subMerchantId != null) sb.append("    subMerchantId: ").append(toIndentedString(subMerchantId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

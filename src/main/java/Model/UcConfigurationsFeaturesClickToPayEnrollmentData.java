@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UcConfigurationsFeaturesClickToPayEnrollmentData
  */
 
-public class UcConfigurationsFeaturesClickToPayEnrollmentData {
+public class UcConfigurationsFeaturesClickToPayEnrollmentData extends ModelExtensions {
   @SerializedName("merchantName")
   private String merchantName = null;
 
@@ -126,12 +127,15 @@ public class UcConfigurationsFeaturesClickToPayEnrollmentData {
     return Objects.equals(this.merchantName, ucConfigurationsFeaturesClickToPayEnrollmentData.merchantName) &&
         Objects.equals(this.merchantURL, ucConfigurationsFeaturesClickToPayEnrollmentData.merchantURL) &&
         Objects.equals(this.acquirerBIN, ucConfigurationsFeaturesClickToPayEnrollmentData.acquirerBIN) &&
-        Objects.equals(this.acquirerName, ucConfigurationsFeaturesClickToPayEnrollmentData.acquirerName);
+        Objects.equals(this.acquirerName, ucConfigurationsFeaturesClickToPayEnrollmentData.acquirerName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantName, merchantURL, acquirerBIN, acquirerName);
+    int hashCode = Objects.hash(merchantName, merchantURL, acquirerBIN, acquirerName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class UcConfigurationsFeaturesClickToPayEnrollmentData {
     if (merchantURL != null) sb.append("    merchantURL: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantURL").matches() ? "[REDACTED]" : toIndentedString(merchantURL)).append("\n");
     if (acquirerBIN != null) sb.append("    acquirerBIN: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerBIN").matches() ? "[REDACTED]" : toIndentedString(acquirerBIN)).append("\n");
     if (acquirerName != null) sb.append("    acquirerName: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerName").matches() ? "[REDACTED]" : toIndentedString(acquirerName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class UcConfigurationsFeaturesClickToPayEnrollmentData {
     if (merchantURL != null) sb.append("    merchantURL: ").append(toIndentedString(merchantURL)).append("\n");
     if (acquirerBIN != null) sb.append("    acquirerBIN: ").append(toIndentedString(acquirerBIN)).append("\n");
     if (acquirerName != null) sb.append("    acquirerName: ").append(toIndentedString(acquirerName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

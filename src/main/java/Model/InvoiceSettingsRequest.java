@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoiceSettingsRequest
  */
 
-public class InvoiceSettingsRequest {
+public class InvoiceSettingsRequest extends ModelExtensions {
   @SerializedName("invoiceSettingsInformation")
   private Invoicingv2invoiceSettingsInvoiceSettingsInformation invoiceSettingsInformation = null;
 
@@ -61,12 +62,15 @@ public class InvoiceSettingsRequest {
       return false;
     }
     InvoiceSettingsRequest invoiceSettingsRequest = (InvoiceSettingsRequest) o;
-    return Objects.equals(this.invoiceSettingsInformation, invoiceSettingsRequest.invoiceSettingsInformation);
+    return Objects.equals(this.invoiceSettingsInformation, invoiceSettingsRequest.invoiceSettingsInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(invoiceSettingsInformation);
+    int hashCode = Objects.hash(invoiceSettingsInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class InvoiceSettingsRequest {
     sb.append("class InvoiceSettingsRequest {\n");
     
     if (invoiceSettingsInformation != null) sb.append("    invoiceSettingsInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceSettingsInformation").matches() ? "[REDACTED]" : toIndentedString(invoiceSettingsInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class InvoiceSettingsRequest {
     sb.append("class InvoiceSettingsRequest {\n");
     
     if (invoiceSettingsInformation != null) sb.append("    invoiceSettingsInformation: ").append(toIndentedString(invoiceSettingsInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

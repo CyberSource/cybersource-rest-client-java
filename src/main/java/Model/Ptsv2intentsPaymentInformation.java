@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsPaymentInformation
  */
 
-public class Ptsv2intentsPaymentInformation {
+public class Ptsv2intentsPaymentInformation extends ModelExtensions {
   @SerializedName("paymentType")
   private Ptsv2intentsPaymentInformationPaymentType paymentType = null;
 
@@ -129,12 +130,15 @@ public class Ptsv2intentsPaymentInformation {
     return Objects.equals(this.paymentType, ptsv2intentsPaymentInformation.paymentType) &&
         Objects.equals(this.tokenizedPaymentMethod, ptsv2intentsPaymentInformation.tokenizedPaymentMethod) &&
         Objects.equals(this.industryType, ptsv2intentsPaymentInformation.industryType) &&
-        Objects.equals(this.eWallet, ptsv2intentsPaymentInformation.eWallet);
+        Objects.equals(this.eWallet, ptsv2intentsPaymentInformation.eWallet) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentType, tokenizedPaymentMethod, industryType, eWallet);
+    int hashCode = Objects.hash(paymentType, tokenizedPaymentMethod, industryType, eWallet);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -165,6 +169,7 @@ public class Ptsv2intentsPaymentInformation {
     if (tokenizedPaymentMethod != null) sb.append("    tokenizedPaymentMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedPaymentMethod").matches() ? "[REDACTED]" : toIndentedString(tokenizedPaymentMethod)).append("\n");
     if (industryType != null) sb.append("    industryType: ").append(SENSITIVE_FIELD_PATTERN.matcher("industryType").matches() ? "[REDACTED]" : toIndentedString(industryType)).append("\n");
     if (eWallet != null) sb.append("    eWallet: ").append(SENSITIVE_FIELD_PATTERN.matcher("eWallet").matches() ? "[REDACTED]" : toIndentedString(eWallet)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -187,6 +192,7 @@ public class Ptsv2intentsPaymentInformation {
     if (tokenizedPaymentMethod != null) sb.append("    tokenizedPaymentMethod: ").append(toIndentedString(tokenizedPaymentMethod)).append("\n");
     if (industryType != null) sb.append("    industryType: ").append(toIndentedString(industryType)).append("\n");
     if (eWallet != null) sb.append("    eWallet: ").append(toIndentedString(eWallet)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

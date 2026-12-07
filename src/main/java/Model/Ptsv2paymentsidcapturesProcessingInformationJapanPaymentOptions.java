@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions
  */
 
-public class Ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions {
+public class Ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions extends ModelExtensions {
   @SerializedName("paymentMethod")
   private String paymentMethod = null;
 
@@ -214,12 +215,15 @@ public class Ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions {
         Objects.equals(this.bonusAmount, ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions.bonusAmount) &&
         Objects.equals(this.bonusMonth, ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions.bonusMonth) &&
         Objects.equals(this.secondBonusAmount, ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions.secondBonusAmount) &&
-        Objects.equals(this.secondBonusMonth, ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions.secondBonusMonth);
+        Objects.equals(this.secondBonusMonth, ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions.secondBonusMonth) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentMethod, bonuses, installments, firstBillingMonth, bonusAmount, bonusMonth, secondBonusAmount, secondBonusMonth);
+    int hashCode = Objects.hash(paymentMethod, bonuses, installments, firstBillingMonth, bonusAmount, bonusMonth, secondBonusAmount, secondBonusMonth);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class Ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions {
     if (bonusMonth != null) sb.append("    bonusMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("bonusMonth").matches() ? "[REDACTED]" : toIndentedString(bonusMonth)).append("\n");
     if (secondBonusAmount != null) sb.append("    secondBonusAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("secondBonusAmount").matches() ? "[REDACTED]" : toIndentedString(secondBonusAmount)).append("\n");
     if (secondBonusMonth != null) sb.append("    secondBonusMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("secondBonusMonth").matches() ? "[REDACTED]" : toIndentedString(secondBonusMonth)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class Ptsv2paymentsidcapturesProcessingInformationJapanPaymentOptions {
     if (bonusMonth != null) sb.append("    bonusMonth: ").append(toIndentedString(bonusMonth)).append("\n");
     if (secondBonusAmount != null) sb.append("    secondBonusAmount: ").append(toIndentedString(secondBonusAmount)).append("\n");
     if (secondBonusMonth != null) sb.append("    secondBonusMonth: ").append(toIndentedString(secondBonusMonth)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

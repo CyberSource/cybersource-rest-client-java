@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard
  */
 
-public class Tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard {
+public class Tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard extends ModelExtensions {
   @SerializedName("last4")
   private String last4 = null;
 
@@ -104,12 +105,15 @@ public class Tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCa
     Tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard = (Tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard) o;
     return Objects.equals(this.last4, tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard.last4) &&
         Objects.equals(this.expirationMonth, tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard.expirationMonth) &&
-        Objects.equals(this.expirationYear, tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard.expirationYear);
+        Objects.equals(this.expirationYear, tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCard.expirationYear) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(last4, expirationMonth, expirationYear);
+    int hashCode = Objects.hash(last4, expirationMonth, expirationYear);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCa
     if (last4 != null) sb.append("    last4: ").append(SENSITIVE_FIELD_PATTERN.matcher("last4").matches() ? "[REDACTED]" : toIndentedString(last4)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationMonth").matches() ? "[REDACTED]" : toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Tmsv2tokenizedcardstokenizedCardIdissuerlifecycleeventsimulationsCa
     if (last4 != null) sb.append("    last4: ").append(toIndentedString(last4)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

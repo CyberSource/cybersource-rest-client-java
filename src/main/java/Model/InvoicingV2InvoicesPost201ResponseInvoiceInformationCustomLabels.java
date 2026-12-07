@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels
  */
 
-public class InvoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels {
+public class InvoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels extends ModelExtensions {
   @SerializedName("key")
   private String key = null;
 
@@ -148,12 +149,15 @@ public class InvoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels {
         Objects.equals(this.value, invoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels.value) &&
         Objects.equals(this.hidden, invoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels.hidden) &&
         Objects.equals(this.hiddenForInvoice, invoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels.hiddenForInvoice) &&
-        Objects.equals(this.hiddenForItem, invoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels.hiddenForItem);
+        Objects.equals(this.hiddenForItem, invoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels.hiddenForItem) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, value, hidden, hiddenForInvoice, hiddenForItem);
+    int hashCode = Objects.hash(key, value, hidden, hiddenForInvoice, hiddenForItem);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class InvoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels {
     if (hidden != null) sb.append("    hidden: ").append(SENSITIVE_FIELD_PATTERN.matcher("hidden").matches() ? "[REDACTED]" : toIndentedString(hidden)).append("\n");
     if (hiddenForInvoice != null) sb.append("    hiddenForInvoice: ").append(SENSITIVE_FIELD_PATTERN.matcher("hiddenForInvoice").matches() ? "[REDACTED]" : toIndentedString(hiddenForInvoice)).append("\n");
     if (hiddenForItem != null) sb.append("    hiddenForItem: ").append(SENSITIVE_FIELD_PATTERN.matcher("hiddenForItem").matches() ? "[REDACTED]" : toIndentedString(hiddenForItem)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class InvoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels {
     if (hidden != null) sb.append("    hidden: ").append(toIndentedString(hidden)).append("\n");
     if (hiddenForInvoice != null) sb.append("    hiddenForInvoice: ").append(toIndentedString(hiddenForInvoice)).append("\n");
     if (hiddenForItem != null) sb.append("    hiddenForItem: ").append(toIndentedString(hiddenForItem)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

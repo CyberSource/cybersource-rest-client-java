@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PullFunds201Response
  */
 
-public class PullFunds201Response {
+public class PullFunds201Response extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -196,12 +197,15 @@ public class PullFunds201Response {
         Objects.equals(this.status, pullFunds201Response.status) &&
         Objects.equals(this.errorInformation, pullFunds201Response.errorInformation) &&
         Objects.equals(this.processorInformation, pullFunds201Response.processorInformation) &&
-        Objects.equals(this.links, pullFunds201Response.links);
+        Objects.equals(this.links, pullFunds201Response.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submitTimeUtc, orderInformation, status, errorInformation, processorInformation, links);
+    int hashCode = Objects.hash(id, submitTimeUtc, orderInformation, status, errorInformation, processorInformation, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -235,6 +239,7 @@ public class PullFunds201Response {
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -260,6 +265,7 @@ public class PullFunds201Response {
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

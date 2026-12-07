@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Decides whether to call Payer Authentication or Watchlist Screening service along with DM or not.
  */
 @ApiModel(description = "Decides whether to call Payer Authentication or Watchlist Screening service along with DM or not.")
 
-public class Riskv1decisionsProcessingInformation {
+public class Riskv1decisionsProcessingInformation extends ModelExtensions {
   @SerializedName("actionList")
   private List<String> actionList = null;
 
@@ -182,12 +183,15 @@ public class Riskv1decisionsProcessingInformation {
         Objects.equals(this.purposeOfPayment, riskv1decisionsProcessingInformation.purposeOfPayment) &&
         Objects.equals(this.preAuthStatus, riskv1decisionsProcessingInformation.preAuthStatus) &&
         Objects.equals(this.preAuthResponseCode, riskv1decisionsProcessingInformation.preAuthResponseCode) &&
-        Objects.equals(this.authorizationOptions, riskv1decisionsProcessingInformation.authorizationOptions);
+        Objects.equals(this.authorizationOptions, riskv1decisionsProcessingInformation.authorizationOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(actionList, businessApplicationId, purposeOfPayment, preAuthStatus, preAuthResponseCode, authorizationOptions);
+    int hashCode = Objects.hash(actionList, businessApplicationId, purposeOfPayment, preAuthStatus, preAuthResponseCode, authorizationOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -220,6 +224,7 @@ public class Riskv1decisionsProcessingInformation {
     if (preAuthStatus != null) sb.append("    preAuthStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("preAuthStatus").matches() ? "[REDACTED]" : toIndentedString(preAuthStatus)).append("\n");
     if (preAuthResponseCode != null) sb.append("    preAuthResponseCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("preAuthResponseCode").matches() ? "[REDACTED]" : toIndentedString(preAuthResponseCode)).append("\n");
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("authorizationOptions").matches() ? "[REDACTED]" : toIndentedString(authorizationOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -244,6 +249,7 @@ public class Riskv1decisionsProcessingInformation {
     if (preAuthStatus != null) sb.append("    preAuthStatus: ").append(toIndentedString(preAuthStatus)).append("\n");
     if (preAuthResponseCode != null) sb.append("    preAuthResponseCode: ").append(toIndentedString(preAuthResponseCode)).append("\n");
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(toIndentedString(authorizationOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

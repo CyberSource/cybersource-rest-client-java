@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchCreateResponse
  */
 
-public class BatchCreateResponse {
+public class BatchCreateResponse extends ModelExtensions {
   @SerializedName("_links")
   private BatchCreateResponseLinks links = null;
 
@@ -105,12 +106,15 @@ public class BatchCreateResponse {
     BatchCreateResponse batchCreateResponse = (BatchCreateResponse) o;
     return Objects.equals(this.links, batchCreateResponse.links) &&
         Objects.equals(this.batchId, batchCreateResponse.batchId) &&
-        Objects.equals(this.batchItemCount, batchCreateResponse.batchItemCount);
+        Objects.equals(this.batchItemCount, batchCreateResponse.batchItemCount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, batchId, batchItemCount);
+    int hashCode = Objects.hash(links, batchId, batchItemCount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class BatchCreateResponse {
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
     if (batchId != null) sb.append("    batchId: ").append(SENSITIVE_FIELD_PATTERN.matcher("batchId").matches() ? "[REDACTED]" : toIndentedString(batchId)).append("\n");
     if (batchItemCount != null) sb.append("    batchItemCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("batchItemCount").matches() ? "[REDACTED]" : toIndentedString(batchItemCount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class BatchCreateResponse {
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
     if (batchId != null) sb.append("    batchId: ").append(toIndentedString(batchId)).append("\n");
     if (batchItemCount != null) sb.append("    batchItemCount: ").append(toIndentedString(batchItemCount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

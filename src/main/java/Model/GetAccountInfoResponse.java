@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAccountInfoResponse
  */
 
-public class GetAccountInfoResponse {
+public class GetAccountInfoResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -173,12 +174,15 @@ public class GetAccountInfoResponse {
         Objects.equals(this.status, getAccountInfoResponse.status) &&
         Objects.equals(this.paymentAccountInformation, getAccountInfoResponse.paymentAccountInformation) &&
         Objects.equals(this.issuerInformation, getAccountInfoResponse.issuerInformation) &&
-        Objects.equals(this.payoutInformation, getAccountInfoResponse.payoutInformation);
+        Objects.equals(this.payoutInformation, getAccountInfoResponse.payoutInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submitTimeUtc, status, paymentAccountInformation, issuerInformation, payoutInformation);
+    int hashCode = Objects.hash(id, submitTimeUtc, status, paymentAccountInformation, issuerInformation, payoutInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -211,6 +215,7 @@ public class GetAccountInfoResponse {
     if (paymentAccountInformation != null) sb.append("    paymentAccountInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountInformation").matches() ? "[REDACTED]" : toIndentedString(paymentAccountInformation)).append("\n");
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuerInformation").matches() ? "[REDACTED]" : toIndentedString(issuerInformation)).append("\n");
     if (payoutInformation != null) sb.append("    payoutInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("payoutInformation").matches() ? "[REDACTED]" : toIndentedString(payoutInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -235,6 +240,7 @@ public class GetAccountInfoResponse {
     if (paymentAccountInformation != null) sb.append("    paymentAccountInformation: ").append(toIndentedString(paymentAccountInformation)).append("\n");
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(toIndentedString(issuerInformation)).append("\n");
     if (payoutInformation != null) sb.append("    payoutInformation: ").append(toIndentedString(payoutInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

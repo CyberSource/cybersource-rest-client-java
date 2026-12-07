@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesOrderInformationAmountDetails
  */
 
-public class Ptsv2paymentsidcapturesOrderInformationAmountDetails {
+public class Ptsv2paymentsidcapturesOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -498,12 +499,15 @@ public class Ptsv2paymentsidcapturesOrderInformationAmountDetails {
         Objects.equals(this.taxDetails, ptsv2paymentsidcapturesOrderInformationAmountDetails.taxDetails) &&
         Objects.equals(this.serviceFeeAmount, ptsv2paymentsidcapturesOrderInformationAmountDetails.serviceFeeAmount) &&
         Objects.equals(this.originalCurrency, ptsv2paymentsidcapturesOrderInformationAmountDetails.originalCurrency) &&
-        Objects.equals(this.cashbackAmount, ptsv2paymentsidcapturesOrderInformationAmountDetails.cashbackAmount);
+        Objects.equals(this.cashbackAmount, ptsv2paymentsidcapturesOrderInformationAmountDetails.cashbackAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, discountAmount, dutyAmount, gratuityAmount, taxAmount, nationalTaxIncluded, taxAppliedAfterDiscount, taxAppliedLevel, taxTypeCode, freightAmount, foreignAmount, foreignCurrency, exchangeRate, exchangeRateTimeStamp, amexAdditionalAmounts, taxDetails, serviceFeeAmount, originalCurrency, cashbackAmount);
+    int hashCode = Objects.hash(totalAmount, currency, discountAmount, dutyAmount, gratuityAmount, taxAmount, nationalTaxIncluded, taxAppliedAfterDiscount, taxAppliedLevel, taxTypeCode, freightAmount, foreignAmount, foreignCurrency, exchangeRate, exchangeRateTimeStamp, amexAdditionalAmounts, taxDetails, serviceFeeAmount, originalCurrency, cashbackAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -550,6 +554,7 @@ public class Ptsv2paymentsidcapturesOrderInformationAmountDetails {
     if (serviceFeeAmount != null) sb.append("    serviceFeeAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceFeeAmount").matches() ? "[REDACTED]" : toIndentedString(serviceFeeAmount)).append("\n");
     if (originalCurrency != null) sb.append("    originalCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalCurrency").matches() ? "[REDACTED]" : toIndentedString(originalCurrency)).append("\n");
     if (cashbackAmount != null) sb.append("    cashbackAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("cashbackAmount").matches() ? "[REDACTED]" : toIndentedString(cashbackAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -588,6 +593,7 @@ public class Ptsv2paymentsidcapturesOrderInformationAmountDetails {
     if (serviceFeeAmount != null) sb.append("    serviceFeeAmount: ").append(toIndentedString(serviceFeeAmount)).append("\n");
     if (originalCurrency != null) sb.append("    originalCurrency: ").append(toIndentedString(originalCurrency)).append("\n");
     if (cashbackAmount != null) sb.append("    cashbackAmount: ").append(toIndentedString(cashbackAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

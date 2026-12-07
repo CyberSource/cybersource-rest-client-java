@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ParseEmvTagsRequest
  */
 
-public class ParseEmvTagsRequest {
+public class ParseEmvTagsRequest extends ModelExtensions {
   @SerializedName("requestor")
   private String requestor = null;
 
@@ -112,12 +113,15 @@ public class ParseEmvTagsRequest {
     ParseEmvTagsRequest parseEmvTagsRequest = (ParseEmvTagsRequest) o;
     return Objects.equals(this.requestor, parseEmvTagsRequest.requestor) &&
         Objects.equals(this.parsedTagLimit, parseEmvTagsRequest.parsedTagLimit) &&
-        Objects.equals(this.emvDetailsList, parseEmvTagsRequest.emvDetailsList);
+        Objects.equals(this.emvDetailsList, parseEmvTagsRequest.emvDetailsList) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestor, parsedTagLimit, emvDetailsList);
+    int hashCode = Objects.hash(requestor, parsedTagLimit, emvDetailsList);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -147,6 +151,7 @@ public class ParseEmvTagsRequest {
     if (requestor != null) sb.append("    requestor: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestor").matches() ? "[REDACTED]" : toIndentedString(requestor)).append("\n");
     if (parsedTagLimit != null) sb.append("    parsedTagLimit: ").append(SENSITIVE_FIELD_PATTERN.matcher("parsedTagLimit").matches() ? "[REDACTED]" : toIndentedString(parsedTagLimit)).append("\n");
     if (emvDetailsList != null) sb.append("    emvDetailsList: ").append(SENSITIVE_FIELD_PATTERN.matcher("emvDetailsList").matches() ? "[REDACTED]" : toIndentedString(emvDetailsList)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -168,6 +173,7 @@ public class ParseEmvTagsRequest {
     if (requestor != null) sb.append("    requestor: ").append(toIndentedString(requestor)).append("\n");
     if (parsedTagLimit != null) sb.append("    parsedTagLimit: ").append(toIndentedString(parsedTagLimit)).append("\n");
     if (emvDetailsList != null) sb.append("    emvDetailsList: ").append(toIndentedString(emvDetailsList)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

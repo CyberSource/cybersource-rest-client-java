@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticCreatePurchaseIntentResponse200
  */
 
-public class AgenticCreatePurchaseIntentResponse200 {
+public class AgenticCreatePurchaseIntentResponse200 extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
@@ -62,10 +63,10 @@ public class AgenticCreatePurchaseIntentResponse200 {
   }
 
    /**
-   * Purchase status.
+   * Not returned on a 200 response. A 200 response means the request succeeded; status values are returned only on a 202 response. 
    * @return status
   **/
-  @ApiModelProperty(value = "Purchase status.")
+  @ApiModelProperty(value = "Not returned on a 200 response. A 200 response means the request succeeded; status values are returned only on a 202 response. ")
   public String getStatus() {
     return status;
   }
@@ -104,12 +105,15 @@ public class AgenticCreatePurchaseIntentResponse200 {
     AgenticCreatePurchaseIntentResponse200 agenticCreatePurchaseIntentResponse200 = (AgenticCreatePurchaseIntentResponse200) o;
     return Objects.equals(this.clientCorrelationId, agenticCreatePurchaseIntentResponse200.clientCorrelationId) &&
         Objects.equals(this.status, agenticCreatePurchaseIntentResponse200.status) &&
-        Objects.equals(this.instructionId, agenticCreatePurchaseIntentResponse200.instructionId);
+        Objects.equals(this.instructionId, agenticCreatePurchaseIntentResponse200.instructionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, status, instructionId);
+    int hashCode = Objects.hash(clientCorrelationId, status, instructionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class AgenticCreatePurchaseIntentResponse200 {
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientCorrelationId").matches() ? "[REDACTED]" : toIndentedString(clientCorrelationId)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (instructionId != null) sb.append("    instructionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("instructionId").matches() ? "[REDACTED]" : toIndentedString(instructionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class AgenticCreatePurchaseIntentResponse200 {
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(toIndentedString(clientCorrelationId)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (instructionId != null) sb.append("    instructionId: ").append(toIndentedString(instructionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

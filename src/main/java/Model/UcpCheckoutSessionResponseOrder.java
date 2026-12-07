@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Order confirmation details. Populated after checkout is completed.
  */
 @ApiModel(description = "Order confirmation details. Populated after checkout is completed.")
 
-public class UcpCheckoutSessionResponseOrder {
+public class UcpCheckoutSessionResponseOrder extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -83,12 +84,15 @@ public class UcpCheckoutSessionResponseOrder {
     }
     UcpCheckoutSessionResponseOrder ucpCheckoutSessionResponseOrder = (UcpCheckoutSessionResponseOrder) o;
     return Objects.equals(this.id, ucpCheckoutSessionResponseOrder.id) &&
-        Objects.equals(this.permalinkUrl, ucpCheckoutSessionResponseOrder.permalinkUrl);
+        Objects.equals(this.permalinkUrl, ucpCheckoutSessionResponseOrder.permalinkUrl) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, permalinkUrl);
+    int hashCode = Objects.hash(id, permalinkUrl);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class UcpCheckoutSessionResponseOrder {
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (permalinkUrl != null) sb.append("    permalinkUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("permalinkUrl").matches() ? "[REDACTED]" : toIndentedString(permalinkUrl)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class UcpCheckoutSessionResponseOrder {
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (permalinkUrl != null) sb.append("    permalinkUrl: ").append(toIndentedString(permalinkUrl)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SaveSymEgressKey
  */
 
-public class SaveSymEgressKey {
+public class SaveSymEgressKey extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Kmsegressv2keyssymClientReferenceInformation clientReferenceInformation = null;
 
@@ -106,12 +107,15 @@ public class SaveSymEgressKey {
     SaveSymEgressKey saveSymEgressKey = (SaveSymEgressKey) o;
     return Objects.equals(this.clientReferenceInformation, saveSymEgressKey.clientReferenceInformation) &&
         Objects.equals(this.clientRequestAction, saveSymEgressKey.clientRequestAction) &&
-        Objects.equals(this.keyInformation, saveSymEgressKey.keyInformation);
+        Objects.equals(this.keyInformation, saveSymEgressKey.keyInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, clientRequestAction, keyInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, clientRequestAction, keyInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -141,6 +145,7 @@ public class SaveSymEgressKey {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (clientRequestAction != null) sb.append("    clientRequestAction: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientRequestAction").matches() ? "[REDACTED]" : toIndentedString(clientRequestAction)).append("\n");
     if (keyInformation != null) sb.append("    keyInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("keyInformation").matches() ? "[REDACTED]" : toIndentedString(keyInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -162,6 +167,7 @@ public class SaveSymEgressKey {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (clientRequestAction != null) sb.append("    clientRequestAction: ").append(toIndentedString(clientRequestAction)).append("\n");
     if (keyInformation != null) sb.append("    keyInformation: ").append(toIndentedString(keyInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

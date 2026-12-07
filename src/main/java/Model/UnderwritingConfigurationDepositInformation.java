@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationDepositInformation
  */
 
-public class UnderwritingConfigurationDepositInformation {
+public class UnderwritingConfigurationDepositInformation extends ModelExtensions {
   @SerializedName("bankAccountCountry")
   private String bankAccountCountry = null;
 
@@ -148,12 +149,15 @@ public class UnderwritingConfigurationDepositInformation {
         Objects.equals(this.accountHolderName, underwritingConfigurationDepositInformation.accountHolderName) &&
         Objects.equals(this.accountType, underwritingConfigurationDepositInformation.accountType) &&
         Objects.equals(this.accountRoutingNumber, underwritingConfigurationDepositInformation.accountRoutingNumber) &&
-        Objects.equals(this.accountNumber, underwritingConfigurationDepositInformation.accountNumber);
+        Objects.equals(this.accountNumber, underwritingConfigurationDepositInformation.accountNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bankAccountCountry, accountHolderName, accountType, accountRoutingNumber, accountNumber);
+    int hashCode = Objects.hash(bankAccountCountry, accountHolderName, accountType, accountRoutingNumber, accountNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class UnderwritingConfigurationDepositInformation {
     if (accountType != null) sb.append("    accountType: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountType").matches() ? "[REDACTED]" : toIndentedString(accountType)).append("\n");
     if (accountRoutingNumber != null) sb.append("    accountRoutingNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountRoutingNumber").matches() ? "[REDACTED]" : toIndentedString(accountRoutingNumber)).append("\n");
     if (accountNumber != null) sb.append("    accountNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountNumber").matches() ? "[REDACTED]" : toIndentedString(accountNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class UnderwritingConfigurationDepositInformation {
     if (accountType != null) sb.append("    accountType: ").append(toIndentedString(accountType)).append("\n");
     if (accountRoutingNumber != null) sb.append("    accountRoutingNumber: ").append(toIndentedString(accountRoutingNumber)).append("\n");
     if (accountNumber != null) sb.append("    accountNumber: ").append(toIndentedString(accountNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

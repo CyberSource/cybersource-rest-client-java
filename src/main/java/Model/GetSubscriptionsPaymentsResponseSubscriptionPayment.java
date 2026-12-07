@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetSubscriptionsPaymentsResponseSubscriptionPayment
  */
 
-public class GetSubscriptionsPaymentsResponseSubscriptionPayment {
+public class GetSubscriptionsPaymentsResponseSubscriptionPayment extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -369,12 +370,15 @@ public class GetSubscriptionsPaymentsResponseSubscriptionPayment {
         Objects.equals(this.setupFee, getSubscriptionsPaymentsResponseSubscriptionPayment.setupFee) &&
         Objects.equals(this.surchargeAmount, getSubscriptionsPaymentsResponseSubscriptionPayment.surchargeAmount) &&
         Objects.equals(this.surchargeDescription, getSubscriptionsPaymentsResponseSubscriptionPayment.surchargeDescription) &&
-        Objects.equals(this.modifiable, getSubscriptionsPaymentsResponseSubscriptionPayment.modifiable);
+        Objects.equals(this.modifiable, getSubscriptionsPaymentsResponseSubscriptionPayment.modifiable) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, paymentType, transactionID, date, currency, billingStartDate, billingEndDate, billingCycle, paymentNumber, billingAmount, setupFee, surchargeAmount, surchargeDescription, modifiable);
+    int hashCode = Objects.hash(id, status, paymentType, transactionID, date, currency, billingStartDate, billingEndDate, billingCycle, paymentNumber, billingAmount, setupFee, surchargeAmount, surchargeDescription, modifiable);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -416,6 +420,7 @@ public class GetSubscriptionsPaymentsResponseSubscriptionPayment {
     if (surchargeAmount != null) sb.append("    surchargeAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("surchargeAmount").matches() ? "[REDACTED]" : toIndentedString(surchargeAmount)).append("\n");
     if (surchargeDescription != null) sb.append("    surchargeDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("surchargeDescription").matches() ? "[REDACTED]" : toIndentedString(surchargeDescription)).append("\n");
     if (modifiable != null) sb.append("    modifiable: ").append(SENSITIVE_FIELD_PATTERN.matcher("modifiable").matches() ? "[REDACTED]" : toIndentedString(modifiable)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -449,6 +454,7 @@ public class GetSubscriptionsPaymentsResponseSubscriptionPayment {
     if (surchargeAmount != null) sb.append("    surchargeAmount: ").append(toIndentedString(surchargeAmount)).append("\n");
     if (surchargeDescription != null) sb.append("    surchargeDescription: ").append(toIndentedString(surchargeDescription)).append("\n");
     if (modifiable != null) sb.append("    modifiable: ").append(toIndentedString(modifiable)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

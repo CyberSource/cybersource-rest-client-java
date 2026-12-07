@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateSessionResponseProcessorInformation
  */
 
-public class CreateSessionResponseProcessorInformation {
+public class CreateSessionResponseProcessorInformation extends ModelExtensions {
   @SerializedName("transactionId")
   private String transactionId = null;
 
@@ -148,12 +149,15 @@ public class CreateSessionResponseProcessorInformation {
         Objects.equals(this.paymentUrl, createSessionResponseProcessorInformation.paymentUrl) &&
         Objects.equals(this.responseDetails, createSessionResponseProcessorInformation.responseDetails) &&
         Objects.equals(this.token, createSessionResponseProcessorInformation.token) &&
-        Objects.equals(this.responseCode, createSessionResponseProcessorInformation.responseCode);
+        Objects.equals(this.responseCode, createSessionResponseProcessorInformation.responseCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, paymentUrl, responseDetails, token, responseCode);
+    int hashCode = Objects.hash(transactionId, paymentUrl, responseDetails, token, responseCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class CreateSessionResponseProcessorInformation {
     if (responseDetails != null) sb.append("    responseDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseDetails").matches() ? "[REDACTED]" : toIndentedString(responseDetails)).append("\n");
     if (token != null) sb.append("    token: ").append(SENSITIVE_FIELD_PATTERN.matcher("token").matches() ? "[REDACTED]" : toIndentedString(token)).append("\n");
     if (responseCode != null) sb.append("    responseCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseCode").matches() ? "[REDACTED]" : toIndentedString(responseCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class CreateSessionResponseProcessorInformation {
     if (responseDetails != null) sb.append("    responseDetails: ").append(toIndentedString(responseDetails)).append("\n");
     if (token != null) sb.append("    token: ").append(toIndentedString(token)).append("\n");
     if (responseCode != null) sb.append("    responseCode: ").append(toIndentedString(responseCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

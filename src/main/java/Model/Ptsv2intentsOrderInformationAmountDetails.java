@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsOrderInformationAmountDetails
  */
 
-public class Ptsv2intentsOrderInformationAmountDetails {
+public class Ptsv2intentsOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -214,12 +215,15 @@ public class Ptsv2intentsOrderInformationAmountDetails {
         Objects.equals(this.shippingDiscountAmount, ptsv2intentsOrderInformationAmountDetails.shippingDiscountAmount) &&
         Objects.equals(this.taxAmount, ptsv2intentsOrderInformationAmountDetails.taxAmount) &&
         Objects.equals(this.insuranceAmount, ptsv2intentsOrderInformationAmountDetails.insuranceAmount) &&
-        Objects.equals(this.dutyAmount, ptsv2intentsOrderInformationAmountDetails.dutyAmount);
+        Objects.equals(this.dutyAmount, ptsv2intentsOrderInformationAmountDetails.dutyAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, discountAmount, shippingAmount, shippingDiscountAmount, taxAmount, insuranceAmount, dutyAmount);
+    int hashCode = Objects.hash(totalAmount, currency, discountAmount, shippingAmount, shippingDiscountAmount, taxAmount, insuranceAmount, dutyAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class Ptsv2intentsOrderInformationAmountDetails {
     if (taxAmount != null) sb.append("    taxAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxAmount").matches() ? "[REDACTED]" : toIndentedString(taxAmount)).append("\n");
     if (insuranceAmount != null) sb.append("    insuranceAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("insuranceAmount").matches() ? "[REDACTED]" : toIndentedString(insuranceAmount)).append("\n");
     if (dutyAmount != null) sb.append("    dutyAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("dutyAmount").matches() ? "[REDACTED]" : toIndentedString(dutyAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class Ptsv2intentsOrderInformationAmountDetails {
     if (taxAmount != null) sb.append("    taxAmount: ").append(toIndentedString(taxAmount)).append("\n");
     if (insuranceAmount != null) sb.append("    insuranceAmount: ").append(toIndentedString(insuranceAmount)).append("\n");
     if (dutyAmount != null) sb.append("    dutyAmount: ").append(toIndentedString(dutyAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

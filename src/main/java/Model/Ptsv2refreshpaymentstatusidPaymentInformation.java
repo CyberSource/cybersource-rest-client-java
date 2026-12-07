@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2refreshpaymentstatusidPaymentInformation
  */
 
-public class Ptsv2refreshpaymentstatusidPaymentInformation {
+public class Ptsv2refreshpaymentstatusidPaymentInformation extends ModelExtensions {
   @SerializedName("customer")
   private Ptsv2refreshpaymentstatusidPaymentInformationCustomer customer = null;
 
@@ -84,12 +85,15 @@ public class Ptsv2refreshpaymentstatusidPaymentInformation {
     }
     Ptsv2refreshpaymentstatusidPaymentInformation ptsv2refreshpaymentstatusidPaymentInformation = (Ptsv2refreshpaymentstatusidPaymentInformation) o;
     return Objects.equals(this.customer, ptsv2refreshpaymentstatusidPaymentInformation.customer) &&
-        Objects.equals(this.paymentType, ptsv2refreshpaymentstatusidPaymentInformation.paymentType);
+        Objects.equals(this.paymentType, ptsv2refreshpaymentstatusidPaymentInformation.paymentType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customer, paymentType);
+    int hashCode = Objects.hash(customer, paymentType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Ptsv2refreshpaymentstatusidPaymentInformation {
     
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
     if (paymentType != null) sb.append("    paymentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentType").matches() ? "[REDACTED]" : toIndentedString(paymentType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Ptsv2refreshpaymentstatusidPaymentInformation {
     
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
     if (paymentType != null) sb.append("    paymentType: ").append(toIndentedString(paymentType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

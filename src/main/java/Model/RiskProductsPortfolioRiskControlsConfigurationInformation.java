@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskProductsPortfolioRiskControlsConfigurationInformation
  */
 
-public class RiskProductsPortfolioRiskControlsConfigurationInformation {
+public class RiskProductsPortfolioRiskControlsConfigurationInformation extends ModelExtensions {
   @SerializedName("configurations")
   private RiskProductsPortfolioRiskControlsConfigurationInformationConfigurations configurations = null;
 
@@ -61,12 +62,15 @@ public class RiskProductsPortfolioRiskControlsConfigurationInformation {
       return false;
     }
     RiskProductsPortfolioRiskControlsConfigurationInformation riskProductsPortfolioRiskControlsConfigurationInformation = (RiskProductsPortfolioRiskControlsConfigurationInformation) o;
-    return Objects.equals(this.configurations, riskProductsPortfolioRiskControlsConfigurationInformation.configurations);
+    return Objects.equals(this.configurations, riskProductsPortfolioRiskControlsConfigurationInformation.configurations) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(configurations);
+    int hashCode = Objects.hash(configurations);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class RiskProductsPortfolioRiskControlsConfigurationInformation {
     sb.append("class RiskProductsPortfolioRiskControlsConfigurationInformation {\n");
     
     if (configurations != null) sb.append("    configurations: ").append(SENSITIVE_FIELD_PATTERN.matcher("configurations").matches() ? "[REDACTED]" : toIndentedString(configurations)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class RiskProductsPortfolioRiskControlsConfigurationInformation {
     sb.append("class RiskProductsPortfolioRiskControlsConfigurationInformation {\n");
     
     if (configurations != null) sb.append("    configurations: ").append(toIndentedString(configurations)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

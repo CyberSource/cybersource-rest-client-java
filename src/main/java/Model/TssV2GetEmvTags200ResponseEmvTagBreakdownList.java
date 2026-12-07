@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2GetEmvTags200ResponseEmvTagBreakdownList
  */
 
-public class TssV2GetEmvTags200ResponseEmvTagBreakdownList {
+public class TssV2GetEmvTags200ResponseEmvTagBreakdownList extends ModelExtensions {
   @SerializedName("tag")
   private String tag = null;
 
@@ -82,12 +83,15 @@ public class TssV2GetEmvTags200ResponseEmvTagBreakdownList {
     }
     TssV2GetEmvTags200ResponseEmvTagBreakdownList tssV2GetEmvTags200ResponseEmvTagBreakdownList = (TssV2GetEmvTags200ResponseEmvTagBreakdownList) o;
     return Objects.equals(this.tag, tssV2GetEmvTags200ResponseEmvTagBreakdownList.tag) &&
-        Objects.equals(this.name, tssV2GetEmvTags200ResponseEmvTagBreakdownList.name);
+        Objects.equals(this.name, tssV2GetEmvTags200ResponseEmvTagBreakdownList.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tag, name);
+    int hashCode = Objects.hash(tag, name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TssV2GetEmvTags200ResponseEmvTagBreakdownList {
     
     if (tag != null) sb.append("    tag: ").append(SENSITIVE_FIELD_PATTERN.matcher("tag").matches() ? "[REDACTED]" : toIndentedString(tag)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TssV2GetEmvTags200ResponseEmvTagBreakdownList {
     
     if (tag != null) sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

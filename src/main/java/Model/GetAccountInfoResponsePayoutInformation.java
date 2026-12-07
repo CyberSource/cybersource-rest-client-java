@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAccountInfoResponsePayoutInformation
  */
 
-public class GetAccountInfoResponsePayoutInformation {
+public class GetAccountInfoResponsePayoutInformation extends ModelExtensions {
   @SerializedName("pushFunds")
   private GetAccountInfoResponsePayoutInformationPushFunds pushFunds = null;
 
@@ -106,12 +107,15 @@ public class GetAccountInfoResponsePayoutInformation {
     GetAccountInfoResponsePayoutInformation getAccountInfoResponsePayoutInformation = (GetAccountInfoResponsePayoutInformation) o;
     return Objects.equals(this.pushFunds, getAccountInfoResponsePayoutInformation.pushFunds) &&
         Objects.equals(this.pullFunds, getAccountInfoResponsePayoutInformation.pullFunds) &&
-        Objects.equals(this.geoRestrictionIndicator, getAccountInfoResponsePayoutInformation.geoRestrictionIndicator);
+        Objects.equals(this.geoRestrictionIndicator, getAccountInfoResponsePayoutInformation.geoRestrictionIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pushFunds, pullFunds, geoRestrictionIndicator);
+    int hashCode = Objects.hash(pushFunds, pullFunds, geoRestrictionIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -141,6 +145,7 @@ public class GetAccountInfoResponsePayoutInformation {
     if (pushFunds != null) sb.append("    pushFunds: ").append(SENSITIVE_FIELD_PATTERN.matcher("pushFunds").matches() ? "[REDACTED]" : toIndentedString(pushFunds)).append("\n");
     if (pullFunds != null) sb.append("    pullFunds: ").append(SENSITIVE_FIELD_PATTERN.matcher("pullFunds").matches() ? "[REDACTED]" : toIndentedString(pullFunds)).append("\n");
     if (geoRestrictionIndicator != null) sb.append("    geoRestrictionIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("geoRestrictionIndicator").matches() ? "[REDACTED]" : toIndentedString(geoRestrictionIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -162,6 +167,7 @@ public class GetAccountInfoResponsePayoutInformation {
     if (pushFunds != null) sb.append("    pushFunds: ").append(toIndentedString(pushFunds)).append("\n");
     if (pullFunds != null) sb.append("    pullFunds: ").append(toIndentedString(pullFunds)).append("\n");
     if (geoRestrictionIndicator != null) sb.append("    geoRestrictionIndicator: ").append(toIndentedString(geoRestrictionIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

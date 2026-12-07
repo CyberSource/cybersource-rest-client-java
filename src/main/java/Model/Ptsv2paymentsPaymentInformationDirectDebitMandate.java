@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPaymentInformationDirectDebitMandate
  */
 
-public class Ptsv2paymentsPaymentInformationDirectDebitMandate {
+public class Ptsv2paymentsPaymentInformationDirectDebitMandate extends ModelExtensions {
   @SerializedName("clearingDate")
   private String clearingDate = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsPaymentInformationDirectDebitMandate {
       return false;
     }
     Ptsv2paymentsPaymentInformationDirectDebitMandate ptsv2paymentsPaymentInformationDirectDebitMandate = (Ptsv2paymentsPaymentInformationDirectDebitMandate) o;
-    return Objects.equals(this.clearingDate, ptsv2paymentsPaymentInformationDirectDebitMandate.clearingDate);
+    return Objects.equals(this.clearingDate, ptsv2paymentsPaymentInformationDirectDebitMandate.clearingDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clearingDate);
+    int hashCode = Objects.hash(clearingDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsPaymentInformationDirectDebitMandate {
     sb.append("class Ptsv2paymentsPaymentInformationDirectDebitMandate {\n");
     
     if (clearingDate != null) sb.append("    clearingDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("clearingDate").matches() ? "[REDACTED]" : toIndentedString(clearingDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsPaymentInformationDirectDebitMandate {
     sb.append("class Ptsv2paymentsPaymentInformationDirectDebitMandate {\n");
     
     if (clearingDate != null) sb.append("    clearingDate: ").append(toIndentedString(clearingDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

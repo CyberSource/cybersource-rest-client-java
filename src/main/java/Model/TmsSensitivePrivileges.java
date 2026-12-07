@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsSensitivePrivileges
  */
 
-public class TmsSensitivePrivileges {
+public class TmsSensitivePrivileges extends ModelExtensions {
   @SerializedName("cardNumberMaskingFormat")
   private String cardNumberMaskingFormat = null;
 
@@ -60,12 +61,15 @@ public class TmsSensitivePrivileges {
       return false;
     }
     TmsSensitivePrivileges tmsSensitivePrivileges = (TmsSensitivePrivileges) o;
-    return Objects.equals(this.cardNumberMaskingFormat, tmsSensitivePrivileges.cardNumberMaskingFormat);
+    return Objects.equals(this.cardNumberMaskingFormat, tmsSensitivePrivileges.cardNumberMaskingFormat) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardNumberMaskingFormat);
+    int hashCode = Objects.hash(cardNumberMaskingFormat);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TmsSensitivePrivileges {
     sb.append("class TmsSensitivePrivileges {\n");
     
     if (cardNumberMaskingFormat != null) sb.append("    cardNumberMaskingFormat: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardNumberMaskingFormat").matches() ? "[REDACTED]" : toIndentedString(cardNumberMaskingFormat)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TmsSensitivePrivileges {
     sb.append("class TmsSensitivePrivileges {\n");
     
     if (cardNumberMaskingFormat != null) sb.append("    cardNumberMaskingFormat: ").append(toIndentedString(cardNumberMaskingFormat)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

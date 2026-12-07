@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsProcessingInformationAuthorizationOptions
  */
 
-public class Riskv1decisionsProcessingInformationAuthorizationOptions {
+public class Riskv1decisionsProcessingInformationAuthorizationOptions extends ModelExtensions {
   @SerializedName("aftIndicator")
   private Boolean aftIndicator = null;
 
@@ -60,12 +61,15 @@ public class Riskv1decisionsProcessingInformationAuthorizationOptions {
       return false;
     }
     Riskv1decisionsProcessingInformationAuthorizationOptions riskv1decisionsProcessingInformationAuthorizationOptions = (Riskv1decisionsProcessingInformationAuthorizationOptions) o;
-    return Objects.equals(this.aftIndicator, riskv1decisionsProcessingInformationAuthorizationOptions.aftIndicator);
+    return Objects.equals(this.aftIndicator, riskv1decisionsProcessingInformationAuthorizationOptions.aftIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aftIndicator);
+    int hashCode = Objects.hash(aftIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Riskv1decisionsProcessingInformationAuthorizationOptions {
     sb.append("class Riskv1decisionsProcessingInformationAuthorizationOptions {\n");
     
     if (aftIndicator != null) sb.append("    aftIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("aftIndicator").matches() ? "[REDACTED]" : toIndentedString(aftIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Riskv1decisionsProcessingInformationAuthorizationOptions {
     sb.append("class Riskv1decisionsProcessingInformationAuthorizationOptions {\n");
     
     if (aftIndicator != null) sb.append("    aftIndicator: ").append(toIndentedString(aftIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

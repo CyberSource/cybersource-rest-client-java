@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsPointOfSaleInformationEmvTags
  */
 
-public class TmsPointOfSaleInformationEmvTags {
+public class TmsPointOfSaleInformationEmvTags extends ModelExtensions {
   @SerializedName("tag")
   private String tag = null;
 
@@ -104,12 +105,15 @@ public class TmsPointOfSaleInformationEmvTags {
     TmsPointOfSaleInformationEmvTags tmsPointOfSaleInformationEmvTags = (TmsPointOfSaleInformationEmvTags) o;
     return Objects.equals(this.tag, tmsPointOfSaleInformationEmvTags.tag) &&
         Objects.equals(this.value, tmsPointOfSaleInformationEmvTags.value) &&
-        Objects.equals(this.source, tmsPointOfSaleInformationEmvTags.source);
+        Objects.equals(this.source, tmsPointOfSaleInformationEmvTags.source) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tag, value, source);
+    int hashCode = Objects.hash(tag, value, source);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TmsPointOfSaleInformationEmvTags {
     if (tag != null) sb.append("    tag: ").append(SENSITIVE_FIELD_PATTERN.matcher("tag").matches() ? "[REDACTED]" : toIndentedString(tag)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
     if (source != null) sb.append("    source: ").append(SENSITIVE_FIELD_PATTERN.matcher("source").matches() ? "[REDACTED]" : toIndentedString(source)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TmsPointOfSaleInformationEmvTags {
     if (tag != null) sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
     if (source != null) sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

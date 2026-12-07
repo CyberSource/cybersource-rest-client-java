@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Icon card art asset associated with the tokenized card. 
  */
 @ApiModel(description = "Icon card art asset associated with the tokenized card. ")
 
-public class TmsCardArtIconAsset {
+public class TmsCardArtIconAsset extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -84,12 +85,15 @@ public class TmsCardArtIconAsset {
     }
     TmsCardArtIconAsset tmsCardArtIconAsset = (TmsCardArtIconAsset) o;
     return Objects.equals(this.id, tmsCardArtIconAsset.id) &&
-        Objects.equals(this.links, tmsCardArtIconAsset.links);
+        Objects.equals(this.links, tmsCardArtIconAsset.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, links);
+    int hashCode = Objects.hash(id, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class TmsCardArtIconAsset {
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class TmsCardArtIconAsset {
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

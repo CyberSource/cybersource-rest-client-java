@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFunds201ResponseClientReferenceInformation
  */
 
-public class PushFunds201ResponseClientReferenceInformation {
+public class PushFunds201ResponseClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -82,12 +83,15 @@ public class PushFunds201ResponseClientReferenceInformation {
     }
     PushFunds201ResponseClientReferenceInformation pushFunds201ResponseClientReferenceInformation = (PushFunds201ResponseClientReferenceInformation) o;
     return Objects.equals(this.code, pushFunds201ResponseClientReferenceInformation.code) &&
-        Objects.equals(this.submitLocalDateTime, pushFunds201ResponseClientReferenceInformation.submitLocalDateTime);
+        Objects.equals(this.submitLocalDateTime, pushFunds201ResponseClientReferenceInformation.submitLocalDateTime) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, submitLocalDateTime);
+    int hashCode = Objects.hash(code, submitLocalDateTime);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PushFunds201ResponseClientReferenceInformation {
     
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (submitLocalDateTime != null) sb.append("    submitLocalDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitLocalDateTime").matches() ? "[REDACTED]" : toIndentedString(submitLocalDateTime)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PushFunds201ResponseClientReferenceInformation {
     
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (submitLocalDateTime != null) sb.append("    submitLocalDateTime: ").append(toIndentedString(submitLocalDateTime)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

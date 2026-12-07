@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsOrderInformation
  */
 
-public class Ptsv2billingagreementsOrderInformation {
+public class Ptsv2billingagreementsOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Ptsv2billingagreementsOrderInformationAmountDetails amountDetails = null;
 
@@ -107,12 +108,15 @@ public class Ptsv2billingagreementsOrderInformation {
     Ptsv2billingagreementsOrderInformation ptsv2billingagreementsOrderInformation = (Ptsv2billingagreementsOrderInformation) o;
     return Objects.equals(this.amountDetails, ptsv2billingagreementsOrderInformation.amountDetails) &&
         Objects.equals(this.invoiceDetails, ptsv2billingagreementsOrderInformation.invoiceDetails) &&
-        Objects.equals(this.billTo, ptsv2billingagreementsOrderInformation.billTo);
+        Objects.equals(this.billTo, ptsv2billingagreementsOrderInformation.billTo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, invoiceDetails, billTo);
+    int hashCode = Objects.hash(amountDetails, invoiceDetails, billTo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class Ptsv2billingagreementsOrderInformation {
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceDetails").matches() ? "[REDACTED]" : toIndentedString(invoiceDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class Ptsv2billingagreementsOrderInformation {
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(toIndentedString(invoiceDetails)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

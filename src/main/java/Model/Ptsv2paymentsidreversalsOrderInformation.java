@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidreversalsOrderInformation
  */
 
-public class Ptsv2paymentsidreversalsOrderInformation {
+public class Ptsv2paymentsidreversalsOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Ptsv2paymentsidreversalsOrderInformationAmountDetails amountDetails = null;
 
@@ -94,12 +95,15 @@ public class Ptsv2paymentsidreversalsOrderInformation {
     }
     Ptsv2paymentsidreversalsOrderInformation ptsv2paymentsidreversalsOrderInformation = (Ptsv2paymentsidreversalsOrderInformation) o;
     return Objects.equals(this.amountDetails, ptsv2paymentsidreversalsOrderInformation.amountDetails) &&
-        Objects.equals(this.lineItems, ptsv2paymentsidreversalsOrderInformation.lineItems);
+        Objects.equals(this.lineItems, ptsv2paymentsidreversalsOrderInformation.lineItems) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, lineItems);
+    int hashCode = Objects.hash(amountDetails, lineItems);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -128,6 +132,7 @@ public class Ptsv2paymentsidreversalsOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItems").matches() ? "[REDACTED]" : toIndentedString(lineItems)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -148,6 +153,7 @@ public class Ptsv2paymentsidreversalsOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

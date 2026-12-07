@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrongAuthentication
  */
 
-public class Ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrongAuthentication {
+public class Ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrongAuthentication extends ModelExtensions {
   @SerializedName("lowValueExemptionIndicator")
   private String lowValueExemptionIndicator = null;
 
@@ -148,12 +149,15 @@ public class Ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrong
         Objects.equals(this.riskAnalysisExemptionIndicator, ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrongAuthentication.riskAnalysisExemptionIndicator) &&
         Objects.equals(this.trustedMerchantExemptionIndicator, ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrongAuthentication.trustedMerchantExemptionIndicator) &&
         Objects.equals(this.secureCorporatePaymentIndicator, ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrongAuthentication.secureCorporatePaymentIndicator) &&
-        Objects.equals(this.delegatedAuthenticationExemptionIndicator, ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrongAuthentication.delegatedAuthenticationExemptionIndicator);
+        Objects.equals(this.delegatedAuthenticationExemptionIndicator, ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrongAuthentication.delegatedAuthenticationExemptionIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(lowValueExemptionIndicator, riskAnalysisExemptionIndicator, trustedMerchantExemptionIndicator, secureCorporatePaymentIndicator, delegatedAuthenticationExemptionIndicator);
+    int hashCode = Objects.hash(lowValueExemptionIndicator, riskAnalysisExemptionIndicator, trustedMerchantExemptionIndicator, secureCorporatePaymentIndicator, delegatedAuthenticationExemptionIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrong
     if (trustedMerchantExemptionIndicator != null) sb.append("    trustedMerchantExemptionIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("trustedMerchantExemptionIndicator").matches() ? "[REDACTED]" : toIndentedString(trustedMerchantExemptionIndicator)).append("\n");
     if (secureCorporatePaymentIndicator != null) sb.append("    secureCorporatePaymentIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("secureCorporatePaymentIndicator").matches() ? "[REDACTED]" : toIndentedString(secureCorporatePaymentIndicator)).append("\n");
     if (delegatedAuthenticationExemptionIndicator != null) sb.append("    delegatedAuthenticationExemptionIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("delegatedAuthenticationExemptionIndicator").matches() ? "[REDACTED]" : toIndentedString(delegatedAuthenticationExemptionIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ptsv1pullfundstransferSenderInformationConsumerAuthenticationStrong
     if (trustedMerchantExemptionIndicator != null) sb.append("    trustedMerchantExemptionIndicator: ").append(toIndentedString(trustedMerchantExemptionIndicator)).append("\n");
     if (secureCorporatePaymentIndicator != null) sb.append("    secureCorporatePaymentIndicator: ").append(toIndentedString(secureCorporatePaymentIndicator)).append("\n");
     if (delegatedAuthenticationExemptionIndicator != null) sb.append("    delegatedAuthenticationExemptionIndicator: ").append(toIndentedString(delegatedAuthenticationExemptionIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

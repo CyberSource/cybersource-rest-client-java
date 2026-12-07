@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Physical address of where the check was deposited (branch, ATM, or remote deposit location), used for geographic fraud analysis
  */
 @ApiModel(description = "Physical address of where the check was deposited (branch, ATM, or remote deposit location), used for geographic fraud analysis")
 
-public class UnifiedriskPaymentCheckDepositLocation {
+public class UnifiedriskPaymentCheckDepositLocation extends ModelExtensions {
   @SerializedName("addressLine1")
   private String addressLine1 = null;
 
@@ -237,12 +238,15 @@ public class UnifiedriskPaymentCheckDepositLocation {
         Objects.equals(this.longitude, unifiedriskPaymentCheckDepositLocation.longitude) &&
         Objects.equals(this.postalCode, unifiedriskPaymentCheckDepositLocation.postalCode) &&
         Objects.equals(this.locality, unifiedriskPaymentCheckDepositLocation.locality) &&
-        Objects.equals(this.administrativeArea, unifiedriskPaymentCheckDepositLocation.administrativeArea);
+        Objects.equals(this.administrativeArea, unifiedriskPaymentCheckDepositLocation.administrativeArea) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressLine1, addressLine2, addressLine3, country, latitude, longitude, postalCode, locality, administrativeArea);
+    int hashCode = Objects.hash(addressLine1, addressLine2, addressLine3, country, latitude, longitude, postalCode, locality, administrativeArea);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class UnifiedriskPaymentCheckDepositLocation {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("administrativeArea").matches() ? "[REDACTED]" : toIndentedString(administrativeArea)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class UnifiedriskPaymentCheckDepositLocation {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(toIndentedString(administrativeArea)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

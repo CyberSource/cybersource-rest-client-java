@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Enabling MyBank under Unified Checkout
  */
 @ApiModel(description = "Enabling MyBank under Unified Checkout")
 
-public class UcFeatureSubscriptionMyBank {
+public class UcFeatureSubscriptionMyBank extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -61,12 +62,15 @@ public class UcFeatureSubscriptionMyBank {
       return false;
     }
     UcFeatureSubscriptionMyBank ucFeatureSubscriptionMyBank = (UcFeatureSubscriptionMyBank) o;
-    return Objects.equals(this.enabled, ucFeatureSubscriptionMyBank.enabled);
+    return Objects.equals(this.enabled, ucFeatureSubscriptionMyBank.enabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled);
+    int hashCode = Objects.hash(enabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class UcFeatureSubscriptionMyBank {
     sb.append("class UcFeatureSubscriptionMyBank {\n");
     
     if (enabled != null) sb.append("    enabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabled").matches() ? "[REDACTED]" : toIndentedString(enabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class UcFeatureSubscriptionMyBank {
     sb.append("class UcFeatureSubscriptionMyBank {\n");
     
     if (enabled != null) sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

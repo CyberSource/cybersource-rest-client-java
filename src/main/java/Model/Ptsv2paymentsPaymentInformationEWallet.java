@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPaymentInformationEWallet
  */
 
-public class Ptsv2paymentsPaymentInformationEWallet {
+public class Ptsv2paymentsPaymentInformationEWallet extends ModelExtensions {
   @SerializedName("accountId")
   private String accountId = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsPaymentInformationEWallet {
     }
     Ptsv2paymentsPaymentInformationEWallet ptsv2paymentsPaymentInformationEWallet = (Ptsv2paymentsPaymentInformationEWallet) o;
     return Objects.equals(this.accountId, ptsv2paymentsPaymentInformationEWallet.accountId) &&
-        Objects.equals(this.fundingSource, ptsv2paymentsPaymentInformationEWallet.fundingSource);
+        Objects.equals(this.fundingSource, ptsv2paymentsPaymentInformationEWallet.fundingSource) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, fundingSource);
+    int hashCode = Objects.hash(accountId, fundingSource);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsPaymentInformationEWallet {
     
     if (accountId != null) sb.append("    accountId: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountId").matches() ? "[REDACTED]" : toIndentedString(accountId)).append("\n");
     if (fundingSource != null) sb.append("    fundingSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundingSource").matches() ? "[REDACTED]" : toIndentedString(fundingSource)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsPaymentInformationEWallet {
     
     if (accountId != null) sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     if (fundingSource != null) sb.append("    fundingSource: ").append(toIndentedString(fundingSource)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

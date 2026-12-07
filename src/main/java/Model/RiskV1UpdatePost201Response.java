@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskV1UpdatePost201Response
  */
 
-public class RiskV1UpdatePost201Response {
+public class RiskV1UpdatePost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -150,12 +151,15 @@ public class RiskV1UpdatePost201Response {
         Objects.equals(this.clientReferenceInformaton, riskV1UpdatePost201Response.clientReferenceInformaton) &&
         Objects.equals(this.id, riskV1UpdatePost201Response.id) &&
         Objects.equals(this.status, riskV1UpdatePost201Response.status) &&
-        Objects.equals(this.submitTimeUtc, riskV1UpdatePost201Response.submitTimeUtc);
+        Objects.equals(this.submitTimeUtc, riskV1UpdatePost201Response.submitTimeUtc) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, clientReferenceInformaton, id, status, submitTimeUtc);
+    int hashCode = Objects.hash(links, clientReferenceInformaton, id, status, submitTimeUtc);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class RiskV1UpdatePost201Response {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class RiskV1UpdatePost201Response {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

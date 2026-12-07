@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsTravelInformationPassengers
  */
 
-public class Riskv1decisionsTravelInformationPassengers {
+public class Riskv1decisionsTravelInformationPassengers extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -82,12 +83,15 @@ public class Riskv1decisionsTravelInformationPassengers {
     }
     Riskv1decisionsTravelInformationPassengers riskv1decisionsTravelInformationPassengers = (Riskv1decisionsTravelInformationPassengers) o;
     return Objects.equals(this.firstName, riskv1decisionsTravelInformationPassengers.firstName) &&
-        Objects.equals(this.lastName, riskv1decisionsTravelInformationPassengers.lastName);
+        Objects.equals(this.lastName, riskv1decisionsTravelInformationPassengers.lastName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName);
+    int hashCode = Objects.hash(firstName, lastName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Riskv1decisionsTravelInformationPassengers {
     
     if (firstName != null) sb.append("    firstName: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstName").matches() ? "[REDACTED]" : toIndentedString(firstName)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastName").matches() ? "[REDACTED]" : toIndentedString(lastName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Riskv1decisionsTravelInformationPassengers {
     
     if (firstName != null) sb.append("    firstName: ").append(toIndentedString(firstName)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

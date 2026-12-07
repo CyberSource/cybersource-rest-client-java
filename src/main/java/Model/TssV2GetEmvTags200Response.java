@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2GetEmvTags200Response
  */
 
-public class TssV2GetEmvTags200Response {
+public class TssV2GetEmvTags200Response extends ModelExtensions {
   @SerializedName("emvTagBreakdownList")
   private List<TssV2GetEmvTags200ResponseEmvTagBreakdownList> emvTagBreakdownList = null;
 
@@ -71,12 +72,15 @@ public class TssV2GetEmvTags200Response {
       return false;
     }
     TssV2GetEmvTags200Response tssV2GetEmvTags200Response = (TssV2GetEmvTags200Response) o;
-    return Objects.equals(this.emvTagBreakdownList, tssV2GetEmvTags200Response.emvTagBreakdownList);
+    return Objects.equals(this.emvTagBreakdownList, tssV2GetEmvTags200Response.emvTagBreakdownList) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(emvTagBreakdownList);
+    int hashCode = Objects.hash(emvTagBreakdownList);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class TssV2GetEmvTags200Response {
     sb.append("class TssV2GetEmvTags200Response {\n");
     
     if (emvTagBreakdownList != null) sb.append("    emvTagBreakdownList: ").append(SENSITIVE_FIELD_PATTERN.matcher("emvTagBreakdownList").matches() ? "[REDACTED]" : toIndentedString(emvTagBreakdownList)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class TssV2GetEmvTags200Response {
     sb.append("class TssV2GetEmvTags200Response {\n");
     
     if (emvTagBreakdownList != null) sb.append("    emvTagBreakdownList: ").append(toIndentedString(emvTagBreakdownList)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

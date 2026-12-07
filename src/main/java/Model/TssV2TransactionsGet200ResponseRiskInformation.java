@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseRiskInformation
  */
 
-public class TssV2TransactionsGet200ResponseRiskInformation {
+public class TssV2TransactionsGet200ResponseRiskInformation extends ModelExtensions {
   @SerializedName("profile")
   private TssV2TransactionsGet200ResponseRiskInformationProfile profile = null;
 
@@ -191,12 +192,15 @@ public class TssV2TransactionsGet200ResponseRiskInformation {
         Objects.equals(this.passiveProfile, tssV2TransactionsGet200ResponseRiskInformation.passiveProfile) &&
         Objects.equals(this.passiveRules, tssV2TransactionsGet200ResponseRiskInformation.passiveRules) &&
         Objects.equals(this.score, tssV2TransactionsGet200ResponseRiskInformation.score) &&
-        Objects.equals(this.localTime, tssV2TransactionsGet200ResponseRiskInformation.localTime);
+        Objects.equals(this.localTime, tssV2TransactionsGet200ResponseRiskInformation.localTime) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(profile, rules, passiveProfile, passiveRules, score, localTime);
+    int hashCode = Objects.hash(profile, rules, passiveProfile, passiveRules, score, localTime);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -229,6 +233,7 @@ public class TssV2TransactionsGet200ResponseRiskInformation {
     if (passiveRules != null) sb.append("    passiveRules: ").append(SENSITIVE_FIELD_PATTERN.matcher("passiveRules").matches() ? "[REDACTED]" : toIndentedString(passiveRules)).append("\n");
     if (score != null) sb.append("    score: ").append(SENSITIVE_FIELD_PATTERN.matcher("score").matches() ? "[REDACTED]" : toIndentedString(score)).append("\n");
     if (localTime != null) sb.append("    localTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("localTime").matches() ? "[REDACTED]" : toIndentedString(localTime)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -253,6 +258,7 @@ public class TssV2TransactionsGet200ResponseRiskInformation {
     if (passiveRules != null) sb.append("    passiveRules: ").append(toIndentedString(passiveRules)).append("\n");
     if (score != null) sb.append("    score: ").append(toIndentedString(score)).append("\n");
     if (localTime != null) sb.append("    localTime: ").append(toIndentedString(localTime)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

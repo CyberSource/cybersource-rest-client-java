@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsOrderInformationAmountDetails
  */
 
-public class Ptsv2billingagreementsOrderInformationAmountDetails {
+public class Ptsv2billingagreementsOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -104,12 +105,15 @@ public class Ptsv2billingagreementsOrderInformationAmountDetails {
     Ptsv2billingagreementsOrderInformationAmountDetails ptsv2billingagreementsOrderInformationAmountDetails = (Ptsv2billingagreementsOrderInformationAmountDetails) o;
     return Objects.equals(this.totalAmount, ptsv2billingagreementsOrderInformationAmountDetails.totalAmount) &&
         Objects.equals(this.currency, ptsv2billingagreementsOrderInformationAmountDetails.currency) &&
-        Objects.equals(this.totalMaxAmount, ptsv2billingagreementsOrderInformationAmountDetails.totalMaxAmount);
+        Objects.equals(this.totalMaxAmount, ptsv2billingagreementsOrderInformationAmountDetails.totalMaxAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, totalMaxAmount);
+    int hashCode = Objects.hash(totalAmount, currency, totalMaxAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Ptsv2billingagreementsOrderInformationAmountDetails {
     if (totalAmount != null) sb.append("    totalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalAmount").matches() ? "[REDACTED]" : toIndentedString(totalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
     if (totalMaxAmount != null) sb.append("    totalMaxAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalMaxAmount").matches() ? "[REDACTED]" : toIndentedString(totalMaxAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Ptsv2billingagreementsOrderInformationAmountDetails {
     if (totalAmount != null) sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     if (totalMaxAmount != null) sb.append("    totalMaxAmount: ").append(toIndentedString(totalMaxAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

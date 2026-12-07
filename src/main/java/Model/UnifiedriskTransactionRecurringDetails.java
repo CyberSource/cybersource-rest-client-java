@@ -26,12 +26,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import org.joda.time.DateTime;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskTransactionRecurringDetails
  */
 
-public class UnifiedriskTransactionRecurringDetails {
+public class UnifiedriskTransactionRecurringDetails extends ModelExtensions {
   @SerializedName("frequency")
   private Integer frequency = null;
 
@@ -305,12 +306,15 @@ public class UnifiedriskTransactionRecurringDetails {
         Objects.equals(this.maximumAmount, unifiedriskTransactionRecurringDetails.maximumAmount) &&
         Objects.equals(this.originalPurchaseDate, unifiedriskTransactionRecurringDetails.originalPurchaseDate) &&
         Objects.equals(this.referenceNumber, unifiedriskTransactionRecurringDetails.referenceNumber) &&
-        Objects.equals(this.firstPaymentDate, unifiedriskTransactionRecurringDetails.firstPaymentDate);
+        Objects.equals(this.firstPaymentDate, unifiedriskTransactionRecurringDetails.firstPaymentDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(frequency, occurrence, endDate, numberOfPayments, sequenceNumber, type, validationIndicator, amountType, maximumAmount, originalPurchaseDate, referenceNumber, firstPaymentDate);
+    int hashCode = Objects.hash(frequency, occurrence, endDate, numberOfPayments, sequenceNumber, type, validationIndicator, amountType, maximumAmount, originalPurchaseDate, referenceNumber, firstPaymentDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -349,6 +353,7 @@ public class UnifiedriskTransactionRecurringDetails {
     if (originalPurchaseDate != null) sb.append("    originalPurchaseDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalPurchaseDate").matches() ? "[REDACTED]" : toIndentedString(originalPurchaseDate)).append("\n");
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("referenceNumber").matches() ? "[REDACTED]" : toIndentedString(referenceNumber)).append("\n");
     if (firstPaymentDate != null) sb.append("    firstPaymentDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstPaymentDate").matches() ? "[REDACTED]" : toIndentedString(firstPaymentDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -379,6 +384,7 @@ public class UnifiedriskTransactionRecurringDetails {
     if (originalPurchaseDate != null) sb.append("    originalPurchaseDate: ").append(toIndentedString(originalPurchaseDate)).append("\n");
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(toIndentedString(referenceNumber)).append("\n");
     if (firstPaymentDate != null) sb.append("    firstPaymentDate: ").append(toIndentedString(firstPaymentDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

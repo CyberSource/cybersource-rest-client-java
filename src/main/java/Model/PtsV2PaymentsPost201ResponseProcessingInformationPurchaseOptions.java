@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions
  */
 
-public class PtsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions {
+public class PtsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions extends ModelExtensions {
   @SerializedName("eligibilityIndicator")
   private String eligibilityIndicator = null;
 
@@ -126,12 +127,15 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions {
     return Objects.equals(this.eligibilityIndicator, ptsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions.eligibilityIndicator) &&
         Objects.equals(this.type, ptsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions.type) &&
         Objects.equals(this.benefitAmount, ptsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions.benefitAmount) &&
-        Objects.equals(this.benefitType, ptsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions.benefitType);
+        Objects.equals(this.benefitType, ptsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions.benefitType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(eligibilityIndicator, type, benefitAmount, benefitType);
+    int hashCode = Objects.hash(eligibilityIndicator, type, benefitAmount, benefitType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (benefitAmount != null) sb.append("    benefitAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("benefitAmount").matches() ? "[REDACTED]" : toIndentedString(benefitAmount)).append("\n");
     if (benefitType != null) sb.append("    benefitType: ").append(SENSITIVE_FIELD_PATTERN.matcher("benefitType").matches() ? "[REDACTED]" : toIndentedString(benefitType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationPurchaseOptions {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (benefitAmount != null) sb.append("    benefitAmount: ").append(toIndentedString(benefitAmount)).append("\n");
     if (benefitType != null) sb.append("    benefitType: ").append(toIndentedString(benefitType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

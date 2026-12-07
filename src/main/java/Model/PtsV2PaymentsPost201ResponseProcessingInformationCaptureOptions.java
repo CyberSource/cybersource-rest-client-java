@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions
  */
 
-public class PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions {
+public class PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions extends ModelExtensions {
   @SerializedName("finalCapture")
   private String finalCapture = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions {
       return false;
     }
     PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions ptsV2PaymentsPost201ResponseProcessingInformationCaptureOptions = (PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions) o;
-    return Objects.equals(this.finalCapture, ptsV2PaymentsPost201ResponseProcessingInformationCaptureOptions.finalCapture);
+    return Objects.equals(this.finalCapture, ptsV2PaymentsPost201ResponseProcessingInformationCaptureOptions.finalCapture) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(finalCapture);
+    int hashCode = Objects.hash(finalCapture);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions {
     sb.append("class PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions {\n");
     
     if (finalCapture != null) sb.append("    finalCapture: ").append(SENSITIVE_FIELD_PATTERN.matcher("finalCapture").matches() ? "[REDACTED]" : toIndentedString(finalCapture)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions {
     sb.append("class PtsV2PaymentsPost201ResponseProcessingInformationCaptureOptions {\n");
     
     if (finalCapture != null) sb.append("    finalCapture: ").append(toIndentedString(finalCapture)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

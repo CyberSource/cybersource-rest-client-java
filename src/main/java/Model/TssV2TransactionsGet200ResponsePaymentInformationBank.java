@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationBank
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationBank {
+public class TssV2TransactionsGet200ResponsePaymentInformationBank extends ModelExtensions {
   @SerializedName("routingNumber")
   private String routingNumber = null;
 
@@ -194,12 +195,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationBank {
         Objects.equals(this.bankCode, tssV2TransactionsGet200ResponsePaymentInformationBank.bankCode) &&
         Objects.equals(this.iban, tssV2TransactionsGet200ResponsePaymentInformationBank.iban) &&
         Objects.equals(this.account, tssV2TransactionsGet200ResponsePaymentInformationBank.account) &&
-        Objects.equals(this.mandate, tssV2TransactionsGet200ResponsePaymentInformationBank.mandate);
+        Objects.equals(this.mandate, tssV2TransactionsGet200ResponsePaymentInformationBank.mandate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(routingNumber, branchCode, swiftCode, bankCode, iban, account, mandate);
+    int hashCode = Objects.hash(routingNumber, branchCode, swiftCode, bankCode, iban, account, mandate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -233,6 +237,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationBank {
     if (iban != null) sb.append("    iban: ").append(SENSITIVE_FIELD_PATTERN.matcher("iban").matches() ? "[REDACTED]" : toIndentedString(iban)).append("\n");
     if (account != null) sb.append("    account: ").append(SENSITIVE_FIELD_PATTERN.matcher("account").matches() ? "[REDACTED]" : toIndentedString(account)).append("\n");
     if (mandate != null) sb.append("    mandate: ").append(SENSITIVE_FIELD_PATTERN.matcher("mandate").matches() ? "[REDACTED]" : toIndentedString(mandate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -258,6 +263,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationBank {
     if (iban != null) sb.append("    iban: ").append(toIndentedString(iban)).append("\n");
     if (account != null) sb.append("    account: ").append(toIndentedString(account)).append("\n");
     if (mandate != null) sb.append("    mandate: ").append(toIndentedString(mandate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

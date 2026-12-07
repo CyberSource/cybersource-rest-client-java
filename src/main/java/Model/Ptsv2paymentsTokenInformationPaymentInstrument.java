@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTokenInformationPaymentInstrument
  */
 
-public class Ptsv2paymentsTokenInformationPaymentInstrument {
+public class Ptsv2paymentsTokenInformationPaymentInstrument extends ModelExtensions {
   @SerializedName("default")
   private Boolean _default = false;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsTokenInformationPaymentInstrument {
       return false;
     }
     Ptsv2paymentsTokenInformationPaymentInstrument ptsv2paymentsTokenInformationPaymentInstrument = (Ptsv2paymentsTokenInformationPaymentInstrument) o;
-    return Objects.equals(this._default, ptsv2paymentsTokenInformationPaymentInstrument._default);
+    return Objects.equals(this._default, ptsv2paymentsTokenInformationPaymentInstrument._default) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(_default);
+    int hashCode = Objects.hash(_default);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsTokenInformationPaymentInstrument {
     sb.append("class Ptsv2paymentsTokenInformationPaymentInstrument {\n");
     
     if (_default != null) sb.append("    _default: ").append(SENSITIVE_FIELD_PATTERN.matcher("_default").matches() ? "[REDACTED]" : toIndentedString(_default)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsTokenInformationPaymentInstrument {
     sb.append("class Ptsv2paymentsTokenInformationPaymentInstrument {\n");
     
     if (_default != null) sb.append("    _default: ").append(toIndentedString(_default)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

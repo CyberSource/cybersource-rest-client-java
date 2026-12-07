@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A group of line items with available fulfillment options within a fulfillment method. 
  */
 @ApiModel(description = "A group of line items with available fulfillment options within a fulfillment method. ")
 
-public class Iccv1checkoutsessionsFulfillmentGroups {
+public class Iccv1checkoutsessionsFulfillmentGroups extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -146,12 +147,15 @@ public class Iccv1checkoutsessionsFulfillmentGroups {
     return Objects.equals(this.id, iccv1checkoutsessionsFulfillmentGroups.id) &&
         Objects.equals(this.lineItemIds, iccv1checkoutsessionsFulfillmentGroups.lineItemIds) &&
         Objects.equals(this.options, iccv1checkoutsessionsFulfillmentGroups.options) &&
-        Objects.equals(this.selectedOptionId, iccv1checkoutsessionsFulfillmentGroups.selectedOptionId);
+        Objects.equals(this.selectedOptionId, iccv1checkoutsessionsFulfillmentGroups.selectedOptionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, lineItemIds, options, selectedOptionId);
+    int hashCode = Objects.hash(id, lineItemIds, options, selectedOptionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -182,6 +186,7 @@ public class Iccv1checkoutsessionsFulfillmentGroups {
     if (lineItemIds != null) sb.append("    lineItemIds: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItemIds").matches() ? "[REDACTED]" : toIndentedString(lineItemIds)).append("\n");
     if (options != null) sb.append("    options: ").append(SENSITIVE_FIELD_PATTERN.matcher("options").matches() ? "[REDACTED]" : toIndentedString(options)).append("\n");
     if (selectedOptionId != null) sb.append("    selectedOptionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("selectedOptionId").matches() ? "[REDACTED]" : toIndentedString(selectedOptionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -204,6 +209,7 @@ public class Iccv1checkoutsessionsFulfillmentGroups {
     if (lineItemIds != null) sb.append("    lineItemIds: ").append(toIndentedString(lineItemIds)).append("\n");
     if (options != null) sb.append("    options: ").append(toIndentedString(options)).append("\n");
     if (selectedOptionId != null) sb.append("    selectedOptionId: ").append(toIndentedString(selectedOptionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

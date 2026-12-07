@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferSenderInformation
  */
 
-public class Ptsv1pushfundstransferSenderInformation {
+public class Ptsv1pushfundstransferSenderInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -503,12 +504,15 @@ public class Ptsv1pushfundstransferSenderInformation {
         Objects.equals(this.account, ptsv1pushfundstransferSenderInformation.account) &&
         Objects.equals(this.personalIdentification, ptsv1pushfundstransferSenderInformation.personalIdentification) &&
         Objects.equals(this.type, ptsv1pushfundstransferSenderInformation.type) &&
-        Objects.equals(this.vatRegistrationNumber, ptsv1pushfundstransferSenderInformation.vatRegistrationNumber);
+        Objects.equals(this.vatRegistrationNumber, ptsv1pushfundstransferSenderInformation.vatRegistrationNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, email, firstName, lastName, middleName, postalCode, buildingNumber, streetName, address1, address2, locality, administrativeArea, country, dateOfBirth, phoneNumber, paymentInformation, referenceNumber, account, personalIdentification, type, vatRegistrationNumber);
+    int hashCode = Objects.hash(name, email, firstName, lastName, middleName, postalCode, buildingNumber, streetName, address1, address2, locality, administrativeArea, country, dateOfBirth, phoneNumber, paymentInformation, referenceNumber, account, personalIdentification, type, vatRegistrationNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -556,6 +560,7 @@ public class Ptsv1pushfundstransferSenderInformation {
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("vatRegistrationNumber").matches() ? "[REDACTED]" : toIndentedString(vatRegistrationNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -595,6 +600,7 @@ public class Ptsv1pushfundstransferSenderInformation {
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(toIndentedString(vatRegistrationNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

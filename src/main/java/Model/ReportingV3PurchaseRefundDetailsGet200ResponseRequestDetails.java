@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Request Info Section
  */
 @ApiModel(description = "Request Info Section")
 
-public class ReportingV3PurchaseRefundDetailsGet200ResponseRequestDetails {
+public class ReportingV3PurchaseRefundDetailsGet200ResponseRequestDetails extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -171,12 +172,15 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseRequestDetails {
         Objects.equals(this.processorMerchantId, reportingV3PurchaseRefundDetailsGet200ResponseRequestDetails.processorMerchantId) &&
         Objects.equals(this.groupName, reportingV3PurchaseRefundDetailsGet200ResponseRequestDetails.groupName) &&
         Objects.equals(this.transactionReferenceNumber, reportingV3PurchaseRefundDetailsGet200ResponseRequestDetails.transactionReferenceNumber) &&
-        Objects.equals(this.merchantReferenceNumber, reportingV3PurchaseRefundDetailsGet200ResponseRequestDetails.merchantReferenceNumber);
+        Objects.equals(this.merchantReferenceNumber, reportingV3PurchaseRefundDetailsGet200ResponseRequestDetails.merchantReferenceNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, cybersourceMerchantId, processorMerchantId, groupName, transactionReferenceNumber, merchantReferenceNumber);
+    int hashCode = Objects.hash(requestId, cybersourceMerchantId, processorMerchantId, groupName, transactionReferenceNumber, merchantReferenceNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseRequestDetails {
     if (groupName != null) sb.append("    groupName: ").append(SENSITIVE_FIELD_PATTERN.matcher("groupName").matches() ? "[REDACTED]" : toIndentedString(groupName)).append("\n");
     if (transactionReferenceNumber != null) sb.append("    transactionReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(transactionReferenceNumber)).append("\n");
     if (merchantReferenceNumber != null) sb.append("    merchantReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(merchantReferenceNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseRequestDetails {
     if (groupName != null) sb.append("    groupName: ").append(toIndentedString(groupName)).append("\n");
     if (transactionReferenceNumber != null) sb.append("    transactionReferenceNumber: ").append(toIndentedString(transactionReferenceNumber)).append("\n");
     if (merchantReferenceNumber != null) sb.append("    merchantReferenceNumber: ").append(toIndentedString(merchantReferenceNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

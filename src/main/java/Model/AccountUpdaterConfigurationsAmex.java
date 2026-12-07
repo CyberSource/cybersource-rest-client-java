@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AccountUpdaterConfigurationsAmex
  */
 
-public class AccountUpdaterConfigurationsAmex {
+public class AccountUpdaterConfigurationsAmex extends ModelExtensions {
   @SerializedName("mode")
   private String mode = null;
 
@@ -126,12 +127,15 @@ public class AccountUpdaterConfigurationsAmex {
     return Objects.equals(this.mode, accountUpdaterConfigurationsAmex.mode) &&
         Objects.equals(this.seNumber, accountUpdaterConfigurationsAmex.seNumber) &&
         Objects.equals(this.subscriberId, accountUpdaterConfigurationsAmex.subscriberId) &&
-        Objects.equals(this.active, accountUpdaterConfigurationsAmex.active);
+        Objects.equals(this.active, accountUpdaterConfigurationsAmex.active) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(mode, seNumber, subscriberId, active);
+    int hashCode = Objects.hash(mode, seNumber, subscriberId, active);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class AccountUpdaterConfigurationsAmex {
     if (seNumber != null) sb.append("    seNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("seNumber").matches() ? "[REDACTED]" : toIndentedString(seNumber)).append("\n");
     if (subscriberId != null) sb.append("    subscriberId: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriberId").matches() ? "[REDACTED]" : toIndentedString(subscriberId)).append("\n");
     if (active != null) sb.append("    active: ").append(SENSITIVE_FIELD_PATTERN.matcher("active").matches() ? "[REDACTED]" : toIndentedString(active)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class AccountUpdaterConfigurationsAmex {
     if (seNumber != null) sb.append("    seNumber: ").append(toIndentedString(seNumber)).append("\n");
     if (subscriberId != null) sb.append("    subscriberId: ").append(toIndentedString(subscriberId)).append("\n");
     if (active != null) sb.append("    active: ").append(toIndentedString(active)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

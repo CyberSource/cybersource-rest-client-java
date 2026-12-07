@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PullFunds201ResponseProcessorInformation
  */
 
-public class PullFunds201ResponseProcessorInformation {
+public class PullFunds201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("systemTraceAuditNumber")
   private String systemTraceAuditNumber = null;
 
@@ -285,12 +286,15 @@ public class PullFunds201ResponseProcessorInformation {
         Objects.equals(this.responseDetails, pullFunds201ResponseProcessorInformation.responseDetails) &&
         Objects.equals(this.customer, pullFunds201ResponseProcessorInformation.customer) &&
         Objects.equals(this.electronicVerificationResults, pullFunds201ResponseProcessorInformation.electronicVerificationResults) &&
-        Objects.equals(this.cardVerification, pullFunds201ResponseProcessorInformation.cardVerification);
+        Objects.equals(this.cardVerification, pullFunds201ResponseProcessorInformation.cardVerification) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(systemTraceAuditNumber, approvalCode, responseCode, transactionId, consumerAuthenticationResponse, retrievalReferenceNumber, avs, responseDetails, customer, electronicVerificationResults, cardVerification);
+    int hashCode = Objects.hash(systemTraceAuditNumber, approvalCode, responseCode, transactionId, consumerAuthenticationResponse, retrievalReferenceNumber, avs, responseDetails, customer, electronicVerificationResults, cardVerification);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -328,6 +332,7 @@ public class PullFunds201ResponseProcessorInformation {
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
     if (electronicVerificationResults != null) sb.append("    electronicVerificationResults: ").append(SENSITIVE_FIELD_PATTERN.matcher("electronicVerificationResults").matches() ? "[REDACTED]" : toIndentedString(electronicVerificationResults)).append("\n");
     if (cardVerification != null) sb.append("    cardVerification: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardVerification").matches() ? "[REDACTED]" : toIndentedString(cardVerification)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -357,6 +362,7 @@ public class PullFunds201ResponseProcessorInformation {
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
     if (electronicVerificationResults != null) sb.append("    electronicVerificationResults: ").append(toIndentedString(electronicVerificationResults)).append("\n");
     if (cardVerification != null) sb.append("    cardVerification: ").append(toIndentedString(cardVerification)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

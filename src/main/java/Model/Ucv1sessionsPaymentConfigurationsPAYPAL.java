@@ -15,6 +15,8 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import Model.Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation;
+import Model.Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation;
 import Model.Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -24,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsPaymentConfigurationsPAYPAL
  */
 
-public class Ucv1sessionsPaymentConfigurationsPAYPAL {
+public class Ucv1sessionsPaymentConfigurationsPAYPAL extends ModelExtensions {
   @SerializedName("vaultingEnabled")
   private Boolean vaultingEnabled = null;
 
@@ -38,6 +41,12 @@ public class Ucv1sessionsPaymentConfigurationsPAYPAL {
 
   @SerializedName("industryType")
   private String industryType = null;
+
+  @SerializedName("senderInformation")
+  private Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation senderInformation = null;
+
+  @SerializedName("merchantInformation")
+  private Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation merchantInformation = null;
 
   public Ucv1sessionsPaymentConfigurationsPAYPAL vaultingEnabled(Boolean vaultingEnabled) {
     this.vaultingEnabled = vaultingEnabled;
@@ -93,6 +102,42 @@ public class Ucv1sessionsPaymentConfigurationsPAYPAL {
     this.industryType = industryType;
   }
 
+  public Ucv1sessionsPaymentConfigurationsPAYPAL senderInformation(Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation senderInformation) {
+    this.senderInformation = senderInformation;
+    return this;
+  }
+
+   /**
+   * Get senderInformation
+   * @return senderInformation
+  **/
+  @ApiModelProperty(value = "")
+  public Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation getSenderInformation() {
+    return senderInformation;
+  }
+
+  public void setSenderInformation(Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation senderInformation) {
+    this.senderInformation = senderInformation;
+  }
+
+  public Ucv1sessionsPaymentConfigurationsPAYPAL merchantInformation(Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation merchantInformation) {
+    this.merchantInformation = merchantInformation;
+    return this;
+  }
+
+   /**
+   * Get merchantInformation
+   * @return merchantInformation
+  **/
+  @ApiModelProperty(value = "")
+  public Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation getMerchantInformation() {
+    return merchantInformation;
+  }
+
+  public void setMerchantInformation(Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation merchantInformation) {
+    this.merchantInformation = merchantInformation;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -105,12 +150,17 @@ public class Ucv1sessionsPaymentConfigurationsPAYPAL {
     Ucv1sessionsPaymentConfigurationsPAYPAL ucv1sessionsPaymentConfigurationsPAYPAL = (Ucv1sessionsPaymentConfigurationsPAYPAL) o;
     return Objects.equals(this.vaultingEnabled, ucv1sessionsPaymentConfigurationsPAYPAL.vaultingEnabled) &&
         Objects.equals(this.tokenizedPaymentMethod, ucv1sessionsPaymentConfigurationsPAYPAL.tokenizedPaymentMethod) &&
-        Objects.equals(this.industryType, ucv1sessionsPaymentConfigurationsPAYPAL.industryType);
+        Objects.equals(this.industryType, ucv1sessionsPaymentConfigurationsPAYPAL.industryType) &&
+        Objects.equals(this.senderInformation, ucv1sessionsPaymentConfigurationsPAYPAL.senderInformation) &&
+        Objects.equals(this.merchantInformation, ucv1sessionsPaymentConfigurationsPAYPAL.merchantInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(vaultingEnabled, tokenizedPaymentMethod, industryType);
+    int hashCode = Objects.hash(vaultingEnabled, tokenizedPaymentMethod, industryType, senderInformation, merchantInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +190,9 @@ public class Ucv1sessionsPaymentConfigurationsPAYPAL {
     if (vaultingEnabled != null) sb.append("    vaultingEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("vaultingEnabled").matches() ? "[REDACTED]" : toIndentedString(vaultingEnabled)).append("\n");
     if (tokenizedPaymentMethod != null) sb.append("    tokenizedPaymentMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedPaymentMethod").matches() ? "[REDACTED]" : toIndentedString(tokenizedPaymentMethod)).append("\n");
     if (industryType != null) sb.append("    industryType: ").append(SENSITIVE_FIELD_PATTERN.matcher("industryType").matches() ? "[REDACTED]" : toIndentedString(industryType)).append("\n");
+    if (senderInformation != null) sb.append("    senderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("senderInformation").matches() ? "[REDACTED]" : toIndentedString(senderInformation)).append("\n");
+    if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +214,9 @@ public class Ucv1sessionsPaymentConfigurationsPAYPAL {
     if (vaultingEnabled != null) sb.append("    vaultingEnabled: ").append(toIndentedString(vaultingEnabled)).append("\n");
     if (tokenizedPaymentMethod != null) sb.append("    tokenizedPaymentMethod: ").append(toIndentedString(tokenizedPaymentMethod)).append("\n");
     if (industryType != null) sb.append("    industryType: ").append(toIndentedString(industryType)).append("\n");
+    if (senderInformation != null) sb.append("    senderInformation: ").append(toIndentedString(senderInformation)).append("\n");
+    if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

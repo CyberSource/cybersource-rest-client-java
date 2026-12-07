@@ -15,7 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import Model.PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation;
+import Model.ConfigurationsMerchantInformation;
 import Model.PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation;
 import Model.PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts;
 import com.google.gson.TypeAdapter;
@@ -30,12 +30,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsServiceFeeConfigurationInformationConfigurations
  */
 
-public class PaymentsProductsServiceFeeConfigurationInformationConfigurations {
+public class PaymentsProductsServiceFeeConfigurationInformationConfigurations extends ModelExtensions {
   @SerializedName("products")
   private Map<String, PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts> products = null;
 
@@ -46,7 +47,7 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurations {
   private String merchantId = null;
 
   @SerializedName("merchantInformation")
-  private PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation merchantInformation = null;
+  private ConfigurationsMerchantInformation merchantInformation = null;
 
   @SerializedName("paymentInformation")
   private List<PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation> paymentInformation = null;
@@ -113,7 +114,7 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurations {
     this.merchantId = merchantId;
   }
 
-  public PaymentsProductsServiceFeeConfigurationInformationConfigurations merchantInformation(PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation merchantInformation) {
+  public PaymentsProductsServiceFeeConfigurationInformationConfigurations merchantInformation(ConfigurationsMerchantInformation merchantInformation) {
     this.merchantInformation = merchantInformation;
     return this;
   }
@@ -123,11 +124,11 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurations {
    * @return merchantInformation
   **/
   @ApiModelProperty(value = "")
-  public PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation getMerchantInformation() {
+  public ConfigurationsMerchantInformation getMerchantInformation() {
     return merchantInformation;
   }
 
-  public void setMerchantInformation(PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation merchantInformation) {
+  public void setMerchantInformation(ConfigurationsMerchantInformation merchantInformation) {
     this.merchantInformation = merchantInformation;
   }
 
@@ -171,12 +172,15 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurations {
         Objects.equals(this.terminalId, paymentsProductsServiceFeeConfigurationInformationConfigurations.terminalId) &&
         Objects.equals(this.merchantId, paymentsProductsServiceFeeConfigurationInformationConfigurations.merchantId) &&
         Objects.equals(this.merchantInformation, paymentsProductsServiceFeeConfigurationInformationConfigurations.merchantInformation) &&
-        Objects.equals(this.paymentInformation, paymentsProductsServiceFeeConfigurationInformationConfigurations.paymentInformation);
+        Objects.equals(this.paymentInformation, paymentsProductsServiceFeeConfigurationInformationConfigurations.paymentInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(products, terminalId, merchantId, merchantInformation, paymentInformation);
+    int hashCode = Objects.hash(products, terminalId, merchantId, merchantInformation, paymentInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurations {
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -231,6 +236,7 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurations {
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

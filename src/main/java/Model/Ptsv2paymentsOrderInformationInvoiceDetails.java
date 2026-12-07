@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderInformationInvoiceDetails
  */
 
-public class Ptsv2paymentsOrderInformationInvoiceDetails {
+public class Ptsv2paymentsOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("invoiceNumber")
   private String invoiceNumber = null;
 
@@ -446,12 +447,15 @@ public class Ptsv2paymentsOrderInformationInvoiceDetails {
         Objects.equals(this.invoiceDate, ptsv2paymentsOrderInformationInvoiceDetails.invoiceDate) &&
         Objects.equals(this.costCenter, ptsv2paymentsOrderInformationInvoiceDetails.costCenter) &&
         Objects.equals(this.issuerMessage, ptsv2paymentsOrderInformationInvoiceDetails.issuerMessage) &&
-        Objects.equals(this.productDescription, ptsv2paymentsOrderInformationInvoiceDetails.productDescription);
+        Objects.equals(this.productDescription, ptsv2paymentsOrderInformationInvoiceDetails.productDescription) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(invoiceNumber, barcodeNumber, expirationDate, purchaseOrderNumber, purchaseOrderDate, purchaseContactName, taxable, vatInvoiceReferenceNumber, commodityCode, merchandiseCode, transactionAdviceAddendum, referenceDataCode, referenceDataNumber, salesSlipNumber, invoiceDate, costCenter, issuerMessage, productDescription);
+    int hashCode = Objects.hash(invoiceNumber, barcodeNumber, expirationDate, purchaseOrderNumber, purchaseOrderDate, purchaseContactName, taxable, vatInvoiceReferenceNumber, commodityCode, merchandiseCode, transactionAdviceAddendum, referenceDataCode, referenceDataNumber, salesSlipNumber, invoiceDate, costCenter, issuerMessage, productDescription);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -496,6 +500,7 @@ public class Ptsv2paymentsOrderInformationInvoiceDetails {
     if (costCenter != null) sb.append("    costCenter: ").append(SENSITIVE_FIELD_PATTERN.matcher("costCenter").matches() ? "[REDACTED]" : toIndentedString(costCenter)).append("\n");
     if (issuerMessage != null) sb.append("    issuerMessage: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuerMessage").matches() ? "[REDACTED]" : toIndentedString(issuerMessage)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("productDescription").matches() ? "[REDACTED]" : toIndentedString(productDescription)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -532,6 +537,7 @@ public class Ptsv2paymentsOrderInformationInvoiceDetails {
     if (costCenter != null) sb.append("    costCenter: ").append(toIndentedString(costCenter)).append("\n");
     if (issuerMessage != null) sb.append("    issuerMessage: ").append(toIndentedString(issuerMessage)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(toIndentedString(productDescription)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

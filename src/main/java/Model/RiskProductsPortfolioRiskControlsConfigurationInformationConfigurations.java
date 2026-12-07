@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskProductsPortfolioRiskControlsConfigurationInformationConfigurations
  */
 
-public class RiskProductsPortfolioRiskControlsConfigurationInformationConfigurations {
+public class RiskProductsPortfolioRiskControlsConfigurationInformationConfigurations extends ModelExtensions {
   @SerializedName("profileId")
   private String profileId = null;
 
@@ -60,12 +61,15 @@ public class RiskProductsPortfolioRiskControlsConfigurationInformationConfigurat
       return false;
     }
     RiskProductsPortfolioRiskControlsConfigurationInformationConfigurations riskProductsPortfolioRiskControlsConfigurationInformationConfigurations = (RiskProductsPortfolioRiskControlsConfigurationInformationConfigurations) o;
-    return Objects.equals(this.profileId, riskProductsPortfolioRiskControlsConfigurationInformationConfigurations.profileId);
+    return Objects.equals(this.profileId, riskProductsPortfolioRiskControlsConfigurationInformationConfigurations.profileId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(profileId);
+    int hashCode = Objects.hash(profileId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class RiskProductsPortfolioRiskControlsConfigurationInformationConfigurat
     sb.append("class RiskProductsPortfolioRiskControlsConfigurationInformationConfigurations {\n");
     
     if (profileId != null) sb.append("    profileId: ").append(SENSITIVE_FIELD_PATTERN.matcher("profileId").matches() ? "[REDACTED]" : toIndentedString(profileId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class RiskProductsPortfolioRiskControlsConfigurationInformationConfigurat
     sb.append("class RiskProductsPortfolioRiskControlsConfigurationInformationConfigurations {\n");
     
     if (profileId != null) sb.append("    profileId: ").append(toIndentedString(profileId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1addressverificationsOrderInformationLineItems
  */
 
-public class Riskv1addressverificationsOrderInformationLineItems {
+public class Riskv1addressverificationsOrderInformationLineItems extends ModelExtensions {
   @SerializedName("unitPrice")
   private String unitPrice = null;
 
@@ -172,12 +173,15 @@ public class Riskv1addressverificationsOrderInformationLineItems {
         Objects.equals(this.productSKU, riskv1addressverificationsOrderInformationLineItems.productSKU) &&
         Objects.equals(this.productRisk, riskv1addressverificationsOrderInformationLineItems.productRisk) &&
         Objects.equals(this.productName, riskv1addressverificationsOrderInformationLineItems.productName) &&
-        Objects.equals(this.productCode, riskv1addressverificationsOrderInformationLineItems.productCode);
+        Objects.equals(this.productCode, riskv1addressverificationsOrderInformationLineItems.productCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(unitPrice, quantity, productSKU, productRisk, productName, productCode);
+    int hashCode = Objects.hash(unitPrice, quantity, productSKU, productRisk, productName, productCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -210,6 +214,7 @@ public class Riskv1addressverificationsOrderInformationLineItems {
     if (productRisk != null) sb.append("    productRisk: ").append(SENSITIVE_FIELD_PATTERN.matcher("productRisk").matches() ? "[REDACTED]" : toIndentedString(productRisk)).append("\n");
     if (productName != null) sb.append("    productName: ").append(SENSITIVE_FIELD_PATTERN.matcher("productName").matches() ? "[REDACTED]" : toIndentedString(productName)).append("\n");
     if (productCode != null) sb.append("    productCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("productCode").matches() ? "[REDACTED]" : toIndentedString(productCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -234,6 +239,7 @@ public class Riskv1addressverificationsOrderInformationLineItems {
     if (productRisk != null) sb.append("    productRisk: ").append(toIndentedString(productRisk)).append("\n");
     if (productName != null) sb.append("    productName: ").append(toIndentedString(productName)).append("\n");
     if (productCode != null) sb.append("    productCode: ").append(toIndentedString(productCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

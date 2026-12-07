@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsAgreementInformation
  */
 
-public class Ptsv2billingagreementsAgreementInformation {
+public class Ptsv2billingagreementsAgreementInformation extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -192,12 +193,15 @@ public class Ptsv2billingagreementsAgreementInformation {
         Objects.equals(this.frequency, ptsv2billingagreementsAgreementInformation.frequency) &&
         Objects.equals(this.occurrencesPerPeriod, ptsv2billingagreementsAgreementInformation.occurrencesPerPeriod) &&
         Objects.equals(this.startDate, ptsv2billingagreementsAgreementInformation.startDate) &&
-        Objects.equals(this.endDate, ptsv2billingagreementsAgreementInformation.endDate);
+        Objects.equals(this.endDate, ptsv2billingagreementsAgreementInformation.endDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, dateSigned, type, frequency, occurrencesPerPeriod, startDate, endDate);
+    int hashCode = Objects.hash(id, dateSigned, type, frequency, occurrencesPerPeriod, startDate, endDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class Ptsv2billingagreementsAgreementInformation {
     if (occurrencesPerPeriod != null) sb.append("    occurrencesPerPeriod: ").append(SENSITIVE_FIELD_PATTERN.matcher("occurrencesPerPeriod").matches() ? "[REDACTED]" : toIndentedString(occurrencesPerPeriod)).append("\n");
     if (startDate != null) sb.append("    startDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("startDate").matches() ? "[REDACTED]" : toIndentedString(startDate)).append("\n");
     if (endDate != null) sb.append("    endDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("endDate").matches() ? "[REDACTED]" : toIndentedString(endDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class Ptsv2billingagreementsAgreementInformation {
     if (occurrencesPerPeriod != null) sb.append("    occurrencesPerPeriod: ").append(toIndentedString(occurrencesPerPeriod)).append("\n");
     if (startDate != null) sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
     if (endDate != null) sb.append("    endDate: ").append(toIndentedString(endDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

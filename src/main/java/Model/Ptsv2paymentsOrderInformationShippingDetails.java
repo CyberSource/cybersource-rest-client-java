@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains shipping information not related to address.
  */
 @ApiModel(description = "Contains shipping information not related to address.")
 
-public class Ptsv2paymentsOrderInformationShippingDetails {
+public class Ptsv2paymentsOrderInformationShippingDetails extends ModelExtensions {
   @SerializedName("giftWrap")
   private Boolean giftWrap = null;
 
@@ -127,12 +128,15 @@ public class Ptsv2paymentsOrderInformationShippingDetails {
     return Objects.equals(this.giftWrap, ptsv2paymentsOrderInformationShippingDetails.giftWrap) &&
         Objects.equals(this.shippingMethod, ptsv2paymentsOrderInformationShippingDetails.shippingMethod) &&
         Objects.equals(this.shipFromPostalCode, ptsv2paymentsOrderInformationShippingDetails.shipFromPostalCode) &&
-        Objects.equals(this.shippingCarrier, ptsv2paymentsOrderInformationShippingDetails.shippingCarrier);
+        Objects.equals(this.shippingCarrier, ptsv2paymentsOrderInformationShippingDetails.shippingCarrier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(giftWrap, shippingMethod, shipFromPostalCode, shippingCarrier);
+    int hashCode = Objects.hash(giftWrap, shippingMethod, shipFromPostalCode, shippingCarrier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Ptsv2paymentsOrderInformationShippingDetails {
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingMethod").matches() ? "[REDACTED]" : toIndentedString(shippingMethod)).append("\n");
     if (shipFromPostalCode != null) sb.append("    shipFromPostalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipFromPostalCode").matches() ? "[REDACTED]" : toIndentedString(shipFromPostalCode)).append("\n");
     if (shippingCarrier != null) sb.append("    shippingCarrier: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingCarrier").matches() ? "[REDACTED]" : toIndentedString(shippingCarrier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Ptsv2paymentsOrderInformationShippingDetails {
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(toIndentedString(shippingMethod)).append("\n");
     if (shipFromPostalCode != null) sb.append("    shipFromPostalCode: ").append(toIndentedString(shipFromPostalCode)).append("\n");
     if (shippingCarrier != null) sb.append("    shippingCarrier: ").append(toIndentedString(shippingCarrier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

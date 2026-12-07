@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Flexv2sessionsFieldsOrderInformationAmountDetails
  */
 
-public class Flexv2sessionsFieldsOrderInformationAmountDetails {
+public class Flexv2sessionsFieldsOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount totalAmount = null;
 
@@ -83,12 +84,15 @@ public class Flexv2sessionsFieldsOrderInformationAmountDetails {
     }
     Flexv2sessionsFieldsOrderInformationAmountDetails flexv2sessionsFieldsOrderInformationAmountDetails = (Flexv2sessionsFieldsOrderInformationAmountDetails) o;
     return Objects.equals(this.totalAmount, flexv2sessionsFieldsOrderInformationAmountDetails.totalAmount) &&
-        Objects.equals(this.currency, flexv2sessionsFieldsOrderInformationAmountDetails.currency);
+        Objects.equals(this.currency, flexv2sessionsFieldsOrderInformationAmountDetails.currency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency);
+    int hashCode = Objects.hash(totalAmount, currency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Flexv2sessionsFieldsOrderInformationAmountDetails {
     
     if (totalAmount != null) sb.append("    totalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalAmount").matches() ? "[REDACTED]" : toIndentedString(totalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Flexv2sessionsFieldsOrderInformationAmountDetails {
     
     if (totalAmount != null) sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

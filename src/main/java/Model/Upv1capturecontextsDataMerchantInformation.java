@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataMerchantInformation
  */
 
-public class Upv1capturecontextsDataMerchantInformation {
+public class Upv1capturecontextsDataMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private Upv1capturecontextsDataMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -61,12 +62,15 @@ public class Upv1capturecontextsDataMerchantInformation {
       return false;
     }
     Upv1capturecontextsDataMerchantInformation upv1capturecontextsDataMerchantInformation = (Upv1capturecontextsDataMerchantInformation) o;
-    return Objects.equals(this.merchantDescriptor, upv1capturecontextsDataMerchantInformation.merchantDescriptor);
+    return Objects.equals(this.merchantDescriptor, upv1capturecontextsDataMerchantInformation.merchantDescriptor) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor);
+    int hashCode = Objects.hash(merchantDescriptor);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Upv1capturecontextsDataMerchantInformation {
     sb.append("class Upv1capturecontextsDataMerchantInformation {\n");
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Upv1capturecontextsDataMerchantInformation {
     sb.append("class Upv1capturecontextsDataMerchantInformation {\n");
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1liststypeentriesOrderInformationBillTo
  */
 
-public class Riskv1liststypeentriesOrderInformationBillTo {
+public class Riskv1liststypeentriesOrderInformationBillTo extends ModelExtensions {
   @SerializedName("address1")
   private String address1 = null;
 
@@ -280,12 +281,15 @@ public class Riskv1liststypeentriesOrderInformationBillTo {
         Objects.equals(this.lastName, riskv1liststypeentriesOrderInformationBillTo.lastName) &&
         Objects.equals(this.phoneNumber, riskv1liststypeentriesOrderInformationBillTo.phoneNumber) &&
         Objects.equals(this.email, riskv1liststypeentriesOrderInformationBillTo.email) &&
-        Objects.equals(this.emailDomain, riskv1liststypeentriesOrderInformationBillTo.emailDomain);
+        Objects.equals(this.emailDomain, riskv1liststypeentriesOrderInformationBillTo.emailDomain) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address1, address2, administrativeArea, country, locality, postalCode, firstName, lastName, phoneNumber, email, emailDomain);
+    int hashCode = Objects.hash(address1, address2, administrativeArea, country, locality, postalCode, firstName, lastName, phoneNumber, email, emailDomain);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -323,6 +327,7 @@ public class Riskv1liststypeentriesOrderInformationBillTo {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (emailDomain != null) sb.append("    emailDomain: ").append(SENSITIVE_FIELD_PATTERN.matcher("emailDomain").matches() ? "[REDACTED]" : toIndentedString(emailDomain)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class Riskv1liststypeentriesOrderInformationBillTo {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (emailDomain != null) sb.append("    emailDomain: ").append(toIndentedString(emailDomain)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationBankMandate
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationBankMandate {
+public class TssV2TransactionsGet200ResponsePaymentInformationBankMandate extends ModelExtensions {
   @SerializedName("referenceNumber")
   private String referenceNumber = null;
 
@@ -104,12 +105,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationBankMandate {
     TssV2TransactionsGet200ResponsePaymentInformationBankMandate tssV2TransactionsGet200ResponsePaymentInformationBankMandate = (TssV2TransactionsGet200ResponsePaymentInformationBankMandate) o;
     return Objects.equals(this.referenceNumber, tssV2TransactionsGet200ResponsePaymentInformationBankMandate.referenceNumber) &&
         Objects.equals(this.recurringType, tssV2TransactionsGet200ResponsePaymentInformationBankMandate.recurringType) &&
-        Objects.equals(this.id, tssV2TransactionsGet200ResponsePaymentInformationBankMandate.id);
+        Objects.equals(this.id, tssV2TransactionsGet200ResponsePaymentInformationBankMandate.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(referenceNumber, recurringType, id);
+    int hashCode = Objects.hash(referenceNumber, recurringType, id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationBankMandate {
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("referenceNumber").matches() ? "[REDACTED]" : toIndentedString(referenceNumber)).append("\n");
     if (recurringType != null) sb.append("    recurringType: ").append(SENSITIVE_FIELD_PATTERN.matcher("recurringType").matches() ? "[REDACTED]" : toIndentedString(recurringType)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationBankMandate {
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(toIndentedString(referenceNumber)).append("\n");
     if (recurringType != null) sb.append("    recurringType: ").append(toIndentedString(recurringType)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Merchant Information data.
  */
 @ApiModel(description = "Merchant Information data.")
 
-public class Iccv1instructionsinstructionIdcredentialsMerchantInformation {
+public class Iccv1instructionsinstructionIdcredentialsMerchantInformation extends ModelExtensions {
   @SerializedName("merchantId")
   private String merchantId = null;
 
@@ -73,10 +74,10 @@ public class Iccv1instructionsinstructionIdcredentialsMerchantInformation {
   }
 
    /**
-   * Merchant name. Required for the Network&#39;s system to facilitate authentication.
+   * (Required) Merchant name. Required for the Network&#39;s system to facilitate authentication. Maximum length 40 characters. There is no separate merchantDescriptor.name field — provide the merchant name only here.
    * @return merchantName
   **/
-  @ApiModelProperty(required = true, value = "Merchant name. Required for the Network's system to facilitate authentication.")
+  @ApiModelProperty(required = true, value = "(Required) Merchant name. Required for the Network's system to facilitate authentication. Maximum length 40 characters. There is no separate merchantDescriptor.name field — provide the merchant name only here.")
   public String getMerchantName() {
     return merchantName;
   }
@@ -91,10 +92,10 @@ public class Iccv1instructionsinstructionIdcredentialsMerchantInformation {
   }
 
    /**
-   * (Conditional) Code associated with Merchant Category. Describes the merchant&#39;s type of business, product or service. If it is checked, it has to be valid value. Ex, \&quot;5311\&quot;
+   * (Conditional) Code associated with Merchant Category. Describes the merchant&#39;s type of business, product or service. If it is checked, it has to be valid value. Ex, \&quot;5311\&quot;   Ignored for purchase intents created with Credentials for instruction. 
    * @return categoryCode
   **/
-  @ApiModelProperty(value = "(Conditional) Code associated with Merchant Category. Describes the merchant's type of business, product or service. If it is checked, it has to be valid value. Ex, \"5311\"")
+  @ApiModelProperty(value = "(Conditional) Code associated with Merchant Category. Describes the merchant's type of business, product or service. If it is checked, it has to be valid value. Ex, \"5311\"   Ignored for purchase intents created with Credentials for instruction. ")
   public String getCategoryCode() {
     return categoryCode;
   }
@@ -145,10 +146,10 @@ public class Iccv1instructionsinstructionIdcredentialsMerchantInformation {
   }
 
    /**
-   * Merchant&#39;s preferred locale. For example:[\&quot;en_US\&quot;,\&quot;fr_CA\&quot;] ISO language country pair. [ISO 639-1 Code] [ISO 3166-1 alpha-2 country code]
+   * (Optional) Merchant&#39;s preferred locale. For example:[\&quot;en_US\&quot;,\&quot;fr_CA\&quot;] ISO language country pair. [ISO 639-1 Code] [ISO 3166-1 alpha-2 country code]
    * @return language
   **/
-  @ApiModelProperty(value = "Merchant's preferred locale. For example:[\"en_US\",\"fr_CA\"] ISO language country pair. [ISO 639-1 Code] [ISO 3166-1 alpha-2 country code]")
+  @ApiModelProperty(value = "(Optional) Merchant's preferred locale. For example:[\"en_US\",\"fr_CA\"] ISO language country pair. [ISO 639-1 Code] [ISO 3166-1 alpha-2 country code]")
   public String getLanguage() {
     return language;
   }
@@ -172,12 +173,15 @@ public class Iccv1instructionsinstructionIdcredentialsMerchantInformation {
         Objects.equals(this.categoryCode, iccv1instructionsinstructionIdcredentialsMerchantInformation.categoryCode) &&
         Objects.equals(this.merchantDescriptor, iccv1instructionsinstructionIdcredentialsMerchantInformation.merchantDescriptor) &&
         Objects.equals(this.domainName, iccv1instructionsinstructionIdcredentialsMerchantInformation.domainName) &&
-        Objects.equals(this.language, iccv1instructionsinstructionIdcredentialsMerchantInformation.language);
+        Objects.equals(this.language, iccv1instructionsinstructionIdcredentialsMerchantInformation.language) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantId, merchantName, categoryCode, merchantDescriptor, domainName, language);
+    int hashCode = Objects.hash(merchantId, merchantName, categoryCode, merchantDescriptor, domainName, language);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -210,6 +214,7 @@ public class Iccv1instructionsinstructionIdcredentialsMerchantInformation {
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
     if (domainName != null) sb.append("    domainName: ").append(SENSITIVE_FIELD_PATTERN.matcher("domainName").matches() ? "[REDACTED]" : toIndentedString(domainName)).append("\n");
     if (language != null) sb.append("    language: ").append(SENSITIVE_FIELD_PATTERN.matcher("language").matches() ? "[REDACTED]" : toIndentedString(language)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -234,6 +239,7 @@ public class Iccv1instructionsinstructionIdcredentialsMerchantInformation {
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
     if (domainName != null) sb.append("    domainName: ").append(toIndentedString(domainName)).append("\n");
     if (language != null) sb.append("    language: ").append(toIndentedString(language)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

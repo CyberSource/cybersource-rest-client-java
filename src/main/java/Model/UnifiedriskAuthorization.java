@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskAuthorization
  */
 
-public class UnifiedriskAuthorization {
+public class UnifiedriskAuthorization extends ModelExtensions {
   @SerializedName("indicator")
   private Boolean indicator = null;
 
@@ -104,12 +105,15 @@ public class UnifiedriskAuthorization {
     UnifiedriskAuthorization unifiedriskAuthorization = (UnifiedriskAuthorization) o;
     return Objects.equals(this.indicator, unifiedriskAuthorization.indicator) &&
         Objects.equals(this.phase, unifiedriskAuthorization.phase) &&
-        Objects.equals(this.ruleOverride, unifiedriskAuthorization.ruleOverride);
+        Objects.equals(this.ruleOverride, unifiedriskAuthorization.ruleOverride) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(indicator, phase, ruleOverride);
+    int hashCode = Objects.hash(indicator, phase, ruleOverride);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class UnifiedriskAuthorization {
     if (indicator != null) sb.append("    indicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("indicator").matches() ? "[REDACTED]" : toIndentedString(indicator)).append("\n");
     if (phase != null) sb.append("    phase: ").append(SENSITIVE_FIELD_PATTERN.matcher("phase").matches() ? "[REDACTED]" : toIndentedString(phase)).append("\n");
     if (ruleOverride != null) sb.append("    ruleOverride: ").append(SENSITIVE_FIELD_PATTERN.matcher("ruleOverride").matches() ? "[REDACTED]" : toIndentedString(ruleOverride)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class UnifiedriskAuthorization {
     if (indicator != null) sb.append("    indicator: ").append(toIndentedString(indicator)).append("\n");
     if (phase != null) sb.append("    phase: ").append(toIndentedString(phase)).append("\n");
     if (ruleOverride != null) sb.append("    ruleOverride: ").append(toIndentedString(ruleOverride)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

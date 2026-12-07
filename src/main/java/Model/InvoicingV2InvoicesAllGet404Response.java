@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoicesAllGet404Response
  */
 
-public class InvoicingV2InvoicesAllGet404Response {
+public class InvoicingV2InvoicesAllGet404Response extends ModelExtensions {
   @SerializedName("submitTimeUtc")
   private String submitTimeUtc = null;
 
@@ -159,12 +160,15 @@ public class InvoicingV2InvoicesAllGet404Response {
         Objects.equals(this.status, invoicingV2InvoicesAllGet404Response.status) &&
         Objects.equals(this.reason, invoicingV2InvoicesAllGet404Response.reason) &&
         Objects.equals(this.message, invoicingV2InvoicesAllGet404Response.message) &&
-        Objects.equals(this.details, invoicingV2InvoicesAllGet404Response.details);
+        Objects.equals(this.details, invoicingV2InvoicesAllGet404Response.details) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(submitTimeUtc, status, reason, message, details);
+    int hashCode = Objects.hash(submitTimeUtc, status, reason, message, details);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -196,6 +200,7 @@ public class InvoicingV2InvoicesAllGet404Response {
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -219,6 +224,7 @@ public class InvoicingV2InvoicesAllGet404Response {
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

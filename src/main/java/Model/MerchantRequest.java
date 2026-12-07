@@ -29,13 +29,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Request object for registering a new merchant in the VMRS.
  */
 @ApiModel(description = "Request object for registering a new merchant in the VMRS.")
 
-public class MerchantRequest {
+public class MerchantRequest extends ModelExtensions {
   @SerializedName("merchantName")
   private String merchantName = null;
 
@@ -303,12 +304,15 @@ public class MerchantRequest {
         Objects.equals(this.acceptanceRelationships, merchantRequest.acceptanceRelationships) &&
         Objects.equals(this.protocolInteractions, merchantRequest.protocolInteractions) &&
         Objects.equals(this.webIntegrations, merchantRequest.webIntegrations) &&
-        Objects.equals(this.apiIntegrations, merchantRequest.apiIntegrations);
+        Objects.equals(this.apiIntegrations, merchantRequest.apiIntegrations) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantName, merchantUrl, vmid, indicator, cryptogramType, paymentPayloadType, encryptionKey, acceptanceRelationships, protocolInteractions, webIntegrations, apiIntegrations);
+    int hashCode = Objects.hash(merchantName, merchantUrl, vmid, indicator, cryptogramType, paymentPayloadType, encryptionKey, acceptanceRelationships, protocolInteractions, webIntegrations, apiIntegrations);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -346,6 +350,7 @@ public class MerchantRequest {
     if (protocolInteractions != null) sb.append("    protocolInteractions: ").append(SENSITIVE_FIELD_PATTERN.matcher("protocolInteractions").matches() ? "[REDACTED]" : toIndentedString(protocolInteractions)).append("\n");
     if (webIntegrations != null) sb.append("    webIntegrations: ").append(SENSITIVE_FIELD_PATTERN.matcher("webIntegrations").matches() ? "[REDACTED]" : toIndentedString(webIntegrations)).append("\n");
     if (apiIntegrations != null) sb.append("    apiIntegrations: ").append(SENSITIVE_FIELD_PATTERN.matcher("apiIntegrations").matches() ? "[REDACTED]" : toIndentedString(apiIntegrations)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -375,6 +380,7 @@ public class MerchantRequest {
     if (protocolInteractions != null) sb.append("    protocolInteractions: ").append(toIndentedString(protocolInteractions)).append("\n");
     if (webIntegrations != null) sb.append("    webIntegrations: ").append(toIndentedString(webIntegrations)).append("\n");
     if (apiIntegrations != null) sb.append("    apiIntegrations: ").append(toIndentedString(apiIntegrations)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

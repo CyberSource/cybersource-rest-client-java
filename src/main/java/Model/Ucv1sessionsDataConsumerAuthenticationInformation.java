@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataConsumerAuthenticationInformation
  */
 
-public class Ucv1sessionsDataConsumerAuthenticationInformation {
+public class Ucv1sessionsDataConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("challengeCode")
   private String challengeCode = null;
 
@@ -148,12 +149,15 @@ public class Ucv1sessionsDataConsumerAuthenticationInformation {
         Objects.equals(this.messageCategory, ucv1sessionsDataConsumerAuthenticationInformation.messageCategory) &&
         Objects.equals(this.acsWindowSize, ucv1sessionsDataConsumerAuthenticationInformation.acsWindowSize) &&
         Objects.equals(this.productCode, ucv1sessionsDataConsumerAuthenticationInformation.productCode) &&
-        Objects.equals(this.languagePreference, ucv1sessionsDataConsumerAuthenticationInformation.languagePreference);
+        Objects.equals(this.languagePreference, ucv1sessionsDataConsumerAuthenticationInformation.languagePreference) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(challengeCode, messageCategory, acsWindowSize, productCode, languagePreference);
+    int hashCode = Objects.hash(challengeCode, messageCategory, acsWindowSize, productCode, languagePreference);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ucv1sessionsDataConsumerAuthenticationInformation {
     if (acsWindowSize != null) sb.append("    acsWindowSize: ").append(SENSITIVE_FIELD_PATTERN.matcher("acsWindowSize").matches() ? "[REDACTED]" : toIndentedString(acsWindowSize)).append("\n");
     if (productCode != null) sb.append("    productCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("productCode").matches() ? "[REDACTED]" : toIndentedString(productCode)).append("\n");
     if (languagePreference != null) sb.append("    languagePreference: ").append(SENSITIVE_FIELD_PATTERN.matcher("languagePreference").matches() ? "[REDACTED]" : toIndentedString(languagePreference)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ucv1sessionsDataConsumerAuthenticationInformation {
     if (acsWindowSize != null) sb.append("    acsWindowSize: ").append(toIndentedString(acsWindowSize)).append("\n");
     if (productCode != null) sb.append("    productCode: ").append(toIndentedString(productCode)).append("\n");
     if (languagePreference != null) sb.append("    languagePreference: ").append(toIndentedString(languagePreference)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostTokenizeResponse
  */
 
-public class PostTokenizeResponse {
+public class PostTokenizeResponse extends ModelExtensions {
   @SerializedName("responses")
   private List<PostTokenizeResponseResponses> responses = null;
 
@@ -71,12 +72,15 @@ public class PostTokenizeResponse {
       return false;
     }
     PostTokenizeResponse postTokenizeResponse = (PostTokenizeResponse) o;
-    return Objects.equals(this.responses, postTokenizeResponse.responses);
+    return Objects.equals(this.responses, postTokenizeResponse.responses) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(responses);
+    int hashCode = Objects.hash(responses);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class PostTokenizeResponse {
     sb.append("class PostTokenizeResponse {\n");
     
     if (responses != null) sb.append("    responses: ").append(SENSITIVE_FIELD_PATTERN.matcher("responses").matches() ? "[REDACTED]" : toIndentedString(responses)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class PostTokenizeResponse {
     sb.append("class PostTokenizeResponse {\n");
     
     if (responses != null) sb.append("    responses: ").append(toIndentedString(responses)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

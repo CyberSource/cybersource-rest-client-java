@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Alternate or prior authentication details used to supplement 3DS risk decisioning with additional cardholder authentication evidence
  */
 @ApiModel(description = "Alternate or prior authentication details used to supplement 3DS risk decisioning with additional cardholder authentication evidence")
 
-public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthentication {
+public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthentication extends ModelExtensions {
   @SerializedName("authenticationMethod")
   private String authenticationMethod = null;
 
@@ -193,12 +194,15 @@ public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthen
         Objects.equals(this.priorAuthenticationMethod, unifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthentication.priorAuthenticationMethod) &&
         Objects.equals(this.priorAuthenticationDate, unifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthentication.priorAuthenticationDate) &&
         Objects.equals(this.priorAuthenticationData, unifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthentication.priorAuthenticationData) &&
-        Objects.equals(this.priorAuthenticationRef, unifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthentication.priorAuthenticationRef);
+        Objects.equals(this.priorAuthenticationRef, unifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthentication.priorAuthenticationRef) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authenticationMethod, authenticationDate, authenticationData, priorAuthenticationMethod, priorAuthenticationDate, priorAuthenticationData, priorAuthenticationRef);
+    int hashCode = Objects.hash(authenticationMethod, authenticationDate, authenticationData, priorAuthenticationMethod, priorAuthenticationDate, priorAuthenticationData, priorAuthenticationRef);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthen
     if (priorAuthenticationDate != null) sb.append("    priorAuthenticationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("priorAuthenticationDate").matches() ? "[REDACTED]" : toIndentedString(priorAuthenticationDate)).append("\n");
     if (priorAuthenticationData != null) sb.append("    priorAuthenticationData: ").append(SENSITIVE_FIELD_PATTERN.matcher("priorAuthenticationData").matches() ? "[REDACTED]" : toIndentedString(priorAuthenticationData)).append("\n");
     if (priorAuthenticationRef != null) sb.append("    priorAuthenticationRef: ").append(SENSITIVE_FIELD_PATTERN.matcher("priorAuthenticationRef").matches() ? "[REDACTED]" : toIndentedString(priorAuthenticationRef)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccountAlertnateAuthen
     if (priorAuthenticationDate != null) sb.append("    priorAuthenticationDate: ").append(toIndentedString(priorAuthenticationDate)).append("\n");
     if (priorAuthenticationData != null) sb.append("    priorAuthenticationData: ").append(toIndentedString(priorAuthenticationData)).append("\n");
     if (priorAuthenticationRef != null) sb.append("    priorAuthenticationRef: ").append(toIndentedString(priorAuthenticationRef)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

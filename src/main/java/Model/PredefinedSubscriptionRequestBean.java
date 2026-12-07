@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PredefinedSubscriptionRequestBean
  */
 
-public class PredefinedSubscriptionRequestBean {
+public class PredefinedSubscriptionRequestBean extends ModelExtensions {
   @SerializedName("reportDefinitionName")
   private String reportDefinitionName = null;
 
@@ -260,12 +261,15 @@ public class PredefinedSubscriptionRequestBean {
         Objects.equals(this.timezone, predefinedSubscriptionRequestBean.timezone) &&
         Objects.equals(this.startTime, predefinedSubscriptionRequestBean.startTime) &&
         Objects.equals(this.startDay, predefinedSubscriptionRequestBean.startDay) &&
-        Objects.equals(this.subscriptionStatus, predefinedSubscriptionRequestBean.subscriptionStatus);
+        Objects.equals(this.subscriptionStatus, predefinedSubscriptionRequestBean.subscriptionStatus) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reportDefinitionName, subscriptionType, reportName, reportMimeType, reportFrequency, reportInterval, timezone, startTime, startDay, subscriptionStatus);
+    int hashCode = Objects.hash(reportDefinitionName, subscriptionType, reportName, reportMimeType, reportFrequency, reportInterval, timezone, startTime, startDay, subscriptionStatus);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -302,6 +306,7 @@ public class PredefinedSubscriptionRequestBean {
     if (startTime != null) sb.append("    startTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("startTime").matches() ? "[REDACTED]" : toIndentedString(startTime)).append("\n");
     if (startDay != null) sb.append("    startDay: ").append(SENSITIVE_FIELD_PATTERN.matcher("startDay").matches() ? "[REDACTED]" : toIndentedString(startDay)).append("\n");
     if (subscriptionStatus != null) sb.append("    subscriptionStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionStatus").matches() ? "[REDACTED]" : toIndentedString(subscriptionStatus)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -330,6 +335,7 @@ public class PredefinedSubscriptionRequestBean {
     if (startTime != null) sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     if (startDay != null) sb.append("    startDay: ").append(toIndentedString(startDay)).append("\n");
     if (subscriptionStatus != null) sb.append("    subscriptionStatus: ").append(toIndentedString(subscriptionStatus)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

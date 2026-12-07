@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PayerAuthConfigCardTypesVerifiedByVisaCurrencies
  */
 
-public class PayerAuthConfigCardTypesVerifiedByVisaCurrencies {
+public class PayerAuthConfigCardTypesVerifiedByVisaCurrencies extends ModelExtensions {
   @SerializedName("currencyCodes")
   private List<String> currencyCodes = null;
 
@@ -114,12 +115,15 @@ public class PayerAuthConfigCardTypesVerifiedByVisaCurrencies {
     PayerAuthConfigCardTypesVerifiedByVisaCurrencies payerAuthConfigCardTypesVerifiedByVisaCurrencies = (PayerAuthConfigCardTypesVerifiedByVisaCurrencies) o;
     return Objects.equals(this.currencyCodes, payerAuthConfigCardTypesVerifiedByVisaCurrencies.currencyCodes) &&
         Objects.equals(this.acquirerId, payerAuthConfigCardTypesVerifiedByVisaCurrencies.acquirerId) &&
-        Objects.equals(this.processorMerchantId, payerAuthConfigCardTypesVerifiedByVisaCurrencies.processorMerchantId);
+        Objects.equals(this.processorMerchantId, payerAuthConfigCardTypesVerifiedByVisaCurrencies.processorMerchantId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(currencyCodes, acquirerId, processorMerchantId);
+    int hashCode = Objects.hash(currencyCodes, acquirerId, processorMerchantId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -149,6 +153,7 @@ public class PayerAuthConfigCardTypesVerifiedByVisaCurrencies {
     if (currencyCodes != null) sb.append("    currencyCodes: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencyCodes").matches() ? "[REDACTED]" : toIndentedString(currencyCodes)).append("\n");
     if (acquirerId != null) sb.append("    acquirerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerId").matches() ? "[REDACTED]" : toIndentedString(acquirerId)).append("\n");
     if (processorMerchantId != null) sb.append("    processorMerchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorMerchantId").matches() ? "[REDACTED]" : toIndentedString(processorMerchantId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -170,6 +175,7 @@ public class PayerAuthConfigCardTypesVerifiedByVisaCurrencies {
     if (currencyCodes != null) sb.append("    currencyCodes: ").append(toIndentedString(currencyCodes)).append("\n");
     if (acquirerId != null) sb.append("    acquirerId: ").append(toIndentedString(acquirerId)).append("\n");
     if (processorMerchantId != null) sb.append("    processorMerchantId: ").append(toIndentedString(processorMerchantId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponseAcquirerInformation
  */
 
-public class CreateQueryApiResponseAcquirerInformation {
+public class CreateQueryApiResponseAcquirerInformation extends ModelExtensions {
   @SerializedName("acquirerBin")
   private String acquirerBin = null;
 
@@ -60,12 +61,15 @@ public class CreateQueryApiResponseAcquirerInformation {
       return false;
     }
     CreateQueryApiResponseAcquirerInformation createQueryApiResponseAcquirerInformation = (CreateQueryApiResponseAcquirerInformation) o;
-    return Objects.equals(this.acquirerBin, createQueryApiResponseAcquirerInformation.acquirerBin);
+    return Objects.equals(this.acquirerBin, createQueryApiResponseAcquirerInformation.acquirerBin) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerBin);
+    int hashCode = Objects.hash(acquirerBin);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class CreateQueryApiResponseAcquirerInformation {
     sb.append("class CreateQueryApiResponseAcquirerInformation {\n");
     
     if (acquirerBin != null) sb.append("    acquirerBin: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerBin").matches() ? "[REDACTED]" : toIndentedString(acquirerBin)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class CreateQueryApiResponseAcquirerInformation {
     sb.append("class CreateQueryApiResponseAcquirerInformation {\n");
     
     if (acquirerBin != null) sb.append("    acquirerBin: ").append(toIndentedString(acquirerBin)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

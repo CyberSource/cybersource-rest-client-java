@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Provides failed validation input field detail 
  */
 @ApiModel(description = "Provides failed validation input field detail ")
 
-public class Reportingv3ReportDownloadsGet400ResponseDetails {
+public class Reportingv3ReportDownloadsGet400ResponseDetails extends ModelExtensions {
   @SerializedName("field")
   private String field = null;
 
@@ -83,12 +84,15 @@ public class Reportingv3ReportDownloadsGet400ResponseDetails {
     }
     Reportingv3ReportDownloadsGet400ResponseDetails reportingv3ReportDownloadsGet400ResponseDetails = (Reportingv3ReportDownloadsGet400ResponseDetails) o;
     return Objects.equals(this.field, reportingv3ReportDownloadsGet400ResponseDetails.field) &&
-        Objects.equals(this.reason, reportingv3ReportDownloadsGet400ResponseDetails.reason);
+        Objects.equals(this.reason, reportingv3ReportDownloadsGet400ResponseDetails.reason) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(field, reason);
+    int hashCode = Objects.hash(field, reason);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Reportingv3ReportDownloadsGet400ResponseDetails {
     
     if (field != null) sb.append("    field: ").append(SENSITIVE_FIELD_PATTERN.matcher("field").matches() ? "[REDACTED]" : toIndentedString(field)).append("\n");
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Reportingv3ReportDownloadsGet400ResponseDetails {
     
     if (field != null) sb.append("    field: ").append(toIndentedString(field)).append("\n");
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

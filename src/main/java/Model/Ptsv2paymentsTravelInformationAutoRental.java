@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationAutoRental
  */
 
-public class Ptsv2paymentsTravelInformationAutoRental {
+public class Ptsv2paymentsTravelInformationAutoRental extends ModelExtensions {
   @SerializedName("noShowIndicator")
   private Boolean noShowIndicator = null;
 
@@ -1009,12 +1010,15 @@ public class Ptsv2paymentsTravelInformationAutoRental {
         Objects.equals(this.parkingViolationCharge, ptsv2paymentsTravelInformationAutoRental.parkingViolationCharge) &&
         Objects.equals(this.otherCharges, ptsv2paymentsTravelInformationAutoRental.otherCharges) &&
         Objects.equals(this.companyName, ptsv2paymentsTravelInformationAutoRental.companyName) &&
-        Objects.equals(this.affiliateName, ptsv2paymentsTravelInformationAutoRental.affiliateName);
+        Objects.equals(this.affiliateName, ptsv2paymentsTravelInformationAutoRental.affiliateName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(noShowIndicator, customerName, vehicleClass, distanceTravelled, distanceUnit, returnDateTime, rentalDateTime, maxFreeDistance, insuranceIndicator, programCode, returnAddress, rentalAddress, agreementNumber, odometerReading, vehicleIdentificationNumber, companyId, numberOfAdditionalDrivers, driverAge, specialProgramCode, vehicleMake, vehicleModel, timePeriod, commodityCode, customerServicePhoneNumber, taxDetails, insuranceAmount, oneWayDropOffAmount, adjustedAmountIndicator, adjustedAmount, fuelCharges, weeklyRentalRate, dailyRentalRate, ratePerMile, mileageCharge, extraMileageCharge, lateFeeAmount, towingCharge, extraCharge, gpsCharge, phoneCharge, parkingViolationCharge, otherCharges, companyName, affiliateName);
+    int hashCode = Objects.hash(noShowIndicator, customerName, vehicleClass, distanceTravelled, distanceUnit, returnDateTime, rentalDateTime, maxFreeDistance, insuranceIndicator, programCode, returnAddress, rentalAddress, agreementNumber, odometerReading, vehicleIdentificationNumber, companyId, numberOfAdditionalDrivers, driverAge, specialProgramCode, vehicleMake, vehicleModel, timePeriod, commodityCode, customerServicePhoneNumber, taxDetails, insuranceAmount, oneWayDropOffAmount, adjustedAmountIndicator, adjustedAmount, fuelCharges, weeklyRentalRate, dailyRentalRate, ratePerMile, mileageCharge, extraMileageCharge, lateFeeAmount, towingCharge, extraCharge, gpsCharge, phoneCharge, parkingViolationCharge, otherCharges, companyName, affiliateName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1085,6 +1089,7 @@ public class Ptsv2paymentsTravelInformationAutoRental {
     if (otherCharges != null) sb.append("    otherCharges: ").append(SENSITIVE_FIELD_PATTERN.matcher("otherCharges").matches() ? "[REDACTED]" : toIndentedString(otherCharges)).append("\n");
     if (companyName != null) sb.append("    companyName: ").append(SENSITIVE_FIELD_PATTERN.matcher("companyName").matches() ? "[REDACTED]" : toIndentedString(companyName)).append("\n");
     if (affiliateName != null) sb.append("    affiliateName: ").append(SENSITIVE_FIELD_PATTERN.matcher("affiliateName").matches() ? "[REDACTED]" : toIndentedString(affiliateName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1147,6 +1152,7 @@ public class Ptsv2paymentsTravelInformationAutoRental {
     if (otherCharges != null) sb.append("    otherCharges: ").append(toIndentedString(otherCharges)).append("\n");
     if (companyName != null) sb.append("    companyName: ").append(toIndentedString(companyName)).append("\n");
     if (affiliateName != null) sb.append("    affiliateName: ").append(toIndentedString(affiliateName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

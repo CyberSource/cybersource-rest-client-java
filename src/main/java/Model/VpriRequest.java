@@ -45,13 +45,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Unified risk assessment request with action-based routing
  */
 @ApiModel(description = "Unified risk assessment request with action-based routing")
 
-public class VpriRequest {
+public class VpriRequest extends ModelExtensions {
   @SerializedName("actions")
   private List<String> actions = new ArrayList<String>();
 
@@ -687,12 +688,15 @@ public class VpriRequest {
         Objects.equals(this.browser, vpriRequest.browser) &&
         Objects.equals(this.initiatingParty, vpriRequest.initiatingParty) &&
         Objects.equals(this.terminal, vpriRequest.terminal) &&
-        Objects.equals(this.thirdPartyRisk, vpriRequest.thirdPartyRisk);
+        Objects.equals(this.thirdPartyRisk, vpriRequest.thirdPartyRisk) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(actions, events, transaction, requestId, eventTime, context, mode, requestComments, schemaVersion, partner, payment, order, customer, riskAssessment, travel, merchant, acquirer, device, session, supplementaryData, labels, account, authentication, authorization, browser, initiatingParty, terminal, thirdPartyRisk);
+    int hashCode = Objects.hash(actions, events, transaction, requestId, eventTime, context, mode, requestComments, schemaVersion, partner, payment, order, customer, riskAssessment, travel, merchant, acquirer, device, session, supplementaryData, labels, account, authentication, authorization, browser, initiatingParty, terminal, thirdPartyRisk);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -747,6 +751,7 @@ public class VpriRequest {
     if (initiatingParty != null) sb.append("    initiatingParty: ").append(SENSITIVE_FIELD_PATTERN.matcher("initiatingParty").matches() ? "[REDACTED]" : toIndentedString(initiatingParty)).append("\n");
     if (terminal != null) sb.append("    terminal: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminal").matches() ? "[REDACTED]" : toIndentedString(terminal)).append("\n");
     if (thirdPartyRisk != null) sb.append("    thirdPartyRisk: ").append(SENSITIVE_FIELD_PATTERN.matcher("thirdPartyRisk").matches() ? "[REDACTED]" : toIndentedString(thirdPartyRisk)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -793,6 +798,7 @@ public class VpriRequest {
     if (initiatingParty != null) sb.append("    initiatingParty: ").append(toIndentedString(initiatingParty)).append("\n");
     if (terminal != null) sb.append("    terminal: ").append(toIndentedString(terminal)).append("\n");
     if (thirdPartyRisk != null) sb.append("    thirdPartyRisk: ").append(toIndentedString(thirdPartyRisk)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

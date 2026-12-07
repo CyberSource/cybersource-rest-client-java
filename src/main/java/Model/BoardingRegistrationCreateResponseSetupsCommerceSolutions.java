@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingRegistrationCreateResponseSetupsCommerceSolutions
  */
 
-public class BoardingRegistrationCreateResponseSetupsCommerceSolutions {
+public class BoardingRegistrationCreateResponseSetupsCommerceSolutions extends ModelExtensions {
   @SerializedName("tokenManagement")
   private PaymentsConfigurationSetupCardProcessing tokenManagement = null;
 
@@ -127,12 +128,15 @@ public class BoardingRegistrationCreateResponseSetupsCommerceSolutions {
     return Objects.equals(this.tokenManagement, boardingRegistrationCreateResponseSetupsCommerceSolutions.tokenManagement) &&
         Objects.equals(this.accountUpdater, boardingRegistrationCreateResponseSetupsCommerceSolutions.accountUpdater) &&
         Objects.equals(this.binLookup, boardingRegistrationCreateResponseSetupsCommerceSolutions.binLookup) &&
-        Objects.equals(this.agenticCommerce, boardingRegistrationCreateResponseSetupsCommerceSolutions.agenticCommerce);
+        Objects.equals(this.agenticCommerce, boardingRegistrationCreateResponseSetupsCommerceSolutions.agenticCommerce) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tokenManagement, accountUpdater, binLookup, agenticCommerce);
+    int hashCode = Objects.hash(tokenManagement, accountUpdater, binLookup, agenticCommerce);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class BoardingRegistrationCreateResponseSetupsCommerceSolutions {
     if (accountUpdater != null) sb.append("    accountUpdater: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountUpdater").matches() ? "[REDACTED]" : toIndentedString(accountUpdater)).append("\n");
     if (binLookup != null) sb.append("    binLookup: ").append(SENSITIVE_FIELD_PATTERN.matcher("binLookup").matches() ? "[REDACTED]" : toIndentedString(binLookup)).append("\n");
     if (agenticCommerce != null) sb.append("    agenticCommerce: ").append(SENSITIVE_FIELD_PATTERN.matcher("agenticCommerce").matches() ? "[REDACTED]" : toIndentedString(agenticCommerce)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class BoardingRegistrationCreateResponseSetupsCommerceSolutions {
     if (accountUpdater != null) sb.append("    accountUpdater: ").append(toIndentedString(accountUpdater)).append("\n");
     if (binLookup != null) sb.append("    binLookup: ").append(toIndentedString(binLookup)).append("\n");
     if (agenticCommerce != null) sb.append("    agenticCommerce: ").append(toIndentedString(agenticCommerce)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

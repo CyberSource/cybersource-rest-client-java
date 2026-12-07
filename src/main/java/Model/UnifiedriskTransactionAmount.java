@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskTransactionAmount
  */
 
-public class UnifiedriskTransactionAmount {
+public class UnifiedriskTransactionAmount extends ModelExtensions {
   @SerializedName("value")
   private String value = null;
 
@@ -170,12 +171,15 @@ public class UnifiedriskTransactionAmount {
         Objects.equals(this.baseCurrency, unifiedriskTransactionAmount.baseCurrency) &&
         Objects.equals(this.baseValue, unifiedriskTransactionAmount.baseValue) &&
         Objects.equals(this.merchantCurrency, unifiedriskTransactionAmount.merchantCurrency) &&
-        Objects.equals(this.merchantValue, unifiedriskTransactionAmount.merchantValue);
+        Objects.equals(this.merchantValue, unifiedriskTransactionAmount.merchantValue) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, currency, baseCurrency, baseValue, merchantCurrency, merchantValue);
+    int hashCode = Objects.hash(value, currency, baseCurrency, baseValue, merchantCurrency, merchantValue);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class UnifiedriskTransactionAmount {
     if (baseValue != null) sb.append("    baseValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("baseValue").matches() ? "[REDACTED]" : toIndentedString(baseValue)).append("\n");
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCurrency").matches() ? "[REDACTED]" : toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantValue").matches() ? "[REDACTED]" : toIndentedString(merchantValue)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class UnifiedriskTransactionAmount {
     if (baseValue != null) sb.append("    baseValue: ").append(toIndentedString(baseValue)).append("\n");
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(toIndentedString(merchantValue)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

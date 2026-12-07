@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsBuyerInformation
  */
 
-public class Ptsv2billingagreementsBuyerInformation {
+public class Ptsv2billingagreementsBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
 
@@ -126,12 +127,15 @@ public class Ptsv2billingagreementsBuyerInformation {
     return Objects.equals(this.merchantCustomerId, ptsv2billingagreementsBuyerInformation.merchantCustomerId) &&
         Objects.equals(this.dateOfBirth, ptsv2billingagreementsBuyerInformation.dateOfBirth) &&
         Objects.equals(this.gender, ptsv2billingagreementsBuyerInformation.gender) &&
-        Objects.equals(this.language, ptsv2billingagreementsBuyerInformation.language);
+        Objects.equals(this.language, ptsv2billingagreementsBuyerInformation.language) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId, dateOfBirth, gender, language);
+    int hashCode = Objects.hash(merchantCustomerId, dateOfBirth, gender, language);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv2billingagreementsBuyerInformation {
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(SENSITIVE_FIELD_PATTERN.matcher("dateOfBirth").matches() ? "[REDACTED]" : toIndentedString(dateOfBirth)).append("\n");
     if (gender != null) sb.append("    gender: ").append(SENSITIVE_FIELD_PATTERN.matcher("gender").matches() ? "[REDACTED]" : toIndentedString(gender)).append("\n");
     if (language != null) sb.append("    language: ").append(SENSITIVE_FIELD_PATTERN.matcher("language").matches() ? "[REDACTED]" : toIndentedString(language)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv2billingagreementsBuyerInformation {
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(toIndentedString(dateOfBirth)).append("\n");
     if (gender != null) sb.append("    gender: ").append(toIndentedString(gender)).append("\n");
     if (language != null) sb.append("    language: ").append(toIndentedString(language)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

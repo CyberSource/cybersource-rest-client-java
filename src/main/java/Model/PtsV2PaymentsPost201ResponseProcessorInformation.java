@@ -33,12 +33,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessorInformation
  */
 
-public class PtsV2PaymentsPost201ResponseProcessorInformation {
+public class PtsV2PaymentsPost201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("authIndicator")
   private String authIndicator = null;
 
@@ -1126,12 +1127,15 @@ public class PtsV2PaymentsPost201ResponseProcessorInformation {
         Objects.equals(this.merchantRiskPrediction, ptsV2PaymentsPost201ResponseProcessorInformation.merchantRiskPrediction) &&
         Objects.equals(this.network, ptsV2PaymentsPost201ResponseProcessorInformation.network) &&
         Objects.equals(this.cedpVerifiedIndicator, ptsV2PaymentsPost201ResponseProcessorInformation.cedpVerifiedIndicator) &&
-        Objects.equals(this.transactionLinkIdentifier, ptsV2PaymentsPost201ResponseProcessorInformation.transactionLinkIdentifier);
+        Objects.equals(this.transactionLinkIdentifier, ptsV2PaymentsPost201ResponseProcessorInformation.transactionLinkIdentifier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authIndicator, approvalCode, cardReferenceData, transactionId, networkTransactionId, responseCode, responseCodeSource, responseDetails, responseCategoryCode, responseSourceCode, forwardedAcquirerCode, settlementDate, sequenceNumber, avs, cardVerification, merchantAdvice, electronicVerificationResults, achVerification, customer, consumerAuthenticationResponse, systemTraceAuditNumber, paymentAccountReferenceNumber, transactionIntegrityCode, amexVerbalAuthReferenceNumber, masterCardServiceCode, masterCardServiceReplyCode, masterCardAuthenticationType, name, routing, merchantNumber, retrievalReferenceNumber, paymentUrl, completeUrl, signature, publicKey, sellerProtection, transactionExpiryDate, customUrl, schemeAssignedId, deviceUrl, disbursementMode, updateTimeUtc, expirationTimeUtc, orderId, orderStatus, merchantRiskPrediction, network, cedpVerifiedIndicator, transactionLinkIdentifier);
+    int hashCode = Objects.hash(authIndicator, approvalCode, cardReferenceData, transactionId, networkTransactionId, responseCode, responseCodeSource, responseDetails, responseCategoryCode, responseSourceCode, forwardedAcquirerCode, settlementDate, sequenceNumber, avs, cardVerification, merchantAdvice, electronicVerificationResults, achVerification, customer, consumerAuthenticationResponse, systemTraceAuditNumber, paymentAccountReferenceNumber, transactionIntegrityCode, amexVerbalAuthReferenceNumber, masterCardServiceCode, masterCardServiceReplyCode, masterCardAuthenticationType, name, routing, merchantNumber, retrievalReferenceNumber, paymentUrl, completeUrl, signature, publicKey, sellerProtection, transactionExpiryDate, customUrl, schemeAssignedId, deviceUrl, disbursementMode, updateTimeUtc, expirationTimeUtc, orderId, orderStatus, merchantRiskPrediction, network, cedpVerifiedIndicator, transactionLinkIdentifier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1207,6 +1211,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformation {
     if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
     if (cedpVerifiedIndicator != null) sb.append("    cedpVerifiedIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("cedpVerifiedIndicator").matches() ? "[REDACTED]" : toIndentedString(cedpVerifiedIndicator)).append("\n");
     if (transactionLinkIdentifier != null) sb.append("    transactionLinkIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionLinkIdentifier").matches() ? "[REDACTED]" : toIndentedString(transactionLinkIdentifier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1274,6 +1279,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformation {
     if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
     if (cedpVerifiedIndicator != null) sb.append("    cedpVerifiedIndicator: ").append(toIndentedString(cedpVerifiedIndicator)).append("\n");
     if (transactionLinkIdentifier != null) sb.append("    transactionLinkIdentifier: ").append(toIndentedString(transactionLinkIdentifier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

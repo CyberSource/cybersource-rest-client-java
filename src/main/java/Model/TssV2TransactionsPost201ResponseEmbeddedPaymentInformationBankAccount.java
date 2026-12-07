@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount {
+public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount extends ModelExtensions {
   @SerializedName("suffix")
   private String suffix = null;
 
@@ -82,12 +83,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccou
     }
     TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount tssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount = (TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount) o;
     return Objects.equals(this.suffix, tssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount.suffix) &&
-        Objects.equals(this.prefix, tssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount.prefix);
+        Objects.equals(this.prefix, tssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccount.prefix) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(suffix, prefix);
+    int hashCode = Objects.hash(suffix, prefix);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccou
     
     if (suffix != null) sb.append("    suffix: ").append(SENSITIVE_FIELD_PATTERN.matcher("suffix").matches() ? "[REDACTED]" : toIndentedString(suffix)).append("\n");
     if (prefix != null) sb.append("    prefix: ").append(SENSITIVE_FIELD_PATTERN.matcher("prefix").matches() ? "[REDACTED]" : toIndentedString(prefix)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationBankAccou
     
     if (suffix != null) sb.append("    suffix: ").append(toIndentedString(suffix)).append("\n");
     if (prefix != null) sb.append("    prefix: ").append(toIndentedString(prefix)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

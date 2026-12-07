@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GenerateFlexAPICaptureContextRequest
  */
 
-public class GenerateFlexAPICaptureContextRequest {
+public class GenerateFlexAPICaptureContextRequest extends ModelExtensions {
   @SerializedName("fields")
   private Flexv2sessionsFields fields = null;
 
@@ -61,12 +62,15 @@ public class GenerateFlexAPICaptureContextRequest {
       return false;
     }
     GenerateFlexAPICaptureContextRequest generateFlexAPICaptureContextRequest = (GenerateFlexAPICaptureContextRequest) o;
-    return Objects.equals(this.fields, generateFlexAPICaptureContextRequest.fields);
+    return Objects.equals(this.fields, generateFlexAPICaptureContextRequest.fields) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fields);
+    int hashCode = Objects.hash(fields);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class GenerateFlexAPICaptureContextRequest {
     sb.append("class GenerateFlexAPICaptureContextRequest {\n");
     
     if (fields != null) sb.append("    fields: ").append(SENSITIVE_FIELD_PATTERN.matcher("fields").matches() ? "[REDACTED]" : toIndentedString(fields)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class GenerateFlexAPICaptureContextRequest {
     sb.append("class GenerateFlexAPICaptureContextRequest {\n");
     
     if (fields != null) sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

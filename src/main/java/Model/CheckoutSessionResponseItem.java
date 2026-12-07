@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Item detail within an ACP line item response.
  */
 @ApiModel(description = "Item detail within an ACP line item response.")
 
-public class CheckoutSessionResponseItem {
+public class CheckoutSessionResponseItem extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -105,12 +106,15 @@ public class CheckoutSessionResponseItem {
     CheckoutSessionResponseItem checkoutSessionResponseItem = (CheckoutSessionResponseItem) o;
     return Objects.equals(this.id, checkoutSessionResponseItem.id) &&
         Objects.equals(this.name, checkoutSessionResponseItem.name) &&
-        Objects.equals(this.quantity, checkoutSessionResponseItem.quantity);
+        Objects.equals(this.quantity, checkoutSessionResponseItem.quantity) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, quantity);
+    int hashCode = Objects.hash(id, name, quantity);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class CheckoutSessionResponseItem {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(SENSITIVE_FIELD_PATTERN.matcher("quantity").matches() ? "[REDACTED]" : toIndentedString(quantity)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class CheckoutSessionResponseItem {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

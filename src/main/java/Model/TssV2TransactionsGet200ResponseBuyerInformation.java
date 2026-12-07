@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseBuyerInformation
  */
 
-public class TssV2TransactionsGet200ResponseBuyerInformation {
+public class TssV2TransactionsGet200ResponseBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
 
@@ -82,12 +83,15 @@ public class TssV2TransactionsGet200ResponseBuyerInformation {
     }
     TssV2TransactionsGet200ResponseBuyerInformation tssV2TransactionsGet200ResponseBuyerInformation = (TssV2TransactionsGet200ResponseBuyerInformation) o;
     return Objects.equals(this.merchantCustomerId, tssV2TransactionsGet200ResponseBuyerInformation.merchantCustomerId) &&
-        Objects.equals(this.hashedPassword, tssV2TransactionsGet200ResponseBuyerInformation.hashedPassword);
+        Objects.equals(this.hashedPassword, tssV2TransactionsGet200ResponseBuyerInformation.hashedPassword) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId, hashedPassword);
+    int hashCode = Objects.hash(merchantCustomerId, hashedPassword);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TssV2TransactionsGet200ResponseBuyerInformation {
     
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCustomerId").matches() ? "[REDACTED]" : toIndentedString(merchantCustomerId)).append("\n");
     if (hashedPassword != null) sb.append("    hashedPassword: ").append(SENSITIVE_FIELD_PATTERN.matcher("hashedPassword").matches() ? "[REDACTED]" : toIndentedString(hashedPassword)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TssV2TransactionsGet200ResponseBuyerInformation {
     
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(toIndentedString(merchantCustomerId)).append("\n");
     if (hashedPassword != null) sb.append("    hashedPassword: ").append(toIndentedString(hashedPassword)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

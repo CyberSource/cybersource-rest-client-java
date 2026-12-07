@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsfxratesProcessingInformationRouting
  */
 
-public class Ptsv2payoutsfxratesProcessingInformationRouting {
+public class Ptsv2payoutsfxratesProcessingInformationRouting extends ModelExtensions {
   @SerializedName("network")
   private String network = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2payoutsfxratesProcessingInformationRouting {
       return false;
     }
     Ptsv2payoutsfxratesProcessingInformationRouting ptsv2payoutsfxratesProcessingInformationRouting = (Ptsv2payoutsfxratesProcessingInformationRouting) o;
-    return Objects.equals(this.network, ptsv2payoutsfxratesProcessingInformationRouting.network);
+    return Objects.equals(this.network, ptsv2payoutsfxratesProcessingInformationRouting.network) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(network);
+    int hashCode = Objects.hash(network);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2payoutsfxratesProcessingInformationRouting {
     sb.append("class Ptsv2payoutsfxratesProcessingInformationRouting {\n");
     
     if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2payoutsfxratesProcessingInformationRouting {
     sb.append("class Ptsv2payoutsfxratesProcessingInformationRouting {\n");
     
     if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

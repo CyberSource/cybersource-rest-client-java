@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsCapturesPost201ResponseLinks
  */
 
-public class PtsV2PaymentsCapturesPost201ResponseLinks {
+public class PtsV2PaymentsCapturesPost201ResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private PtsV2PaymentsPost201ResponseLinksSelf self = null;
 
@@ -105,12 +106,15 @@ public class PtsV2PaymentsCapturesPost201ResponseLinks {
     PtsV2PaymentsCapturesPost201ResponseLinks ptsV2PaymentsCapturesPost201ResponseLinks = (PtsV2PaymentsCapturesPost201ResponseLinks) o;
     return Objects.equals(this.self, ptsV2PaymentsCapturesPost201ResponseLinks.self) &&
         Objects.equals(this._void, ptsV2PaymentsCapturesPost201ResponseLinks._void) &&
-        Objects.equals(this.refund, ptsV2PaymentsCapturesPost201ResponseLinks.refund);
+        Objects.equals(this.refund, ptsV2PaymentsCapturesPost201ResponseLinks.refund) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, _void, refund);
+    int hashCode = Objects.hash(self, _void, refund);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class PtsV2PaymentsCapturesPost201ResponseLinks {
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
     if (_void != null) sb.append("    _void: ").append(SENSITIVE_FIELD_PATTERN.matcher("_void").matches() ? "[REDACTED]" : toIndentedString(_void)).append("\n");
     if (refund != null) sb.append("    refund: ").append(SENSITIVE_FIELD_PATTERN.matcher("refund").matches() ? "[REDACTED]" : toIndentedString(refund)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class PtsV2PaymentsCapturesPost201ResponseLinks {
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
     if (_void != null) sb.append("    _void: ").append(toIndentedString(_void)).append("\n");
     if (refund != null) sb.append("    refund: ").append(toIndentedString(refund)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

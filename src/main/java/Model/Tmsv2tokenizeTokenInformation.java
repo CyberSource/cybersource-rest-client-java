@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizeTokenInformation
  */
 
-public class Tmsv2tokenizeTokenInformation {
+public class Tmsv2tokenizeTokenInformation extends ModelExtensions {
   @SerializedName("jti")
   private String jti = null;
 
@@ -174,12 +175,15 @@ public class Tmsv2tokenizeTokenInformation {
         Objects.equals(this.customer, tmsv2tokenizeTokenInformation.customer) &&
         Objects.equals(this.shippingAddress, tmsv2tokenizeTokenInformation.shippingAddress) &&
         Objects.equals(this.paymentInstrument, tmsv2tokenizeTokenInformation.paymentInstrument) &&
-        Objects.equals(this.instrumentIdentifier, tmsv2tokenizeTokenInformation.instrumentIdentifier);
+        Objects.equals(this.instrumentIdentifier, tmsv2tokenizeTokenInformation.instrumentIdentifier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(jti, transientTokenJwt, customer, shippingAddress, paymentInstrument, instrumentIdentifier);
+    int hashCode = Objects.hash(jti, transientTokenJwt, customer, shippingAddress, paymentInstrument, instrumentIdentifier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -212,6 +216,7 @@ public class Tmsv2tokenizeTokenInformation {
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingAddress").matches() ? "[REDACTED]" : toIndentedString(shippingAddress)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrument").matches() ? "[REDACTED]" : toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -236,6 +241,7 @@ public class Tmsv2tokenizeTokenInformation {
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(toIndentedString(shippingAddress)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

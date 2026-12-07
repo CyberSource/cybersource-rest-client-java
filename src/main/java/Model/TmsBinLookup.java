@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Bin Information of the PAN provided by BinLookUp Service. This is only retrieved when retrieveBinDetails&#x3D;true is passed as a query parameter. 
  */
 @ApiModel(description = "Bin Information of the PAN provided by BinLookUp Service. This is only retrieved when retrieveBinDetails=true is passed as a query parameter. ")
 
-public class TmsBinLookup {
+public class TmsBinLookup extends ModelExtensions {
   @SerializedName("paymentAccountInformation")
   private TmsBinLookupPaymentAccountInformation paymentAccountInformation = null;
 
@@ -85,12 +86,15 @@ public class TmsBinLookup {
     }
     TmsBinLookup tmsBinLookup = (TmsBinLookup) o;
     return Objects.equals(this.paymentAccountInformation, tmsBinLookup.paymentAccountInformation) &&
-        Objects.equals(this.issuerInformation, tmsBinLookup.issuerInformation);
+        Objects.equals(this.issuerInformation, tmsBinLookup.issuerInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentAccountInformation, issuerInformation);
+    int hashCode = Objects.hash(paymentAccountInformation, issuerInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -119,6 +123,7 @@ public class TmsBinLookup {
     
     if (paymentAccountInformation != null) sb.append("    paymentAccountInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountInformation").matches() ? "[REDACTED]" : toIndentedString(paymentAccountInformation)).append("\n");
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuerInformation").matches() ? "[REDACTED]" : toIndentedString(issuerInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -139,6 +144,7 @@ public class TmsBinLookup {
     
     if (paymentAccountInformation != null) sb.append("    paymentAccountInformation: ").append(toIndentedString(paymentAccountInformation)).append("\n");
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(toIndentedString(issuerInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationCard
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationCard {
+public class TssV2TransactionsGet200ResponsePaymentInformationCard extends ModelExtensions {
   @SerializedName("suffix")
   private String suffix = null;
 
@@ -302,12 +303,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationCard {
         Objects.equals(this.brandName, tssV2TransactionsGet200ResponsePaymentInformationCard.brandName) &&
         Objects.equals(this.currency, tssV2TransactionsGet200ResponsePaymentInformationCard.currency) &&
         Objects.equals(this.accountEncoderId, tssV2TransactionsGet200ResponsePaymentInformationCard.accountEncoderId) &&
-        Objects.equals(this.useAs, tssV2TransactionsGet200ResponsePaymentInformationCard.useAs);
+        Objects.equals(this.useAs, tssV2TransactionsGet200ResponsePaymentInformationCard.useAs) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(suffix, prefix, expirationMonth, expirationYear, startMonth, startYear, issueNumber, type, brandName, currency, accountEncoderId, useAs);
+    int hashCode = Objects.hash(suffix, prefix, expirationMonth, expirationYear, startMonth, startYear, issueNumber, type, brandName, currency, accountEncoderId, useAs);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -346,6 +350,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationCard {
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
     if (accountEncoderId != null) sb.append("    accountEncoderId: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountEncoderId").matches() ? "[REDACTED]" : toIndentedString(accountEncoderId)).append("\n");
     if (useAs != null) sb.append("    useAs: ").append(SENSITIVE_FIELD_PATTERN.matcher("useAs").matches() ? "[REDACTED]" : toIndentedString(useAs)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -376,6 +381,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationCard {
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     if (accountEncoderId != null) sb.append("    accountEncoderId: ").append(toIndentedString(accountEncoderId)).append("\n");
     if (useAs != null) sb.append("    useAs: ").append(toIndentedString(useAs)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

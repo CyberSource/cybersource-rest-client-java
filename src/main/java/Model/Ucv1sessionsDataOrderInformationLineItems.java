@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataOrderInformationLineItems
  */
 
-public class Ucv1sessionsDataOrderInformationLineItems {
+public class Ucv1sessionsDataOrderInformationLineItems extends ModelExtensions {
   @SerializedName("productCode")
   private String productCode = null;
 
@@ -123,6 +124,9 @@ public class Ucv1sessionsDataOrderInformationLineItems {
 
   @SerializedName("shippingDestinationTypes")
   private String shippingDestinationTypes = null;
+
+  @SerializedName("shippingPreference")
+  private String shippingPreference = null;
 
   @SerializedName("gift")
   private Boolean gift = null;
@@ -690,6 +694,24 @@ public class Ucv1sessionsDataOrderInformationLineItems {
     this.shippingDestinationTypes = shippingDestinationTypes;
   }
 
+  public Ucv1sessionsDataOrderInformationLineItems shippingPreference(String shippingPreference) {
+    this.shippingPreference = shippingPreference;
+    return this;
+  }
+
+   /**
+   * Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - &#x60;GET_FROM_FILE&#x60;: Uses the shipping address available from the customer&#39;s PayPal account. - &#x60;SET_PROVIDED_ADDRESS&#x60;: Uses the shipping address supplied in the &#x60;shipTo&#x60; object. The customer cannot change this address during PayPal checkout. A &#x60;shipTo&#x60; address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - &#x60;NO_SHIPPING&#x60;: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If &#x60;shippingPreference&#x60; is omitted: - If &#x60;requestShipping&#x60; &#x3D; &#x60;false&#x60;, Unified Checkout uses &#x60;NO_SHIPPING&#x60;. - If &#x60;requestShipping&#x60; is &#x60;true&#x60; and a &#x60;shipTo&#x60; address is provided, Unified Checkout uses &#x60;SET_PROVIDED_ADDRESS&#x60;. - If &#x60;requestShipping&#x60; is &#x60;true&#x60; and no &#x60;shipTo&#x60; address is provided, Unified Checkout uses &#x60;GET_FROM_FILE&#x60;. 
+   * @return shippingPreference
+  **/
+  @ApiModelProperty(example = "SET_PROVIDED_ADDRESS", value = "Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - `GET_FROM_FILE`: Uses the shipping address available from the customer's PayPal account. - `SET_PROVIDED_ADDRESS`: Uses the shipping address supplied in the `shipTo` object. The customer cannot change this address during PayPal checkout. A `shipTo` address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - `NO_SHIPPING`: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If `shippingPreference` is omitted: - If `requestShipping` = `false`, Unified Checkout uses `NO_SHIPPING`. - If `requestShipping` is `true` and a `shipTo` address is provided, Unified Checkout uses `SET_PROVIDED_ADDRESS`. - If `requestShipping` is `true` and no `shipTo` address is provided, Unified Checkout uses `GET_FROM_FILE`. ")
+  public String getShippingPreference() {
+    return shippingPreference;
+  }
+
+  public void setShippingPreference(String shippingPreference) {
+    this.shippingPreference = shippingPreference;
+  }
+
   public Ucv1sessionsDataOrderInformationLineItems gift(Boolean gift) {
     this.gift = gift;
     return this;
@@ -767,13 +789,17 @@ public class Ucv1sessionsDataOrderInformationLineItems {
         Objects.equals(this.productDescription, ucv1sessionsDataOrderInformationLineItems.productDescription) &&
         Objects.equals(this.giftCardCurrency, ucv1sessionsDataOrderInformationLineItems.giftCardCurrency) &&
         Objects.equals(this.shippingDestinationTypes, ucv1sessionsDataOrderInformationLineItems.shippingDestinationTypes) &&
+        Objects.equals(this.shippingPreference, ucv1sessionsDataOrderInformationLineItems.shippingPreference) &&
         Objects.equals(this.gift, ucv1sessionsDataOrderInformationLineItems.gift) &&
-        Objects.equals(this.passenger, ucv1sessionsDataOrderInformationLineItems.passenger);
+        Objects.equals(this.passenger, ucv1sessionsDataOrderInformationLineItems.passenger) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productCode, productName, productSku, quantity, unitPrice, unitOfMeasure, totalAmount, taxRate, shippingCountryCode, taxAmount, taxAppliedAfterDiscount, taxStatusIndicator, taxTypeCode, amountIncludesTax, typeOfSupply, commodityCode, discountAmount, discountApplied, discountRate, invoiceNumber, taxDetails, fulfillmentType, weight, weightIdentifier, weightUnit, referenceDataCode, referenceDataNumber, unitTaxAmount, productDescription, giftCardCurrency, shippingDestinationTypes, gift, passenger);
+    int hashCode = Objects.hash(productCode, productName, productSku, quantity, unitPrice, unitOfMeasure, totalAmount, taxRate, shippingCountryCode, taxAmount, taxAppliedAfterDiscount, taxStatusIndicator, taxTypeCode, amountIncludesTax, typeOfSupply, commodityCode, discountAmount, discountApplied, discountRate, invoiceNumber, taxDetails, fulfillmentType, weight, weightIdentifier, weightUnit, referenceDataCode, referenceDataNumber, unitTaxAmount, productDescription, giftCardCurrency, shippingDestinationTypes, shippingPreference, gift, passenger);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -831,8 +857,10 @@ public class Ucv1sessionsDataOrderInformationLineItems {
     if (productDescription != null) sb.append("    productDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("productDescription").matches() ? "[REDACTED]" : toIndentedString(productDescription)).append("\n");
     if (giftCardCurrency != null) sb.append("    giftCardCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("giftCardCurrency").matches() ? "[REDACTED]" : toIndentedString(giftCardCurrency)).append("\n");
     if (shippingDestinationTypes != null) sb.append("    shippingDestinationTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingDestinationTypes").matches() ? "[REDACTED]" : toIndentedString(shippingDestinationTypes)).append("\n");
+    if (shippingPreference != null) sb.append("    shippingPreference: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingPreference").matches() ? "[REDACTED]" : toIndentedString(shippingPreference)).append("\n");
     if (gift != null) sb.append("    gift: ").append(SENSITIVE_FIELD_PATTERN.matcher("gift").matches() ? "[REDACTED]" : toIndentedString(gift)).append("\n");
     if (passenger != null) sb.append("    passenger: ").append(SENSITIVE_FIELD_PATTERN.matcher("passenger").matches() ? "[REDACTED]" : toIndentedString(passenger)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -882,8 +910,10 @@ public class Ucv1sessionsDataOrderInformationLineItems {
     if (productDescription != null) sb.append("    productDescription: ").append(toIndentedString(productDescription)).append("\n");
     if (giftCardCurrency != null) sb.append("    giftCardCurrency: ").append(toIndentedString(giftCardCurrency)).append("\n");
     if (shippingDestinationTypes != null) sb.append("    shippingDestinationTypes: ").append(toIndentedString(shippingDestinationTypes)).append("\n");
+    if (shippingPreference != null) sb.append("    shippingPreference: ").append(toIndentedString(shippingPreference)).append("\n");
     if (gift != null) sb.append("    gift: ").append(toIndentedString(gift)).append("\n");
     if (passenger != null) sb.append("    passenger: ").append(toIndentedString(passenger)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

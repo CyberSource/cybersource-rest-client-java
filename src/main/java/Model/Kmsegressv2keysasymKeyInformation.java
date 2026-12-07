@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Egress Asymmetric  Key Information Request 
  */
 @ApiModel(description = "Egress Asymmetric  Key Information Request ")
 
-public class Kmsegressv2keysasymKeyInformation {
+public class Kmsegressv2keysasymKeyInformation extends ModelExtensions {
   @SerializedName("provider")
   private String provider = null;
 
@@ -237,12 +238,15 @@ public class Kmsegressv2keysasymKeyInformation {
         Objects.equals(this.keyId, kmsegressv2keysasymKeyInformation.keyId) &&
         Objects.equals(this.pvt, kmsegressv2keysasymKeyInformation.pvt) &&
         Objects.equals(this.status, kmsegressv2keysasymKeyInformation.status) &&
-        Objects.equals(this.expiryDuration, kmsegressv2keysasymKeyInformation.expiryDuration);
+        Objects.equals(this.expiryDuration, kmsegressv2keysasymKeyInformation.expiryDuration) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(provider, tenant, keyType, organizationId, pub, keyId, pvt, status, expiryDuration);
+    int hashCode = Objects.hash(provider, tenant, keyType, organizationId, pub, keyId, pvt, status, expiryDuration);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class Kmsegressv2keysasymKeyInformation {
     if (pvt != null) sb.append("    pvt: ").append(SENSITIVE_FIELD_PATTERN.matcher("pvt").matches() ? "[REDACTED]" : toIndentedString(pvt)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (expiryDuration != null) sb.append("    expiryDuration: ").append(SENSITIVE_FIELD_PATTERN.matcher("expiryDuration").matches() ? "[REDACTED]" : toIndentedString(expiryDuration)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class Kmsegressv2keysasymKeyInformation {
     if (pvt != null) sb.append("    pvt: ").append(toIndentedString(pvt)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (expiryDuration != null) sb.append("    expiryDuration: ").append(toIndentedString(expiryDuration)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

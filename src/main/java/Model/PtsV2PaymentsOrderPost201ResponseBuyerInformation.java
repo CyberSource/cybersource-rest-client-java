@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsOrderPost201ResponseBuyerInformation
  */
 
-public class PtsV2PaymentsOrderPost201ResponseBuyerInformation {
+public class PtsV2PaymentsOrderPost201ResponseBuyerInformation extends ModelExtensions {
   @SerializedName("personalIdentification")
   private List<PtsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification> personalIdentification = null;
 
@@ -71,12 +72,15 @@ public class PtsV2PaymentsOrderPost201ResponseBuyerInformation {
       return false;
     }
     PtsV2PaymentsOrderPost201ResponseBuyerInformation ptsV2PaymentsOrderPost201ResponseBuyerInformation = (PtsV2PaymentsOrderPost201ResponseBuyerInformation) o;
-    return Objects.equals(this.personalIdentification, ptsV2PaymentsOrderPost201ResponseBuyerInformation.personalIdentification);
+    return Objects.equals(this.personalIdentification, ptsV2PaymentsOrderPost201ResponseBuyerInformation.personalIdentification) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(personalIdentification);
+    int hashCode = Objects.hash(personalIdentification);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class PtsV2PaymentsOrderPost201ResponseBuyerInformation {
     sb.append("class PtsV2PaymentsOrderPost201ResponseBuyerInformation {\n");
     
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class PtsV2PaymentsOrderPost201ResponseBuyerInformation {
     sb.append("class PtsV2PaymentsOrderPost201ResponseBuyerInformation {\n");
     
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

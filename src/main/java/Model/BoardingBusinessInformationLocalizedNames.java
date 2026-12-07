@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingBusinessInformationLocalizedNames
  */
 
-public class BoardingBusinessInformationLocalizedNames {
+public class BoardingBusinessInformationLocalizedNames extends ModelExtensions {
   @SerializedName("romaji")
   private String romaji = null;
 
@@ -104,12 +105,15 @@ public class BoardingBusinessInformationLocalizedNames {
     BoardingBusinessInformationLocalizedNames boardingBusinessInformationLocalizedNames = (BoardingBusinessInformationLocalizedNames) o;
     return Objects.equals(this.romaji, boardingBusinessInformationLocalizedNames.romaji) &&
         Objects.equals(this.katakana, boardingBusinessInformationLocalizedNames.katakana) &&
-        Objects.equals(this.japanese, boardingBusinessInformationLocalizedNames.japanese);
+        Objects.equals(this.japanese, boardingBusinessInformationLocalizedNames.japanese) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(romaji, katakana, japanese);
+    int hashCode = Objects.hash(romaji, katakana, japanese);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class BoardingBusinessInformationLocalizedNames {
     if (romaji != null) sb.append("    romaji: ").append(SENSITIVE_FIELD_PATTERN.matcher("romaji").matches() ? "[REDACTED]" : toIndentedString(romaji)).append("\n");
     if (katakana != null) sb.append("    katakana: ").append(SENSITIVE_FIELD_PATTERN.matcher("katakana").matches() ? "[REDACTED]" : toIndentedString(katakana)).append("\n");
     if (japanese != null) sb.append("    japanese: ").append(SENSITIVE_FIELD_PATTERN.matcher("japanese").matches() ? "[REDACTED]" : toIndentedString(japanese)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class BoardingBusinessInformationLocalizedNames {
     if (romaji != null) sb.append("    romaji: ").append(toIndentedString(romaji)).append("\n");
     if (katakana != null) sb.append("    katakana: ").append(toIndentedString(katakana)).append("\n");
     if (japanese != null) sb.append("    japanese: ").append(toIndentedString(japanese)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

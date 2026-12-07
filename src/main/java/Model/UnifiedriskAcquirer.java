@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Acquirer identification, credentials, and country information
  */
 @ApiModel(description = "Acquirer identification, credentials, and country information")
 
-public class UnifiedriskAcquirer {
+public class UnifiedriskAcquirer extends ModelExtensions {
   @SerializedName("acquirerBin")
   private String acquirerBin = null;
 
@@ -238,12 +239,15 @@ public class UnifiedriskAcquirer {
         Objects.equals(this.name, unifiedriskAcquirer.name) &&
         Objects.equals(this.merchantAccount, unifiedriskAcquirer.merchantAccount) &&
         Objects.equals(this.declinedPhase, unifiedriskAcquirer.declinedPhase) &&
-        Objects.equals(this.countrySource, unifiedriskAcquirer.countrySource);
+        Objects.equals(this.countrySource, unifiedriskAcquirer.countrySource) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerBin, country, password, merchantId, acquirerId, name, merchantAccount, declinedPhase, countrySource);
+    int hashCode = Objects.hash(acquirerBin, country, password, merchantId, acquirerId, name, merchantAccount, declinedPhase, countrySource);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -279,6 +283,7 @@ public class UnifiedriskAcquirer {
     if (merchantAccount != null) sb.append("    merchantAccount: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantAccount").matches() ? "[REDACTED]" : toIndentedString(merchantAccount)).append("\n");
     if (declinedPhase != null) sb.append("    declinedPhase: ").append(SENSITIVE_FIELD_PATTERN.matcher("declinedPhase").matches() ? "[REDACTED]" : toIndentedString(declinedPhase)).append("\n");
     if (countrySource != null) sb.append("    countrySource: ").append(SENSITIVE_FIELD_PATTERN.matcher("countrySource").matches() ? "[REDACTED]" : toIndentedString(countrySource)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -306,6 +311,7 @@ public class UnifiedriskAcquirer {
     if (merchantAccount != null) sb.append("    merchantAccount: ").append(toIndentedString(merchantAccount)).append("\n");
     if (declinedPhase != null) sb.append("    declinedPhase: ").append(toIndentedString(declinedPhase)).append("\n");
     if (countrySource != null) sb.append("    countrySource: ").append(toIndentedString(countrySource)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

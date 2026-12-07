@@ -23,17 +23,21 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticCardEnrollmentResponse200
  */
 
-public class AgenticCardEnrollmentResponse200 {
+public class AgenticCardEnrollmentResponse200 extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
   @SerializedName("status")
   private String status = null;
+
+  @SerializedName("tokenizedCardId")
+  private String tokenizedCardId = null;
 
   public AgenticCardEnrollmentResponse200 clientCorrelationId(String clientCorrelationId) {
     this.clientCorrelationId = clientCorrelationId;
@@ -59,16 +63,34 @@ public class AgenticCardEnrollmentResponse200 {
   }
 
    /**
-   * Enrollment status.
+   * Enrollment status.   Possible values:   - &#x60;ACTIVE&#x60; - enrollment completed. The card is ready to use as a payment reference in subsequent requests. 
    * @return status
   **/
-  @ApiModelProperty(value = "Enrollment status.")
+  @ApiModelProperty(value = "Enrollment status.   Possible values:   - `ACTIVE` - enrollment completed. The card is ready to use as a payment reference in subsequent requests. ")
   public String getStatus() {
     return status;
   }
 
   public void setStatus(String status) {
     this.status = status;
+  }
+
+  public AgenticCardEnrollmentResponse200 tokenizedCardId(String tokenizedCardId) {
+    this.tokenizedCardId = tokenizedCardId;
+    return this;
+  }
+
+   /**
+   * Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.
+   * @return tokenizedCardId
+  **/
+  @ApiModelProperty(value = "Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.")
+  public String getTokenizedCardId() {
+    return tokenizedCardId;
+  }
+
+  public void setTokenizedCardId(String tokenizedCardId) {
+    this.tokenizedCardId = tokenizedCardId;
   }
 
 
@@ -82,12 +104,16 @@ public class AgenticCardEnrollmentResponse200 {
     }
     AgenticCardEnrollmentResponse200 agenticCardEnrollmentResponse200 = (AgenticCardEnrollmentResponse200) o;
     return Objects.equals(this.clientCorrelationId, agenticCardEnrollmentResponse200.clientCorrelationId) &&
-        Objects.equals(this.status, agenticCardEnrollmentResponse200.status);
+        Objects.equals(this.status, agenticCardEnrollmentResponse200.status) &&
+        Objects.equals(this.tokenizedCardId, agenticCardEnrollmentResponse200.tokenizedCardId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, status);
+    int hashCode = Objects.hash(clientCorrelationId, status, tokenizedCardId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +142,8 @@ public class AgenticCardEnrollmentResponse200 {
     
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientCorrelationId").matches() ? "[REDACTED]" : toIndentedString(clientCorrelationId)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    if (tokenizedCardId != null) sb.append("    tokenizedCardId: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCardId").matches() ? "[REDACTED]" : toIndentedString(tokenizedCardId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +164,8 @@ public class AgenticCardEnrollmentResponse200 {
     
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(toIndentedString(clientCorrelationId)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    if (tokenizedCardId != null) sb.append("    tokenizedCardId: ").append(toIndentedString(tokenizedCardId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetOfferResponse
  */
 
-public class GetOfferResponse {
+public class GetOfferResponse extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private GetOfferResponseClientReferenceInformation clientReferenceInformation = null;
 
@@ -173,12 +174,15 @@ public class GetOfferResponse {
         Objects.equals(this.submitTimeUtc, getOfferResponse.submitTimeUtc) &&
         Objects.equals(this.status, getOfferResponse.status) &&
         Objects.equals(this.errorInformation, getOfferResponse.errorInformation) &&
-        Objects.equals(this.orderInformation, getOfferResponse.orderInformation);
+        Objects.equals(this.orderInformation, getOfferResponse.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, id, submitTimeUtc, status, errorInformation, orderInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, id, submitTimeUtc, status, errorInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -211,6 +215,7 @@ public class GetOfferResponse {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -235,6 +240,7 @@ public class GetOfferResponse {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

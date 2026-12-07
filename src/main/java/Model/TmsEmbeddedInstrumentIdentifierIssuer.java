@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsEmbeddedInstrumentIdentifierIssuer
  */
 
-public class TmsEmbeddedInstrumentIdentifierIssuer {
+public class TmsEmbeddedInstrumentIdentifierIssuer extends ModelExtensions {
   @SerializedName("paymentAccountReference")
   private String paymentAccountReference = null;
 
@@ -51,12 +52,15 @@ public class TmsEmbeddedInstrumentIdentifierIssuer {
       return false;
     }
     TmsEmbeddedInstrumentIdentifierIssuer tmsEmbeddedInstrumentIdentifierIssuer = (TmsEmbeddedInstrumentIdentifierIssuer) o;
-    return Objects.equals(this.paymentAccountReference, tmsEmbeddedInstrumentIdentifierIssuer.paymentAccountReference);
+    return Objects.equals(this.paymentAccountReference, tmsEmbeddedInstrumentIdentifierIssuer.paymentAccountReference) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentAccountReference);
+    int hashCode = Objects.hash(paymentAccountReference);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -84,6 +88,7 @@ public class TmsEmbeddedInstrumentIdentifierIssuer {
     sb.append("class TmsEmbeddedInstrumentIdentifierIssuer {\n");
     
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountReference").matches() ? "[REDACTED]" : toIndentedString(paymentAccountReference)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -103,6 +108,7 @@ public class TmsEmbeddedInstrumentIdentifierIssuer {
     sb.append("class TmsEmbeddedInstrumentIdentifierIssuer {\n");
     
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(toIndentedString(paymentAccountReference)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

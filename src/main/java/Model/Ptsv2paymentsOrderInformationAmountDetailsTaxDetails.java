@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderInformationAmountDetailsTaxDetails
  */
 
-public class Ptsv2paymentsOrderInformationAmountDetailsTaxDetails {
+public class Ptsv2paymentsOrderInformationAmountDetailsTaxDetails extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -192,12 +193,15 @@ public class Ptsv2paymentsOrderInformationAmountDetailsTaxDetails {
         Objects.equals(this.code, ptsv2paymentsOrderInformationAmountDetailsTaxDetails.code) &&
         Objects.equals(this.taxId, ptsv2paymentsOrderInformationAmountDetailsTaxDetails.taxId) &&
         Objects.equals(this.applied, ptsv2paymentsOrderInformationAmountDetailsTaxDetails.applied) &&
-        Objects.equals(this.exemptionCode, ptsv2paymentsOrderInformationAmountDetailsTaxDetails.exemptionCode);
+        Objects.equals(this.exemptionCode, ptsv2paymentsOrderInformationAmountDetailsTaxDetails.exemptionCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, amount, rate, code, taxId, applied, exemptionCode);
+    int hashCode = Objects.hash(type, amount, rate, code, taxId, applied, exemptionCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class Ptsv2paymentsOrderInformationAmountDetailsTaxDetails {
     if (taxId != null) sb.append("    taxId: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxId").matches() ? "[REDACTED]" : toIndentedString(taxId)).append("\n");
     if (applied != null) sb.append("    applied: ").append(SENSITIVE_FIELD_PATTERN.matcher("applied").matches() ? "[REDACTED]" : toIndentedString(applied)).append("\n");
     if (exemptionCode != null) sb.append("    exemptionCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("exemptionCode").matches() ? "[REDACTED]" : toIndentedString(exemptionCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class Ptsv2paymentsOrderInformationAmountDetailsTaxDetails {
     if (taxId != null) sb.append("    taxId: ").append(toIndentedString(taxId)).append("\n");
     if (applied != null) sb.append("    applied: ").append(toIndentedString(applied)).append("\n");
     if (exemptionCode != null) sb.append("    exemptionCode: ").append(toIndentedString(exemptionCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

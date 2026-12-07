@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Optional. Buyer information for the order. Can be omitted if already provided in Create or Update Session.
  */
 @ApiModel(description = "Optional. Buyer information for the order. Can be omitted if already provided in Create or Update Session.")
 
-public class AcpCompleteCheckoutSessionBuyer {
+public class AcpCompleteCheckoutSessionBuyer extends ModelExtensions {
   @SerializedName("first_name")
   private String firstName = null;
 
@@ -127,12 +128,15 @@ public class AcpCompleteCheckoutSessionBuyer {
     return Objects.equals(this.firstName, acpCompleteCheckoutSessionBuyer.firstName) &&
         Objects.equals(this.lastName, acpCompleteCheckoutSessionBuyer.lastName) &&
         Objects.equals(this.email, acpCompleteCheckoutSessionBuyer.email) &&
-        Objects.equals(this.phoneNumber, acpCompleteCheckoutSessionBuyer.phoneNumber);
+        Objects.equals(this.phoneNumber, acpCompleteCheckoutSessionBuyer.phoneNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, email, phoneNumber);
+    int hashCode = Objects.hash(firstName, lastName, email, phoneNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class AcpCompleteCheckoutSessionBuyer {
     if (lastName != null) sb.append("    lastName: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastName").matches() ? "[REDACTED]" : toIndentedString(lastName)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class AcpCompleteCheckoutSessionBuyer {
     if (lastName != null) sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

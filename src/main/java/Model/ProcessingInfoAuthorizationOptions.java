@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ProcessingInfoAuthorizationOptions
  */
 
-public class ProcessingInfoAuthorizationOptions {
+public class ProcessingInfoAuthorizationOptions extends ModelExtensions {
   @SerializedName("authType")
   private String authType = null;
 
@@ -673,12 +674,15 @@ public class ProcessingInfoAuthorizationOptions {
         Objects.equals(this.aftIndicator, processingInfoAuthorizationOptions.aftIndicator) &&
         Objects.equals(this.serviceType, processingInfoAuthorizationOptions.serviceType) &&
         Objects.equals(this.balanceUpdate, processingInfoAuthorizationOptions.balanceUpdate) &&
-        Objects.equals(this.moneyLoad, processingInfoAuthorizationOptions.moneyLoad);
+        Objects.equals(this.moneyLoad, processingInfoAuthorizationOptions.moneyLoad) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authType, panReturnIndicator, verbalAuthCode, verbalAuthTransactionId, authIndicator, partialAuthIndicator, extendAuthIndicator, balanceInquiry, ignoreAvsResult, declineAvsFlags, declineAniFlags, ignoreCvResult, initiator, billPayment, billPaymentType, redemptionInquiry, transportationMode, aggregatedAuthIndicator, debtRecoveryIndicator, deferredAuthIndicator, cashAdvanceIndicator, splitPaymentTransaction, cardVerificationIndicator, transactionMode, aftIndicator, serviceType, balanceUpdate, moneyLoad);
+    int hashCode = Objects.hash(authType, panReturnIndicator, verbalAuthCode, verbalAuthTransactionId, authIndicator, partialAuthIndicator, extendAuthIndicator, balanceInquiry, ignoreAvsResult, declineAvsFlags, declineAniFlags, ignoreCvResult, initiator, billPayment, billPaymentType, redemptionInquiry, transportationMode, aggregatedAuthIndicator, debtRecoveryIndicator, deferredAuthIndicator, cashAdvanceIndicator, splitPaymentTransaction, cardVerificationIndicator, transactionMode, aftIndicator, serviceType, balanceUpdate, moneyLoad);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -733,6 +737,7 @@ public class ProcessingInfoAuthorizationOptions {
     if (serviceType != null) sb.append("    serviceType: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceType").matches() ? "[REDACTED]" : toIndentedString(serviceType)).append("\n");
     if (balanceUpdate != null) sb.append("    balanceUpdate: ").append(SENSITIVE_FIELD_PATTERN.matcher("balanceUpdate").matches() ? "[REDACTED]" : toIndentedString(balanceUpdate)).append("\n");
     if (moneyLoad != null) sb.append("    moneyLoad: ").append(SENSITIVE_FIELD_PATTERN.matcher("moneyLoad").matches() ? "[REDACTED]" : toIndentedString(moneyLoad)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -779,6 +784,7 @@ public class ProcessingInfoAuthorizationOptions {
     if (serviceType != null) sb.append("    serviceType: ").append(toIndentedString(serviceType)).append("\n");
     if (balanceUpdate != null) sb.append("    balanceUpdate: ").append(toIndentedString(balanceUpdate)).append("\n");
     if (moneyLoad != null) sb.append("    moneyLoad: ").append(toIndentedString(moneyLoad)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

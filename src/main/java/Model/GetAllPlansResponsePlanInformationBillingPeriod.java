@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Billing Frequency 
  */
 @ApiModel(description = "Billing Frequency ")
 
-public class GetAllPlansResponsePlanInformationBillingPeriod {
+public class GetAllPlansResponsePlanInformationBillingPeriod extends ModelExtensions {
   @SerializedName("length")
   private String length = null;
 
@@ -83,12 +84,15 @@ public class GetAllPlansResponsePlanInformationBillingPeriod {
     }
     GetAllPlansResponsePlanInformationBillingPeriod getAllPlansResponsePlanInformationBillingPeriod = (GetAllPlansResponsePlanInformationBillingPeriod) o;
     return Objects.equals(this.length, getAllPlansResponsePlanInformationBillingPeriod.length) &&
-        Objects.equals(this.unit, getAllPlansResponsePlanInformationBillingPeriod.unit);
+        Objects.equals(this.unit, getAllPlansResponsePlanInformationBillingPeriod.unit) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(length, unit);
+    int hashCode = Objects.hash(length, unit);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class GetAllPlansResponsePlanInformationBillingPeriod {
     
     if (length != null) sb.append("    length: ").append(SENSITIVE_FIELD_PATTERN.matcher("length").matches() ? "[REDACTED]" : toIndentedString(length)).append("\n");
     if (unit != null) sb.append("    unit: ").append(SENSITIVE_FIELD_PATTERN.matcher("unit").matches() ? "[REDACTED]" : toIndentedString(unit)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class GetAllPlansResponsePlanInformationBillingPeriod {
     
     if (length != null) sb.append("    length: ").append(toIndentedString(length)).append("\n");
     if (unit != null) sb.append("    unit: ").append(toIndentedString(unit)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

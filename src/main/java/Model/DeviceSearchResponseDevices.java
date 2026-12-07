@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DeviceSearchResponseDevices
  */
 
-public class DeviceSearchResponseDevices {
+public class DeviceSearchResponseDevices extends ModelExtensions {
   @SerializedName("readerId")
   private String readerId = null;
 
@@ -236,12 +237,15 @@ public class DeviceSearchResponseDevices {
         Objects.equals(this.hardwareRevision, deviceSearchResponseDevices.hardwareRevision) &&
         Objects.equals(this.status, deviceSearchResponseDevices.status) &&
         Objects.equals(this.creationDate, deviceSearchResponseDevices.creationDate) &&
-        Objects.equals(this.pin, deviceSearchResponseDevices.pin);
+        Objects.equals(this.pin, deviceSearchResponseDevices.pin) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(readerId, terminalSerialNumber, terminalId, model, make, hardwareRevision, status, creationDate, pin);
+    int hashCode = Objects.hash(readerId, terminalSerialNumber, terminalId, model, make, hardwareRevision, status, creationDate, pin);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -277,6 +281,7 @@ public class DeviceSearchResponseDevices {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (creationDate != null) sb.append("    creationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("creationDate").matches() ? "[REDACTED]" : toIndentedString(creationDate)).append("\n");
     if (pin != null) sb.append("    pin: ").append(SENSITIVE_FIELD_PATTERN.matcher("pin").matches() ? "[REDACTED]" : toIndentedString(pin)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -304,6 +309,7 @@ public class DeviceSearchResponseDevices {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (creationDate != null) sb.append("    creationDate: ").append(toIndentedString(creationDate)).append("\n");
     if (pin != null) sb.append("    pin: ").append(toIndentedString(pin)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

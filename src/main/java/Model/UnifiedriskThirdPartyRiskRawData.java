@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskThirdPartyRiskRawData
  */
 
-public class UnifiedriskThirdPartyRiskRawData {
+public class UnifiedriskThirdPartyRiskRawData extends ModelExtensions {
   @SerializedName("rawData")
   private Object rawData = null;
 
@@ -60,12 +61,15 @@ public class UnifiedriskThirdPartyRiskRawData {
       return false;
     }
     UnifiedriskThirdPartyRiskRawData unifiedriskThirdPartyRiskRawData = (UnifiedriskThirdPartyRiskRawData) o;
-    return Objects.equals(this.rawData, unifiedriskThirdPartyRiskRawData.rawData);
+    return Objects.equals(this.rawData, unifiedriskThirdPartyRiskRawData.rawData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(rawData);
+    int hashCode = Objects.hash(rawData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class UnifiedriskThirdPartyRiskRawData {
     sb.append("class UnifiedriskThirdPartyRiskRawData {\n");
     
     if (rawData != null) sb.append("    rawData: ").append(SENSITIVE_FIELD_PATTERN.matcher("rawData").matches() ? "[REDACTED]" : toIndentedString(rawData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class UnifiedriskThirdPartyRiskRawData {
     sb.append("class UnifiedriskThirdPartyRiskRawData {\n");
     
     if (rawData != null) sb.append("    rawData: ").append(toIndentedString(rawData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

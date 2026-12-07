@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DeviceSearchV3ResponseDevices
  */
 
-public class DeviceSearchV3ResponseDevices {
+public class DeviceSearchV3ResponseDevices extends ModelExtensions {
   @SerializedName("readerId")
   private String readerId = null;
 
@@ -304,12 +305,15 @@ public class DeviceSearchV3ResponseDevices {
         Objects.equals(this.accountId, deviceSearchV3ResponseDevices.accountId) &&
         Objects.equals(this.terminalCreationDate, deviceSearchV3ResponseDevices.terminalCreationDate) &&
         Objects.equals(this.terminalUpdationDate, deviceSearchV3ResponseDevices.terminalUpdationDate) &&
-        Objects.equals(this.paymentProcessorToTerminalMap, deviceSearchV3ResponseDevices.paymentProcessorToTerminalMap);
+        Objects.equals(this.paymentProcessorToTerminalMap, deviceSearchV3ResponseDevices.paymentProcessorToTerminalMap) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(readerId, serialNumber, model, make, hardwareRevision, status, statusChangeReason, merchantId, accountId, terminalCreationDate, terminalUpdationDate, paymentProcessorToTerminalMap);
+    int hashCode = Objects.hash(readerId, serialNumber, model, make, hardwareRevision, status, statusChangeReason, merchantId, accountId, terminalCreationDate, terminalUpdationDate, paymentProcessorToTerminalMap);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -348,6 +352,7 @@ public class DeviceSearchV3ResponseDevices {
     if (terminalCreationDate != null) sb.append("    terminalCreationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalCreationDate").matches() ? "[REDACTED]" : toIndentedString(terminalCreationDate)).append("\n");
     if (terminalUpdationDate != null) sb.append("    terminalUpdationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalUpdationDate").matches() ? "[REDACTED]" : toIndentedString(terminalUpdationDate)).append("\n");
     if (paymentProcessorToTerminalMap != null) sb.append("    paymentProcessorToTerminalMap: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentProcessorToTerminalMap").matches() ? "[REDACTED]" : toIndentedString(paymentProcessorToTerminalMap)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -378,6 +383,7 @@ public class DeviceSearchV3ResponseDevices {
     if (terminalCreationDate != null) sb.append("    terminalCreationDate: ").append(toIndentedString(terminalCreationDate)).append("\n");
     if (terminalUpdationDate != null) sb.append("    terminalUpdationDate: ").append(toIndentedString(terminalUpdationDate)).append("\n");
     if (paymentProcessorToTerminalMap != null) sb.append("    paymentProcessorToTerminalMap: ").append(toIndentedString(paymentProcessorToTerminalMap)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

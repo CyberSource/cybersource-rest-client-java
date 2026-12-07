@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2TokenizedCardCard
  */
 
-public class Tmsv2TokenizedCardCard {
+public class Tmsv2TokenizedCardCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -215,12 +216,15 @@ public class Tmsv2TokenizedCardCard {
         Objects.equals(this.activationDate, tmsv2TokenizedCardCard.activationDate) &&
         Objects.equals(this.expirationPrinted, tmsv2TokenizedCardCard.expirationPrinted) &&
         Objects.equals(this.securityCodePrinted, tmsv2TokenizedCardCard.securityCodePrinted) &&
-        Objects.equals(this.termsAndConditions, tmsv2TokenizedCardCard.termsAndConditions);
+        Objects.equals(this.termsAndConditions, tmsv2TokenizedCardCard.termsAndConditions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, expirationMonth, expirationYear, type, suffix, issueDate, activationDate, expirationPrinted, securityCodePrinted, termsAndConditions);
+    int hashCode = Objects.hash(number, expirationMonth, expirationYear, type, suffix, issueDate, activationDate, expirationPrinted, securityCodePrinted, termsAndConditions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -257,6 +261,7 @@ public class Tmsv2TokenizedCardCard {
     if (expirationPrinted != null) sb.append("    expirationPrinted: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationPrinted").matches() ? "[REDACTED]" : toIndentedString(expirationPrinted)).append("\n");
     if (securityCodePrinted != null) sb.append("    securityCodePrinted: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCodePrinted").matches() ? "[REDACTED]" : toIndentedString(securityCodePrinted)).append("\n");
     if (termsAndConditions != null) sb.append("    termsAndConditions: ").append(SENSITIVE_FIELD_PATTERN.matcher("termsAndConditions").matches() ? "[REDACTED]" : toIndentedString(termsAndConditions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -285,6 +290,7 @@ public class Tmsv2TokenizedCardCard {
     if (expirationPrinted != null) sb.append("    expirationPrinted: ").append(toIndentedString(expirationPrinted)).append("\n");
     if (securityCodePrinted != null) sb.append("    securityCodePrinted: ").append(toIndentedString(securityCodePrinted)).append("\n");
     if (termsAndConditions != null) sb.append("    termsAndConditions: ").append(toIndentedString(termsAndConditions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -29,12 +29,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsidOrderInformation
  */
 
-public class Ptsv2intentsidOrderInformation {
+public class Ptsv2intentsidOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Ptsv2intentsOrderInformationAmountDetails amountDetails = null;
 
@@ -140,12 +141,15 @@ public class Ptsv2intentsidOrderInformation {
     return Objects.equals(this.amountDetails, ptsv2intentsidOrderInformation.amountDetails) &&
         Objects.equals(this.shipTo, ptsv2intentsidOrderInformation.shipTo) &&
         Objects.equals(this.lineItems, ptsv2intentsidOrderInformation.lineItems) &&
-        Objects.equals(this.invoiceDetails, ptsv2intentsidOrderInformation.invoiceDetails);
+        Objects.equals(this.invoiceDetails, ptsv2intentsidOrderInformation.invoiceDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, shipTo, lineItems, invoiceDetails);
+    int hashCode = Objects.hash(amountDetails, shipTo, lineItems, invoiceDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -176,6 +180,7 @@ public class Ptsv2intentsidOrderInformation {
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItems").matches() ? "[REDACTED]" : toIndentedString(lineItems)).append("\n");
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceDetails").matches() ? "[REDACTED]" : toIndentedString(invoiceDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -198,6 +203,7 @@ public class Ptsv2intentsidOrderInformation {
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(toIndentedString(invoiceDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsTravelInformation
  */
 
-public class Ptsv2intentsTravelInformation {
+public class Ptsv2intentsTravelInformation extends ModelExtensions {
   @SerializedName("agency")
   private Ptsv2intentsTravelInformationAgency agency = null;
 
@@ -105,12 +106,15 @@ public class Ptsv2intentsTravelInformation {
     Ptsv2intentsTravelInformation ptsv2intentsTravelInformation = (Ptsv2intentsTravelInformation) o;
     return Objects.equals(this.agency, ptsv2intentsTravelInformation.agency) &&
         Objects.equals(this.journeyType, ptsv2intentsTravelInformation.journeyType) &&
-        Objects.equals(this.actualFinalDestination, ptsv2intentsTravelInformation.actualFinalDestination);
+        Objects.equals(this.actualFinalDestination, ptsv2intentsTravelInformation.actualFinalDestination) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(agency, journeyType, actualFinalDestination);
+    int hashCode = Objects.hash(agency, journeyType, actualFinalDestination);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Ptsv2intentsTravelInformation {
     if (agency != null) sb.append("    agency: ").append(SENSITIVE_FIELD_PATTERN.matcher("agency").matches() ? "[REDACTED]" : toIndentedString(agency)).append("\n");
     if (journeyType != null) sb.append("    journeyType: ").append(SENSITIVE_FIELD_PATTERN.matcher("journeyType").matches() ? "[REDACTED]" : toIndentedString(journeyType)).append("\n");
     if (actualFinalDestination != null) sb.append("    actualFinalDestination: ").append(SENSITIVE_FIELD_PATTERN.matcher("actualFinalDestination").matches() ? "[REDACTED]" : toIndentedString(actualFinalDestination)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Ptsv2intentsTravelInformation {
     if (agency != null) sb.append("    agency: ").append(toIndentedString(agency)).append("\n");
     if (journeyType != null) sb.append("    journeyType: ").append(toIndentedString(journeyType)).append("\n");
     if (actualFinalDestination != null) sb.append("    actualFinalDestination: ").append(toIndentedString(actualFinalDestination)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -14,6 +14,7 @@ import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.Collection;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
@@ -27,6 +28,7 @@ import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 import Invokers.ApiException;
 import Invokers.ApiResponse;
+import Invokers.HttpTimeoutDefaults;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
@@ -241,6 +243,9 @@ public class MutualAuthUploadUtility {
             sslContext.init(kmf.getKeyManagers(), new javax.net.ssl.TrustManager[]{trustAllManager}, new SecureRandom());
 
             return new OkHttpClient.Builder()
+                .connectTimeout(HttpTimeoutDefaults.UPLOAD_CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                .readTimeout(HttpTimeoutDefaults.UPLOAD_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                .writeTimeout(HttpTimeoutDefaults.UPLOAD_WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .sslSocketFactory(sslContext.getSocketFactory(), trustAllManager)
                 .hostnameVerifier((hostname, session) -> true)
                 .build();
@@ -257,6 +262,9 @@ public class MutualAuthUploadUtility {
     
             // Build OkHttpClient with mutual TLS
             return new OkHttpClient.Builder()
+                    .connectTimeout(HttpTimeoutDefaults.UPLOAD_CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                    .readTimeout(HttpTimeoutDefaults.UPLOAD_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                    .writeTimeout(HttpTimeoutDefaults.UPLOAD_WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                     .sslSocketFactory(sslContext.getSocketFactory(), (X509TrustManager) tmf.getTrustManagers()[0])
                     .build();
         }

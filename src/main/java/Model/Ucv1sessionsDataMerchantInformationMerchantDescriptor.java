@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataMerchantInformationMerchantDescriptor
  */
 
-public class Ucv1sessionsDataMerchantInformationMerchantDescriptor {
+public class Ucv1sessionsDataMerchantInformationMerchantDescriptor extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -236,12 +237,15 @@ public class Ucv1sessionsDataMerchantInformationMerchantDescriptor {
         Objects.equals(this.country, ucv1sessionsDataMerchantInformationMerchantDescriptor.country) &&
         Objects.equals(this.postalCode, ucv1sessionsDataMerchantInformationMerchantDescriptor.postalCode) &&
         Objects.equals(this.administrativeArea, ucv1sessionsDataMerchantInformationMerchantDescriptor.administrativeArea) &&
-        Objects.equals(this.address1, ucv1sessionsDataMerchantInformationMerchantDescriptor.address1);
+        Objects.equals(this.address1, ucv1sessionsDataMerchantInformationMerchantDescriptor.address1) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, alternateName, contact, locality, phone, country, postalCode, administrativeArea, address1);
+    int hashCode = Objects.hash(name, alternateName, contact, locality, phone, country, postalCode, administrativeArea, address1);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -277,6 +281,7 @@ public class Ucv1sessionsDataMerchantInformationMerchantDescriptor {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("administrativeArea").matches() ? "[REDACTED]" : toIndentedString(administrativeArea)).append("\n");
     if (address1 != null) sb.append("    address1: ").append(SENSITIVE_FIELD_PATTERN.matcher("address1").matches() ? "[REDACTED]" : toIndentedString(address1)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -304,6 +309,7 @@ public class Ucv1sessionsDataMerchantInformationMerchantDescriptor {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(toIndentedString(administrativeArea)).append("\n");
     if (address1 != null) sb.append("    address1: ").append(toIndentedString(address1)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

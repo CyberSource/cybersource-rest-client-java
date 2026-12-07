@@ -26,13 +26,14 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Web-based checkout integration configuration for browser or app-based agent interactions.
  */
 @ApiModel(description = "Web-based checkout integration configuration for browser or app-based agent interactions.")
 
-public class Iccv1merchantsWebIntegrations {
+public class Iccv1merchantsWebIntegrations extends ModelExtensions {
   @SerializedName("integrationSpec")
   private String integrationSpec = null;
 
@@ -116,12 +117,15 @@ public class Iccv1merchantsWebIntegrations {
     Iccv1merchantsWebIntegrations iccv1merchantsWebIntegrations = (Iccv1merchantsWebIntegrations) o;
     return Objects.equals(this.integrationSpec, iccv1merchantsWebIntegrations.integrationSpec) &&
         Objects.equals(this.url, iccv1merchantsWebIntegrations.url) &&
-        Objects.equals(this.metadata, iccv1merchantsWebIntegrations.metadata);
+        Objects.equals(this.metadata, iccv1merchantsWebIntegrations.metadata) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(integrationSpec, url, metadata);
+    int hashCode = Objects.hash(integrationSpec, url, metadata);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -151,6 +155,7 @@ public class Iccv1merchantsWebIntegrations {
     if (integrationSpec != null) sb.append("    integrationSpec: ").append(SENSITIVE_FIELD_PATTERN.matcher("integrationSpec").matches() ? "[REDACTED]" : toIndentedString(integrationSpec)).append("\n");
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("metadata").matches() ? "[REDACTED]" : toIndentedString(metadata)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -172,6 +177,7 @@ public class Iccv1merchantsWebIntegrations {
     if (integrationSpec != null) sb.append("    integrationSpec: ").append(toIndentedString(integrationSpec)).append("\n");
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

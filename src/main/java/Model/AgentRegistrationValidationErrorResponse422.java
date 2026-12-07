@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Validation error response containing field-level error details.
  */
 @ApiModel(description = "Validation error response containing field-level error details.")
 
-public class AgentRegistrationValidationErrorResponse422 {
+public class AgentRegistrationValidationErrorResponse422 extends ModelExtensions {
   @SerializedName("detail")
   private String detail = null;
 
@@ -91,12 +92,15 @@ public class AgentRegistrationValidationErrorResponse422 {
     }
     AgentRegistrationValidationErrorResponse422 agentRegistrationValidationErrorResponse422 = (AgentRegistrationValidationErrorResponse422) o;
     return Objects.equals(this.detail, agentRegistrationValidationErrorResponse422.detail) &&
-        Objects.equals(this.errors, agentRegistrationValidationErrorResponse422.errors);
+        Objects.equals(this.errors, agentRegistrationValidationErrorResponse422.errors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(detail, errors);
+    int hashCode = Objects.hash(detail, errors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -125,6 +129,7 @@ public class AgentRegistrationValidationErrorResponse422 {
     
     if (detail != null) sb.append("    detail: ").append(SENSITIVE_FIELD_PATTERN.matcher("detail").matches() ? "[REDACTED]" : toIndentedString(detail)).append("\n");
     if (errors != null) sb.append("    errors: ").append(SENSITIVE_FIELD_PATTERN.matcher("errors").matches() ? "[REDACTED]" : toIndentedString(errors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -145,6 +150,7 @@ public class AgentRegistrationValidationErrorResponse422 {
     
     if (detail != null) sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     if (errors != null) sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

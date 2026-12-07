@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InstrumentIdentifierPaymentInstrumentListLinks
  */
 
-public class InstrumentIdentifierPaymentInstrumentListLinks {
+public class InstrumentIdentifierPaymentInstrumentListLinks extends ModelExtensions {
   @SerializedName("self")
   private InstrumentIdentifierPaymentInstrumentListLinksSelf self = null;
 
@@ -153,12 +154,15 @@ public class InstrumentIdentifierPaymentInstrumentListLinks {
         Objects.equals(this.first, instrumentIdentifierPaymentInstrumentListLinks.first) &&
         Objects.equals(this.prev, instrumentIdentifierPaymentInstrumentListLinks.prev) &&
         Objects.equals(this.next, instrumentIdentifierPaymentInstrumentListLinks.next) &&
-        Objects.equals(this.last, instrumentIdentifierPaymentInstrumentListLinks.last);
+        Objects.equals(this.last, instrumentIdentifierPaymentInstrumentListLinks.last) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, first, prev, next, last);
+    int hashCode = Objects.hash(self, first, prev, next, last);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class InstrumentIdentifierPaymentInstrumentListLinks {
     if (prev != null) sb.append("    prev: ").append(SENSITIVE_FIELD_PATTERN.matcher("prev").matches() ? "[REDACTED]" : toIndentedString(prev)).append("\n");
     if (next != null) sb.append("    next: ").append(SENSITIVE_FIELD_PATTERN.matcher("next").matches() ? "[REDACTED]" : toIndentedString(next)).append("\n");
     if (last != null) sb.append("    last: ").append(SENSITIVE_FIELD_PATTERN.matcher("last").matches() ? "[REDACTED]" : toIndentedString(last)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class InstrumentIdentifierPaymentInstrumentListLinks {
     if (prev != null) sb.append("    prev: ").append(toIndentedString(prev)).append("\n");
     if (next != null) sb.append("    next: ").append(toIndentedString(next)).append("\n");
     if (last != null) sb.append("    last: ").append(toIndentedString(last)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

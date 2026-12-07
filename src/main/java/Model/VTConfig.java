@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VTConfig
  */
 
-public class VTConfig {
+public class VTConfig extends ModelExtensions {
   @SerializedName("cardNotPresent")
   private VTConfigCardNotPresent cardNotPresent = null;
 
@@ -83,12 +84,15 @@ public class VTConfig {
     }
     VTConfig vtConfig = (VTConfig) o;
     return Objects.equals(this.cardNotPresent, vtConfig.cardNotPresent) &&
-        Objects.equals(this.cardPresent, vtConfig.cardPresent);
+        Objects.equals(this.cardPresent, vtConfig.cardPresent) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardNotPresent, cardPresent);
+    int hashCode = Objects.hash(cardNotPresent, cardPresent);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class VTConfig {
     
     if (cardNotPresent != null) sb.append("    cardNotPresent: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardNotPresent").matches() ? "[REDACTED]" : toIndentedString(cardNotPresent)).append("\n");
     if (cardPresent != null) sb.append("    cardPresent: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardPresent").matches() ? "[REDACTED]" : toIndentedString(cardPresent)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class VTConfig {
     
     if (cardNotPresent != null) sb.append("    cardNotPresent: ").append(toIndentedString(cardNotPresent)).append("\n");
     if (cardPresent != null) sb.append("    cardPresent: ").append(toIndentedString(cardPresent)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

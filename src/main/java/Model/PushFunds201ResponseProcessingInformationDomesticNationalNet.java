@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Settlement Service Data object for additional transaction requirements when the transaction indicates domestic national settlement. 
  */
 @ApiModel(description = "Settlement Service Data object for additional transaction requirements when the transaction indicates domestic national settlement. ")
 
-public class PushFunds201ResponseProcessingInformationDomesticNationalNet {
+public class PushFunds201ResponseProcessingInformationDomesticNationalNet extends ModelExtensions {
   @SerializedName("reimbursementFeeBaseAmount")
   private String reimbursementFeeBaseAmount = null;
 
@@ -61,12 +62,15 @@ public class PushFunds201ResponseProcessingInformationDomesticNationalNet {
       return false;
     }
     PushFunds201ResponseProcessingInformationDomesticNationalNet pushFunds201ResponseProcessingInformationDomesticNationalNet = (PushFunds201ResponseProcessingInformationDomesticNationalNet) o;
-    return Objects.equals(this.reimbursementFeeBaseAmount, pushFunds201ResponseProcessingInformationDomesticNationalNet.reimbursementFeeBaseAmount);
+    return Objects.equals(this.reimbursementFeeBaseAmount, pushFunds201ResponseProcessingInformationDomesticNationalNet.reimbursementFeeBaseAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reimbursementFeeBaseAmount);
+    int hashCode = Objects.hash(reimbursementFeeBaseAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PushFunds201ResponseProcessingInformationDomesticNationalNet {
     sb.append("class PushFunds201ResponseProcessingInformationDomesticNationalNet {\n");
     
     if (reimbursementFeeBaseAmount != null) sb.append("    reimbursementFeeBaseAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("reimbursementFeeBaseAmount").matches() ? "[REDACTED]" : toIndentedString(reimbursementFeeBaseAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PushFunds201ResponseProcessingInformationDomesticNationalNet {
     sb.append("class PushFunds201ResponseProcessingInformationDomesticNationalNet {\n");
     
     if (reimbursementFeeBaseAmount != null) sb.append("    reimbursementFeeBaseAmount: ").append(toIndentedString(reimbursementFeeBaseAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

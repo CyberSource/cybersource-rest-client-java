@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusResponseOrderInformation
  */
 
-public class RefreshPaymentStatusResponseOrderInformation {
+public class RefreshPaymentStatusResponseOrderInformation extends ModelExtensions {
   @SerializedName("referenceId")
   private String referenceId = null;
 
@@ -196,12 +197,15 @@ public class RefreshPaymentStatusResponseOrderInformation {
         Objects.equals(this.merchantDescriptor, refreshPaymentStatusResponseOrderInformation.merchantDescriptor) &&
         Objects.equals(this.billTo, refreshPaymentStatusResponseOrderInformation.billTo) &&
         Objects.equals(this.shipTo, refreshPaymentStatusResponseOrderInformation.shipTo) &&
-        Objects.equals(this.amountDetails, refreshPaymentStatusResponseOrderInformation.amountDetails);
+        Objects.equals(this.amountDetails, refreshPaymentStatusResponseOrderInformation.amountDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(referenceId, description, customId, merchantDescriptor, billTo, shipTo, amountDetails);
+    int hashCode = Objects.hash(referenceId, description, customId, merchantDescriptor, billTo, shipTo, amountDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -235,6 +239,7 @@ public class RefreshPaymentStatusResponseOrderInformation {
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -260,6 +265,7 @@ public class RefreshPaymentStatusResponseOrderInformation {
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesProcessorInformation
  */
 
-public class Ptsv2paymentsidcapturesProcessorInformation {
+public class Ptsv2paymentsidcapturesProcessorInformation extends ModelExtensions {
   @SerializedName("network")
   private Ptsv2paymentsProcessorInformationReversalNetwork network = null;
 
@@ -127,12 +128,15 @@ public class Ptsv2paymentsidcapturesProcessorInformation {
     return Objects.equals(this.network, ptsv2paymentsidcapturesProcessorInformation.network) &&
         Objects.equals(this.responseSourceCode, ptsv2paymentsidcapturesProcessorInformation.responseSourceCode) &&
         Objects.equals(this.supplementaryTransactionData, ptsv2paymentsidcapturesProcessorInformation.supplementaryTransactionData) &&
-        Objects.equals(this.cedpVerifiedIndicator, ptsv2paymentsidcapturesProcessorInformation.cedpVerifiedIndicator);
+        Objects.equals(this.cedpVerifiedIndicator, ptsv2paymentsidcapturesProcessorInformation.cedpVerifiedIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(network, responseSourceCode, supplementaryTransactionData, cedpVerifiedIndicator);
+    int hashCode = Objects.hash(network, responseSourceCode, supplementaryTransactionData, cedpVerifiedIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Ptsv2paymentsidcapturesProcessorInformation {
     if (responseSourceCode != null) sb.append("    responseSourceCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseSourceCode").matches() ? "[REDACTED]" : toIndentedString(responseSourceCode)).append("\n");
     if (supplementaryTransactionData != null) sb.append("    supplementaryTransactionData: ").append(SENSITIVE_FIELD_PATTERN.matcher("supplementaryTransactionData").matches() ? "[REDACTED]" : toIndentedString(supplementaryTransactionData)).append("\n");
     if (cedpVerifiedIndicator != null) sb.append("    cedpVerifiedIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("cedpVerifiedIndicator").matches() ? "[REDACTED]" : toIndentedString(cedpVerifiedIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Ptsv2paymentsidcapturesProcessorInformation {
     if (responseSourceCode != null) sb.append("    responseSourceCode: ").append(toIndentedString(responseSourceCode)).append("\n");
     if (supplementaryTransactionData != null) sb.append("    supplementaryTransactionData: ").append(toIndentedString(supplementaryTransactionData)).append("\n");
     if (cedpVerifiedIndicator != null) sb.append("    cedpVerifiedIndicator: ").append(toIndentedString(cedpVerifiedIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

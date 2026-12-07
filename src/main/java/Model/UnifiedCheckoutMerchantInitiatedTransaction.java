@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedCheckoutMerchantInitiatedTransaction
  */
 
-public class UnifiedCheckoutMerchantInitiatedTransaction {
+public class UnifiedCheckoutMerchantInitiatedTransaction extends ModelExtensions {
   @SerializedName("reason")
   private String reason = null;
 
@@ -60,12 +61,15 @@ public class UnifiedCheckoutMerchantInitiatedTransaction {
       return false;
     }
     UnifiedCheckoutMerchantInitiatedTransaction unifiedCheckoutMerchantInitiatedTransaction = (UnifiedCheckoutMerchantInitiatedTransaction) o;
-    return Objects.equals(this.reason, unifiedCheckoutMerchantInitiatedTransaction.reason);
+    return Objects.equals(this.reason, unifiedCheckoutMerchantInitiatedTransaction.reason) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason);
+    int hashCode = Objects.hash(reason);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class UnifiedCheckoutMerchantInitiatedTransaction {
     sb.append("class UnifiedCheckoutMerchantInitiatedTransaction {\n");
     
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class UnifiedCheckoutMerchantInitiatedTransaction {
     sb.append("class UnifiedCheckoutMerchantInitiatedTransaction {\n");
     
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

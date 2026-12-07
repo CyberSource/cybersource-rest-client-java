@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV1TransactionBatchesGet400ResponseErrorInformationDetails
  */
 
-public class PtsV1TransactionBatchesGet400ResponseErrorInformationDetails {
+public class PtsV1TransactionBatchesGet400ResponseErrorInformationDetails extends ModelExtensions {
   @SerializedName("field")
   private String field = null;
 
@@ -82,12 +83,15 @@ public class PtsV1TransactionBatchesGet400ResponseErrorInformationDetails {
     }
     PtsV1TransactionBatchesGet400ResponseErrorInformationDetails ptsV1TransactionBatchesGet400ResponseErrorInformationDetails = (PtsV1TransactionBatchesGet400ResponseErrorInformationDetails) o;
     return Objects.equals(this.field, ptsV1TransactionBatchesGet400ResponseErrorInformationDetails.field) &&
-        Objects.equals(this.message, ptsV1TransactionBatchesGet400ResponseErrorInformationDetails.message);
+        Objects.equals(this.message, ptsV1TransactionBatchesGet400ResponseErrorInformationDetails.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(field, message);
+    int hashCode = Objects.hash(field, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV1TransactionBatchesGet400ResponseErrorInformationDetails {
     
     if (field != null) sb.append("    field: ").append(SENSITIVE_FIELD_PATTERN.matcher("field").matches() ? "[REDACTED]" : toIndentedString(field)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV1TransactionBatchesGet400ResponseErrorInformationDetails {
     
     if (field != null) sb.append("    field: ").append(toIndentedString(field)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

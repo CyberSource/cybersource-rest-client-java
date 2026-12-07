@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2IncrementalAuthorizationPatch201ResponseProcessorInformation
  */
 
-public class PtsV2IncrementalAuthorizationPatch201ResponseProcessorInformation {
+public class PtsV2IncrementalAuthorizationPatch201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("approvalCode")
   private String approvalCode = null;
 
@@ -261,12 +262,15 @@ public class PtsV2IncrementalAuthorizationPatch201ResponseProcessorInformation {
         Objects.equals(this.merchantAdvice, ptsV2IncrementalAuthorizationPatch201ResponseProcessorInformation.merchantAdvice) &&
         Objects.equals(this.merchantRiskPrediction, ptsV2IncrementalAuthorizationPatch201ResponseProcessorInformation.merchantRiskPrediction) &&
         Objects.equals(this.sellerProtection, ptsV2IncrementalAuthorizationPatch201ResponseProcessorInformation.sellerProtection) &&
-        Objects.equals(this.network, ptsV2IncrementalAuthorizationPatch201ResponseProcessorInformation.network);
+        Objects.equals(this.network, ptsV2IncrementalAuthorizationPatch201ResponseProcessorInformation.network) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(approvalCode, transactionId, networkTransactionId, responseCode, systemTraceAuditNumber, responseDetails, merchantAdvice, merchantRiskPrediction, sellerProtection, network);
+    int hashCode = Objects.hash(approvalCode, transactionId, networkTransactionId, responseCode, systemTraceAuditNumber, responseDetails, merchantAdvice, merchantRiskPrediction, sellerProtection, network);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -303,6 +307,7 @@ public class PtsV2IncrementalAuthorizationPatch201ResponseProcessorInformation {
     if (merchantRiskPrediction != null) sb.append("    merchantRiskPrediction: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantRiskPrediction").matches() ? "[REDACTED]" : toIndentedString(merchantRiskPrediction)).append("\n");
     if (sellerProtection != null) sb.append("    sellerProtection: ").append(SENSITIVE_FIELD_PATTERN.matcher("sellerProtection").matches() ? "[REDACTED]" : toIndentedString(sellerProtection)).append("\n");
     if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -331,6 +336,7 @@ public class PtsV2IncrementalAuthorizationPatch201ResponseProcessorInformation {
     if (merchantRiskPrediction != null) sb.append("    merchantRiskPrediction: ").append(toIndentedString(merchantRiskPrediction)).append("\n");
     if (sellerProtection != null) sb.append("    sellerProtection: ").append(toIndentedString(sellerProtection)).append("\n");
     if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

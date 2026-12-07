@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AftFundingOptionsInitiatorOriginatorInitiatedTransaction
  */
 
-public class AftFundingOptionsInitiatorOriginatorInitiatedTransaction {
+public class AftFundingOptionsInitiatorOriginatorInitiatedTransaction extends ModelExtensions {
   @SerializedName("originalTransactionId")
   private String originalTransactionId = null;
 
@@ -82,12 +83,15 @@ public class AftFundingOptionsInitiatorOriginatorInitiatedTransaction {
     }
     AftFundingOptionsInitiatorOriginatorInitiatedTransaction aftFundingOptionsInitiatorOriginatorInitiatedTransaction = (AftFundingOptionsInitiatorOriginatorInitiatedTransaction) o;
     return Objects.equals(this.originalTransactionId, aftFundingOptionsInitiatorOriginatorInitiatedTransaction.originalTransactionId) &&
-        Objects.equals(this.reason, aftFundingOptionsInitiatorOriginatorInitiatedTransaction.reason);
+        Objects.equals(this.reason, aftFundingOptionsInitiatorOriginatorInitiatedTransaction.reason) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(originalTransactionId, reason);
+    int hashCode = Objects.hash(originalTransactionId, reason);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class AftFundingOptionsInitiatorOriginatorInitiatedTransaction {
     
     if (originalTransactionId != null) sb.append("    originalTransactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalTransactionId").matches() ? "[REDACTED]" : toIndentedString(originalTransactionId)).append("\n");
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class AftFundingOptionsInitiatorOriginatorInitiatedTransaction {
     
     if (originalTransactionId != null) sb.append("    originalTransactionId: ").append(toIndentedString(originalTransactionId)).append("\n");
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

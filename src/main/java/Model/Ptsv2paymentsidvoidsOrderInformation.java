@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidvoidsOrderInformation
  */
 
-public class Ptsv2paymentsidvoidsOrderInformation {
+public class Ptsv2paymentsidvoidsOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Ptsv2paymentsidreversalsReversalInformationAmountDetails amountDetails = null;
 
@@ -61,12 +62,15 @@ public class Ptsv2paymentsidvoidsOrderInformation {
       return false;
     }
     Ptsv2paymentsidvoidsOrderInformation ptsv2paymentsidvoidsOrderInformation = (Ptsv2paymentsidvoidsOrderInformation) o;
-    return Objects.equals(this.amountDetails, ptsv2paymentsidvoidsOrderInformation.amountDetails);
+    return Objects.equals(this.amountDetails, ptsv2paymentsidvoidsOrderInformation.amountDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails);
+    int hashCode = Objects.hash(amountDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv2paymentsidvoidsOrderInformation {
     sb.append("class Ptsv2paymentsidvoidsOrderInformation {\n");
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv2paymentsidvoidsOrderInformation {
     sb.append("class Ptsv2paymentsidvoidsOrderInformation {\n");
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

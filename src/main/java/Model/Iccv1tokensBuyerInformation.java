@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Buyer Information data. Contains consumer identification and preference details.
  */
 @ApiModel(description = "Buyer Information data. Contains consumer identification and preference details.")
 
-public class Iccv1tokensBuyerInformation {
+public class Iccv1tokensBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
 
@@ -48,10 +49,10 @@ public class Iccv1tokensBuyerInformation {
   }
 
    /**
-   * Reference identifier of the Consumer.
+   * (Optional) Reference identifier of the Consumer.
    * @return merchantCustomerId
   **/
-  @ApiModelProperty(value = "Reference identifier of the Consumer.")
+  @ApiModelProperty(value = "(Optional) Reference identifier of the Consumer.")
   public String getMerchantCustomerId() {
     return merchantCustomerId;
   }
@@ -74,10 +75,10 @@ public class Iccv1tokensBuyerInformation {
   }
 
    /**
-   * Get personalIdentification
+   * (Optional)
    * @return personalIdentification
   **/
-  @ApiModelProperty(value = "")
+  @ApiModelProperty(value = "(Optional)")
   public List<Iccv1tokensBuyerInformationPersonalIdentification> getPersonalIdentification() {
     return personalIdentification;
   }
@@ -116,12 +117,15 @@ public class Iccv1tokensBuyerInformation {
     Iccv1tokensBuyerInformation iccv1tokensBuyerInformation = (Iccv1tokensBuyerInformation) o;
     return Objects.equals(this.merchantCustomerId, iccv1tokensBuyerInformation.merchantCustomerId) &&
         Objects.equals(this.personalIdentification, iccv1tokensBuyerInformation.personalIdentification) &&
-        Objects.equals(this.language, iccv1tokensBuyerInformation.language);
+        Objects.equals(this.language, iccv1tokensBuyerInformation.language) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId, personalIdentification, language);
+    int hashCode = Objects.hash(merchantCustomerId, personalIdentification, language);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -151,6 +155,7 @@ public class Iccv1tokensBuyerInformation {
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCustomerId").matches() ? "[REDACTED]" : toIndentedString(merchantCustomerId)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
     if (language != null) sb.append("    language: ").append(SENSITIVE_FIELD_PATTERN.matcher("language").matches() ? "[REDACTED]" : toIndentedString(language)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -172,6 +177,7 @@ public class Iccv1tokensBuyerInformation {
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(toIndentedString(merchantCustomerId)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
     if (language != null) sb.append("    language: ").append(toIndentedString(language)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

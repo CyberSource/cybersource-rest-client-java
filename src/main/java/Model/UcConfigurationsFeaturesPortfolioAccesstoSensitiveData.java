@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UcConfigurationsFeaturesPortfolioAccesstoSensitiveData
  */
 
-public class UcConfigurationsFeaturesPortfolioAccesstoSensitiveData {
+public class UcConfigurationsFeaturesPortfolioAccesstoSensitiveData extends ModelExtensions {
   @SerializedName("merchantAccesstoSensitiveData")
   private String merchantAccesstoSensitiveData = null;
 
@@ -60,12 +61,15 @@ public class UcConfigurationsFeaturesPortfolioAccesstoSensitiveData {
       return false;
     }
     UcConfigurationsFeaturesPortfolioAccesstoSensitiveData ucConfigurationsFeaturesPortfolioAccesstoSensitiveData = (UcConfigurationsFeaturesPortfolioAccesstoSensitiveData) o;
-    return Objects.equals(this.merchantAccesstoSensitiveData, ucConfigurationsFeaturesPortfolioAccesstoSensitiveData.merchantAccesstoSensitiveData);
+    return Objects.equals(this.merchantAccesstoSensitiveData, ucConfigurationsFeaturesPortfolioAccesstoSensitiveData.merchantAccesstoSensitiveData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantAccesstoSensitiveData);
+    int hashCode = Objects.hash(merchantAccesstoSensitiveData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class UcConfigurationsFeaturesPortfolioAccesstoSensitiveData {
     sb.append("class UcConfigurationsFeaturesPortfolioAccesstoSensitiveData {\n");
     
     if (merchantAccesstoSensitiveData != null) sb.append("    merchantAccesstoSensitiveData: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantAccesstoSensitiveData").matches() ? "[REDACTED]" : toIndentedString(merchantAccesstoSensitiveData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class UcConfigurationsFeaturesPortfolioAccesstoSensitiveData {
     sb.append("class UcConfigurationsFeaturesPortfolioAccesstoSensitiveData {\n");
     
     if (merchantAccesstoSensitiveData != null) sb.append("    merchantAccesstoSensitiveData: ").append(toIndentedString(merchantAccesstoSensitiveData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

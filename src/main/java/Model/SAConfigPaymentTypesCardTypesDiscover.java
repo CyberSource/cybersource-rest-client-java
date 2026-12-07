@@ -25,13 +25,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Object containing supported Card Types and settings
  */
 @ApiModel(description = "Object containing supported Card Types and settings")
 
-public class SAConfigPaymentTypesCardTypesDiscover {
+public class SAConfigPaymentTypesCardTypesDiscover extends ModelExtensions {
   @SerializedName("cardVerificationNumberSupported")
   private Boolean cardVerificationNumberSupported = null;
 
@@ -203,12 +204,15 @@ public class SAConfigPaymentTypesCardTypesDiscover {
         Objects.equals(this.supportedCurrencies, saConfigPaymentTypesCardTypesDiscover.supportedCurrencies) &&
         Objects.equals(this.method, saConfigPaymentTypesCardTypesDiscover.method) &&
         Objects.equals(this.cardVerificationNumberRequired, saConfigPaymentTypesCardTypesDiscover.cardVerificationNumberRequired) &&
-        Objects.equals(this.payerAuthenticationEnabled, saConfigPaymentTypesCardTypesDiscover.payerAuthenticationEnabled);
+        Objects.equals(this.payerAuthenticationEnabled, saConfigPaymentTypesCardTypesDiscover.payerAuthenticationEnabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardVerificationNumberSupported, cardVerificationNumberDisplay, payerAuthenticationSupported, supportedCurrencies, method, cardVerificationNumberRequired, payerAuthenticationEnabled);
+    int hashCode = Objects.hash(cardVerificationNumberSupported, cardVerificationNumberDisplay, payerAuthenticationSupported, supportedCurrencies, method, cardVerificationNumberRequired, payerAuthenticationEnabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -242,6 +246,7 @@ public class SAConfigPaymentTypesCardTypesDiscover {
     if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
     if (cardVerificationNumberRequired != null) sb.append("    cardVerificationNumberRequired: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardVerificationNumberRequired").matches() ? "[REDACTED]" : toIndentedString(cardVerificationNumberRequired)).append("\n");
     if (payerAuthenticationEnabled != null) sb.append("    payerAuthenticationEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("payerAuthenticationEnabled").matches() ? "[REDACTED]" : toIndentedString(payerAuthenticationEnabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -267,6 +272,7 @@ public class SAConfigPaymentTypesCardTypesDiscover {
     if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
     if (cardVerificationNumberRequired != null) sb.append("    cardVerificationNumberRequired: ").append(toIndentedString(cardVerificationNumberRequired)).append("\n");
     if (payerAuthenticationEnabled != null) sb.append("    payerAuthenticationEnabled: ").append(toIndentedString(payerAuthenticationEnabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3ChargebackDetailsGet200Response
  */
 
-public class ReportingV3ChargebackDetailsGet200Response {
+public class ReportingV3ChargebackDetailsGet200Response extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -138,12 +139,15 @@ public class ReportingV3ChargebackDetailsGet200Response {
     return Objects.equals(this.organizationId, reportingV3ChargebackDetailsGet200Response.organizationId) &&
         Objects.equals(this.startTime, reportingV3ChargebackDetailsGet200Response.startTime) &&
         Objects.equals(this.endTime, reportingV3ChargebackDetailsGet200Response.endTime) &&
-        Objects.equals(this.chargebackDetails, reportingV3ChargebackDetailsGet200Response.chargebackDetails);
+        Objects.equals(this.chargebackDetails, reportingV3ChargebackDetailsGet200Response.chargebackDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId, startTime, endTime, chargebackDetails);
+    int hashCode = Objects.hash(organizationId, startTime, endTime, chargebackDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class ReportingV3ChargebackDetailsGet200Response {
     if (startTime != null) sb.append("    startTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("startTime").matches() ? "[REDACTED]" : toIndentedString(startTime)).append("\n");
     if (endTime != null) sb.append("    endTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("endTime").matches() ? "[REDACTED]" : toIndentedString(endTime)).append("\n");
     if (chargebackDetails != null) sb.append("    chargebackDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("chargebackDetails").matches() ? "[REDACTED]" : toIndentedString(chargebackDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +201,7 @@ public class ReportingV3ChargebackDetailsGet200Response {
     if (startTime != null) sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     if (endTime != null) sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
     if (chargebackDetails != null) sb.append("    chargebackDetails: ").append(toIndentedString(chargebackDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

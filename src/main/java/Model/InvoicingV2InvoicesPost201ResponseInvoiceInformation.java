@@ -27,13 +27,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains all of the invoice-specific fields, such as the invoice number and due date.
  */
 @ApiModel(description = "Contains all of the invoice-specific fields, such as the invoice number and due date.")
 
-public class InvoicingV2InvoicesPost201ResponseInvoiceInformation {
+public class InvoicingV2InvoicesPost201ResponseInvoiceInformation extends ModelExtensions {
   @SerializedName("invoiceNumber")
   private String invoiceNumber = null;
 
@@ -249,12 +250,15 @@ public class InvoicingV2InvoicesPost201ResponseInvoiceInformation {
         Objects.equals(this.allowPartialPayments, invoicingV2InvoicesPost201ResponseInvoiceInformation.allowPartialPayments) &&
         Objects.equals(this.paymentLink, invoicingV2InvoicesPost201ResponseInvoiceInformation.paymentLink) &&
         Objects.equals(this.deliveryMode, invoicingV2InvoicesPost201ResponseInvoiceInformation.deliveryMode) &&
-        Objects.equals(this.customLabels, invoicingV2InvoicesPost201ResponseInvoiceInformation.customLabels);
+        Objects.equals(this.customLabels, invoicingV2InvoicesPost201ResponseInvoiceInformation.customLabels) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(invoiceNumber, transactionReferenceNumber, description, dueDate, expirationDate, allowPartialPayments, paymentLink, deliveryMode, customLabels);
+    int hashCode = Objects.hash(invoiceNumber, transactionReferenceNumber, description, dueDate, expirationDate, allowPartialPayments, paymentLink, deliveryMode, customLabels);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -290,6 +294,7 @@ public class InvoicingV2InvoicesPost201ResponseInvoiceInformation {
     if (paymentLink != null) sb.append("    paymentLink: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentLink").matches() ? "[REDACTED]" : toIndentedString(paymentLink)).append("\n");
     if (deliveryMode != null) sb.append("    deliveryMode: ").append(SENSITIVE_FIELD_PATTERN.matcher("deliveryMode").matches() ? "[REDACTED]" : toIndentedString(deliveryMode)).append("\n");
     if (customLabels != null) sb.append("    customLabels: ").append(SENSITIVE_FIELD_PATTERN.matcher("customLabels").matches() ? "[REDACTED]" : toIndentedString(customLabels)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -317,6 +322,7 @@ public class InvoicingV2InvoicesPost201ResponseInvoiceInformation {
     if (paymentLink != null) sb.append("    paymentLink: ").append(toIndentedString(paymentLink)).append("\n");
     if (deliveryMode != null) sb.append("    deliveryMode: ").append(toIndentedString(deliveryMode)).append("\n");
     if (customLabels != null) sb.append("    customLabels: ").append(toIndentedString(customLabels)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -103,3 +103,22 @@ For more detailed information on how to change this configuration file, refer to
 	* Type
 	* Token
 	* Signature
+
+## Network Event Logging
+
+The SDK can log OkHttp network lifecycle events for each HTTP call (DNS, connect, TLS handshake, request, response, call end) along with connection-level failures. This is **disabled by default**. To enable it, set the following property in the merchant configuration:
+
+```java
+props.setProperty("enableNetworkEventLogging", "true");
+```
+
+When enabled, every HTTP call gets its own `callId` and an `elapsedMs` clock starting at that call, logged by the `utilities.listeners.NetworkEventListener` logger:
+
+* Routine lifecycle events are logged at `DEBUG`. Set this logger to `debug` in `log4j2.xml` to see them.
+* Failures (`connectFailed`, `requestFailed`, `responseFailed`) are logged at `WARN` and `callFailed` at `ERROR`.
+
+```xml
+<Logger name="utilities.listeners.NetworkEventListener" level="debug" additivity="true">
+	<AppenderRef ref="LogToConsole" level="debug" />
+</Logger>
+```

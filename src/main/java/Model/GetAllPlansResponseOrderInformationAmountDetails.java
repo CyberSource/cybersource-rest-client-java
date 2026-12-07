@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAllPlansResponseOrderInformationAmountDetails
  */
 
-public class GetAllPlansResponseOrderInformationAmountDetails {
+public class GetAllPlansResponseOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("currency")
   private String currency = null;
 
@@ -104,12 +105,15 @@ public class GetAllPlansResponseOrderInformationAmountDetails {
     GetAllPlansResponseOrderInformationAmountDetails getAllPlansResponseOrderInformationAmountDetails = (GetAllPlansResponseOrderInformationAmountDetails) o;
     return Objects.equals(this.currency, getAllPlansResponseOrderInformationAmountDetails.currency) &&
         Objects.equals(this.billingAmount, getAllPlansResponseOrderInformationAmountDetails.billingAmount) &&
-        Objects.equals(this.setupFee, getAllPlansResponseOrderInformationAmountDetails.setupFee);
+        Objects.equals(this.setupFee, getAllPlansResponseOrderInformationAmountDetails.setupFee) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(currency, billingAmount, setupFee);
+    int hashCode = Objects.hash(currency, billingAmount, setupFee);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class GetAllPlansResponseOrderInformationAmountDetails {
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
     if (billingAmount != null) sb.append("    billingAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingAmount").matches() ? "[REDACTED]" : toIndentedString(billingAmount)).append("\n");
     if (setupFee != null) sb.append("    setupFee: ").append(SENSITIVE_FIELD_PATTERN.matcher("setupFee").matches() ? "[REDACTED]" : toIndentedString(setupFee)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class GetAllPlansResponseOrderInformationAmountDetails {
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     if (billingAmount != null) sb.append("    billingAmount: ").append(toIndentedString(billingAmount)).append("\n");
     if (setupFee != null) sb.append("    setupFee: ").append(toIndentedString(setupFee)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

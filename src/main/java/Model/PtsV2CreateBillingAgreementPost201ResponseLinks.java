@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreateBillingAgreementPost201ResponseLinks
  */
 
-public class PtsV2CreateBillingAgreementPost201ResponseLinks {
+public class PtsV2CreateBillingAgreementPost201ResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private PtsV2PaymentsPost201ResponseLinksSelf self = null;
 
@@ -127,12 +128,15 @@ public class PtsV2CreateBillingAgreementPost201ResponseLinks {
     return Objects.equals(this.self, ptsV2CreateBillingAgreementPost201ResponseLinks.self) &&
         Objects.equals(this.updateAgreement, ptsV2CreateBillingAgreementPost201ResponseLinks.updateAgreement) &&
         Objects.equals(this.revokeAgreement, ptsV2CreateBillingAgreementPost201ResponseLinks.revokeAgreement) &&
-        Objects.equals(this.status, ptsV2CreateBillingAgreementPost201ResponseLinks.status);
+        Objects.equals(this.status, ptsV2CreateBillingAgreementPost201ResponseLinks.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, updateAgreement, revokeAgreement, status);
+    int hashCode = Objects.hash(self, updateAgreement, revokeAgreement, status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseLinks {
     if (updateAgreement != null) sb.append("    updateAgreement: ").append(SENSITIVE_FIELD_PATTERN.matcher("updateAgreement").matches() ? "[REDACTED]" : toIndentedString(updateAgreement)).append("\n");
     if (revokeAgreement != null) sb.append("    revokeAgreement: ").append(SENSITIVE_FIELD_PATTERN.matcher("revokeAgreement").matches() ? "[REDACTED]" : toIndentedString(revokeAgreement)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseLinks {
     if (updateAgreement != null) sb.append("    updateAgreement: ").append(toIndentedString(updateAgreement)).append("\n");
     if (revokeAgreement != null) sb.append("    revokeAgreement: ").append(toIndentedString(revokeAgreement)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

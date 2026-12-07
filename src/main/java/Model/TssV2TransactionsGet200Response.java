@@ -19,6 +19,7 @@ import Model.PtsV2PaymentsPost201ResponsePaymentInsightsInformation;
 import Model.Ptsv2paymentsHealthCareInformation;
 import Model.Ptsv2paymentsMerchantDefinedInformation;
 import Model.Ptsv2paymentsUnscheduledPaymentInformation;
+import Model.TssV2TransactionsGet200ResponseAcquirerInformation;
 import Model.TssV2TransactionsGet200ResponseApplicationInformation;
 import Model.TssV2TransactionsGet200ResponseBankAccountValidation;
 import Model.TssV2TransactionsGet200ResponseBuyerInformation;
@@ -51,12 +52,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200Response
  */
 
-public class TssV2TransactionsGet200Response {
+public class TssV2TransactionsGet200Response extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -134,6 +136,9 @@ public class TssV2TransactionsGet200Response {
 
   @SerializedName("processorInformation")
   private TssV2TransactionsGet200ResponseProcessorInformation processorInformation = null;
+
+  @SerializedName("acquirerInformation")
+  private TssV2TransactionsGet200ResponseAcquirerInformation acquirerInformation = null;
 
   @SerializedName("recurringPaymentInformation")
   private TssV2TransactionsGet200ResponseRecurringPaymentInformation recurringPaymentInformation = null;
@@ -629,6 +634,24 @@ public class TssV2TransactionsGet200Response {
     this.processorInformation = processorInformation;
   }
 
+  public TssV2TransactionsGet200Response acquirerInformation(TssV2TransactionsGet200ResponseAcquirerInformation acquirerInformation) {
+    this.acquirerInformation = acquirerInformation;
+    return this;
+  }
+
+   /**
+   * Get acquirerInformation
+   * @return acquirerInformation
+  **/
+  @ApiModelProperty(value = "")
+  public TssV2TransactionsGet200ResponseAcquirerInformation getAcquirerInformation() {
+    return acquirerInformation;
+  }
+
+  public void setAcquirerInformation(TssV2TransactionsGet200ResponseAcquirerInformation acquirerInformation) {
+    this.acquirerInformation = acquirerInformation;
+  }
+
   public TssV2TransactionsGet200Response recurringPaymentInformation(TssV2TransactionsGet200ResponseRecurringPaymentInformation recurringPaymentInformation) {
     this.recurringPaymentInformation = recurringPaymentInformation;
     return this;
@@ -773,17 +796,21 @@ public class TssV2TransactionsGet200Response {
         Objects.equals(this.unscheduledPaymentInformation, tssV2TransactionsGet200Response.unscheduledPaymentInformation) &&
         Objects.equals(this.processingInformation, tssV2TransactionsGet200Response.processingInformation) &&
         Objects.equals(this.processorInformation, tssV2TransactionsGet200Response.processorInformation) &&
+        Objects.equals(this.acquirerInformation, tssV2TransactionsGet200Response.acquirerInformation) &&
         Objects.equals(this.recurringPaymentInformation, tssV2TransactionsGet200Response.recurringPaymentInformation) &&
         Objects.equals(this.pointOfSaleInformation, tssV2TransactionsGet200Response.pointOfSaleInformation) &&
         Objects.equals(this.riskInformation, tssV2TransactionsGet200Response.riskInformation) &&
         Objects.equals(this.senderInformation, tssV2TransactionsGet200Response.senderInformation) &&
         Objects.equals(this.tokenInformation, tssV2TransactionsGet200Response.tokenInformation) &&
-        Objects.equals(this.links, tssV2TransactionsGet200Response.links);
+        Objects.equals(this.links, tssV2TransactionsGet200Response.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, rootId, reconciliationId, merchantId, submitTimeUTC, status, applicationInformation, bankAccountValidation, buyerInformation, clientReferenceInformation, consumerAuthenticationInformation, deviceInformation, errorInformation, installmentInformation, fraudMarkingInformation, healthCareInformation, travelInformation, merchantDefinedInformation, merchantInformation, orderInformation, paymentInformation, paymentInsightsInformation, payoutOptions, unscheduledPaymentInformation, processingInformation, processorInformation, recurringPaymentInformation, pointOfSaleInformation, riskInformation, senderInformation, tokenInformation, links);
+    int hashCode = Objects.hash(id, rootId, reconciliationId, merchantId, submitTimeUTC, status, applicationInformation, bankAccountValidation, buyerInformation, clientReferenceInformation, consumerAuthenticationInformation, deviceInformation, errorInformation, installmentInformation, fraudMarkingInformation, healthCareInformation, travelInformation, merchantDefinedInformation, merchantInformation, orderInformation, paymentInformation, paymentInsightsInformation, payoutOptions, unscheduledPaymentInformation, processingInformation, processorInformation, acquirerInformation, recurringPaymentInformation, pointOfSaleInformation, riskInformation, senderInformation, tokenInformation, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -836,12 +863,14 @@ public class TssV2TransactionsGet200Response {
     if (unscheduledPaymentInformation != null) sb.append("    unscheduledPaymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("unscheduledPaymentInformation").matches() ? "[REDACTED]" : toIndentedString(unscheduledPaymentInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
+    if (acquirerInformation != null) sb.append("    acquirerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerInformation").matches() ? "[REDACTED]" : toIndentedString(acquirerInformation)).append("\n");
     if (recurringPaymentInformation != null) sb.append("    recurringPaymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("recurringPaymentInformation").matches() ? "[REDACTED]" : toIndentedString(recurringPaymentInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("pointOfSaleInformation").matches() ? "[REDACTED]" : toIndentedString(pointOfSaleInformation)).append("\n");
     if (riskInformation != null) sb.append("    riskInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("riskInformation").matches() ? "[REDACTED]" : toIndentedString(riskInformation)).append("\n");
     if (senderInformation != null) sb.append("    senderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("senderInformation").matches() ? "[REDACTED]" : toIndentedString(senderInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenInformation").matches() ? "[REDACTED]" : toIndentedString(tokenInformation)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -886,12 +915,14 @@ public class TssV2TransactionsGet200Response {
     if (unscheduledPaymentInformation != null) sb.append("    unscheduledPaymentInformation: ").append(toIndentedString(unscheduledPaymentInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
+    if (acquirerInformation != null) sb.append("    acquirerInformation: ").append(toIndentedString(acquirerInformation)).append("\n");
     if (recurringPaymentInformation != null) sb.append("    recurringPaymentInformation: ").append(toIndentedString(recurringPaymentInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(toIndentedString(pointOfSaleInformation)).append("\n");
     if (riskInformation != null) sb.append("    riskInformation: ").append(toIndentedString(riskInformation)).append("\n");
     if (senderInformation != null) sb.append("    senderInformation: ").append(toIndentedString(senderInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(toIndentedString(tokenInformation)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

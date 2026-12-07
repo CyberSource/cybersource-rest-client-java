@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE
  */
 
-public class PtsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE {
+public class PtsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE extends ModelExtensions {
   @SerializedName("status")
   private String status = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE {
     PtsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE ptsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE = (PtsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE) o;
     return Objects.equals(this.status, ptsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE.status) &&
         Objects.equals(this.reason, ptsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE.reason) &&
-        Objects.equals(this.message, ptsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE.message);
+        Objects.equals(this.message, ptsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, reason, message);
+    int hashCode = Objects.hash(status, reason, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsPost201ResponseEmbeddedActionsCAPTURE {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

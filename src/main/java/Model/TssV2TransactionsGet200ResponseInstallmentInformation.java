@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseInstallmentInformation
  */
 
-public class TssV2TransactionsGet200ResponseInstallmentInformation {
+public class TssV2TransactionsGet200ResponseInstallmentInformation extends ModelExtensions {
   @SerializedName("numberOfInstallments")
   private String numberOfInstallments = null;
 
@@ -82,12 +83,15 @@ public class TssV2TransactionsGet200ResponseInstallmentInformation {
     }
     TssV2TransactionsGet200ResponseInstallmentInformation tssV2TransactionsGet200ResponseInstallmentInformation = (TssV2TransactionsGet200ResponseInstallmentInformation) o;
     return Objects.equals(this.numberOfInstallments, tssV2TransactionsGet200ResponseInstallmentInformation.numberOfInstallments) &&
-        Objects.equals(this.identifier, tssV2TransactionsGet200ResponseInstallmentInformation.identifier);
+        Objects.equals(this.identifier, tssV2TransactionsGet200ResponseInstallmentInformation.identifier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(numberOfInstallments, identifier);
+    int hashCode = Objects.hash(numberOfInstallments, identifier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TssV2TransactionsGet200ResponseInstallmentInformation {
     
     if (numberOfInstallments != null) sb.append("    numberOfInstallments: ").append(SENSITIVE_FIELD_PATTERN.matcher("numberOfInstallments").matches() ? "[REDACTED]" : toIndentedString(numberOfInstallments)).append("\n");
     if (identifier != null) sb.append("    identifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("identifier").matches() ? "[REDACTED]" : toIndentedString(identifier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TssV2TransactionsGet200ResponseInstallmentInformation {
     
     if (numberOfInstallments != null) sb.append("    numberOfInstallments: ").append(toIndentedString(numberOfInstallments)).append("\n");
     if (identifier != null) sb.append("    identifier: ").append(toIndentedString(identifier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

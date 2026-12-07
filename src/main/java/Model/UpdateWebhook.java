@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UpdateWebhook
  */
 
-public class UpdateWebhook {
+public class UpdateWebhook extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -226,12 +227,15 @@ public class UpdateWebhook {
         Objects.equals(this.webhookUrl, updateWebhook.webhookUrl) &&
         Objects.equals(this.notificationScope, updateWebhook.notificationScope) &&
         Objects.equals(this.healthCheckUrl, updateWebhook.healthCheckUrl) &&
-        Objects.equals(this.securityPolicy, updateWebhook.securityPolicy);
+        Objects.equals(this.securityPolicy, updateWebhook.securityPolicy) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, organizationId, description, products, webhookUrl, notificationScope, healthCheckUrl, securityPolicy);
+    int hashCode = Objects.hash(name, organizationId, description, products, webhookUrl, notificationScope, healthCheckUrl, securityPolicy);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -266,6 +270,7 @@ public class UpdateWebhook {
     if (notificationScope != null) sb.append("    notificationScope: ").append(SENSITIVE_FIELD_PATTERN.matcher("notificationScope").matches() ? "[REDACTED]" : toIndentedString(notificationScope)).append("\n");
     if (healthCheckUrl != null) sb.append("    healthCheckUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("healthCheckUrl").matches() ? "[REDACTED]" : toIndentedString(healthCheckUrl)).append("\n");
     if (securityPolicy != null) sb.append("    securityPolicy: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityPolicy").matches() ? "[REDACTED]" : toIndentedString(securityPolicy)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -292,6 +297,7 @@ public class UpdateWebhook {
     if (notificationScope != null) sb.append("    notificationScope: ").append(toIndentedString(notificationScope)).append("\n");
     if (healthCheckUrl != null) sb.append("    healthCheckUrl: ").append(toIndentedString(healthCheckUrl)).append("\n");
     if (securityPolicy != null) sb.append("    securityPolicy: ").append(toIndentedString(securityPolicy)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

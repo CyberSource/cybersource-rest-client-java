@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsConfigurationSetupAlternativePaymentMethods
  */
 
-public class PaymentsConfigurationSetupAlternativePaymentMethods {
+public class PaymentsConfigurationSetupAlternativePaymentMethods extends ModelExtensions {
   @SerializedName("configurationStatus")
   private PaymentsConfigurationSetupAlternativePaymentMethodsConfigurationStatus configurationStatus = null;
 
@@ -128,12 +129,15 @@ public class PaymentsConfigurationSetupAlternativePaymentMethods {
     return Objects.equals(this.configurationStatus, paymentsConfigurationSetupAlternativePaymentMethods.configurationStatus) &&
         Objects.equals(this.subscriptionStatus, paymentsConfigurationSetupAlternativePaymentMethods.subscriptionStatus) &&
         Objects.equals(this.status, paymentsConfigurationSetupAlternativePaymentMethods.status) &&
-        Objects.equals(this.submitTimeUtc, paymentsConfigurationSetupAlternativePaymentMethods.submitTimeUtc);
+        Objects.equals(this.submitTimeUtc, paymentsConfigurationSetupAlternativePaymentMethods.submitTimeUtc) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(configurationStatus, subscriptionStatus, status, submitTimeUtc);
+    int hashCode = Objects.hash(configurationStatus, subscriptionStatus, status, submitTimeUtc);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class PaymentsConfigurationSetupAlternativePaymentMethods {
     if (subscriptionStatus != null) sb.append("    subscriptionStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionStatus").matches() ? "[REDACTED]" : toIndentedString(subscriptionStatus)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class PaymentsConfigurationSetupAlternativePaymentMethods {
     if (subscriptionStatus != null) sb.append("    subscriptionStatus: ").append(toIndentedString(subscriptionStatus)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

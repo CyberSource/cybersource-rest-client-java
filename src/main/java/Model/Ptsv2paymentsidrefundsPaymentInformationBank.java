@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsPaymentInformationBank
  */
 
-public class Ptsv2paymentsidrefundsPaymentInformationBank {
+public class Ptsv2paymentsidrefundsPaymentInformationBank extends ModelExtensions {
   @SerializedName("account")
   private Ptsv2paymentsidrefundsPaymentInformationBankAccount account = null;
 
@@ -127,12 +128,15 @@ public class Ptsv2paymentsidrefundsPaymentInformationBank {
     return Objects.equals(this.account, ptsv2paymentsidrefundsPaymentInformationBank.account) &&
         Objects.equals(this.routingNumber, ptsv2paymentsidrefundsPaymentInformationBank.routingNumber) &&
         Objects.equals(this.iban, ptsv2paymentsidrefundsPaymentInformationBank.iban) &&
-        Objects.equals(this.swiftCode, ptsv2paymentsidrefundsPaymentInformationBank.swiftCode);
+        Objects.equals(this.swiftCode, ptsv2paymentsidrefundsPaymentInformationBank.swiftCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(account, routingNumber, iban, swiftCode);
+    int hashCode = Objects.hash(account, routingNumber, iban, swiftCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Ptsv2paymentsidrefundsPaymentInformationBank {
     if (routingNumber != null) sb.append("    routingNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("routingNumber").matches() ? "[REDACTED]" : toIndentedString(routingNumber)).append("\n");
     if (iban != null) sb.append("    iban: ").append(SENSITIVE_FIELD_PATTERN.matcher("iban").matches() ? "[REDACTED]" : toIndentedString(iban)).append("\n");
     if (swiftCode != null) sb.append("    swiftCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("swiftCode").matches() ? "[REDACTED]" : toIndentedString(swiftCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Ptsv2paymentsidrefundsPaymentInformationBank {
     if (routingNumber != null) sb.append("    routingNumber: ").append(toIndentedString(routingNumber)).append("\n");
     if (iban != null) sb.append("    iban: ").append(toIndentedString(iban)).append("\n");
     if (swiftCode != null) sb.append("    swiftCode: ").append(toIndentedString(swiftCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

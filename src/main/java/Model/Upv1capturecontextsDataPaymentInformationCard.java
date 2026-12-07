@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataPaymentInformationCard
  */
 
-public class Upv1capturecontextsDataPaymentInformationCard {
+public class Upv1capturecontextsDataPaymentInformationCard extends ModelExtensions {
   @SerializedName("typeSelectionIndicator")
   private String typeSelectionIndicator = null;
 
@@ -60,12 +61,15 @@ public class Upv1capturecontextsDataPaymentInformationCard {
       return false;
     }
     Upv1capturecontextsDataPaymentInformationCard upv1capturecontextsDataPaymentInformationCard = (Upv1capturecontextsDataPaymentInformationCard) o;
-    return Objects.equals(this.typeSelectionIndicator, upv1capturecontextsDataPaymentInformationCard.typeSelectionIndicator);
+    return Objects.equals(this.typeSelectionIndicator, upv1capturecontextsDataPaymentInformationCard.typeSelectionIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(typeSelectionIndicator);
+    int hashCode = Objects.hash(typeSelectionIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Upv1capturecontextsDataPaymentInformationCard {
     sb.append("class Upv1capturecontextsDataPaymentInformationCard {\n");
     
     if (typeSelectionIndicator != null) sb.append("    typeSelectionIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("typeSelectionIndicator").matches() ? "[REDACTED]" : toIndentedString(typeSelectionIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Upv1capturecontextsDataPaymentInformationCard {
     sb.append("class Upv1capturecontextsDataPaymentInformationCard {\n");
     
     if (typeSelectionIndicator != null) sb.append("    typeSelectionIndicator: ").append(toIndentedString(typeSelectionIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

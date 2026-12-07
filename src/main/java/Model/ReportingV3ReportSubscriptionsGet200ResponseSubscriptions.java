@@ -29,13 +29,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Subscription Details
  */
 @ApiModel(description = "Subscription Details")
 
-public class ReportingV3ReportSubscriptionsGet200ResponseSubscriptions {
+public class ReportingV3ReportSubscriptionsGet200ResponseSubscriptions extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -369,12 +370,15 @@ public class ReportingV3ReportSubscriptionsGet200ResponseSubscriptions {
         Objects.equals(this.reportFields, reportingV3ReportSubscriptionsGet200ResponseSubscriptions.reportFields) &&
         Objects.equals(this.reportFilters, reportingV3ReportSubscriptionsGet200ResponseSubscriptions.reportFilters) &&
         Objects.equals(this.reportPreferences, reportingV3ReportSubscriptionsGet200ResponseSubscriptions.reportPreferences) &&
-        Objects.equals(this.groupId, reportingV3ReportSubscriptionsGet200ResponseSubscriptions.groupId);
+        Objects.equals(this.groupId, reportingV3ReportSubscriptionsGet200ResponseSubscriptions.groupId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId, reportDefinitionId, reportDefinitionName, reportMimeType, reportFrequency, reportInterval, reportName, timezone, startTime, startDay, reportFields, reportFilters, reportPreferences, groupId);
+    int hashCode = Objects.hash(organizationId, reportDefinitionId, reportDefinitionName, reportMimeType, reportFrequency, reportInterval, reportName, timezone, startTime, startDay, reportFields, reportFilters, reportPreferences, groupId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -415,6 +419,7 @@ public class ReportingV3ReportSubscriptionsGet200ResponseSubscriptions {
     if (reportFilters != null) sb.append("    reportFilters: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportFilters").matches() ? "[REDACTED]" : toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportPreferences").matches() ? "[REDACTED]" : toIndentedString(reportPreferences)).append("\n");
     if (groupId != null) sb.append("    groupId: ").append(SENSITIVE_FIELD_PATTERN.matcher("groupId").matches() ? "[REDACTED]" : toIndentedString(groupId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -447,6 +452,7 @@ public class ReportingV3ReportSubscriptionsGet200ResponseSubscriptions {
     if (reportFilters != null) sb.append("    reportFilters: ").append(toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(toIndentedString(reportPreferences)).append("\n");
     if (groupId != null) sb.append("    groupId: ").append(toIndentedString(groupId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

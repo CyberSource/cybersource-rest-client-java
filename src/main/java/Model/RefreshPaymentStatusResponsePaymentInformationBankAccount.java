@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusResponsePaymentInformationBankAccount
  */
 
-public class RefreshPaymentStatusResponsePaymentInformationBankAccount {
+public class RefreshPaymentStatusResponsePaymentInformationBankAccount extends ModelExtensions {
   @SerializedName("ibanSuffix")
   private String ibanSuffix = null;
 
@@ -60,12 +61,15 @@ public class RefreshPaymentStatusResponsePaymentInformationBankAccount {
       return false;
     }
     RefreshPaymentStatusResponsePaymentInformationBankAccount refreshPaymentStatusResponsePaymentInformationBankAccount = (RefreshPaymentStatusResponsePaymentInformationBankAccount) o;
-    return Objects.equals(this.ibanSuffix, refreshPaymentStatusResponsePaymentInformationBankAccount.ibanSuffix);
+    return Objects.equals(this.ibanSuffix, refreshPaymentStatusResponsePaymentInformationBankAccount.ibanSuffix) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ibanSuffix);
+    int hashCode = Objects.hash(ibanSuffix);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class RefreshPaymentStatusResponsePaymentInformationBankAccount {
     sb.append("class RefreshPaymentStatusResponsePaymentInformationBankAccount {\n");
     
     if (ibanSuffix != null) sb.append("    ibanSuffix: ").append(SENSITIVE_FIELD_PATTERN.matcher("ibanSuffix").matches() ? "[REDACTED]" : toIndentedString(ibanSuffix)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class RefreshPaymentStatusResponsePaymentInformationBankAccount {
     sb.append("class RefreshPaymentStatusResponsePaymentInformationBankAccount {\n");
     
     if (ibanSuffix != null) sb.append("    ibanSuffix: ").append(toIndentedString(ibanSuffix)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

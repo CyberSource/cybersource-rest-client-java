@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateOfferResponse
  */
 
-public class CreateOfferResponse {
+public class CreateOfferResponse extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private CreateOfferResponseClientReferenceInformation clientReferenceInformation = null;
 
@@ -196,12 +197,15 @@ public class CreateOfferResponse {
         Objects.equals(this.status, createOfferResponse.status) &&
         Objects.equals(this.errorInformation, createOfferResponse.errorInformation) &&
         Objects.equals(this.orderInformation, createOfferResponse.orderInformation) &&
-        Objects.equals(this.processorInformation, createOfferResponse.processorInformation);
+        Objects.equals(this.processorInformation, createOfferResponse.processorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, id, submitTimeUtc, status, errorInformation, orderInformation, processorInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, id, submitTimeUtc, status, errorInformation, orderInformation, processorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -235,6 +239,7 @@ public class CreateOfferResponse {
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -260,6 +265,7 @@ public class CreateOfferResponse {
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

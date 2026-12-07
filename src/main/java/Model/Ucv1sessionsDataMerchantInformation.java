@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataMerchantInformation
  */
 
-public class Ucv1sessionsDataMerchantInformation {
+public class Ucv1sessionsDataMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private Ucv1sessionsDataMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -83,12 +84,15 @@ public class Ucv1sessionsDataMerchantInformation {
     }
     Ucv1sessionsDataMerchantInformation ucv1sessionsDataMerchantInformation = (Ucv1sessionsDataMerchantInformation) o;
     return Objects.equals(this.merchantDescriptor, ucv1sessionsDataMerchantInformation.merchantDescriptor) &&
-        Objects.equals(this.vatRegistrationNumber, ucv1sessionsDataMerchantInformation.vatRegistrationNumber);
+        Objects.equals(this.vatRegistrationNumber, ucv1sessionsDataMerchantInformation.vatRegistrationNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor, vatRegistrationNumber);
+    int hashCode = Objects.hash(merchantDescriptor, vatRegistrationNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ucv1sessionsDataMerchantInformation {
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("vatRegistrationNumber").matches() ? "[REDACTED]" : toIndentedString(vatRegistrationNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ucv1sessionsDataMerchantInformation {
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(toIndentedString(vatRegistrationNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

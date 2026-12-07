@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsIntegrationInformationTenantConfigurations
  */
 
-public class Boardingv1registrationsIntegrationInformationTenantConfigurations {
+public class Boardingv1registrationsIntegrationInformationTenantConfigurations extends ModelExtensions {
   @SerializedName("solutionId")
   private String solutionId = null;
 
@@ -83,12 +84,15 @@ public class Boardingv1registrationsIntegrationInformationTenantConfigurations {
     }
     Boardingv1registrationsIntegrationInformationTenantConfigurations boardingv1registrationsIntegrationInformationTenantConfigurations = (Boardingv1registrationsIntegrationInformationTenantConfigurations) o;
     return Objects.equals(this.solutionId, boardingv1registrationsIntegrationInformationTenantConfigurations.solutionId) &&
-        Objects.equals(this.tenantInformation, boardingv1registrationsIntegrationInformationTenantConfigurations.tenantInformation);
+        Objects.equals(this.tenantInformation, boardingv1registrationsIntegrationInformationTenantConfigurations.tenantInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(solutionId, tenantInformation);
+    int hashCode = Objects.hash(solutionId, tenantInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Boardingv1registrationsIntegrationInformationTenantConfigurations {
     
     if (solutionId != null) sb.append("    solutionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("solutionId").matches() ? "[REDACTED]" : toIndentedString(solutionId)).append("\n");
     if (tenantInformation != null) sb.append("    tenantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tenantInformation").matches() ? "[REDACTED]" : toIndentedString(tenantInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Boardingv1registrationsIntegrationInformationTenantConfigurations {
     
     if (solutionId != null) sb.append("    solutionId: ").append(toIndentedString(solutionId)).append("\n");
     if (tenantInformation != null) sb.append("    tenantInformation: ").append(toIndentedString(tenantInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

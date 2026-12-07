@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3ChargebackSummariesGet200ResponseChargebackSummaries
  */
 
-public class ReportingV3ChargebackSummariesGet200ResponseChargebackSummaries {
+public class ReportingV3ChargebackSummariesGet200ResponseChargebackSummaries extends ModelExtensions {
   @SerializedName("count")
   private BigDecimal count = null;
 
@@ -106,12 +107,15 @@ public class ReportingV3ChargebackSummariesGet200ResponseChargebackSummaries {
     ReportingV3ChargebackSummariesGet200ResponseChargebackSummaries reportingV3ChargebackSummariesGet200ResponseChargebackSummaries = (ReportingV3ChargebackSummariesGet200ResponseChargebackSummaries) o;
     return Objects.equals(this.count, reportingV3ChargebackSummariesGet200ResponseChargebackSummaries.count) &&
         Objects.equals(this.time, reportingV3ChargebackSummariesGet200ResponseChargebackSummaries.time) &&
-        Objects.equals(this.accountId, reportingV3ChargebackSummariesGet200ResponseChargebackSummaries.accountId);
+        Objects.equals(this.accountId, reportingV3ChargebackSummariesGet200ResponseChargebackSummaries.accountId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, time, accountId);
+    int hashCode = Objects.hash(count, time, accountId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -141,6 +145,7 @@ public class ReportingV3ChargebackSummariesGet200ResponseChargebackSummaries {
     if (count != null) sb.append("    count: ").append(SENSITIVE_FIELD_PATTERN.matcher("count").matches() ? "[REDACTED]" : toIndentedString(count)).append("\n");
     if (time != null) sb.append("    time: ").append(SENSITIVE_FIELD_PATTERN.matcher("time").matches() ? "[REDACTED]" : toIndentedString(time)).append("\n");
     if (accountId != null) sb.append("    accountId: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountId").matches() ? "[REDACTED]" : toIndentedString(accountId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -162,6 +167,7 @@ public class ReportingV3ChargebackSummariesGet200ResponseChargebackSummaries {
     if (count != null) sb.append("    count: ").append(toIndentedString(count)).append("\n");
     if (time != null) sb.append("    time: ").append(toIndentedString(time)).append("\n");
     if (accountId != null) sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

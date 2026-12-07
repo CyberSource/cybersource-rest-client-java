@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigFeatures
  */
 
-public class CardProcessingConfigFeatures {
+public class CardProcessingConfigFeatures extends ModelExtensions {
   @SerializedName("cardNotPresent")
   private CardProcessingConfigFeaturesCardNotPresent cardNotPresent = null;
 
@@ -84,12 +85,15 @@ public class CardProcessingConfigFeatures {
     }
     CardProcessingConfigFeatures cardProcessingConfigFeatures = (CardProcessingConfigFeatures) o;
     return Objects.equals(this.cardNotPresent, cardProcessingConfigFeatures.cardNotPresent) &&
-        Objects.equals(this.cardPresent, cardProcessingConfigFeatures.cardPresent);
+        Objects.equals(this.cardPresent, cardProcessingConfigFeatures.cardPresent) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardNotPresent, cardPresent);
+    int hashCode = Objects.hash(cardNotPresent, cardPresent);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class CardProcessingConfigFeatures {
     
     if (cardNotPresent != null) sb.append("    cardNotPresent: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardNotPresent").matches() ? "[REDACTED]" : toIndentedString(cardNotPresent)).append("\n");
     if (cardPresent != null) sb.append("    cardPresent: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardPresent").matches() ? "[REDACTED]" : toIndentedString(cardPresent)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class CardProcessingConfigFeatures {
     
     if (cardNotPresent != null) sb.append("    cardNotPresent: ").append(toIndentedString(cardNotPresent)).append("\n");
     if (cardPresent != null) sb.append("    cardPresent: ").append(toIndentedString(cardPresent)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

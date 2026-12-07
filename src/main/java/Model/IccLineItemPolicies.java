@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Policies related to the item.
  */
 @ApiModel(description = "Policies related to the item.")
 
-public class IccLineItemPolicies {
+public class IccLineItemPolicies extends ModelExtensions {
   @SerializedName("termsAndConditions")
   private String termsAndConditions = null;
 
@@ -57,10 +58,10 @@ public class IccLineItemPolicies {
   }
 
    /**
-   * Any specific terms and conditions related to the sale, payment, use of the product.
+   * (Optional) Any specific terms and conditions related to the sale, payment, use of the product.
    * @return termsAndConditions
   **/
-  @ApiModelProperty(value = "Any specific terms and conditions related to the sale, payment, use of the product.")
+  @ApiModelProperty(value = "(Optional) Any specific terms and conditions related to the sale, payment, use of the product.")
   public String getTermsAndConditions() {
     return termsAndConditions;
   }
@@ -75,10 +76,10 @@ public class IccLineItemPolicies {
   }
 
    /**
-   * Any specific terms and conditions related to the cancellation of the order.
+   * (Optional) Any specific terms and conditions related to the cancellation of the order.
    * @return cancellationPolicy
   **/
-  @ApiModelProperty(value = "Any specific terms and conditions related to the cancellation of the order.")
+  @ApiModelProperty(value = "(Optional) Any specific terms and conditions related to the cancellation of the order.")
   public String getCancellationPolicy() {
     return cancellationPolicy;
   }
@@ -93,10 +94,10 @@ public class IccLineItemPolicies {
   }
 
    /**
-   * Any specific terms and conditions related to the refund.
+   * (Optional) Any specific terms and conditions related to the refund.
    * @return refundPolicy
   **/
-  @ApiModelProperty(value = "Any specific terms and conditions related to the refund.")
+  @ApiModelProperty(value = "(Optional) Any specific terms and conditions related to the refund.")
   public String getRefundPolicy() {
     return refundPolicy;
   }
@@ -111,10 +112,10 @@ public class IccLineItemPolicies {
   }
 
    /**
-   * Any specific terms and conditions related to the dispute.
+   * (Optional) Any specific terms and conditions related to the dispute.
    * @return disputePolicy
   **/
-  @ApiModelProperty(value = "Any specific terms and conditions related to the dispute.")
+  @ApiModelProperty(value = "(Optional) Any specific terms and conditions related to the dispute.")
   public String getDisputePolicy() {
     return disputePolicy;
   }
@@ -129,10 +130,10 @@ public class IccLineItemPolicies {
   }
 
    /**
-   * Any specific terms and conditions related to the shipping.
+   * (Optional) Any specific terms and conditions related to the shipping.
    * @return shippingPolicy
   **/
-  @ApiModelProperty(value = "Any specific terms and conditions related to the shipping.")
+  @ApiModelProperty(value = "(Optional) Any specific terms and conditions related to the shipping.")
   public String getShippingPolicy() {
     return shippingPolicy;
   }
@@ -147,10 +148,10 @@ public class IccLineItemPolicies {
   }
 
    /**
-   * Any specific terms and conditions related to the discount.
+   * (Optional) Any specific terms and conditions related to the discount.
    * @return discountAndPromotions
   **/
-  @ApiModelProperty(value = "Any specific terms and conditions related to the discount.")
+  @ApiModelProperty(value = "(Optional) Any specific terms and conditions related to the discount.")
   public String getDiscountAndPromotions() {
     return discountAndPromotions;
   }
@@ -165,10 +166,10 @@ public class IccLineItemPolicies {
   }
 
    /**
-   * Get propertyName
+   * (Optional)
    * @return propertyName
   **/
-  @ApiModelProperty(value = "")
+  @ApiModelProperty(value = "(Optional)")
   public Object getPropertyName() {
     return propertyName;
   }
@@ -193,12 +194,15 @@ public class IccLineItemPolicies {
         Objects.equals(this.disputePolicy, iccLineItemPolicies.disputePolicy) &&
         Objects.equals(this.shippingPolicy, iccLineItemPolicies.shippingPolicy) &&
         Objects.equals(this.discountAndPromotions, iccLineItemPolicies.discountAndPromotions) &&
-        Objects.equals(this.propertyName, iccLineItemPolicies.propertyName);
+        Objects.equals(this.propertyName, iccLineItemPolicies.propertyName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(termsAndConditions, cancellationPolicy, refundPolicy, disputePolicy, shippingPolicy, discountAndPromotions, propertyName);
+    int hashCode = Objects.hash(termsAndConditions, cancellationPolicy, refundPolicy, disputePolicy, shippingPolicy, discountAndPromotions, propertyName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class IccLineItemPolicies {
     if (shippingPolicy != null) sb.append("    shippingPolicy: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingPolicy").matches() ? "[REDACTED]" : toIndentedString(shippingPolicy)).append("\n");
     if (discountAndPromotions != null) sb.append("    discountAndPromotions: ").append(SENSITIVE_FIELD_PATTERN.matcher("discountAndPromotions").matches() ? "[REDACTED]" : toIndentedString(discountAndPromotions)).append("\n");
     if (propertyName != null) sb.append("    propertyName: ").append(SENSITIVE_FIELD_PATTERN.matcher("propertyName").matches() ? "[REDACTED]" : toIndentedString(propertyName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class IccLineItemPolicies {
     if (shippingPolicy != null) sb.append("    shippingPolicy: ").append(toIndentedString(shippingPolicy)).append("\n");
     if (discountAndPromotions != null) sb.append("    discountAndPromotions: ").append(toIndentedString(discountAndPromotions)).append("\n");
     if (propertyName != null) sb.append("    propertyName: ").append(toIndentedString(propertyName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

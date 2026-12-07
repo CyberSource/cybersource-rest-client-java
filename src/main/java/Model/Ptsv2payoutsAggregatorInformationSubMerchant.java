@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsAggregatorInformationSubMerchant
  */
 
-public class Ptsv2payoutsAggregatorInformationSubMerchant {
+public class Ptsv2payoutsAggregatorInformationSubMerchant extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2payoutsAggregatorInformationSubMerchant {
       return false;
     }
     Ptsv2payoutsAggregatorInformationSubMerchant ptsv2payoutsAggregatorInformationSubMerchant = (Ptsv2payoutsAggregatorInformationSubMerchant) o;
-    return Objects.equals(this.id, ptsv2payoutsAggregatorInformationSubMerchant.id);
+    return Objects.equals(this.id, ptsv2payoutsAggregatorInformationSubMerchant.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    int hashCode = Objects.hash(id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2payoutsAggregatorInformationSubMerchant {
     sb.append("class Ptsv2payoutsAggregatorInformationSubMerchant {\n");
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2payoutsAggregatorInformationSubMerchant {
     sb.append("class Ptsv2payoutsAggregatorInformationSubMerchant {\n");
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

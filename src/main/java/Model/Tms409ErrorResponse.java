@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tms409ErrorResponse
  */
 
-public class Tms409ErrorResponse {
+public class Tms409ErrorResponse extends ModelExtensions {
   @SerializedName("errors")
   private List<Tms409ErrorResponseErrors> errors = null;
 
@@ -54,12 +55,15 @@ public class Tms409ErrorResponse {
       return false;
     }
     Tms409ErrorResponse tms409ErrorResponse = (Tms409ErrorResponse) o;
-    return Objects.equals(this.errors, tms409ErrorResponse.errors);
+    return Objects.equals(this.errors, tms409ErrorResponse.errors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(errors);
+    int hashCode = Objects.hash(errors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -87,6 +91,7 @@ public class Tms409ErrorResponse {
     sb.append("class Tms409ErrorResponse {\n");
     
     if (errors != null) sb.append("    errors: ").append(SENSITIVE_FIELD_PATTERN.matcher("errors").matches() ? "[REDACTED]" : toIndentedString(errors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -106,6 +111,7 @@ public class Tms409ErrorResponse {
     sb.append("class Tms409ErrorResponse {\n");
     
     if (errors != null) sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

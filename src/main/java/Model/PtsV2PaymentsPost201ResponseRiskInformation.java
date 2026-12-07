@@ -35,13 +35,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains the result of risk assessment.
  */
 @ApiModel(description = "Contains the result of risk assessment.")
 
-public class PtsV2PaymentsPost201ResponseRiskInformation {
+public class PtsV2PaymentsPost201ResponseRiskInformation extends ModelExtensions {
   @SerializedName("profile")
   private PtsV2PaymentsPost201ResponseRiskInformationProfile profile = null;
 
@@ -309,12 +310,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformation {
         Objects.equals(this.ipAddress, ptsV2PaymentsPost201ResponseRiskInformation.ipAddress) &&
         Objects.equals(this.providers, ptsV2PaymentsPost201ResponseRiskInformation.providers) &&
         Objects.equals(this.travel, ptsV2PaymentsPost201ResponseRiskInformation.travel) &&
-        Objects.equals(this.processorResults, ptsV2PaymentsPost201ResponseRiskInformation.processorResults);
+        Objects.equals(this.processorResults, ptsV2PaymentsPost201ResponseRiskInformation.processorResults) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(profile, rules, infoCodes, velocity, casePriority, localTime, score, ipAddress, providers, travel, processorResults);
+    int hashCode = Objects.hash(profile, rules, infoCodes, velocity, casePriority, localTime, score, ipAddress, providers, travel, processorResults);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -352,6 +356,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformation {
     if (providers != null) sb.append("    providers: ").append(SENSITIVE_FIELD_PATTERN.matcher("providers").matches() ? "[REDACTED]" : toIndentedString(providers)).append("\n");
     if (travel != null) sb.append("    travel: ").append(SENSITIVE_FIELD_PATTERN.matcher("travel").matches() ? "[REDACTED]" : toIndentedString(travel)).append("\n");
     if (processorResults != null) sb.append("    processorResults: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorResults").matches() ? "[REDACTED]" : toIndentedString(processorResults)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -381,6 +386,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformation {
     if (providers != null) sb.append("    providers: ").append(toIndentedString(providers)).append("\n");
     if (travel != null) sb.append("    travel: ").append(toIndentedString(travel)).append("\n");
     if (processorResults != null) sb.append("    processorResults: ").append(toIndentedString(processorResults)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

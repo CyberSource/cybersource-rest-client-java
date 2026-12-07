@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Store information for transactions
  */
 @ApiModel(description = "Store information for transactions")
 
-public class Ptsv2paymentsRiskInformationStore {
+public class Ptsv2paymentsRiskInformationStore extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -149,12 +150,15 @@ public class Ptsv2paymentsRiskInformationStore {
         Objects.equals(this.address, ptsv2paymentsRiskInformationStore.address) &&
         Objects.equals(this.locality, ptsv2paymentsRiskInformationStore.locality) &&
         Objects.equals(this.postalCode, ptsv2paymentsRiskInformationStore.postalCode) &&
-        Objects.equals(this.country, ptsv2paymentsRiskInformationStore.country);
+        Objects.equals(this.country, ptsv2paymentsRiskInformationStore.country) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, address, locality, postalCode, country);
+    int hashCode = Objects.hash(id, address, locality, postalCode, country);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Ptsv2paymentsRiskInformationStore {
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Ptsv2paymentsRiskInformationStore {
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

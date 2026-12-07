@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsOrderInformationAmountDetails
  */
 
-public class Ptsv2payoutsOrderInformationAmountDetails {
+public class Ptsv2payoutsOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -105,12 +106,15 @@ public class Ptsv2payoutsOrderInformationAmountDetails {
     Ptsv2payoutsOrderInformationAmountDetails ptsv2payoutsOrderInformationAmountDetails = (Ptsv2payoutsOrderInformationAmountDetails) o;
     return Objects.equals(this.totalAmount, ptsv2payoutsOrderInformationAmountDetails.totalAmount) &&
         Objects.equals(this.currency, ptsv2payoutsOrderInformationAmountDetails.currency) &&
-        Objects.equals(this.surcharge, ptsv2payoutsOrderInformationAmountDetails.surcharge);
+        Objects.equals(this.surcharge, ptsv2payoutsOrderInformationAmountDetails.surcharge) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, surcharge);
+    int hashCode = Objects.hash(totalAmount, currency, surcharge);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Ptsv2payoutsOrderInformationAmountDetails {
     if (totalAmount != null) sb.append("    totalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalAmount").matches() ? "[REDACTED]" : toIndentedString(totalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
     if (surcharge != null) sb.append("    surcharge: ").append(SENSITIVE_FIELD_PATTERN.matcher("surcharge").matches() ? "[REDACTED]" : toIndentedString(surcharge)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Ptsv2payoutsOrderInformationAmountDetails {
     if (totalAmount != null) sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     if (surcharge != null) sb.append("    surcharge: ").append(toIndentedString(surcharge)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

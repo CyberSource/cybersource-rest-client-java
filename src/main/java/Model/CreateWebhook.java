@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateWebhook
  */
 
-public class CreateWebhook {
+public class CreateWebhook extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -249,12 +250,15 @@ public class CreateWebhook {
         Objects.equals(this.healthCheckUrl, createWebhook.healthCheckUrl) &&
         Objects.equals(this.retryPolicy, createWebhook.retryPolicy) &&
         Objects.equals(this.notificationScope, createWebhook.notificationScope) &&
-        Objects.equals(this.securityPolicy, createWebhook.securityPolicy);
+        Objects.equals(this.securityPolicy, createWebhook.securityPolicy) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, organizationId, products, webhookUrl, healthCheckUrl, retryPolicy, notificationScope, securityPolicy);
+    int hashCode = Objects.hash(name, description, organizationId, products, webhookUrl, healthCheckUrl, retryPolicy, notificationScope, securityPolicy);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -290,6 +294,7 @@ public class CreateWebhook {
     if (retryPolicy != null) sb.append("    retryPolicy: ").append(SENSITIVE_FIELD_PATTERN.matcher("retryPolicy").matches() ? "[REDACTED]" : toIndentedString(retryPolicy)).append("\n");
     if (notificationScope != null) sb.append("    notificationScope: ").append(SENSITIVE_FIELD_PATTERN.matcher("notificationScope").matches() ? "[REDACTED]" : toIndentedString(notificationScope)).append("\n");
     if (securityPolicy != null) sb.append("    securityPolicy: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityPolicy").matches() ? "[REDACTED]" : toIndentedString(securityPolicy)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -317,6 +322,7 @@ public class CreateWebhook {
     if (retryPolicy != null) sb.append("    retryPolicy: ").append(toIndentedString(retryPolicy)).append("\n");
     if (notificationScope != null) sb.append("    notificationScope: ").append(toIndentedString(notificationScope)).append("\n");
     if (securityPolicy != null) sb.append("    securityPolicy: ").append(toIndentedString(securityPolicy)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

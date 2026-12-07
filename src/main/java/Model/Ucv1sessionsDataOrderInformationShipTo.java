@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataOrderInformationShipTo
  */
 
-public class Ucv1sessionsDataOrderInformationShipTo {
+public class Ucv1sessionsDataOrderInformationShipTo extends ModelExtensions {
   @SerializedName("address1")
   private String address1 = null;
 
@@ -67,6 +68,9 @@ public class Ucv1sessionsDataOrderInformationShipTo {
 
   @SerializedName("email")
   private String email = null;
+
+  @SerializedName("method")
+  private String method = null;
 
   public Ucv1sessionsDataOrderInformationShipTo address1(String address1) {
     this.address1 = address1;
@@ -302,6 +306,24 @@ public class Ucv1sessionsDataOrderInformationShipTo {
     this.email = email;
   }
 
+  public Ucv1sessionsDataOrderInformationShipTo method(String method) {
+    this.method = method;
+    return this;
+  }
+
+   /**
+   * Shipping method for the product. Possible values: - lowcost: Lowest-cost service - sameday: Courier or same-day service - oneday: Next-day or overnight service - twoday: Two-day service - threeday: Three-day service - pickup: Store pick-up - other: Other shipping method - none: No shipping method because product is a service or subscription&lt;br&gt;&lt;br&gt;  Required for American Express SafeKey (U.S.).&lt;br&gt;&lt;br&gt;  Optional field. 
+   * @return method
+  **/
+  @ApiModelProperty(example = "lowcost", value = "Shipping method for the product. Possible values: - lowcost: Lowest-cost service - sameday: Courier or same-day service - oneday: Next-day or overnight service - twoday: Two-day service - threeday: Three-day service - pickup: Store pick-up - other: Other shipping method - none: No shipping method because product is a service or subscription<br><br>  Required for American Express SafeKey (U.S.).<br><br>  Optional field. ")
+  public String getMethod() {
+    return method;
+  }
+
+  public void setMethod(String method) {
+    this.method = method;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -324,12 +346,16 @@ public class Ucv1sessionsDataOrderInformationShipTo {
         Objects.equals(this.postalCode, ucv1sessionsDataOrderInformationShipTo.postalCode) &&
         Objects.equals(this.firstName, ucv1sessionsDataOrderInformationShipTo.firstName) &&
         Objects.equals(this.lastName, ucv1sessionsDataOrderInformationShipTo.lastName) &&
-        Objects.equals(this.email, ucv1sessionsDataOrderInformationShipTo.email);
+        Objects.equals(this.email, ucv1sessionsDataOrderInformationShipTo.email) &&
+        Objects.equals(this.method, ucv1sessionsDataOrderInformationShipTo.method) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address1, address2, address3, address4, administrativeArea, buildingNumber, country, district, locality, postalCode, firstName, lastName, email);
+    int hashCode = Objects.hash(address1, address2, address3, address4, administrativeArea, buildingNumber, country, district, locality, postalCode, firstName, lastName, email, method);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -369,6 +395,8 @@ public class Ucv1sessionsDataOrderInformationShipTo {
     if (firstName != null) sb.append("    firstName: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstName").matches() ? "[REDACTED]" : toIndentedString(firstName)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastName").matches() ? "[REDACTED]" : toIndentedString(lastName)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -400,6 +428,8 @@ public class Ucv1sessionsDataOrderInformationShipTo {
     if (firstName != null) sb.append("    firstName: ").append(toIndentedString(firstName)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

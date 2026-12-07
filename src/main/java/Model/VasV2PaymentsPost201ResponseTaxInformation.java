@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VasV2PaymentsPost201ResponseTaxInformation
  */
 
-public class VasV2PaymentsPost201ResponseTaxInformation {
+public class VasV2PaymentsPost201ResponseTaxInformation extends ModelExtensions {
   @SerializedName("commitIndicator")
   private Boolean commitIndicator = null;
 
@@ -82,12 +83,15 @@ public class VasV2PaymentsPost201ResponseTaxInformation {
     }
     VasV2PaymentsPost201ResponseTaxInformation vasV2PaymentsPost201ResponseTaxInformation = (VasV2PaymentsPost201ResponseTaxInformation) o;
     return Objects.equals(this.commitIndicator, vasV2PaymentsPost201ResponseTaxInformation.commitIndicator) &&
-        Objects.equals(this.refundIndicator, vasV2PaymentsPost201ResponseTaxInformation.refundIndicator);
+        Objects.equals(this.refundIndicator, vasV2PaymentsPost201ResponseTaxInformation.refundIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(commitIndicator, refundIndicator);
+    int hashCode = Objects.hash(commitIndicator, refundIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class VasV2PaymentsPost201ResponseTaxInformation {
     
     if (commitIndicator != null) sb.append("    commitIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("commitIndicator").matches() ? "[REDACTED]" : toIndentedString(commitIndicator)).append("\n");
     if (refundIndicator != null) sb.append("    refundIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("refundIndicator").matches() ? "[REDACTED]" : toIndentedString(refundIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class VasV2PaymentsPost201ResponseTaxInformation {
     
     if (commitIndicator != null) sb.append("    commitIndicator: ").append(toIndentedString(commitIndicator)).append("\n");
     if (refundIndicator != null) sb.append("    refundIndicator: ").append(toIndentedString(refundIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

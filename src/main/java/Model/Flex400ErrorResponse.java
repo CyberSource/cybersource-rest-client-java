@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Flex400ErrorResponse
  */
 
-public class Flex400ErrorResponse {
+public class Flex400ErrorResponse extends ModelExtensions {
   @SerializedName("correlationId")
   private String correlationId = null;
 
@@ -159,12 +160,15 @@ public class Flex400ErrorResponse {
         Objects.equals(this.details, flex400ErrorResponse.details) &&
         Objects.equals(this.informationLink, flex400ErrorResponse.informationLink) &&
         Objects.equals(this.message, flex400ErrorResponse.message) &&
-        Objects.equals(this.reason, flex400ErrorResponse.reason);
+        Objects.equals(this.reason, flex400ErrorResponse.reason) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(correlationId, details, informationLink, message, reason);
+    int hashCode = Objects.hash(correlationId, details, informationLink, message, reason);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -196,6 +200,7 @@ public class Flex400ErrorResponse {
     if (informationLink != null) sb.append("    informationLink: ").append(SENSITIVE_FIELD_PATTERN.matcher("informationLink").matches() ? "[REDACTED]" : toIndentedString(informationLink)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -219,6 +224,7 @@ public class Flex400ErrorResponse {
     if (informationLink != null) sb.append("    informationLink: ").append(toIndentedString(informationLink)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

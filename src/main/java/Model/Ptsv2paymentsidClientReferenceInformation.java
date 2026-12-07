@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidClientReferenceInformation
  */
 
-public class Ptsv2paymentsidClientReferenceInformation {
+public class Ptsv2paymentsidClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -171,12 +172,15 @@ public class Ptsv2paymentsidClientReferenceInformation {
         Objects.equals(this.applicationName, ptsv2paymentsidClientReferenceInformation.applicationName) &&
         Objects.equals(this.applicationVersion, ptsv2paymentsidClientReferenceInformation.applicationVersion) &&
         Objects.equals(this.applicationUser, ptsv2paymentsidClientReferenceInformation.applicationUser) &&
-        Objects.equals(this.transactionId, ptsv2paymentsidClientReferenceInformation.transactionId);
+        Objects.equals(this.transactionId, ptsv2paymentsidClientReferenceInformation.transactionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, partner, applicationName, applicationVersion, applicationUser, transactionId);
+    int hashCode = Objects.hash(code, partner, applicationName, applicationVersion, applicationUser, transactionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class Ptsv2paymentsidClientReferenceInformation {
     if (applicationVersion != null) sb.append("    applicationVersion: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationVersion").matches() ? "[REDACTED]" : toIndentedString(applicationVersion)).append("\n");
     if (applicationUser != null) sb.append("    applicationUser: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationUser").matches() ? "[REDACTED]" : toIndentedString(applicationUser)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class Ptsv2paymentsidClientReferenceInformation {
     if (applicationVersion != null) sb.append("    applicationVersion: ").append(toIndentedString(applicationVersion)).append("\n");
     if (applicationUser != null) sb.append("    applicationUser: ").append(toIndentedString(applicationUser)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateWebhookSubscriptionResponse
  */
 
-public class CreateWebhookSubscriptionResponse {
+public class CreateWebhookSubscriptionResponse extends ModelExtensions {
   @SerializedName("webhookId")
   private String webhookId = null;
 
@@ -315,12 +316,15 @@ public class CreateWebhookSubscriptionResponse {
         Objects.equals(this.retryPolicy, createWebhookSubscriptionResponse.retryPolicy) &&
         Objects.equals(this.securityPolicy, createWebhookSubscriptionResponse.securityPolicy) &&
         Objects.equals(this.createdOn, createWebhookSubscriptionResponse.createdOn) &&
-        Objects.equals(this.notificationScope, createWebhookSubscriptionResponse.notificationScope);
+        Objects.equals(this.notificationScope, createWebhookSubscriptionResponse.notificationScope) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(webhookId, organizationId, products, webhookUrl, healthCheckUrl, status, name, description, retryPolicy, securityPolicy, createdOn, notificationScope);
+    int hashCode = Objects.hash(webhookId, organizationId, products, webhookUrl, healthCheckUrl, status, name, description, retryPolicy, securityPolicy, createdOn, notificationScope);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -359,6 +363,7 @@ public class CreateWebhookSubscriptionResponse {
     if (securityPolicy != null) sb.append("    securityPolicy: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityPolicy").matches() ? "[REDACTED]" : toIndentedString(securityPolicy)).append("\n");
     if (createdOn != null) sb.append("    createdOn: ").append(SENSITIVE_FIELD_PATTERN.matcher("createdOn").matches() ? "[REDACTED]" : toIndentedString(createdOn)).append("\n");
     if (notificationScope != null) sb.append("    notificationScope: ").append(SENSITIVE_FIELD_PATTERN.matcher("notificationScope").matches() ? "[REDACTED]" : toIndentedString(notificationScope)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -389,6 +394,7 @@ public class CreateWebhookSubscriptionResponse {
     if (securityPolicy != null) sb.append("    securityPolicy: ").append(toIndentedString(securityPolicy)).append("\n");
     if (createdOn != null) sb.append("    createdOn: ").append(toIndentedString(createdOn)).append("\n");
     if (notificationScope != null) sb.append("    notificationScope: ").append(toIndentedString(notificationScope)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

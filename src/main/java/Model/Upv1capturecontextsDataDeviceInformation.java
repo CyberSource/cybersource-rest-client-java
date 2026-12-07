@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataDeviceInformation
  */
 
-public class Upv1capturecontextsDataDeviceInformation {
+public class Upv1capturecontextsDataDeviceInformation extends ModelExtensions {
   @SerializedName("ipAddress")
   private String ipAddress = null;
 
@@ -60,12 +61,15 @@ public class Upv1capturecontextsDataDeviceInformation {
       return false;
     }
     Upv1capturecontextsDataDeviceInformation upv1capturecontextsDataDeviceInformation = (Upv1capturecontextsDataDeviceInformation) o;
-    return Objects.equals(this.ipAddress, upv1capturecontextsDataDeviceInformation.ipAddress);
+    return Objects.equals(this.ipAddress, upv1capturecontextsDataDeviceInformation.ipAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipAddress);
+    int hashCode = Objects.hash(ipAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Upv1capturecontextsDataDeviceInformation {
     sb.append("class Upv1capturecontextsDataDeviceInformation {\n");
     
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Upv1capturecontextsDataDeviceInformation {
     sb.append("class Upv1capturecontextsDataDeviceInformation {\n");
     
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

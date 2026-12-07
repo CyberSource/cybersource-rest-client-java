@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseRiskInformationScore
  */
 
-public class TssV2TransactionsGet200ResponseRiskInformationScore {
+public class TssV2TransactionsGet200ResponseRiskInformationScore extends ModelExtensions {
   @SerializedName("factorCodes")
   private List<String> factorCodes = null;
 
@@ -92,12 +93,15 @@ public class TssV2TransactionsGet200ResponseRiskInformationScore {
     }
     TssV2TransactionsGet200ResponseRiskInformationScore tssV2TransactionsGet200ResponseRiskInformationScore = (TssV2TransactionsGet200ResponseRiskInformationScore) o;
     return Objects.equals(this.factorCodes, tssV2TransactionsGet200ResponseRiskInformationScore.factorCodes) &&
-        Objects.equals(this.result, tssV2TransactionsGet200ResponseRiskInformationScore.result);
+        Objects.equals(this.result, tssV2TransactionsGet200ResponseRiskInformationScore.result) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(factorCodes, result);
+    int hashCode = Objects.hash(factorCodes, result);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -126,6 +130,7 @@ public class TssV2TransactionsGet200ResponseRiskInformationScore {
     
     if (factorCodes != null) sb.append("    factorCodes: ").append(SENSITIVE_FIELD_PATTERN.matcher("factorCodes").matches() ? "[REDACTED]" : toIndentedString(factorCodes)).append("\n");
     if (result != null) sb.append("    result: ").append(SENSITIVE_FIELD_PATTERN.matcher("result").matches() ? "[REDACTED]" : toIndentedString(result)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -146,6 +151,7 @@ public class TssV2TransactionsGet200ResponseRiskInformationScore {
     
     if (factorCodes != null) sb.append("    factorCodes: ").append(toIndentedString(factorCodes)).append("\n");
     if (result != null) sb.append("    result: ").append(toIndentedString(result)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

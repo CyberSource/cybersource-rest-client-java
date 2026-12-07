@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferOrderInformation
  */
 
-public class Ptsv1pullfundstransferOrderInformation {
+public class Ptsv1pullfundstransferOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Ptsv1pullfundstransferOrderInformationAmountDetails amountDetails = null;
 
@@ -83,12 +84,15 @@ public class Ptsv1pullfundstransferOrderInformation {
     }
     Ptsv1pullfundstransferOrderInformation ptsv1pullfundstransferOrderInformation = (Ptsv1pullfundstransferOrderInformation) o;
     return Objects.equals(this.amountDetails, ptsv1pullfundstransferOrderInformation.amountDetails) &&
-        Objects.equals(this.isCryptoCurrencyPurchase, ptsv1pullfundstransferOrderInformation.isCryptoCurrencyPurchase);
+        Objects.equals(this.isCryptoCurrencyPurchase, ptsv1pullfundstransferOrderInformation.isCryptoCurrencyPurchase) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, isCryptoCurrencyPurchase);
+    int hashCode = Objects.hash(amountDetails, isCryptoCurrencyPurchase);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv1pullfundstransferOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (isCryptoCurrencyPurchase != null) sb.append("    isCryptoCurrencyPurchase: ").append(SENSITIVE_FIELD_PATTERN.matcher("isCryptoCurrencyPurchase").matches() ? "[REDACTED]" : toIndentedString(isCryptoCurrencyPurchase)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv1pullfundstransferOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (isCryptoCurrencyPurchase != null) sb.append("    isCryptoCurrencyPurchase: ").append(toIndentedString(isCryptoCurrencyPurchase)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsRefundPost201ResponseClientReferenceInformation
  */
 
-public class PtsV2PaymentsRefundPost201ResponseClientReferenceInformation {
+public class PtsV2PaymentsRefundPost201ResponseClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -126,12 +127,15 @@ public class PtsV2PaymentsRefundPost201ResponseClientReferenceInformation {
     return Objects.equals(this.code, ptsV2PaymentsRefundPost201ResponseClientReferenceInformation.code) &&
         Objects.equals(this.submitLocalDateTime, ptsV2PaymentsRefundPost201ResponseClientReferenceInformation.submitLocalDateTime) &&
         Objects.equals(this.ownerMerchantId, ptsV2PaymentsRefundPost201ResponseClientReferenceInformation.ownerMerchantId) &&
-        Objects.equals(this.returnReconciliationId, ptsV2PaymentsRefundPost201ResponseClientReferenceInformation.returnReconciliationId);
+        Objects.equals(this.returnReconciliationId, ptsV2PaymentsRefundPost201ResponseClientReferenceInformation.returnReconciliationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, submitLocalDateTime, ownerMerchantId, returnReconciliationId);
+    int hashCode = Objects.hash(code, submitLocalDateTime, ownerMerchantId, returnReconciliationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class PtsV2PaymentsRefundPost201ResponseClientReferenceInformation {
     if (submitLocalDateTime != null) sb.append("    submitLocalDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitLocalDateTime").matches() ? "[REDACTED]" : toIndentedString(submitLocalDateTime)).append("\n");
     if (ownerMerchantId != null) sb.append("    ownerMerchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("ownerMerchantId").matches() ? "[REDACTED]" : toIndentedString(ownerMerchantId)).append("\n");
     if (returnReconciliationId != null) sb.append("    returnReconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("returnReconciliationId").matches() ? "[REDACTED]" : toIndentedString(returnReconciliationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class PtsV2PaymentsRefundPost201ResponseClientReferenceInformation {
     if (submitLocalDateTime != null) sb.append("    submitLocalDateTime: ").append(toIndentedString(submitLocalDateTime)).append("\n");
     if (ownerMerchantId != null) sb.append("    ownerMerchantId: ").append(toIndentedString(ownerMerchantId)).append("\n");
     if (returnReconciliationId != null) sb.append("    returnReconciliationId: ").append(toIndentedString(returnReconciliationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

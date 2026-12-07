@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationClientReferenceInformation
  */
 
-public class UnderwritingConfigurationClientReferenceInformation {
+public class UnderwritingConfigurationClientReferenceInformation extends ModelExtensions {
   @SerializedName("clientRequestId")
   private String clientRequestId = null;
 
@@ -82,12 +83,15 @@ public class UnderwritingConfigurationClientReferenceInformation {
     }
     UnderwritingConfigurationClientReferenceInformation underwritingConfigurationClientReferenceInformation = (UnderwritingConfigurationClientReferenceInformation) o;
     return Objects.equals(this.clientRequestId, underwritingConfigurationClientReferenceInformation.clientRequestId) &&
-        Objects.equals(this.applicationName, underwritingConfigurationClientReferenceInformation.applicationName);
+        Objects.equals(this.applicationName, underwritingConfigurationClientReferenceInformation.applicationName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientRequestId, applicationName);
+    int hashCode = Objects.hash(clientRequestId, applicationName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class UnderwritingConfigurationClientReferenceInformation {
     
     if (clientRequestId != null) sb.append("    clientRequestId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientRequestId").matches() ? "[REDACTED]" : toIndentedString(clientRequestId)).append("\n");
     if (applicationName != null) sb.append("    applicationName: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationName").matches() ? "[REDACTED]" : toIndentedString(applicationName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class UnderwritingConfigurationClientReferenceInformation {
     
     if (clientRequestId != null) sb.append("    clientRequestId: ").append(toIndentedString(clientRequestId)).append("\n");
     if (applicationName != null) sb.append("    applicationName: ").append(toIndentedString(applicationName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

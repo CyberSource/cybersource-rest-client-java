@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tms409ErrorResponseErrors
  */
 
-public class Tms409ErrorResponseErrors {
+public class Tms409ErrorResponseErrors extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -64,12 +65,15 @@ public class Tms409ErrorResponseErrors {
     }
     Tms409ErrorResponseErrors tms409ErrorResponseErrors = (Tms409ErrorResponseErrors) o;
     return Objects.equals(this.type, tms409ErrorResponseErrors.type) &&
-        Objects.equals(this.message, tms409ErrorResponseErrors.message);
+        Objects.equals(this.message, tms409ErrorResponseErrors.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, message);
+    int hashCode = Objects.hash(type, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -98,6 +102,7 @@ public class Tms409ErrorResponseErrors {
     
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -118,6 +123,7 @@ public class Tms409ErrorResponseErrors {
     
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

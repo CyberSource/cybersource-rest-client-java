@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticCardEnrollmentBadRequestResponse400
  */
 
-public class AgenticCardEnrollmentBadRequestResponse400 {
+public class AgenticCardEnrollmentBadRequestResponse400 extends ModelExtensions {
   @SerializedName("error")
   private AgenticCardEnrollmentBadRequestResponse400Error error = null;
 
@@ -61,12 +62,15 @@ public class AgenticCardEnrollmentBadRequestResponse400 {
       return false;
     }
     AgenticCardEnrollmentBadRequestResponse400 agenticCardEnrollmentBadRequestResponse400 = (AgenticCardEnrollmentBadRequestResponse400) o;
-    return Objects.equals(this.error, agenticCardEnrollmentBadRequestResponse400.error);
+    return Objects.equals(this.error, agenticCardEnrollmentBadRequestResponse400.error) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(error);
+    int hashCode = Objects.hash(error);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class AgenticCardEnrollmentBadRequestResponse400 {
     sb.append("class AgenticCardEnrollmentBadRequestResponse400 {\n");
     
     if (error != null) sb.append("    error: ").append(SENSITIVE_FIELD_PATTERN.matcher("error").matches() ? "[REDACTED]" : toIndentedString(error)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class AgenticCardEnrollmentBadRequestResponse400 {
     sb.append("class AgenticCardEnrollmentBadRequestResponse400 {\n");
     
     if (error != null) sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

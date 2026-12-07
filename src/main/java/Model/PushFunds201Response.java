@@ -33,12 +33,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFunds201Response
  */
 
-public class PushFunds201Response {
+public class PushFunds201Response extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -356,12 +357,15 @@ public class PushFunds201Response {
         Objects.equals(this.paymentInformation, pushFunds201Response.paymentInformation) &&
         Objects.equals(this.processingInformation, pushFunds201Response.processingInformation) &&
         Objects.equals(this.issuerInformation, pushFunds201Response.issuerInformation) &&
-        Objects.equals(this.links, pushFunds201Response.links);
+        Objects.equals(this.links, pushFunds201Response.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submitTimeUtc, status, reconciliationId, clientReferenceInformation, recipientInformation, merchantInformation, errorInformation, processorInformation, orderInformation, paymentInformation, processingInformation, issuerInformation, links);
+    int hashCode = Objects.hash(id, submitTimeUtc, status, reconciliationId, clientReferenceInformation, recipientInformation, merchantInformation, errorInformation, processorInformation, orderInformation, paymentInformation, processingInformation, issuerInformation, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -402,6 +406,7 @@ public class PushFunds201Response {
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuerInformation").matches() ? "[REDACTED]" : toIndentedString(issuerInformation)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -434,6 +439,7 @@ public class PushFunds201Response {
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(toIndentedString(issuerInformation)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

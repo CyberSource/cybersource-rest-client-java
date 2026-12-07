@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferidrefundOrderInformationAmountDetails
  */
 
-public class Ptsv1pullfundstransferidrefundOrderInformationAmountDetails {
+public class Ptsv1pullfundstransferidrefundOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -60,12 +61,15 @@ public class Ptsv1pullfundstransferidrefundOrderInformationAmountDetails {
       return false;
     }
     Ptsv1pullfundstransferidrefundOrderInformationAmountDetails ptsv1pullfundstransferidrefundOrderInformationAmountDetails = (Ptsv1pullfundstransferidrefundOrderInformationAmountDetails) o;
-    return Objects.equals(this.totalAmount, ptsv1pullfundstransferidrefundOrderInformationAmountDetails.totalAmount);
+    return Objects.equals(this.totalAmount, ptsv1pullfundstransferidrefundOrderInformationAmountDetails.totalAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount);
+    int hashCode = Objects.hash(totalAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv1pullfundstransferidrefundOrderInformationAmountDetails {
     sb.append("class Ptsv1pullfundstransferidrefundOrderInformationAmountDetails {\n");
     
     if (totalAmount != null) sb.append("    totalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalAmount").matches() ? "[REDACTED]" : toIndentedString(totalAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv1pullfundstransferidrefundOrderInformationAmountDetails {
     sb.append("class Ptsv1pullfundstransferidrefundOrderInformationAmountDetails {\n");
     
     if (totalAmount != null) sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

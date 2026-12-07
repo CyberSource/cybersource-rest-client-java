@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponseDefaultResponseStatus
  */
 
-public class InlineResponseDefaultResponseStatus {
+public class InlineResponseDefaultResponseStatus extends ModelExtensions {
   @SerializedName("status")
   private BigDecimal status = null;
 
@@ -160,12 +161,15 @@ public class InlineResponseDefaultResponseStatus {
         Objects.equals(this.reason, inlineResponseDefaultResponseStatus.reason) &&
         Objects.equals(this.message, inlineResponseDefaultResponseStatus.message) &&
         Objects.equals(this.correlationId, inlineResponseDefaultResponseStatus.correlationId) &&
-        Objects.equals(this.details, inlineResponseDefaultResponseStatus.details);
+        Objects.equals(this.details, inlineResponseDefaultResponseStatus.details) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, reason, message, correlationId, details);
+    int hashCode = Objects.hash(status, reason, message, correlationId, details);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -197,6 +201,7 @@ public class InlineResponseDefaultResponseStatus {
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (correlationId != null) sb.append("    correlationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("correlationId").matches() ? "[REDACTED]" : toIndentedString(correlationId)).append("\n");
     if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -220,6 +225,7 @@ public class InlineResponseDefaultResponseStatus {
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (correlationId != null) sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
     if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

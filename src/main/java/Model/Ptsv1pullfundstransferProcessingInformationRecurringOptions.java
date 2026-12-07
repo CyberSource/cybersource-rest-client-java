@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferProcessingInformationRecurringOptions
  */
 
-public class Ptsv1pullfundstransferProcessingInformationRecurringOptions {
+public class Ptsv1pullfundstransferProcessingInformationRecurringOptions extends ModelExtensions {
   @SerializedName("firstRecurringPayment")
   private Boolean firstRecurringPayment = null;
 
@@ -60,12 +61,15 @@ public class Ptsv1pullfundstransferProcessingInformationRecurringOptions {
       return false;
     }
     Ptsv1pullfundstransferProcessingInformationRecurringOptions ptsv1pullfundstransferProcessingInformationRecurringOptions = (Ptsv1pullfundstransferProcessingInformationRecurringOptions) o;
-    return Objects.equals(this.firstRecurringPayment, ptsv1pullfundstransferProcessingInformationRecurringOptions.firstRecurringPayment);
+    return Objects.equals(this.firstRecurringPayment, ptsv1pullfundstransferProcessingInformationRecurringOptions.firstRecurringPayment) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstRecurringPayment);
+    int hashCode = Objects.hash(firstRecurringPayment);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv1pullfundstransferProcessingInformationRecurringOptions {
     sb.append("class Ptsv1pullfundstransferProcessingInformationRecurringOptions {\n");
     
     if (firstRecurringPayment != null) sb.append("    firstRecurringPayment: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstRecurringPayment").matches() ? "[REDACTED]" : toIndentedString(firstRecurringPayment)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv1pullfundstransferProcessingInformationRecurringOptions {
     sb.append("class Ptsv1pullfundstransferProcessingInformationRecurringOptions {\n");
     
     if (firstRecurringPayment != null) sb.append("    firstRecurringPayment: ").append(toIndentedString(firstRecurringPayment)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

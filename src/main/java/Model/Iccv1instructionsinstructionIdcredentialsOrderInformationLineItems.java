@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Item details.
  */
 @ApiModel(description = "Item details.")
 
-public class Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems {
+public class Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems extends ModelExtensions {
   @SerializedName("items")
   private IccLineItem items = null;
 
@@ -62,12 +63,15 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems 
       return false;
     }
     Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems iccv1instructionsinstructionIdcredentialsOrderInformationLineItems = (Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems) o;
-    return Objects.equals(this.items, iccv1instructionsinstructionIdcredentialsOrderInformationLineItems.items);
+    return Objects.equals(this.items, iccv1instructionsinstructionIdcredentialsOrderInformationLineItems.items) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(items);
+    int hashCode = Objects.hash(items);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -95,6 +99,7 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems 
     sb.append("class Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems {\n");
     
     if (items != null) sb.append("    items: ").append(SENSITIVE_FIELD_PATTERN.matcher("items").matches() ? "[REDACTED]" : toIndentedString(items)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -114,6 +119,7 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems 
     sb.append("class Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems {\n");
     
     if (items != null) sb.append("    items: ").append(toIndentedString(items)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

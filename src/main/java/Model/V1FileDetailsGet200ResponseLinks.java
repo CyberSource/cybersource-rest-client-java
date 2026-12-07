@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * V1FileDetailsGet200ResponseLinks
  */
 
-public class V1FileDetailsGet200ResponseLinks {
+public class V1FileDetailsGet200ResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private V1FileDetailsGet200ResponseLinksSelf self = null;
 
@@ -94,12 +95,15 @@ public class V1FileDetailsGet200ResponseLinks {
     }
     V1FileDetailsGet200ResponseLinks v1FileDetailsGet200ResponseLinks = (V1FileDetailsGet200ResponseLinks) o;
     return Objects.equals(this.self, v1FileDetailsGet200ResponseLinks.self) &&
-        Objects.equals(this.files, v1FileDetailsGet200ResponseLinks.files);
+        Objects.equals(this.files, v1FileDetailsGet200ResponseLinks.files) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, files);
+    int hashCode = Objects.hash(self, files);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -128,6 +132,7 @@ public class V1FileDetailsGet200ResponseLinks {
     
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
     if (files != null) sb.append("    files: ").append(SENSITIVE_FIELD_PATTERN.matcher("files").matches() ? "[REDACTED]" : toIndentedString(files)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -148,6 +153,7 @@ public class V1FileDetailsGet200ResponseLinks {
     
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
     if (files != null) sb.append("    files: ").append(toIndentedString(files)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

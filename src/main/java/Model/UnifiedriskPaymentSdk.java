@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Container for 3DS SDK authentication data, including device encryption keys, application identifiers, and authentication flow parameters
  */
 @ApiModel(description = "Container for 3DS SDK authentication data, including device encryption keys, application identifiers, and authentication flow parameters")
 
-public class UnifiedriskPaymentSdk {
+public class UnifiedriskPaymentSdk extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -215,12 +216,15 @@ public class UnifiedriskPaymentSdk {
         Objects.equals(this.referenceNumber, unifiedriskPaymentSdk.referenceNumber) &&
         Objects.equals(this.maxTimeout, unifiedriskPaymentSdk.maxTimeout) &&
         Objects.equals(this.flowType, unifiedriskPaymentSdk.flowType) &&
-        Objects.equals(this.defaultSdkType, unifiedriskPaymentSdk.defaultSdkType);
+        Objects.equals(this.defaultSdkType, unifiedriskPaymentSdk.defaultSdkType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, encryptedData, ephemPubKey, appId, referenceNumber, maxTimeout, flowType, defaultSdkType);
+    int hashCode = Objects.hash(type, encryptedData, ephemPubKey, appId, referenceNumber, maxTimeout, flowType, defaultSdkType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -255,6 +259,7 @@ public class UnifiedriskPaymentSdk {
     if (maxTimeout != null) sb.append("    maxTimeout: ").append(SENSITIVE_FIELD_PATTERN.matcher("maxTimeout").matches() ? "[REDACTED]" : toIndentedString(maxTimeout)).append("\n");
     if (flowType != null) sb.append("    flowType: ").append(SENSITIVE_FIELD_PATTERN.matcher("flowType").matches() ? "[REDACTED]" : toIndentedString(flowType)).append("\n");
     if (defaultSdkType != null) sb.append("    defaultSdkType: ").append(SENSITIVE_FIELD_PATTERN.matcher("defaultSdkType").matches() ? "[REDACTED]" : toIndentedString(defaultSdkType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -281,6 +286,7 @@ public class UnifiedriskPaymentSdk {
     if (maxTimeout != null) sb.append("    maxTimeout: ").append(toIndentedString(maxTimeout)).append("\n");
     if (flowType != null) sb.append("    flowType: ").append(toIndentedString(flowType)).append("\n");
     if (defaultSdkType != null) sb.append("    defaultSdkType: ").append(toIndentedString(defaultSdkType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

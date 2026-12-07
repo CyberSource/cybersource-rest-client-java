@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains authentication information associated with the token, including details about authenticated identities. 
  */
 @ApiModel(description = "Contains authentication information associated with the token, including details about authenticated identities. ")
 
-public class Ptsv2paymentsTokenInformationTokenAuthenticationInformation {
+public class Ptsv2paymentsTokenInformationTokenAuthenticationInformation extends ModelExtensions {
   @SerializedName("authenticatedIdentities")
   private List<Ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenticatedIdentities> authenticatedIdentities = null;
 
@@ -72,12 +73,15 @@ public class Ptsv2paymentsTokenInformationTokenAuthenticationInformation {
       return false;
     }
     Ptsv2paymentsTokenInformationTokenAuthenticationInformation ptsv2paymentsTokenInformationTokenAuthenticationInformation = (Ptsv2paymentsTokenInformationTokenAuthenticationInformation) o;
-    return Objects.equals(this.authenticatedIdentities, ptsv2paymentsTokenInformationTokenAuthenticationInformation.authenticatedIdentities);
+    return Objects.equals(this.authenticatedIdentities, ptsv2paymentsTokenInformationTokenAuthenticationInformation.authenticatedIdentities) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authenticatedIdentities);
+    int hashCode = Objects.hash(authenticatedIdentities);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -105,6 +109,7 @@ public class Ptsv2paymentsTokenInformationTokenAuthenticationInformation {
     sb.append("class Ptsv2paymentsTokenInformationTokenAuthenticationInformation {\n");
     
     if (authenticatedIdentities != null) sb.append("    authenticatedIdentities: ").append(SENSITIVE_FIELD_PATTERN.matcher("authenticatedIdentities").matches() ? "[REDACTED]" : toIndentedString(authenticatedIdentities)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -124,6 +129,7 @@ public class Ptsv2paymentsTokenInformationTokenAuthenticationInformation {
     sb.append("class Ptsv2paymentsTokenInformationTokenAuthenticationInformation {\n");
     
     if (authenticatedIdentities != null) sb.append("    authenticatedIdentities: ").append(toIndentedString(authenticatedIdentities)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

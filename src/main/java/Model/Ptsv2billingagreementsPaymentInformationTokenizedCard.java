@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsPaymentInformationTokenizedCard
  */
 
-public class Ptsv2billingagreementsPaymentInformationTokenizedCard {
+public class Ptsv2billingagreementsPaymentInformationTokenizedCard extends ModelExtensions {
   @SerializedName("cryptogram")
   private String cryptogram = null;
 
@@ -170,12 +171,15 @@ public class Ptsv2billingagreementsPaymentInformationTokenizedCard {
         Objects.equals(this.expirationYear, ptsv2billingagreementsPaymentInformationTokenizedCard.expirationYear) &&
         Objects.equals(this.number, ptsv2billingagreementsPaymentInformationTokenizedCard.number) &&
         Objects.equals(this.transactionType, ptsv2billingagreementsPaymentInformationTokenizedCard.transactionType) &&
-        Objects.equals(this.type, ptsv2billingagreementsPaymentInformationTokenizedCard.type);
+        Objects.equals(this.type, ptsv2billingagreementsPaymentInformationTokenizedCard.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cryptogram, expirationMonth, expirationYear, number, transactionType, type);
+    int hashCode = Objects.hash(cryptogram, expirationMonth, expirationYear, number, transactionType, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class Ptsv2billingagreementsPaymentInformationTokenizedCard {
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
     if (transactionType != null) sb.append("    transactionType: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionType").matches() ? "[REDACTED]" : toIndentedString(transactionType)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class Ptsv2billingagreementsPaymentInformationTokenizedCard {
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
     if (transactionType != null) sb.append("    transactionType: ").append(toIndentedString(transactionType)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

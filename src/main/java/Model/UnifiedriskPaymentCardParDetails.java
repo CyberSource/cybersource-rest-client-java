@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentCardParDetails
  */
 
-public class UnifiedriskPaymentCardParDetails {
+public class UnifiedriskPaymentCardParDetails extends ModelExtensions {
   @SerializedName("parId")
   private String parId = null;
 
@@ -60,12 +61,15 @@ public class UnifiedriskPaymentCardParDetails {
       return false;
     }
     UnifiedriskPaymentCardParDetails unifiedriskPaymentCardParDetails = (UnifiedriskPaymentCardParDetails) o;
-    return Objects.equals(this.parId, unifiedriskPaymentCardParDetails.parId);
+    return Objects.equals(this.parId, unifiedriskPaymentCardParDetails.parId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(parId);
+    int hashCode = Objects.hash(parId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class UnifiedriskPaymentCardParDetails {
     sb.append("class UnifiedriskPaymentCardParDetails {\n");
     
     if (parId != null) sb.append("    parId: ").append(SENSITIVE_FIELD_PATTERN.matcher("parId").matches() ? "[REDACTED]" : toIndentedString(parId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class UnifiedriskPaymentCardParDetails {
     sb.append("class UnifiedriskPaymentCardParDetails {\n");
     
     if (parId != null) sb.append("    parId: ").append(toIndentedString(parId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

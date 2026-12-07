@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Dmsv3devicesdeassociateDevices
  */
 
-public class Dmsv3devicesdeassociateDevices {
+public class Dmsv3devicesdeassociateDevices extends ModelExtensions {
   @SerializedName("deviceId")
   private String deviceId = null;
 
@@ -104,12 +105,15 @@ public class Dmsv3devicesdeassociateDevices {
     Dmsv3devicesdeassociateDevices dmsv3devicesdeassociateDevices = (Dmsv3devicesdeassociateDevices) o;
     return Objects.equals(this.deviceId, dmsv3devicesdeassociateDevices.deviceId) &&
         Objects.equals(this.reason, dmsv3devicesdeassociateDevices.reason) &&
-        Objects.equals(this.code, dmsv3devicesdeassociateDevices.code);
+        Objects.equals(this.code, dmsv3devicesdeassociateDevices.code) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(deviceId, reason, code);
+    int hashCode = Objects.hash(deviceId, reason, code);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Dmsv3devicesdeassociateDevices {
     if (deviceId != null) sb.append("    deviceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceId").matches() ? "[REDACTED]" : toIndentedString(deviceId)).append("\n");
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Dmsv3devicesdeassociateDevices {
     if (deviceId != null) sb.append("    deviceId: ").append(toIndentedString(deviceId)).append("\n");
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

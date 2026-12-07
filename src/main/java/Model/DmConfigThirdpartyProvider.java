@@ -30,12 +30,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigThirdpartyProvider
  */
 
-public class DmConfigThirdpartyProvider {
+public class DmConfigThirdpartyProvider extends ModelExtensions {
   @SerializedName("accurint")
   private DmConfigThirdpartyProviderAccurint accurint = null;
 
@@ -199,12 +200,15 @@ public class DmConfigThirdpartyProvider {
         Objects.equals(this.emailage, dmConfigThirdpartyProvider.emailage) &&
         Objects.equals(this.perseuss, dmConfigThirdpartyProvider.perseuss) &&
         Objects.equals(this.signifyd, dmConfigThirdpartyProvider.signifyd) &&
-        Objects.equals(this.targus, dmConfigThirdpartyProvider.targus);
+        Objects.equals(this.targus, dmConfigThirdpartyProvider.targus) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accurint, credilink, ekata, emailage, perseuss, signifyd, targus);
+    int hashCode = Objects.hash(accurint, credilink, ekata, emailage, perseuss, signifyd, targus);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -238,6 +242,7 @@ public class DmConfigThirdpartyProvider {
     if (perseuss != null) sb.append("    perseuss: ").append(SENSITIVE_FIELD_PATTERN.matcher("perseuss").matches() ? "[REDACTED]" : toIndentedString(perseuss)).append("\n");
     if (signifyd != null) sb.append("    signifyd: ").append(SENSITIVE_FIELD_PATTERN.matcher("signifyd").matches() ? "[REDACTED]" : toIndentedString(signifyd)).append("\n");
     if (targus != null) sb.append("    targus: ").append(SENSITIVE_FIELD_PATTERN.matcher("targus").matches() ? "[REDACTED]" : toIndentedString(targus)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -263,6 +268,7 @@ public class DmConfigThirdpartyProvider {
     if (perseuss != null) sb.append("    perseuss: ").append(toIndentedString(perseuss)).append("\n");
     if (signifyd != null) sb.append("    signifyd: ").append(toIndentedString(signifyd)).append("\n");
     if (targus != null) sb.append("    targus: ").append(toIndentedString(targus)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

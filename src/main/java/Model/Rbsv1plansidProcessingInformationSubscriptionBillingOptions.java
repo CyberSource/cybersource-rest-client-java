@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Rbsv1plansidProcessingInformationSubscriptionBillingOptions
  */
 
-public class Rbsv1plansidProcessingInformationSubscriptionBillingOptions {
+public class Rbsv1plansidProcessingInformationSubscriptionBillingOptions extends ModelExtensions {
   @SerializedName("applyTo")
   private String applyTo = null;
 
@@ -60,12 +61,15 @@ public class Rbsv1plansidProcessingInformationSubscriptionBillingOptions {
       return false;
     }
     Rbsv1plansidProcessingInformationSubscriptionBillingOptions rbsv1plansidProcessingInformationSubscriptionBillingOptions = (Rbsv1plansidProcessingInformationSubscriptionBillingOptions) o;
-    return Objects.equals(this.applyTo, rbsv1plansidProcessingInformationSubscriptionBillingOptions.applyTo);
+    return Objects.equals(this.applyTo, rbsv1plansidProcessingInformationSubscriptionBillingOptions.applyTo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(applyTo);
+    int hashCode = Objects.hash(applyTo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Rbsv1plansidProcessingInformationSubscriptionBillingOptions {
     sb.append("class Rbsv1plansidProcessingInformationSubscriptionBillingOptions {\n");
     
     if (applyTo != null) sb.append("    applyTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("applyTo").matches() ? "[REDACTED]" : toIndentedString(applyTo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Rbsv1plansidProcessingInformationSubscriptionBillingOptions {
     sb.append("class Rbsv1plansidProcessingInformationSubscriptionBillingOptions {\n");
     
     if (applyTo != null) sb.append("    applyTo: ").append(toIndentedString(applyTo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

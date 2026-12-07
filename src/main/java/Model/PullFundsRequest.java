@@ -31,12 +31,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PullFundsRequest
  */
 
-public class PullFundsRequest {
+public class PullFundsRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv1pullfundstransferClientReferenceInformation clientReferenceInformation = null;
 
@@ -222,12 +223,15 @@ public class PullFundsRequest {
         Objects.equals(this.senderInformation, pullFundsRequest.senderInformation) &&
         Objects.equals(this.buyerInformation, pullFundsRequest.buyerInformation) &&
         Objects.equals(this.aggregatorInformation, pullFundsRequest.aggregatorInformation) &&
-        Objects.equals(this.merchantInformation, pullFundsRequest.merchantInformation);
+        Objects.equals(this.merchantInformation, pullFundsRequest.merchantInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, orderInformation, processingInformation, recipientInformation, senderInformation, buyerInformation, aggregatorInformation, merchantInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, orderInformation, processingInformation, recipientInformation, senderInformation, buyerInformation, aggregatorInformation, merchantInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -262,6 +266,7 @@ public class PullFundsRequest {
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerInformation").matches() ? "[REDACTED]" : toIndentedString(buyerInformation)).append("\n");
     if (aggregatorInformation != null) sb.append("    aggregatorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("aggregatorInformation").matches() ? "[REDACTED]" : toIndentedString(aggregatorInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -288,6 +293,7 @@ public class PullFundsRequest {
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(toIndentedString(buyerInformation)).append("\n");
     if (aggregatorInformation != null) sb.append("    aggregatorInformation: ").append(toIndentedString(aggregatorInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

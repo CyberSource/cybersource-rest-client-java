@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsConfigurationSetupDigitalPayments
  */
 
-public class PaymentsConfigurationSetupDigitalPayments {
+public class PaymentsConfigurationSetupDigitalPayments extends ModelExtensions {
   @SerializedName("subscriptionStatus")
   private PaymentsConfigurationSetupCardProcessingSubscriptionStatus subscriptionStatus = null;
 
@@ -61,12 +62,15 @@ public class PaymentsConfigurationSetupDigitalPayments {
       return false;
     }
     PaymentsConfigurationSetupDigitalPayments paymentsConfigurationSetupDigitalPayments = (PaymentsConfigurationSetupDigitalPayments) o;
-    return Objects.equals(this.subscriptionStatus, paymentsConfigurationSetupDigitalPayments.subscriptionStatus);
+    return Objects.equals(this.subscriptionStatus, paymentsConfigurationSetupDigitalPayments.subscriptionStatus) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(subscriptionStatus);
+    int hashCode = Objects.hash(subscriptionStatus);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PaymentsConfigurationSetupDigitalPayments {
     sb.append("class PaymentsConfigurationSetupDigitalPayments {\n");
     
     if (subscriptionStatus != null) sb.append("    subscriptionStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionStatus").matches() ? "[REDACTED]" : toIndentedString(subscriptionStatus)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PaymentsConfigurationSetupDigitalPayments {
     sb.append("class PaymentsConfigurationSetupDigitalPayments {\n");
     
     if (subscriptionStatus != null) sb.append("    subscriptionStatus: ").append(toIndentedString(subscriptionStatus)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

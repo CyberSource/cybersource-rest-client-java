@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentInformationEWallet
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentInformationEWallet {
+public class PtsV2PaymentsPost201ResponsePaymentInformationEWallet extends ModelExtensions {
   @SerializedName("fundingSource")
   private String fundingSource = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationEWallet {
     }
     PtsV2PaymentsPost201ResponsePaymentInformationEWallet ptsV2PaymentsPost201ResponsePaymentInformationEWallet = (PtsV2PaymentsPost201ResponsePaymentInformationEWallet) o;
     return Objects.equals(this.fundingSource, ptsV2PaymentsPost201ResponsePaymentInformationEWallet.fundingSource) &&
-        Objects.equals(this.accountId, ptsV2PaymentsPost201ResponsePaymentInformationEWallet.accountId);
+        Objects.equals(this.accountId, ptsV2PaymentsPost201ResponsePaymentInformationEWallet.accountId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fundingSource, accountId);
+    int hashCode = Objects.hash(fundingSource, accountId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationEWallet {
     
     if (fundingSource != null) sb.append("    fundingSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundingSource").matches() ? "[REDACTED]" : toIndentedString(fundingSource)).append("\n");
     if (accountId != null) sb.append("    accountId: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountId").matches() ? "[REDACTED]" : toIndentedString(accountId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationEWallet {
     
     if (fundingSource != null) sb.append("    fundingSource: ").append(toIndentedString(fundingSource)).append("\n");
     if (accountId != null) sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

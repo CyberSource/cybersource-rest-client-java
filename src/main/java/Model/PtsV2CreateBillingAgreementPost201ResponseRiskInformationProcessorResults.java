@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults
  */
 
-public class PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults {
+public class PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults extends ModelExtensions {
   @SerializedName("riskScore")
   private String riskScore = null;
 
@@ -60,12 +61,15 @@ public class PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorR
       return false;
     }
     PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults ptsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults = (PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults) o;
-    return Objects.equals(this.riskScore, ptsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults.riskScore);
+    return Objects.equals(this.riskScore, ptsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults.riskScore) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(riskScore);
+    int hashCode = Objects.hash(riskScore);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorR
     sb.append("class PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults {\n");
     
     if (riskScore != null) sb.append("    riskScore: ").append(SENSITIVE_FIELD_PATTERN.matcher("riskScore").matches() ? "[REDACTED]" : toIndentedString(riskScore)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorR
     sb.append("class PtsV2CreateBillingAgreementPost201ResponseRiskInformationProcessorResults {\n");
     
     if (riskScore != null) sb.append("    riskScore: ").append(toIndentedString(riskScore)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

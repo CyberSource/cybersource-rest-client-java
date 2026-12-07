@@ -28,12 +28,13 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskThirdPartyRisk
  */
 
-public class UnifiedriskThirdPartyRisk {
+public class UnifiedriskThirdPartyRisk extends ModelExtensions {
   @SerializedName("authenticationFailedReason")
   private String authenticationFailedReason = null;
 
@@ -1084,12 +1085,15 @@ public class UnifiedriskThirdPartyRisk {
         Objects.equals(this.wifiAccuracy, unifiedriskThirdPartyRisk.wifiAccuracy) &&
         Objects.equals(this.wifiLatitude, unifiedriskThirdPartyRisk.wifiLatitude) &&
         Objects.equals(this.wifiLongitude, unifiedriskThirdPartyRisk.wifiLongitude) &&
-        Objects.equals(this.rawData, unifiedriskThirdPartyRisk.rawData);
+        Objects.equals(this.rawData, unifiedriskThirdPartyRisk.rawData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authenticationFailedReason, authenticationMethod, authenticationServiceType, authenticationStatus, browserAnomaly, browserCrawlerIdentification, browserHTTPInfo, browserHTTPInfoAnomaly, browserInfo, browserLanguage, browserLanguageAnomaly, browserStringMismatch, browserVersionId, deviceFingerprint, deviceFingerprintFirstSeen, deviceFingerprintResult, deviceFingerprintScore, deviceFirstSeenDate, deviceIdConfidence, deviceMatchResult, deviceRootJailBreak, deviceRootJailBreakReason, deviceScore, deviceScoreReason, digitalId, digitalIdConfidence, digitalIdTrustScoreRating, digitalIdTrustScoreReasonCode, loginVerificationResult, loginVerificationRulesHit, loginVerificationScore, nameVerificationResult, nameVerificationRulesHit, nameVerificationScore, overallAssessment, overallAssessmentReason, phoneVerificationResult, phoneVerificationScore, profiledDeviceType, providerName, refNumber, virtualDeviceIdentification, wifiAccuracy, wifiLatitude, wifiLongitude, rawData);
+    int hashCode = Objects.hash(authenticationFailedReason, authenticationMethod, authenticationServiceType, authenticationStatus, browserAnomaly, browserCrawlerIdentification, browserHTTPInfo, browserHTTPInfoAnomaly, browserInfo, browserLanguage, browserLanguageAnomaly, browserStringMismatch, browserVersionId, deviceFingerprint, deviceFingerprintFirstSeen, deviceFingerprintResult, deviceFingerprintScore, deviceFirstSeenDate, deviceIdConfidence, deviceMatchResult, deviceRootJailBreak, deviceRootJailBreakReason, deviceScore, deviceScoreReason, digitalId, digitalIdConfidence, digitalIdTrustScoreRating, digitalIdTrustScoreReasonCode, loginVerificationResult, loginVerificationRulesHit, loginVerificationScore, nameVerificationResult, nameVerificationRulesHit, nameVerificationScore, overallAssessment, overallAssessmentReason, phoneVerificationResult, phoneVerificationScore, profiledDeviceType, providerName, refNumber, virtualDeviceIdentification, wifiAccuracy, wifiLatitude, wifiLongitude, rawData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1162,6 +1166,7 @@ public class UnifiedriskThirdPartyRisk {
     if (wifiLatitude != null) sb.append("    wifiLatitude: ").append(SENSITIVE_FIELD_PATTERN.matcher("wifiLatitude").matches() ? "[REDACTED]" : toIndentedString(wifiLatitude)).append("\n");
     if (wifiLongitude != null) sb.append("    wifiLongitude: ").append(SENSITIVE_FIELD_PATTERN.matcher("wifiLongitude").matches() ? "[REDACTED]" : toIndentedString(wifiLongitude)).append("\n");
     if (rawData != null) sb.append("    rawData: ").append(SENSITIVE_FIELD_PATTERN.matcher("rawData").matches() ? "[REDACTED]" : toIndentedString(rawData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1226,6 +1231,7 @@ public class UnifiedriskThirdPartyRisk {
     if (wifiLatitude != null) sb.append("    wifiLatitude: ").append(toIndentedString(wifiLatitude)).append("\n");
     if (wifiLongitude != null) sb.append("    wifiLongitude: ").append(toIndentedString(wifiLongitude)).append("\n");
     if (rawData != null) sb.append("    rawData: ").append(toIndentedString(rawData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

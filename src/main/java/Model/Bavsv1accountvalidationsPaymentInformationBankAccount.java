@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Bavsv1accountvalidationsPaymentInformationBankAccount
  */
 
-public class Bavsv1accountvalidationsPaymentInformationBankAccount {
+public class Bavsv1accountvalidationsPaymentInformationBankAccount extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -60,12 +61,15 @@ public class Bavsv1accountvalidationsPaymentInformationBankAccount {
       return false;
     }
     Bavsv1accountvalidationsPaymentInformationBankAccount bavsv1accountvalidationsPaymentInformationBankAccount = (Bavsv1accountvalidationsPaymentInformationBankAccount) o;
-    return Objects.equals(this.number, bavsv1accountvalidationsPaymentInformationBankAccount.number);
+    return Objects.equals(this.number, bavsv1accountvalidationsPaymentInformationBankAccount.number) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number);
+    int hashCode = Objects.hash(number);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Bavsv1accountvalidationsPaymentInformationBankAccount {
     sb.append("class Bavsv1accountvalidationsPaymentInformationBankAccount {\n");
     
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Bavsv1accountvalidationsPaymentInformationBankAccount {
     sb.append("class Bavsv1accountvalidationsPaymentInformationBankAccount {\n");
     
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
