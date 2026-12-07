@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsProcessingInformationRecurringOptions
  */
 
-public class Ptsv2paymentsidrefundsProcessingInformationRecurringOptions {
+public class Ptsv2paymentsidrefundsProcessingInformationRecurringOptions extends ModelExtensions {
   @SerializedName("loanPayment")
   private Boolean loanPayment = false;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsidrefundsProcessingInformationRecurringOptions {
       return false;
     }
     Ptsv2paymentsidrefundsProcessingInformationRecurringOptions ptsv2paymentsidrefundsProcessingInformationRecurringOptions = (Ptsv2paymentsidrefundsProcessingInformationRecurringOptions) o;
-    return Objects.equals(this.loanPayment, ptsv2paymentsidrefundsProcessingInformationRecurringOptions.loanPayment);
+    return Objects.equals(this.loanPayment, ptsv2paymentsidrefundsProcessingInformationRecurringOptions.loanPayment) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(loanPayment);
+    int hashCode = Objects.hash(loanPayment);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsidrefundsProcessingInformationRecurringOptions {
     sb.append("class Ptsv2paymentsidrefundsProcessingInformationRecurringOptions {\n");
     
     if (loanPayment != null) sb.append("    loanPayment: ").append(SENSITIVE_FIELD_PATTERN.matcher("loanPayment").matches() ? "[REDACTED]" : toIndentedString(loanPayment)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsidrefundsProcessingInformationRecurringOptions {
     sb.append("class Ptsv2paymentsidrefundsProcessingInformationRecurringOptions {\n");
     
     if (loanPayment != null) sb.append("    loanPayment: ").append(toIndentedString(loanPayment)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

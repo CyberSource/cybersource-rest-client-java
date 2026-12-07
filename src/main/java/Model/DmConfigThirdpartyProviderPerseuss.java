@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigThirdpartyProviderPerseuss
  */
 
-public class DmConfigThirdpartyProviderPerseuss {
+public class DmConfigThirdpartyProviderPerseuss extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -105,12 +106,15 @@ public class DmConfigThirdpartyProviderPerseuss {
     DmConfigThirdpartyProviderPerseuss dmConfigThirdpartyProviderPerseuss = (DmConfigThirdpartyProviderPerseuss) o;
     return Objects.equals(this.enabled, dmConfigThirdpartyProviderPerseuss.enabled) &&
         Objects.equals(this.enableRealTime, dmConfigThirdpartyProviderPerseuss.enableRealTime) &&
-        Objects.equals(this.credentials, dmConfigThirdpartyProviderPerseuss.credentials);
+        Objects.equals(this.credentials, dmConfigThirdpartyProviderPerseuss.credentials) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, enableRealTime, credentials);
+    int hashCode = Objects.hash(enabled, enableRealTime, credentials);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class DmConfigThirdpartyProviderPerseuss {
     if (enabled != null) sb.append("    enabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabled").matches() ? "[REDACTED]" : toIndentedString(enabled)).append("\n");
     if (enableRealTime != null) sb.append("    enableRealTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableRealTime").matches() ? "[REDACTED]" : toIndentedString(enableRealTime)).append("\n");
     if (credentials != null) sb.append("    credentials: ").append(SENSITIVE_FIELD_PATTERN.matcher("credentials").matches() ? "[REDACTED]" : toIndentedString(credentials)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class DmConfigThirdpartyProviderPerseuss {
     if (enabled != null) sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     if (enableRealTime != null) sb.append("    enableRealTime: ").append(toIndentedString(enableRealTime)).append("\n");
     if (credentials != null) sb.append("    credentials: ").append(toIndentedString(credentials)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * MPP challenge context received from the merchant&#39;s 402 response.
  */
 @ApiModel(description = "MPP challenge context received from the merchant's 402 response.")
 
-public class Iccv1mppcredentialsChallenge {
+public class Iccv1mppcredentialsChallenge extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -223,12 +224,15 @@ public class Iccv1mppcredentialsChallenge {
         Objects.equals(this.acceptedNetworks, iccv1mppcredentialsChallenge.acceptedNetworks) &&
         Objects.equals(this.merchantId, iccv1mppcredentialsChallenge.merchantId) &&
         Objects.equals(this.merchantName, iccv1mppcredentialsChallenge.merchantName) &&
-        Objects.equals(this.encryptionJwk, iccv1mppcredentialsChallenge.encryptionJwk);
+        Objects.equals(this.encryptionJwk, iccv1mppcredentialsChallenge.encryptionJwk) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, realm, amount, currency, acceptedNetworks, merchantId, merchantName, encryptionJwk);
+    int hashCode = Objects.hash(id, realm, amount, currency, acceptedNetworks, merchantId, merchantName, encryptionJwk);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -263,6 +267,7 @@ public class Iccv1mppcredentialsChallenge {
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantName").matches() ? "[REDACTED]" : toIndentedString(merchantName)).append("\n");
     if (encryptionJwk != null) sb.append("    encryptionJwk: ").append(SENSITIVE_FIELD_PATTERN.matcher("encryptionJwk").matches() ? "[REDACTED]" : toIndentedString(encryptionJwk)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -289,6 +294,7 @@ public class Iccv1mppcredentialsChallenge {
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(toIndentedString(merchantName)).append("\n");
     if (encryptionJwk != null) sb.append("    encryptionJwk: ").append(toIndentedString(encryptionJwk)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,13 +27,14 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Processor configuration for the product. 
  */
 @ApiModel(description = "Processor configuration for the product. ")
 
-public class AlternativePaymentsProcessorConfiguration {
+public class AlternativePaymentsProcessorConfiguration extends ModelExtensions {
   @SerializedName("paymentMethods")
   private Map<String, AlternativePaymentsPaymentMethodConfiguration> paymentMethods = null;
 
@@ -73,12 +74,15 @@ public class AlternativePaymentsProcessorConfiguration {
       return false;
     }
     AlternativePaymentsProcessorConfiguration alternativePaymentsProcessorConfiguration = (AlternativePaymentsProcessorConfiguration) o;
-    return Objects.equals(this.paymentMethods, alternativePaymentsProcessorConfiguration.paymentMethods);
+    return Objects.equals(this.paymentMethods, alternativePaymentsProcessorConfiguration.paymentMethods) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentMethods);
+    int hashCode = Objects.hash(paymentMethods);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -106,6 +110,7 @@ public class AlternativePaymentsProcessorConfiguration {
     sb.append("class AlternativePaymentsProcessorConfiguration {\n");
     
     if (paymentMethods != null) sb.append("    paymentMethods: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentMethods").matches() ? "[REDACTED]" : toIndentedString(paymentMethods)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -125,6 +130,7 @@ public class AlternativePaymentsProcessorConfiguration {
     sb.append("class AlternativePaymentsProcessorConfiguration {\n");
     
     if (paymentMethods != null) sb.append("    paymentMethods: ").append(toIndentedString(paymentMethods)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

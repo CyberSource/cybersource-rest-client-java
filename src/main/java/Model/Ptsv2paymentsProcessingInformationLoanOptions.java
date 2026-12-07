@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessingInformationLoanOptions
  */
 
-public class Ptsv2paymentsProcessingInformationLoanOptions {
+public class Ptsv2paymentsProcessingInformationLoanOptions extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsProcessingInformationLoanOptions {
     }
     Ptsv2paymentsProcessingInformationLoanOptions ptsv2paymentsProcessingInformationLoanOptions = (Ptsv2paymentsProcessingInformationLoanOptions) o;
     return Objects.equals(this.type, ptsv2paymentsProcessingInformationLoanOptions.type) &&
-        Objects.equals(this.assetType, ptsv2paymentsProcessingInformationLoanOptions.assetType);
+        Objects.equals(this.assetType, ptsv2paymentsProcessingInformationLoanOptions.assetType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, assetType);
+    int hashCode = Objects.hash(type, assetType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsProcessingInformationLoanOptions {
     
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (assetType != null) sb.append("    assetType: ").append(SENSITIVE_FIELD_PATTERN.matcher("assetType").matches() ? "[REDACTED]" : toIndentedString(assetType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsProcessingInformationLoanOptions {
     
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (assetType != null) sb.append("    assetType: ").append(toIndentedString(assetType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

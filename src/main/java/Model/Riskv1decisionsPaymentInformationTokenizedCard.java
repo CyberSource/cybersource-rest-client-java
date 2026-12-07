@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Use this object to submit a payment network token instead of card-based values.
  */
 @ApiModel(description = "Use this object to submit a payment network token instead of card-based values.")
 
-public class Riskv1decisionsPaymentInformationTokenizedCard {
+public class Riskv1decisionsPaymentInformationTokenizedCard extends ModelExtensions {
   @SerializedName("transactionType")
   private String transactionType = null;
 
@@ -149,12 +150,15 @@ public class Riskv1decisionsPaymentInformationTokenizedCard {
         Objects.equals(this.type, riskv1decisionsPaymentInformationTokenizedCard.type) &&
         Objects.equals(this.number, riskv1decisionsPaymentInformationTokenizedCard.number) &&
         Objects.equals(this.expirationMonth, riskv1decisionsPaymentInformationTokenizedCard.expirationMonth) &&
-        Objects.equals(this.expirationYear, riskv1decisionsPaymentInformationTokenizedCard.expirationYear);
+        Objects.equals(this.expirationYear, riskv1decisionsPaymentInformationTokenizedCard.expirationYear) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionType, type, number, expirationMonth, expirationYear);
+    int hashCode = Objects.hash(transactionType, type, number, expirationMonth, expirationYear);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Riskv1decisionsPaymentInformationTokenizedCard {
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationMonth").matches() ? "[REDACTED]" : toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Riskv1decisionsPaymentInformationTokenizedCard {
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

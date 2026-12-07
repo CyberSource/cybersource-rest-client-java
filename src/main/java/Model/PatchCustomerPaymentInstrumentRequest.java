@@ -33,12 +33,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PatchCustomerPaymentInstrumentRequest
  */
 
-public class PatchCustomerPaymentInstrumentRequest {
+public class PatchCustomerPaymentInstrumentRequest extends ModelExtensions {
   @SerializedName("_links")
   private DefaultPaymentInstrumentLinks links = null;
 
@@ -351,12 +352,15 @@ public class PatchCustomerPaymentInstrumentRequest {
         Objects.equals(this.merchantInformation, patchCustomerPaymentInstrumentRequest.merchantInformation) &&
         Objects.equals(this.instrumentIdentifier, patchCustomerPaymentInstrumentRequest.instrumentIdentifier) &&
         Objects.equals(this.metadata, patchCustomerPaymentInstrumentRequest.metadata) &&
-        Objects.equals(this.embedded, patchCustomerPaymentInstrumentRequest.embedded);
+        Objects.equals(this.embedded, patchCustomerPaymentInstrumentRequest.embedded) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, object, _default, state, type, bankAccount, card, buyerInformation, billTo, processingInformation, merchantInformation, instrumentIdentifier, metadata, embedded);
+    int hashCode = Objects.hash(links, id, object, _default, state, type, bankAccount, card, buyerInformation, billTo, processingInformation, merchantInformation, instrumentIdentifier, metadata, embedded);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -398,6 +402,7 @@ public class PatchCustomerPaymentInstrumentRequest {
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("metadata").matches() ? "[REDACTED]" : toIndentedString(metadata)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(SENSITIVE_FIELD_PATTERN.matcher("embedded").matches() ? "[REDACTED]" : toIndentedString(embedded)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -431,6 +436,7 @@ public class PatchCustomerPaymentInstrumentRequest {
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(toIndentedString(embedded)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

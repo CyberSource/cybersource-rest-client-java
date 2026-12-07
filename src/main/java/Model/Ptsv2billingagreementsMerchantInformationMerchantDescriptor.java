@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsMerchantInformationMerchantDescriptor
  */
 
-public class Ptsv2billingagreementsMerchantInformationMerchantDescriptor {
+public class Ptsv2billingagreementsMerchantInformationMerchantDescriptor extends ModelExtensions {
   @SerializedName("postalCode")
   private String postalCode = null;
 
@@ -126,12 +127,15 @@ public class Ptsv2billingagreementsMerchantInformationMerchantDescriptor {
     return Objects.equals(this.postalCode, ptsv2billingagreementsMerchantInformationMerchantDescriptor.postalCode) &&
         Objects.equals(this.contact, ptsv2billingagreementsMerchantInformationMerchantDescriptor.contact) &&
         Objects.equals(this.locality, ptsv2billingagreementsMerchantInformationMerchantDescriptor.locality) &&
-        Objects.equals(this.name, ptsv2billingagreementsMerchantInformationMerchantDescriptor.name);
+        Objects.equals(this.name, ptsv2billingagreementsMerchantInformationMerchantDescriptor.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(postalCode, contact, locality, name);
+    int hashCode = Objects.hash(postalCode, contact, locality, name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv2billingagreementsMerchantInformationMerchantDescriptor {
     if (contact != null) sb.append("    contact: ").append(SENSITIVE_FIELD_PATTERN.matcher("contact").matches() ? "[REDACTED]" : toIndentedString(contact)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv2billingagreementsMerchantInformationMerchantDescriptor {
     if (contact != null) sb.append("    contact: ").append(toIndentedString(contact)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

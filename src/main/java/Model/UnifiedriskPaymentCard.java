@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentCard
  */
 
-public class UnifiedriskPaymentCard {
+public class UnifiedriskPaymentCard extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -525,12 +526,15 @@ public class UnifiedriskPaymentCard {
         Objects.equals(this.expiryDate, unifiedriskPaymentCard.expiryDate) &&
         Objects.equals(this.entityId, unifiedriskPaymentCard.entityId) &&
         Objects.equals(this.binEntityId, unifiedriskPaymentCard.binEntityId) &&
-        Objects.equals(this.securityCode, unifiedriskPaymentCard.securityCode);
+        Objects.equals(this.securityCode, unifiedriskPaymentCard.securityCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, number, cardNetwork, type, subType, bin, expirationMonth, expirationYear, issueDate, issuerCountry, brand, sequenceNumber, last4, status, tokenTransactionType, tokenDetails, addedAtCheckout, parDetails, expiryDate, entityId, binEntityId, securityCode);
+    int hashCode = Objects.hash(name, number, cardNetwork, type, subType, bin, expirationMonth, expirationYear, issueDate, issuerCountry, brand, sequenceNumber, last4, status, tokenTransactionType, tokenDetails, addedAtCheckout, parDetails, expiryDate, entityId, binEntityId, securityCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -579,6 +583,7 @@ public class UnifiedriskPaymentCard {
     if (entityId != null) sb.append("    entityId: ").append(SENSITIVE_FIELD_PATTERN.matcher("entityId").matches() ? "[REDACTED]" : toIndentedString(entityId)).append("\n");
     if (binEntityId != null) sb.append("    binEntityId: ").append(SENSITIVE_FIELD_PATTERN.matcher("binEntityId").matches() ? "[REDACTED]" : toIndentedString(binEntityId)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -619,6 +624,7 @@ public class UnifiedriskPaymentCard {
     if (entityId != null) sb.append("    entityId: ").append(toIndentedString(entityId)).append("\n");
     if (binEntityId != null) sb.append("    binEntityId: ").append(toIndentedString(binEntityId)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

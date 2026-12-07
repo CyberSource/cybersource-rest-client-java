@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Frequency of the transaction. Specifies how often the transaction occurs. If the mandate contains a recurring instruction, a recurring frequency must be provided and the request.isRecurring flag should be set to true. 
  */
 @ApiModel(description = "Frequency of the transaction. Specifies how often the transaction occurs. If the mandate contains a recurring instruction, a recurring frequency must be provided and the request.isRecurring flag should be set to true. ")
 
-public class Iccv1instructionsRecurringPaymentInformation {
+public class Iccv1instructionsRecurringPaymentInformation extends ModelExtensions {
   @SerializedName("occurrence")
   private String occurrence = null;
 
@@ -39,10 +40,10 @@ public class Iccv1instructionsRecurringPaymentInformation {
   }
 
    /**
-   * Frequency of the transaction.   Possible values:     - &#x60;WEEKLY&#x60;   - &#x60;MONTHLY&#x60;   - &#x60;YEARLY&#x60; 
+   * (Optional) Frequency of the transaction.   Possible values:     - &#x60;WEEKLY&#x60;   - &#x60;MONTHLY&#x60;   - &#x60;YEARLY&#x60; 
    * @return occurrence
   **/
-  @ApiModelProperty(value = "Frequency of the transaction.   Possible values:     - `WEEKLY`   - `MONTHLY`   - `YEARLY` ")
+  @ApiModelProperty(value = "(Optional) Frequency of the transaction.   Possible values:     - `WEEKLY`   - `MONTHLY`   - `YEARLY` ")
   public String getOccurrence() {
     return occurrence;
   }
@@ -61,12 +62,15 @@ public class Iccv1instructionsRecurringPaymentInformation {
       return false;
     }
     Iccv1instructionsRecurringPaymentInformation iccv1instructionsRecurringPaymentInformation = (Iccv1instructionsRecurringPaymentInformation) o;
-    return Objects.equals(this.occurrence, iccv1instructionsRecurringPaymentInformation.occurrence);
+    return Objects.equals(this.occurrence, iccv1instructionsRecurringPaymentInformation.occurrence) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(occurrence);
+    int hashCode = Objects.hash(occurrence);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Iccv1instructionsRecurringPaymentInformation {
     sb.append("class Iccv1instructionsRecurringPaymentInformation {\n");
     
     if (occurrence != null) sb.append("    occurrence: ").append(SENSITIVE_FIELD_PATTERN.matcher("occurrence").matches() ? "[REDACTED]" : toIndentedString(occurrence)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Iccv1instructionsRecurringPaymentInformation {
     sb.append("class Iccv1instructionsRecurringPaymentInformation {\n");
     
     if (occurrence != null) sb.append("    occurrence: ").append(toIndentedString(occurrence)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

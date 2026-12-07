@@ -30,12 +30,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigCommonProcessors
  */
 
-public class CardProcessingConfigCommonProcessors {
+public class CardProcessingConfigCommonProcessors extends ModelExtensions {
   @SerializedName("batchGroup")
   private String batchGroup = null;
 
@@ -1213,12 +1214,15 @@ public class CardProcessingConfigCommonProcessors {
         Objects.equals(this.subMerchantPhoneNumber, cardProcessingConfigCommonProcessors.subMerchantPhoneNumber) &&
         Objects.equals(this.enablePosNetworkSwitching, cardProcessingConfigCommonProcessors.enablePosNetworkSwitching) &&
         Objects.equals(this.enableDynamicCurrencyConversion, cardProcessingConfigCommonProcessors.enableDynamicCurrencyConversion) &&
-        Objects.equals(this.merchantTier, cardProcessingConfigCommonProcessors.merchantTier);
+        Objects.equals(this.merchantTier, cardProcessingConfigCommonProcessors.merchantTier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(batchGroup, businessApplicationId, merchantVerificationValue, abaNumber, acquirer, acquirers, merchantId, terminalId, paymentTypes, currencies, visaAggregatorId, amexAggregatorId, masterCardAggregatorId, sicCode, allowMultipleBills, allowMerchantDescriptorOverride, enhancedData, fireSafetyIndicator, quasiCash, acquirerMerchantId, avsFormat, enableLongTransRefNo, enableLevel2, enableMultipleTransactionAdviceAddendum, amexTransactionAdviceAddendum1, enableMultiLineItems, enableTransactionReferenceNumber, enableAutoAuthReversalAfterVoid, enableExpresspayPanTranslation, enableCreditAuth, industryCode, sendAmexLevel2Data, softDescriptorType, vitalNumber, bankNumber, chainNumber, merchantBinNumber, merchantLocationNumber, storeID, travelAgencyCode, travelAgencyName, settlementCurrency, enableLeastCostRouting, enableCVVResponseIndicator, enableMultiCurrencyProcessing, transactionTypeIdentifier, subMerchantId, subMerchantEmail, subMerchantPhoneNumber, enablePosNetworkSwitching, enableDynamicCurrencyConversion, merchantTier);
+    int hashCode = Objects.hash(batchGroup, businessApplicationId, merchantVerificationValue, abaNumber, acquirer, acquirers, merchantId, terminalId, paymentTypes, currencies, visaAggregatorId, amexAggregatorId, masterCardAggregatorId, sicCode, allowMultipleBills, allowMerchantDescriptorOverride, enhancedData, fireSafetyIndicator, quasiCash, acquirerMerchantId, avsFormat, enableLongTransRefNo, enableLevel2, enableMultipleTransactionAdviceAddendum, amexTransactionAdviceAddendum1, enableMultiLineItems, enableTransactionReferenceNumber, enableAutoAuthReversalAfterVoid, enableExpresspayPanTranslation, enableCreditAuth, industryCode, sendAmexLevel2Data, softDescriptorType, vitalNumber, bankNumber, chainNumber, merchantBinNumber, merchantLocationNumber, storeID, travelAgencyCode, travelAgencyName, settlementCurrency, enableLeastCostRouting, enableCVVResponseIndicator, enableMultiCurrencyProcessing, transactionTypeIdentifier, subMerchantId, subMerchantEmail, subMerchantPhoneNumber, enablePosNetworkSwitching, enableDynamicCurrencyConversion, merchantTier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1297,6 +1301,7 @@ public class CardProcessingConfigCommonProcessors {
     if (enablePosNetworkSwitching != null) sb.append("    enablePosNetworkSwitching: ").append(SENSITIVE_FIELD_PATTERN.matcher("enablePosNetworkSwitching").matches() ? "[REDACTED]" : toIndentedString(enablePosNetworkSwitching)).append("\n");
     if (enableDynamicCurrencyConversion != null) sb.append("    enableDynamicCurrencyConversion: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableDynamicCurrencyConversion").matches() ? "[REDACTED]" : toIndentedString(enableDynamicCurrencyConversion)).append("\n");
     if (merchantTier != null) sb.append("    merchantTier: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantTier").matches() ? "[REDACTED]" : toIndentedString(merchantTier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1367,6 +1372,7 @@ public class CardProcessingConfigCommonProcessors {
     if (enablePosNetworkSwitching != null) sb.append("    enablePosNetworkSwitching: ").append(toIndentedString(enablePosNetworkSwitching)).append("\n");
     if (enableDynamicCurrencyConversion != null) sb.append("    enableDynamicCurrencyConversion: ").append(toIndentedString(enableDynamicCurrencyConversion)).append("\n");
     if (merchantTier != null) sb.append("    merchantTier: ").append(toIndentedString(merchantTier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

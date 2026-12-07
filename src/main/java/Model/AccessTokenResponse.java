@@ -22,12 +22,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AccessTokenResponse
  */
 
-public class AccessTokenResponse {
+public class AccessTokenResponse extends ModelExtensions {
     @SerializedName("access_token")
     private String accessToken = null;
 
@@ -185,12 +186,15 @@ public class AccessTokenResponse {
                 Objects.equals(this.expiresIn, accessTokenResponse.expiresIn) &&
                 Objects.equals(this.refreshTokenExpiresIn, accessTokenResponse.refreshTokenExpiresIn) &&
                 Objects.equals(this.scope, accessTokenResponse.scope) &&
-                Objects.equals(this.tokenType, accessTokenResponse.tokenType);
+                Objects.equals(this.tokenType, accessTokenResponse.tokenType) &&
+                super.equals(o);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(clientStatus, accessToken, refreshToken, expiresIn, refreshTokenExpiresIn, scope, tokenType);
+        int hashCode = Objects.hash(clientStatus, accessToken, refreshToken, expiresIn, refreshTokenExpiresIn, scope, tokenType);
+        int extraFieldsHashCode = super.hashCode();
+        return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
     }
 
     private static final java.util.regex.Pattern SENSITIVE_FIELD_PATTERN =
@@ -220,6 +224,7 @@ public class AccessTokenResponse {
         if (refreshTokenExpiresIn != null) sb.append("    refreshTokenExpiresIn: ").append(SENSITIVE_FIELD_PATTERN.matcher("refreshTokenExpiresIn").matches() ? "[REDACTED]" : toIndentedString(refreshTokenExpiresIn)).append("\n");
         if (scope != null) sb.append("    scope: ").append(SENSITIVE_FIELD_PATTERN.matcher("scope").matches() ? "[REDACTED]" : toIndentedString(scope)).append("\n");
         if (tokenType != null) sb.append("    tokenType: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenType").matches() ? "[REDACTED]" : toIndentedString(tokenType)).append("\n");
+        sb.append(toStringExtraFields());
         sb.append("}");
         return sb.toString();
     }
@@ -245,6 +250,7 @@ public class AccessTokenResponse {
         if (refreshTokenExpiresIn != null) sb.append("    refreshTokenExpiresIn: ").append(toIndentedString(refreshTokenExpiresIn)).append("\n");
         if (scope != null) sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
         if (tokenType != null) sb.append("    tokenType: ").append(toIndentedString(tokenType)).append("\n");
+        sb.append(toDebugStringExtraFields());
         sb.append("}");
         return sb.toString();
     }
@@ -255,7 +261,7 @@ public class AccessTokenResponse {
      */
     private String toIndentedString(java.lang.Object o) {
         if (o == null) {
-            return "null";
+           // return "null";
         }
         return o.toString().replace("\n", "\n    ");
     }

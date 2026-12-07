@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateFxRatesRequest
  */
 
-public class CreateFxRatesRequest {
+public class CreateFxRatesRequest extends ModelExtensions {
   @SerializedName("acquirerInformation")
   private Ptsv2payoutsfxratesAcquirerInformation acquirerInformation = null;
 
@@ -130,12 +131,15 @@ public class CreateFxRatesRequest {
     return Objects.equals(this.acquirerInformation, createFxRatesRequest.acquirerInformation) &&
         Objects.equals(this.orderInformation, createFxRatesRequest.orderInformation) &&
         Objects.equals(this.processingInformation, createFxRatesRequest.processingInformation) &&
-        Objects.equals(this.clientReferenceInformation, createFxRatesRequest.clientReferenceInformation);
+        Objects.equals(this.clientReferenceInformation, createFxRatesRequest.clientReferenceInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerInformation, orderInformation, processingInformation, clientReferenceInformation);
+    int hashCode = Objects.hash(acquirerInformation, orderInformation, processingInformation, clientReferenceInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class CreateFxRatesRequest {
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class CreateFxRatesRequest {
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

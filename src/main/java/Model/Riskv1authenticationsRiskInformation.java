@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsRiskInformation
  */
 
-public class Riskv1authenticationsRiskInformation {
+public class Riskv1authenticationsRiskInformation extends ModelExtensions {
   @SerializedName("buyerHistory")
   private Riskv1decisionsRiskInformationBuyerHistory buyerHistory = null;
 
@@ -61,12 +62,15 @@ public class Riskv1authenticationsRiskInformation {
       return false;
     }
     Riskv1authenticationsRiskInformation riskv1authenticationsRiskInformation = (Riskv1authenticationsRiskInformation) o;
-    return Objects.equals(this.buyerHistory, riskv1authenticationsRiskInformation.buyerHistory);
+    return Objects.equals(this.buyerHistory, riskv1authenticationsRiskInformation.buyerHistory) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(buyerHistory);
+    int hashCode = Objects.hash(buyerHistory);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Riskv1authenticationsRiskInformation {
     sb.append("class Riskv1authenticationsRiskInformation {\n");
     
     if (buyerHistory != null) sb.append("    buyerHistory: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerHistory").matches() ? "[REDACTED]" : toIndentedString(buyerHistory)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Riskv1authenticationsRiskInformation {
     sb.append("class Riskv1authenticationsRiskInformation {\n");
     
     if (buyerHistory != null) sb.append("    buyerHistory: ").append(toIndentedString(buyerHistory)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

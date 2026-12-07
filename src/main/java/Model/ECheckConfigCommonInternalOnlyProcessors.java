@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Name of the payment processor. Example - \&quot;wellsfargoach\&quot;
  */
 @ApiModel(description = "Name of the payment processor. Example - \"wellsfargoach\"")
 
-public class ECheckConfigCommonInternalOnlyProcessors {
+public class ECheckConfigCommonInternalOnlyProcessors extends ModelExtensions {
   @SerializedName("enableCCS")
   private Boolean enableCCS = null;
 
@@ -193,12 +194,15 @@ public class ECheckConfigCommonInternalOnlyProcessors {
         Objects.equals(this.portalSupportedPaytypes, echeckConfigCommonInternalOnlyProcessors.portalSupportedPaytypes) &&
         Objects.equals(this.settlementMethod, echeckConfigCommonInternalOnlyProcessors.settlementMethod) &&
         Objects.equals(this.verificationLevel, echeckConfigCommonInternalOnlyProcessors.verificationLevel) &&
-        Objects.equals(this.setCompletedState, echeckConfigCommonInternalOnlyProcessors.setCompletedState);
+        Objects.equals(this.setCompletedState, echeckConfigCommonInternalOnlyProcessors.setCompletedState) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enableCCS, terminalId, enable15anTransactionReferenceNumber, portalSupportedPaytypes, settlementMethod, verificationLevel, setCompletedState);
+    int hashCode = Objects.hash(enableCCS, terminalId, enable15anTransactionReferenceNumber, portalSupportedPaytypes, settlementMethod, verificationLevel, setCompletedState);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class ECheckConfigCommonInternalOnlyProcessors {
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementMethod").matches() ? "[REDACTED]" : toIndentedString(settlementMethod)).append("\n");
     if (verificationLevel != null) sb.append("    verificationLevel: ").append(SENSITIVE_FIELD_PATTERN.matcher("verificationLevel").matches() ? "[REDACTED]" : toIndentedString(verificationLevel)).append("\n");
     if (setCompletedState != null) sb.append("    setCompletedState: ").append(SENSITIVE_FIELD_PATTERN.matcher("setCompletedState").matches() ? "[REDACTED]" : toIndentedString(setCompletedState)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class ECheckConfigCommonInternalOnlyProcessors {
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(toIndentedString(settlementMethod)).append("\n");
     if (verificationLevel != null) sb.append("    verificationLevel: ").append(toIndentedString(verificationLevel)).append("\n");
     if (setCompletedState != null) sb.append("    setCompletedState: ").append(toIndentedString(setCompletedState)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -15,6 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import Model.Iccv1instructionsinstructionIdconfirmationsMandateReferenceData;
 import Model.Iccv1instructionsinstructionIdconfirmationsMerchantInformation;
 import Model.Iccv1instructionsinstructionIdconfirmationsOrderInformation;
 import Model.Iccv1instructionsinstructionIdconfirmationsProcessorInformation;
@@ -27,14 +28,23 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Iccv1instructionsinstructionIdconfirmationsConfirmationData
  */
 
-public class Iccv1instructionsinstructionIdconfirmationsConfirmationData {
+public class Iccv1instructionsinstructionIdconfirmationsConfirmationData extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Iccv1instructionsinstructionIdcredentialsClientReferenceInformation clientReferenceInformation = null;
+
+  @SerializedName("mandateReferenceData")
+  private List<Iccv1instructionsinstructionIdconfirmationsMandateReferenceData> mandateReferenceData = null;
+
+  @SerializedName("encryptedPurchaseData")
+  private String encryptedPurchaseData = null;
 
   @SerializedName("orderInformation")
   private Iccv1instructionsinstructionIdconfirmationsOrderInformation orderInformation = null;
@@ -61,6 +71,50 @@ public class Iccv1instructionsinstructionIdconfirmationsConfirmationData {
 
   public void setClientReferenceInformation(Iccv1instructionsinstructionIdcredentialsClientReferenceInformation clientReferenceInformation) {
     this.clientReferenceInformation = clientReferenceInformation;
+  }
+
+  public Iccv1instructionsinstructionIdconfirmationsConfirmationData mandateReferenceData(List<Iccv1instructionsinstructionIdconfirmationsMandateReferenceData> mandateReferenceData) {
+    this.mandateReferenceData = mandateReferenceData;
+    return this;
+  }
+
+  public Iccv1instructionsinstructionIdconfirmationsConfirmationData addMandateReferenceDataItem(Iccv1instructionsinstructionIdconfirmationsMandateReferenceData mandateReferenceDataItem) {
+    if (this.mandateReferenceData == null) {
+      this.mandateReferenceData = new ArrayList<Iccv1instructionsinstructionIdconfirmationsMandateReferenceData>();
+    }
+    this.mandateReferenceData.add(mandateReferenceDataItem);
+    return this;
+  }
+
+   /**
+   * (Conditional) Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. 
+   * @return mandateReferenceData
+  **/
+  @ApiModelProperty(value = "(Conditional) Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. ")
+  public List<Iccv1instructionsinstructionIdconfirmationsMandateReferenceData> getMandateReferenceData() {
+    return mandateReferenceData;
+  }
+
+  public void setMandateReferenceData(List<Iccv1instructionsinstructionIdconfirmationsMandateReferenceData> mandateReferenceData) {
+    this.mandateReferenceData = mandateReferenceData;
+  }
+
+  public Iccv1instructionsinstructionIdconfirmationsConfirmationData encryptedPurchaseData(String encryptedPurchaseData) {
+    this.encryptedPurchaseData = encryptedPurchaseData;
+    return this;
+  }
+
+   /**
+   * (Optional) For purchase intents created with Credentials for instruction only. Order and shipping data in JWE form; decrypted only in the event of a dispute. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; send it when you want the order and shipping details kept on record for dispute resolution.
+   * @return encryptedPurchaseData
+  **/
+  @ApiModelProperty(value = "(Optional) For purchase intents created with Credentials for instruction only. Order and shipping data in JWE form; decrypted only in the event of a dispute. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; send it when you want the order and shipping details kept on record for dispute resolution.")
+  public String getEncryptedPurchaseData() {
+    return encryptedPurchaseData;
+  }
+
+  public void setEncryptedPurchaseData(String encryptedPurchaseData) {
+    this.encryptedPurchaseData = encryptedPurchaseData;
   }
 
   public Iccv1instructionsinstructionIdconfirmationsConfirmationData orderInformation(Iccv1instructionsinstructionIdconfirmationsOrderInformation orderInformation) {
@@ -128,14 +182,19 @@ public class Iccv1instructionsinstructionIdconfirmationsConfirmationData {
     }
     Iccv1instructionsinstructionIdconfirmationsConfirmationData iccv1instructionsinstructionIdconfirmationsConfirmationData = (Iccv1instructionsinstructionIdconfirmationsConfirmationData) o;
     return Objects.equals(this.clientReferenceInformation, iccv1instructionsinstructionIdconfirmationsConfirmationData.clientReferenceInformation) &&
+        Objects.equals(this.mandateReferenceData, iccv1instructionsinstructionIdconfirmationsConfirmationData.mandateReferenceData) &&
+        Objects.equals(this.encryptedPurchaseData, iccv1instructionsinstructionIdconfirmationsConfirmationData.encryptedPurchaseData) &&
         Objects.equals(this.orderInformation, iccv1instructionsinstructionIdconfirmationsConfirmationData.orderInformation) &&
         Objects.equals(this.merchantInformation, iccv1instructionsinstructionIdconfirmationsConfirmationData.merchantInformation) &&
-        Objects.equals(this.processorInformation, iccv1instructionsinstructionIdconfirmationsConfirmationData.processorInformation);
+        Objects.equals(this.processorInformation, iccv1instructionsinstructionIdconfirmationsConfirmationData.processorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, orderInformation, merchantInformation, processorInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, mandateReferenceData, encryptedPurchaseData, orderInformation, merchantInformation, processorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,9 +222,12 @@ public class Iccv1instructionsinstructionIdconfirmationsConfirmationData {
     sb.append("class Iccv1instructionsinstructionIdconfirmationsConfirmationData {\n");
     
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
+    if (mandateReferenceData != null) sb.append("    mandateReferenceData: ").append(SENSITIVE_FIELD_PATTERN.matcher("mandateReferenceData").matches() ? "[REDACTED]" : toIndentedString(mandateReferenceData)).append("\n");
+    if (encryptedPurchaseData != null) sb.append("    encryptedPurchaseData: ").append(SENSITIVE_FIELD_PATTERN.matcher("encryptedPurchaseData").matches() ? "[REDACTED]" : toIndentedString(encryptedPurchaseData)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,9 +247,12 @@ public class Iccv1instructionsinstructionIdconfirmationsConfirmationData {
     sb.append("class Iccv1instructionsinstructionIdconfirmationsConfirmationData {\n");
     
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
+    if (mandateReferenceData != null) sb.append("    mandateReferenceData: ").append(toIndentedString(mandateReferenceData)).append("\n");
+    if (encryptedPurchaseData != null) sb.append("    encryptedPurchaseData: ").append(toIndentedString(encryptedPurchaseData)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

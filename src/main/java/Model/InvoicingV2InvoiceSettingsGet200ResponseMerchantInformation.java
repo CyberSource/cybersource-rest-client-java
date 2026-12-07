@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoiceSettingsGet200ResponseMerchantInformation
  */
 
-public class InvoicingV2InvoiceSettingsGet200ResponseMerchantInformation {
+public class InvoicingV2InvoiceSettingsGet200ResponseMerchantInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -105,12 +106,15 @@ public class InvoicingV2InvoiceSettingsGet200ResponseMerchantInformation {
     InvoicingV2InvoiceSettingsGet200ResponseMerchantInformation invoicingV2InvoiceSettingsGet200ResponseMerchantInformation = (InvoicingV2InvoiceSettingsGet200ResponseMerchantInformation) o;
     return Objects.equals(this.name, invoicingV2InvoiceSettingsGet200ResponseMerchantInformation.name) &&
         Objects.equals(this.phone, invoicingV2InvoiceSettingsGet200ResponseMerchantInformation.phone) &&
-        Objects.equals(this.addressDetails, invoicingV2InvoiceSettingsGet200ResponseMerchantInformation.addressDetails);
+        Objects.equals(this.addressDetails, invoicingV2InvoiceSettingsGet200ResponseMerchantInformation.addressDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, phone, addressDetails);
+    int hashCode = Objects.hash(name, phone, addressDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class InvoicingV2InvoiceSettingsGet200ResponseMerchantInformation {
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (phone != null) sb.append("    phone: ").append(SENSITIVE_FIELD_PATTERN.matcher("phone").matches() ? "[REDACTED]" : toIndentedString(phone)).append("\n");
     if (addressDetails != null) sb.append("    addressDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("addressDetails").matches() ? "[REDACTED]" : toIndentedString(addressDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class InvoicingV2InvoiceSettingsGet200ResponseMerchantInformation {
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (phone != null) sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
     if (addressDetails != null) sb.append("    addressDetails: ").append(toIndentedString(addressDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

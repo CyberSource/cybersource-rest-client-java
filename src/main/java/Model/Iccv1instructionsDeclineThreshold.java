@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Decline Threshold data. Defines the maximum transaction amount the consumer is willing to authorize under this mandate.
  */
 @ApiModel(description = "Decline Threshold data. Defines the maximum transaction amount the consumer is willing to authorize under this mandate.")
 
-public class Iccv1instructionsDeclineThreshold {
+public class Iccv1instructionsDeclineThreshold extends ModelExtensions {
   @SerializedName("amount")
   private String amount = null;
 
@@ -42,10 +43,10 @@ public class Iccv1instructionsDeclineThreshold {
   }
 
    /**
-   * Transaction Decline Threshold amount.
+   * (Required) Transaction Decline Threshold amount.
    * @return amount
   **/
-  @ApiModelProperty(value = "Transaction Decline Threshold amount.")
+  @ApiModelProperty(required = true, value = "(Required) Transaction Decline Threshold amount.")
   public String getAmount() {
     return amount;
   }
@@ -60,10 +61,10 @@ public class Iccv1instructionsDeclineThreshold {
   }
 
    /**
-   * ISO 4217 currency code. Currency in which the Transaction Decline Threshold amount is expressed.
+   * (Required) Any 3-character ISO 4217 currency code is accepted; there is no additional currency restriction. Currency in which the Transaction Decline Threshold amount is expressed.
    * @return currencyCode
   **/
-  @ApiModelProperty(value = "ISO 4217 currency code. Currency in which the Transaction Decline Threshold amount is expressed.")
+  @ApiModelProperty(required = true, value = "(Required) Any 3-character ISO 4217 currency code is accepted; there is no additional currency restriction. Currency in which the Transaction Decline Threshold amount is expressed.")
   public String getCurrencyCode() {
     return currencyCode;
   }
@@ -83,12 +84,15 @@ public class Iccv1instructionsDeclineThreshold {
     }
     Iccv1instructionsDeclineThreshold iccv1instructionsDeclineThreshold = (Iccv1instructionsDeclineThreshold) o;
     return Objects.equals(this.amount, iccv1instructionsDeclineThreshold.amount) &&
-        Objects.equals(this.currencyCode, iccv1instructionsDeclineThreshold.currencyCode);
+        Objects.equals(this.currencyCode, iccv1instructionsDeclineThreshold.currencyCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, currencyCode);
+    int hashCode = Objects.hash(amount, currencyCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Iccv1instructionsDeclineThreshold {
     
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
     if (currencyCode != null) sb.append("    currencyCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencyCode").matches() ? "[REDACTED]" : toIndentedString(currencyCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Iccv1instructionsDeclineThreshold {
     
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     if (currencyCode != null) sb.append("    currencyCode: ").append(toIndentedString(currencyCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

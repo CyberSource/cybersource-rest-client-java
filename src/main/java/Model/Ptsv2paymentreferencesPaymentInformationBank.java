@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesPaymentInformationBank
  */
 
-public class Ptsv2paymentreferencesPaymentInformationBank {
+public class Ptsv2paymentreferencesPaymentInformationBank extends ModelExtensions {
   @SerializedName("swiftCode")
   private String swiftCode = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2paymentreferencesPaymentInformationBank {
     }
     Ptsv2paymentreferencesPaymentInformationBank ptsv2paymentreferencesPaymentInformationBank = (Ptsv2paymentreferencesPaymentInformationBank) o;
     return Objects.equals(this.swiftCode, ptsv2paymentreferencesPaymentInformationBank.swiftCode) &&
-        Objects.equals(this.account, ptsv2paymentreferencesPaymentInformationBank.account);
+        Objects.equals(this.account, ptsv2paymentreferencesPaymentInformationBank.account) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(swiftCode, account);
+    int hashCode = Objects.hash(swiftCode, account);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2paymentreferencesPaymentInformationBank {
     
     if (swiftCode != null) sb.append("    swiftCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("swiftCode").matches() ? "[REDACTED]" : toIndentedString(swiftCode)).append("\n");
     if (account != null) sb.append("    account: ").append(SENSITIVE_FIELD_PATTERN.matcher("account").matches() ? "[REDACTED]" : toIndentedString(account)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2paymentreferencesPaymentInformationBank {
     
     if (swiftCode != null) sb.append("    swiftCode: ").append(toIndentedString(swiftCode)).append("\n");
     if (account != null) sb.append("    account: ").append(toIndentedString(account)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -30,12 +30,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticUpdatePurchaseIntentRequest
  */
 
-public class AgenticUpdatePurchaseIntentRequest {
+public class AgenticUpdatePurchaseIntentRequest extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
@@ -63,10 +64,10 @@ public class AgenticUpdatePurchaseIntentRequest {
   }
 
    /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @return clientCorrelationId
   **/
-  @ApiModelProperty(required = true, value = "Client Correlation Id used during the tokenization or during FIDO assertion.")
+  @ApiModelProperty(required = true, value = "(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.")
   public String getClientCorrelationId() {
     return clientCorrelationId;
   }
@@ -122,10 +123,10 @@ public class AgenticUpdatePurchaseIntentRequest {
   }
 
    /**
-   * Assurance data.
+   * (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
    * @return assuranceData
   **/
-  @ApiModelProperty(required = true, value = "Assurance data.")
+  @ApiModelProperty(required = true, value = "(Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. ")
   public List<Iccv1tokensAssuranceData> getAssuranceData() {
     return assuranceData;
   }
@@ -145,10 +146,10 @@ public class AgenticUpdatePurchaseIntentRequest {
   }
 
    /**
-   * Get mandates
+   * (Required) Mandate data.
    * @return mandates
   **/
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(required = true, value = "(Required) Mandate data.")
   public List<Iccv1instructionsMandates> getMandates() {
     return mandates;
   }
@@ -181,10 +182,10 @@ public class AgenticUpdatePurchaseIntentRequest {
   }
 
    /**
-   * Recap - A summary or condensed version of user prompts that leads to the purchase.
+   * (Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.
    * @return consumerPrompt
   **/
-  @ApiModelProperty(value = "Recap - A summary or condensed version of user prompts that leads to the purchase.")
+  @ApiModelProperty(value = "(Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.")
   public String getConsumerPrompt() {
     return consumerPrompt;
   }
@@ -209,12 +210,15 @@ public class AgenticUpdatePurchaseIntentRequest {
         Objects.equals(this.assuranceData, agenticUpdatePurchaseIntentRequest.assuranceData) &&
         Objects.equals(this.mandates, agenticUpdatePurchaseIntentRequest.mandates) &&
         Objects.equals(this.buyerInformation, agenticUpdatePurchaseIntentRequest.buyerInformation) &&
-        Objects.equals(this.consumerPrompt, agenticUpdatePurchaseIntentRequest.consumerPrompt);
+        Objects.equals(this.consumerPrompt, agenticUpdatePurchaseIntentRequest.consumerPrompt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, paymentInformation, deviceInformation, assuranceData, mandates, buyerInformation, consumerPrompt);
+    int hashCode = Objects.hash(clientCorrelationId, paymentInformation, deviceInformation, assuranceData, mandates, buyerInformation, consumerPrompt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -248,6 +252,7 @@ public class AgenticUpdatePurchaseIntentRequest {
     if (mandates != null) sb.append("    mandates: ").append(SENSITIVE_FIELD_PATTERN.matcher("mandates").matches() ? "[REDACTED]" : toIndentedString(mandates)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerInformation").matches() ? "[REDACTED]" : toIndentedString(buyerInformation)).append("\n");
     if (consumerPrompt != null) sb.append("    consumerPrompt: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumerPrompt").matches() ? "[REDACTED]" : toIndentedString(consumerPrompt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -273,6 +278,7 @@ public class AgenticUpdatePurchaseIntentRequest {
     if (mandates != null) sb.append("    mandates: ").append(toIndentedString(mandates)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(toIndentedString(buyerInformation)).append("\n");
     if (consumerPrompt != null) sb.append("    consumerPrompt: ").append(toIndentedString(consumerPrompt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

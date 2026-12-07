@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PayerAuthConfigCardTypesJCBJSecure
  */
 
-public class PayerAuthConfigCardTypesJCBJSecure {
+public class PayerAuthConfigCardTypesJCBJSecure extends ModelExtensions {
   @SerializedName("securePasswordForJCB")
   private String securePasswordForJCB = null;
 
@@ -115,12 +116,15 @@ public class PayerAuthConfigCardTypesJCBJSecure {
     PayerAuthConfigCardTypesJCBJSecure payerAuthConfigCardTypesJCBJSecure = (PayerAuthConfigCardTypesJCBJSecure) o;
     return Objects.equals(this.securePasswordForJCB, payerAuthConfigCardTypesJCBJSecure.securePasswordForJCB) &&
         Objects.equals(this.enabled, payerAuthConfigCardTypesJCBJSecure.enabled) &&
-        Objects.equals(this.currencies, payerAuthConfigCardTypesJCBJSecure.currencies);
+        Objects.equals(this.currencies, payerAuthConfigCardTypesJCBJSecure.currencies) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(securePasswordForJCB, enabled, currencies);
+    int hashCode = Objects.hash(securePasswordForJCB, enabled, currencies);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -150,6 +154,7 @@ public class PayerAuthConfigCardTypesJCBJSecure {
     if (securePasswordForJCB != null) sb.append("    securePasswordForJCB: ").append(SENSITIVE_FIELD_PATTERN.matcher("securePasswordForJCB").matches() ? "[REDACTED]" : toIndentedString(securePasswordForJCB)).append("\n");
     if (enabled != null) sb.append("    enabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabled").matches() ? "[REDACTED]" : toIndentedString(enabled)).append("\n");
     if (currencies != null) sb.append("    currencies: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencies").matches() ? "[REDACTED]" : toIndentedString(currencies)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -171,6 +176,7 @@ public class PayerAuthConfigCardTypesJCBJSecure {
     if (securePasswordForJCB != null) sb.append("    securePasswordForJCB: ").append(toIndentedString(securePasswordForJCB)).append("\n");
     if (enabled != null) sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     if (currencies != null) sb.append("    currencies: ").append(toIndentedString(currencies)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

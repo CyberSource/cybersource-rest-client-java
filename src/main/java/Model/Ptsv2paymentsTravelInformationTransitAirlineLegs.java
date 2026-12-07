@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationTransitAirlineLegs
  */
 
-public class Ptsv2paymentsTravelInformationTransitAirlineLegs {
+public class Ptsv2paymentsTravelInformationTransitAirlineLegs extends ModelExtensions {
   @SerializedName("carrierCode")
   private String carrierCode = null;
 
@@ -478,12 +479,15 @@ public class Ptsv2paymentsTravelInformationTransitAirlineLegs {
         Objects.equals(this.endorsementsRestrictions, ptsv2paymentsTravelInformationTransitAirlineLegs.endorsementsRestrictions) &&
         Objects.equals(this.totalFareAmount, ptsv2paymentsTravelInformationTransitAirlineLegs.totalFareAmount) &&
         Objects.equals(this.feeAmount, ptsv2paymentsTravelInformationTransitAirlineLegs.feeAmount) &&
-        Objects.equals(this.taxAmount, ptsv2paymentsTravelInformationTransitAirlineLegs.taxAmount);
+        Objects.equals(this.taxAmount, ptsv2paymentsTravelInformationTransitAirlineLegs.taxAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(carrierCode, flightNumber, originatingAirportCode, propertyClass, stopoverIndicator, departureDate, destinationAirportCode, fareBasis, departTaxAmount, conjunctionTicket, exchangeTicketNumber, couponNumber, departureTime, departureTimeMeridian, arrivalTime, arrivalTimeMeridian, endorsementsRestrictions, totalFareAmount, feeAmount, taxAmount);
+    int hashCode = Objects.hash(carrierCode, flightNumber, originatingAirportCode, propertyClass, stopoverIndicator, departureDate, destinationAirportCode, fareBasis, departTaxAmount, conjunctionTicket, exchangeTicketNumber, couponNumber, departureTime, departureTimeMeridian, arrivalTime, arrivalTimeMeridian, endorsementsRestrictions, totalFareAmount, feeAmount, taxAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -530,6 +534,7 @@ public class Ptsv2paymentsTravelInformationTransitAirlineLegs {
     if (totalFareAmount != null) sb.append("    totalFareAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalFareAmount").matches() ? "[REDACTED]" : toIndentedString(totalFareAmount)).append("\n");
     if (feeAmount != null) sb.append("    feeAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("feeAmount").matches() ? "[REDACTED]" : toIndentedString(feeAmount)).append("\n");
     if (taxAmount != null) sb.append("    taxAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxAmount").matches() ? "[REDACTED]" : toIndentedString(taxAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -568,6 +573,7 @@ public class Ptsv2paymentsTravelInformationTransitAirlineLegs {
     if (totalFareAmount != null) sb.append("    totalFareAmount: ").append(toIndentedString(totalFareAmount)).append("\n");
     if (feeAmount != null) sb.append("    feeAmount: ").append(toIndentedString(feeAmount)).append("\n");
     if (taxAmount != null) sb.append("    taxAmount: ").append(toIndentedString(taxAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

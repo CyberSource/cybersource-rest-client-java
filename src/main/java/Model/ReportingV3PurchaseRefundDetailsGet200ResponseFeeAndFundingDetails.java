@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Fee Funding Section
  */
 @ApiModel(description = "Fee Funding Section")
 
-public class ReportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails {
+public class ReportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -325,12 +326,15 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails 
         Objects.equals(this.feeCurrency, reportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails.feeCurrency) &&
         Objects.equals(this.duesAssessments, reportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails.duesAssessments) &&
         Objects.equals(this.fundingAmount, reportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails.fundingAmount) &&
-        Objects.equals(this.fundingCurrency, reportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails.fundingCurrency);
+        Objects.equals(this.fundingCurrency, reportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails.fundingCurrency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, interchangePerItemFee, interchangeDescription, interchangePercentage, interchangePercentageAmount, discountPercentage, discountAmount, discountPerItemFee, totalFee, feeCurrency, duesAssessments, fundingAmount, fundingCurrency);
+    int hashCode = Objects.hash(requestId, interchangePerItemFee, interchangeDescription, interchangePercentage, interchangePercentageAmount, discountPercentage, discountAmount, discountPerItemFee, totalFee, feeCurrency, duesAssessments, fundingAmount, fundingCurrency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -370,6 +374,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails 
     if (duesAssessments != null) sb.append("    duesAssessments: ").append(SENSITIVE_FIELD_PATTERN.matcher("duesAssessments").matches() ? "[REDACTED]" : toIndentedString(duesAssessments)).append("\n");
     if (fundingAmount != null) sb.append("    fundingAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundingAmount").matches() ? "[REDACTED]" : toIndentedString(fundingAmount)).append("\n");
     if (fundingCurrency != null) sb.append("    fundingCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundingCurrency").matches() ? "[REDACTED]" : toIndentedString(fundingCurrency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -401,6 +406,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseFeeAndFundingDetails 
     if (duesAssessments != null) sb.append("    duesAssessments: ").append(toIndentedString(duesAssessments)).append("\n");
     if (fundingAmount != null) sb.append("    fundingAmount: ").append(toIndentedString(fundingAmount)).append("\n");
     if (fundingCurrency != null) sb.append("    fundingCurrency: ").append(toIndentedString(fundingCurrency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

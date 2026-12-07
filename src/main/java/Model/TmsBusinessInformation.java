@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsBusinessInformation
  */
 
-public class TmsBusinessInformation {
+public class TmsBusinessInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -194,12 +195,15 @@ public class TmsBusinessInformation {
         Objects.equals(this.websiteUrl, tmsBusinessInformation.websiteUrl) &&
         Objects.equals(this.businessIdentificationType, tmsBusinessInformation.businessIdentificationType) &&
         Objects.equals(this.businessIdentificationValue, tmsBusinessInformation.businessIdentificationValue) &&
-        Objects.equals(this.acquirer, tmsBusinessInformation.acquirer);
+        Objects.equals(this.acquirer, tmsBusinessInformation.acquirer) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, doingBusinessAs, address, websiteUrl, businessIdentificationType, businessIdentificationValue, acquirer);
+    int hashCode = Objects.hash(name, doingBusinessAs, address, websiteUrl, businessIdentificationType, businessIdentificationValue, acquirer);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -233,6 +237,7 @@ public class TmsBusinessInformation {
     if (businessIdentificationType != null) sb.append("    businessIdentificationType: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessIdentificationType").matches() ? "[REDACTED]" : toIndentedString(businessIdentificationType)).append("\n");
     if (businessIdentificationValue != null) sb.append("    businessIdentificationValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessIdentificationValue").matches() ? "[REDACTED]" : toIndentedString(businessIdentificationValue)).append("\n");
     if (acquirer != null) sb.append("    acquirer: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirer").matches() ? "[REDACTED]" : toIndentedString(acquirer)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -258,6 +263,7 @@ public class TmsBusinessInformation {
     if (businessIdentificationType != null) sb.append("    businessIdentificationType: ").append(toIndentedString(businessIdentificationType)).append("\n");
     if (businessIdentificationValue != null) sb.append("    businessIdentificationValue: ").append(toIndentedString(businessIdentificationValue)).append("\n");
     if (acquirer != null) sb.append("    acquirer: ").append(toIndentedString(acquirer)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

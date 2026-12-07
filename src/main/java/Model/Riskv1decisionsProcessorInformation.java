@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains information related to the payment processor.
  */
 @ApiModel(description = "Contains information related to the payment processor.")
 
-public class Riskv1decisionsProcessorInformation {
+public class Riskv1decisionsProcessorInformation extends ModelExtensions {
   @SerializedName("avs")
   private Riskv1decisionsProcessorInformationAvs avs = null;
 
@@ -85,12 +86,15 @@ public class Riskv1decisionsProcessorInformation {
     }
     Riskv1decisionsProcessorInformation riskv1decisionsProcessorInformation = (Riskv1decisionsProcessorInformation) o;
     return Objects.equals(this.avs, riskv1decisionsProcessorInformation.avs) &&
-        Objects.equals(this.cardVerification, riskv1decisionsProcessorInformation.cardVerification);
+        Objects.equals(this.cardVerification, riskv1decisionsProcessorInformation.cardVerification) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(avs, cardVerification);
+    int hashCode = Objects.hash(avs, cardVerification);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -119,6 +123,7 @@ public class Riskv1decisionsProcessorInformation {
     
     if (avs != null) sb.append("    avs: ").append(SENSITIVE_FIELD_PATTERN.matcher("avs").matches() ? "[REDACTED]" : toIndentedString(avs)).append("\n");
     if (cardVerification != null) sb.append("    cardVerification: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardVerification").matches() ? "[REDACTED]" : toIndentedString(cardVerification)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -139,6 +144,7 @@ public class Riskv1decisionsProcessorInformation {
     
     if (avs != null) sb.append("    avs: ").append(toIndentedString(avs)).append("\n");
     if (cardVerification != null) sb.append("    cardVerification: ").append(toIndentedString(cardVerification)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

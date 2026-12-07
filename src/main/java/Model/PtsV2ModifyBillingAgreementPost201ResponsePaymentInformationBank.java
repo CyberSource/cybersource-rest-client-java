@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank
  */
 
-public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank {
+public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank extends ModelExtensions {
   @SerializedName("iban")
   private String iban = null;
 
@@ -60,12 +61,15 @@ public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank {
       return false;
     }
     PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank ptsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank = (PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank) o;
-    return Objects.equals(this.iban, ptsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank.iban);
+    return Objects.equals(this.iban, ptsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank.iban) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(iban);
+    int hashCode = Objects.hash(iban);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank {
     sb.append("class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank {\n");
     
     if (iban != null) sb.append("    iban: ").append(SENSITIVE_FIELD_PATTERN.matcher("iban").matches() ? "[REDACTED]" : toIndentedString(iban)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank {
     sb.append("class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationBank {\n");
     
     if (iban != null) sb.append("    iban: ").append(toIndentedString(iban)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

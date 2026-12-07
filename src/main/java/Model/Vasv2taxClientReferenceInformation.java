@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxClientReferenceInformation
  */
 
-public class Vasv2taxClientReferenceInformation {
+public class Vasv2taxClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -105,12 +106,15 @@ public class Vasv2taxClientReferenceInformation {
     Vasv2taxClientReferenceInformation vasv2taxClientReferenceInformation = (Vasv2taxClientReferenceInformation) o;
     return Objects.equals(this.code, vasv2taxClientReferenceInformation.code) &&
         Objects.equals(this.partner, vasv2taxClientReferenceInformation.partner) &&
-        Objects.equals(this.comments, vasv2taxClientReferenceInformation.comments);
+        Objects.equals(this.comments, vasv2taxClientReferenceInformation.comments) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, partner, comments);
+    int hashCode = Objects.hash(code, partner, comments);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Vasv2taxClientReferenceInformation {
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
     if (comments != null) sb.append("    comments: ").append(SENSITIVE_FIELD_PATTERN.matcher("comments").matches() ? "[REDACTED]" : toIndentedString(comments)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Vasv2taxClientReferenceInformation {
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
     if (comments != null) sb.append("    comments: ").append(toIndentedString(comments)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

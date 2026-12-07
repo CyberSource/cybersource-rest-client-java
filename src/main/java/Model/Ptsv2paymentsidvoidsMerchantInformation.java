@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidvoidsMerchantInformation
  */
 
-public class Ptsv2paymentsidvoidsMerchantInformation {
+public class Ptsv2paymentsidvoidsMerchantInformation extends ModelExtensions {
   @SerializedName("transactionLocalDateTime")
   private String transactionLocalDateTime = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsidvoidsMerchantInformation {
       return false;
     }
     Ptsv2paymentsidvoidsMerchantInformation ptsv2paymentsidvoidsMerchantInformation = (Ptsv2paymentsidvoidsMerchantInformation) o;
-    return Objects.equals(this.transactionLocalDateTime, ptsv2paymentsidvoidsMerchantInformation.transactionLocalDateTime);
+    return Objects.equals(this.transactionLocalDateTime, ptsv2paymentsidvoidsMerchantInformation.transactionLocalDateTime) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionLocalDateTime);
+    int hashCode = Objects.hash(transactionLocalDateTime);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsidvoidsMerchantInformation {
     sb.append("class Ptsv2paymentsidvoidsMerchantInformation {\n");
     
     if (transactionLocalDateTime != null) sb.append("    transactionLocalDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionLocalDateTime").matches() ? "[REDACTED]" : toIndentedString(transactionLocalDateTime)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsidvoidsMerchantInformation {
     sb.append("class Ptsv2paymentsidvoidsMerchantInformation {\n");
     
     if (transactionLocalDateTime != null) sb.append("    transactionLocalDateTime: ").append(toIndentedString(transactionLocalDateTime)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

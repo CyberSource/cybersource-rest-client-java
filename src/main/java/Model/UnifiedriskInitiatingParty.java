@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskInitiatingParty
  */
 
-public class UnifiedriskInitiatingParty {
+public class UnifiedriskInitiatingParty extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -126,12 +127,15 @@ public class UnifiedriskInitiatingParty {
     return Objects.equals(this.id, unifiedriskInitiatingParty.id) &&
         Objects.equals(this.name, unifiedriskInitiatingParty.name) &&
         Objects.equals(this.type, unifiedriskInitiatingParty.type) &&
-        Objects.equals(this.entityId, unifiedriskInitiatingParty.entityId);
+        Objects.equals(this.entityId, unifiedriskInitiatingParty.entityId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, type, entityId);
+    int hashCode = Objects.hash(id, name, type, entityId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class UnifiedriskInitiatingParty {
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (entityId != null) sb.append("    entityId: ").append(SENSITIVE_FIELD_PATTERN.matcher("entityId").matches() ? "[REDACTED]" : toIndentedString(entityId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class UnifiedriskInitiatingParty {
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (entityId != null) sb.append("    entityId: ").append(toIndentedString(entityId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

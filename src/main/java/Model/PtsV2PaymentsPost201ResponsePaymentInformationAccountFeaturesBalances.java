@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalances
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalances {
+public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalances extends ModelExtensions {
   @SerializedName("accountType")
   private String accountType = null;
 
@@ -126,12 +127,15 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalanc
     return Objects.equals(this.accountType, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalances.accountType) &&
         Objects.equals(this.amount, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalances.amount) &&
         Objects.equals(this.amountType, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalances.amountType) &&
-        Objects.equals(this.currency, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalances.currency);
+        Objects.equals(this.currency, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalances.currency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountType, amount, amountType, currency);
+    int hashCode = Objects.hash(accountType, amount, amountType, currency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalanc
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
     if (amountType != null) sb.append("    amountType: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountType").matches() ? "[REDACTED]" : toIndentedString(amountType)).append("\n");
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeaturesBalanc
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     if (amountType != null) sb.append("    amountType: ").append(toIndentedString(amountType)).append("\n");
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

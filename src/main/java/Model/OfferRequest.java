@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * OfferRequest
  */
 
-public class OfferRequest {
+public class OfferRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Vasv1currencyconversionClientReferenceInformation clientReferenceInformation = null;
 
@@ -130,12 +131,15 @@ public class OfferRequest {
     return Objects.equals(this.clientReferenceInformation, offerRequest.clientReferenceInformation) &&
         Objects.equals(this.paymentInformation, offerRequest.paymentInformation) &&
         Objects.equals(this.orderInformation, offerRequest.orderInformation) &&
-        Objects.equals(this.pointOfSaleInformation, offerRequest.pointOfSaleInformation);
+        Objects.equals(this.pointOfSaleInformation, offerRequest.pointOfSaleInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, paymentInformation, orderInformation, pointOfSaleInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, paymentInformation, orderInformation, pointOfSaleInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class OfferRequest {
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("pointOfSaleInformation").matches() ? "[REDACTED]" : toIndentedString(pointOfSaleInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class OfferRequest {
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(toIndentedString(pointOfSaleInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

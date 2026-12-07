@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskTerminalCapabilities
  */
 
-public class UnifiedriskTerminalCapabilities {
+public class UnifiedriskTerminalCapabilities extends ModelExtensions {
   @SerializedName("cardReading")
   private String cardReading = null;
 
@@ -148,12 +149,15 @@ public class UnifiedriskTerminalCapabilities {
         Objects.equals(this.cardWriting, unifiedriskTerminalCapabilities.cardWriting) &&
         Objects.equals(this.cardholderVerification, unifiedriskTerminalCapabilities.cardholderVerification) &&
         Objects.equals(this.online, unifiedriskTerminalCapabilities.online) &&
-        Objects.equals(this.pinPadInoperative, unifiedriskTerminalCapabilities.pinPadInoperative);
+        Objects.equals(this.pinPadInoperative, unifiedriskTerminalCapabilities.pinPadInoperative) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardReading, cardWriting, cardholderVerification, online, pinPadInoperative);
+    int hashCode = Objects.hash(cardReading, cardWriting, cardholderVerification, online, pinPadInoperative);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class UnifiedriskTerminalCapabilities {
     if (cardholderVerification != null) sb.append("    cardholderVerification: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardholderVerification").matches() ? "[REDACTED]" : toIndentedString(cardholderVerification)).append("\n");
     if (online != null) sb.append("    online: ").append(SENSITIVE_FIELD_PATTERN.matcher("online").matches() ? "[REDACTED]" : toIndentedString(online)).append("\n");
     if (pinPadInoperative != null) sb.append("    pinPadInoperative: ").append(SENSITIVE_FIELD_PATTERN.matcher("pinPadInoperative").matches() ? "[REDACTED]" : toIndentedString(pinPadInoperative)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class UnifiedriskTerminalCapabilities {
     if (cardholderVerification != null) sb.append("    cardholderVerification: ").append(toIndentedString(cardholderVerification)).append("\n");
     if (online != null) sb.append("    online: ").append(toIndentedString(online)).append("\n");
     if (pinPadInoperative != null) sb.append("    pinPadInoperative: ").append(toIndentedString(pinPadInoperative)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

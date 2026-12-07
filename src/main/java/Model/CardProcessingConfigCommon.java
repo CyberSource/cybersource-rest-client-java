@@ -29,12 +29,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigCommon
  */
 
-public class CardProcessingConfigCommon {
+public class CardProcessingConfigCommon extends ModelExtensions {
   @SerializedName("processors")
   private Map<String, CardProcessingConfigCommonProcessors> processors = null;
 
@@ -580,12 +581,15 @@ public class CardProcessingConfigCommon {
         Objects.equals(this.merchantDescriptorInformation, cardProcessingConfigCommon.merchantDescriptorInformation) &&
         Objects.equals(this.acquirerAgreement, cardProcessingConfigCommon.acquirerAgreement) &&
         Objects.equals(this.governmentControlled, cardProcessingConfigCommon.governmentControlled) &&
-        Objects.equals(this.dropBillingInfo, cardProcessingConfigCommon.dropBillingInfo);
+        Objects.equals(this.dropBillingInfo, cardProcessingConfigCommon.dropBillingInfo) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processors, amexVendorCode, defaultAuthTypeCode, masterCardAssignedId, enablePartialAuth, merchantCategoryCode, sicCode, foodAndConsumerServiceId, enableSplitShipment, enableInterchangeOptimization, visaDelegatedAuthenticationId, creditCardRefundLimitPercent, businessCenterCreditCardRefundLimitPercent, allowCapturesGreaterThanAuthorizations, enableDuplicateMerchantReferenceNumberBlocking, domesticMerchantId, processLevel3Data, subMerchantId, subMerchantBusinessName, preferCobadgedSecondaryBrand, merchantDescriptorInformation, acquirerAgreement, governmentControlled, dropBillingInfo);
+    int hashCode = Objects.hash(processors, amexVendorCode, defaultAuthTypeCode, masterCardAssignedId, enablePartialAuth, merchantCategoryCode, sicCode, foodAndConsumerServiceId, enableSplitShipment, enableInterchangeOptimization, visaDelegatedAuthenticationId, creditCardRefundLimitPercent, businessCenterCreditCardRefundLimitPercent, allowCapturesGreaterThanAuthorizations, enableDuplicateMerchantReferenceNumberBlocking, domesticMerchantId, processLevel3Data, subMerchantId, subMerchantBusinessName, preferCobadgedSecondaryBrand, merchantDescriptorInformation, acquirerAgreement, governmentControlled, dropBillingInfo);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -636,6 +640,7 @@ public class CardProcessingConfigCommon {
     if (acquirerAgreement != null) sb.append("    acquirerAgreement: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerAgreement").matches() ? "[REDACTED]" : toIndentedString(acquirerAgreement)).append("\n");
     if (governmentControlled != null) sb.append("    governmentControlled: ").append(SENSITIVE_FIELD_PATTERN.matcher("governmentControlled").matches() ? "[REDACTED]" : toIndentedString(governmentControlled)).append("\n");
     if (dropBillingInfo != null) sb.append("    dropBillingInfo: ").append(SENSITIVE_FIELD_PATTERN.matcher("dropBillingInfo").matches() ? "[REDACTED]" : toIndentedString(dropBillingInfo)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -678,6 +683,7 @@ public class CardProcessingConfigCommon {
     if (acquirerAgreement != null) sb.append("    acquirerAgreement: ").append(toIndentedString(acquirerAgreement)).append("\n");
     if (governmentControlled != null) sb.append("    governmentControlled: ").append(toIndentedString(governmentControlled)).append("\n");
     if (dropBillingInfo != null) sb.append("    dropBillingInfo: ").append(toIndentedString(dropBillingInfo)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsDifferentialFeeSubscriptionInformationFeatures
  */
 
-public class PaymentsProductsDifferentialFeeSubscriptionInformationFeatures {
+public class PaymentsProductsDifferentialFeeSubscriptionInformationFeatures extends ModelExtensions {
   @SerializedName("surcharge")
   private PaymentsProductsAlternativePaymentMethodsSubscriptionInformation surcharge = null;
 
@@ -61,12 +62,15 @@ public class PaymentsProductsDifferentialFeeSubscriptionInformationFeatures {
       return false;
     }
     PaymentsProductsDifferentialFeeSubscriptionInformationFeatures paymentsProductsDifferentialFeeSubscriptionInformationFeatures = (PaymentsProductsDifferentialFeeSubscriptionInformationFeatures) o;
-    return Objects.equals(this.surcharge, paymentsProductsDifferentialFeeSubscriptionInformationFeatures.surcharge);
+    return Objects.equals(this.surcharge, paymentsProductsDifferentialFeeSubscriptionInformationFeatures.surcharge) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(surcharge);
+    int hashCode = Objects.hash(surcharge);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PaymentsProductsDifferentialFeeSubscriptionInformationFeatures {
     sb.append("class PaymentsProductsDifferentialFeeSubscriptionInformationFeatures {\n");
     
     if (surcharge != null) sb.append("    surcharge: ").append(SENSITIVE_FIELD_PATTERN.matcher("surcharge").matches() ? "[REDACTED]" : toIndentedString(surcharge)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PaymentsProductsDifferentialFeeSubscriptionInformationFeatures {
     sb.append("class PaymentsProductsDifferentialFeeSubscriptionInformationFeatures {\n");
     
     if (surcharge != null) sb.append("    surcharge: ").append(toIndentedString(surcharge)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

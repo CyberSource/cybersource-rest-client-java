@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateSessionResponsePaymentInformation
  */
 
-public class CreateSessionResponsePaymentInformation {
+public class CreateSessionResponsePaymentInformation extends ModelExtensions {
   @SerializedName("eWallet")
   private CreateSessionResponsePaymentInformationEWallet eWallet = null;
 
@@ -61,12 +62,15 @@ public class CreateSessionResponsePaymentInformation {
       return false;
     }
     CreateSessionResponsePaymentInformation createSessionResponsePaymentInformation = (CreateSessionResponsePaymentInformation) o;
-    return Objects.equals(this.eWallet, createSessionResponsePaymentInformation.eWallet);
+    return Objects.equals(this.eWallet, createSessionResponsePaymentInformation.eWallet) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(eWallet);
+    int hashCode = Objects.hash(eWallet);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class CreateSessionResponsePaymentInformation {
     sb.append("class CreateSessionResponsePaymentInformation {\n");
     
     if (eWallet != null) sb.append("    eWallet: ").append(SENSITIVE_FIELD_PATTERN.matcher("eWallet").matches() ? "[REDACTED]" : toIndentedString(eWallet)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class CreateSessionResponsePaymentInformation {
     sb.append("class CreateSessionResponsePaymentInformation {\n");
     
     if (eWallet != null) sb.append("    eWallet: ").append(toIndentedString(eWallet)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferSenderInformationConsumerAuthentication
  */
 
-public class Ptsv1pullfundstransferSenderInformationConsumerAuthentication {
+public class Ptsv1pullfundstransferSenderInformationConsumerAuthentication extends ModelExtensions {
   @SerializedName("cavv")
   private String cavv = null;
 
@@ -83,12 +84,15 @@ public class Ptsv1pullfundstransferSenderInformationConsumerAuthentication {
     }
     Ptsv1pullfundstransferSenderInformationConsumerAuthentication ptsv1pullfundstransferSenderInformationConsumerAuthentication = (Ptsv1pullfundstransferSenderInformationConsumerAuthentication) o;
     return Objects.equals(this.cavv, ptsv1pullfundstransferSenderInformationConsumerAuthentication.cavv) &&
-        Objects.equals(this.strongAuthentication, ptsv1pullfundstransferSenderInformationConsumerAuthentication.strongAuthentication);
+        Objects.equals(this.strongAuthentication, ptsv1pullfundstransferSenderInformationConsumerAuthentication.strongAuthentication) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cavv, strongAuthentication);
+    int hashCode = Objects.hash(cavv, strongAuthentication);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv1pullfundstransferSenderInformationConsumerAuthentication {
     
     if (cavv != null) sb.append("    cavv: ").append(SENSITIVE_FIELD_PATTERN.matcher("cavv").matches() ? "[REDACTED]" : toIndentedString(cavv)).append("\n");
     if (strongAuthentication != null) sb.append("    strongAuthentication: ").append(SENSITIVE_FIELD_PATTERN.matcher("strongAuthentication").matches() ? "[REDACTED]" : toIndentedString(strongAuthentication)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv1pullfundstransferSenderInformationConsumerAuthentication {
     
     if (cavv != null) sb.append("    cavv: ").append(toIndentedString(cavv)).append("\n");
     if (strongAuthentication != null) sb.append("    strongAuthentication: ").append(toIndentedString(strongAuthentication)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

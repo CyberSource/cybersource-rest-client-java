@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchesListResponseEmbeddedLinks
  */
 
-public class BatchesListResponseEmbeddedLinks {
+public class BatchesListResponseEmbeddedLinks extends ModelExtensions {
   @SerializedName("reports")
   private List<BatchesListResponseEmbeddedLinksReports> reports = null;
 
@@ -71,12 +72,15 @@ public class BatchesListResponseEmbeddedLinks {
       return false;
     }
     BatchesListResponseEmbeddedLinks batchesListResponseEmbeddedLinks = (BatchesListResponseEmbeddedLinks) o;
-    return Objects.equals(this.reports, batchesListResponseEmbeddedLinks.reports);
+    return Objects.equals(this.reports, batchesListResponseEmbeddedLinks.reports) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reports);
+    int hashCode = Objects.hash(reports);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class BatchesListResponseEmbeddedLinks {
     sb.append("class BatchesListResponseEmbeddedLinks {\n");
     
     if (reports != null) sb.append("    reports: ").append(SENSITIVE_FIELD_PATTERN.matcher("reports").matches() ? "[REDACTED]" : toIndentedString(reports)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class BatchesListResponseEmbeddedLinks {
     sb.append("class BatchesListResponseEmbeddedLinks {\n");
     
     if (reports != null) sb.append("    reports: ").append(toIndentedString(reports)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

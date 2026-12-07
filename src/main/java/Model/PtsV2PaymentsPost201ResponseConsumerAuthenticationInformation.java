@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseConsumerAuthenticationInformation
  */
 
-public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformation {
+public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("accessToken")
   private String accessToken = null;
 
@@ -1140,12 +1141,15 @@ public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformation {
         Objects.equals(this.idciScore, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformation.idciScore) &&
         Objects.equals(this.idciDecision, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformation.idciDecision) &&
         Objects.equals(this.idciReasonCode1, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformation.idciReasonCode1) &&
-        Objects.equals(this.idciReasonCode2, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformation.idciReasonCode2);
+        Objects.equals(this.idciReasonCode2, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformation.idciReasonCode2) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessToken, acsRenderingType, acsTransactionId, acsUrl, authenticationPath, authorizationPayload, authenticationTransactionId, cardholderMessage, cavv, cavvAlgorithm, challengeCancelCode, challengeRequired, decoupledAuthenticationIndicator, directoryServerErrorCode, directoryServerErrorDescription, ecommerceIndicator, eci, eciRaw, effectiveAuthenticationType, ivr, strongAuthentication, networkScore, pareq, paresStatus, proofXml, proxyPan, sdkTransactionId, signedParesStatusReason, specificationVersion, stepUpUrl, threeDSServerTransactionId, ucafAuthenticationData, ucafCollectionIndicator, veresEnrolled, whiteListStatusSource, xid, directoryServerTransactionId, dataQualityIndicator, authenticationResult, authenticationStatusMsg, indicator, interactionCounter, whiteListStatus, token, acsReferenceNumber, acsOperatorID, idciScore, idciDecision, idciReasonCode1, idciReasonCode2);
+    int hashCode = Objects.hash(accessToken, acsRenderingType, acsTransactionId, acsUrl, authenticationPath, authorizationPayload, authenticationTransactionId, cardholderMessage, cavv, cavvAlgorithm, challengeCancelCode, challengeRequired, decoupledAuthenticationIndicator, directoryServerErrorCode, directoryServerErrorDescription, ecommerceIndicator, eci, eciRaw, effectiveAuthenticationType, ivr, strongAuthentication, networkScore, pareq, paresStatus, proofXml, proxyPan, sdkTransactionId, signedParesStatusReason, specificationVersion, stepUpUrl, threeDSServerTransactionId, ucafAuthenticationData, ucafCollectionIndicator, veresEnrolled, whiteListStatusSource, xid, directoryServerTransactionId, dataQualityIndicator, authenticationResult, authenticationStatusMsg, indicator, interactionCounter, whiteListStatus, token, acsReferenceNumber, acsOperatorID, idciScore, idciDecision, idciReasonCode1, idciReasonCode2);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1222,6 +1226,7 @@ public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformation {
     if (idciDecision != null) sb.append("    idciDecision: ").append(SENSITIVE_FIELD_PATTERN.matcher("idciDecision").matches() ? "[REDACTED]" : toIndentedString(idciDecision)).append("\n");
     if (idciReasonCode1 != null) sb.append("    idciReasonCode1: ").append(SENSITIVE_FIELD_PATTERN.matcher("idciReasonCode1").matches() ? "[REDACTED]" : toIndentedString(idciReasonCode1)).append("\n");
     if (idciReasonCode2 != null) sb.append("    idciReasonCode2: ").append(SENSITIVE_FIELD_PATTERN.matcher("idciReasonCode2").matches() ? "[REDACTED]" : toIndentedString(idciReasonCode2)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1290,6 +1295,7 @@ public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformation {
     if (idciDecision != null) sb.append("    idciDecision: ").append(toIndentedString(idciDecision)).append("\n");
     if (idciReasonCode1 != null) sb.append("    idciReasonCode1: ").append(toIndentedString(idciReasonCode1)).append("\n");
     if (idciReasonCode2 != null) sb.append("    idciReasonCode2: ").append(toIndentedString(idciReasonCode2)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

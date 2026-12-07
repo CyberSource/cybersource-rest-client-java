@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities
  */
 
-public class Tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities {
+public class Tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -148,12 +149,15 @@ public class Tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities {
         Objects.equals(this.provider, tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities.provider) &&
         Objects.equals(this.data, tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities.data) &&
         Objects.equals(this.relyingPartyId, tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities.relyingPartyId) &&
-        Objects.equals(this.userAuthenticationMethod, tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities.userAuthenticationMethod);
+        Objects.equals(this.userAuthenticationMethod, tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities.userAuthenticationMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, provider, data, relyingPartyId, userAuthenticationMethod);
+    int hashCode = Objects.hash(id, provider, data, relyingPartyId, userAuthenticationMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities {
     if (data != null) sb.append("    data: ").append(SENSITIVE_FIELD_PATTERN.matcher("data").matches() ? "[REDACTED]" : toIndentedString(data)).append("\n");
     if (relyingPartyId != null) sb.append("    relyingPartyId: ").append(SENSITIVE_FIELD_PATTERN.matcher("relyingPartyId").matches() ? "[REDACTED]" : toIndentedString(relyingPartyId)).append("\n");
     if (userAuthenticationMethod != null) sb.append("    userAuthenticationMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("userAuthenticationMethod").matches() ? "[REDACTED]" : toIndentedString(userAuthenticationMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Tmsv3tokenstokenIdpaymentcredentialsAuthenticatedIdentities {
     if (data != null) sb.append("    data: ").append(toIndentedString(data)).append("\n");
     if (relyingPartyId != null) sb.append("    relyingPartyId: ").append(toIndentedString(relyingPartyId)).append("\n");
     if (userAuthenticationMethod != null) sb.append("    userAuthenticationMethod: ").append(toIndentedString(userAuthenticationMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

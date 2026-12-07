@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateFxRatesResponseProcessingInformation
  */
 
-public class CreateFxRatesResponseProcessingInformation {
+public class CreateFxRatesResponseProcessingInformation extends ModelExtensions {
   @SerializedName("routing")
   private CreateFxRatesResponseProcessingInformationRouting routing = null;
 
@@ -61,12 +62,15 @@ public class CreateFxRatesResponseProcessingInformation {
       return false;
     }
     CreateFxRatesResponseProcessingInformation createFxRatesResponseProcessingInformation = (CreateFxRatesResponseProcessingInformation) o;
-    return Objects.equals(this.routing, createFxRatesResponseProcessingInformation.routing);
+    return Objects.equals(this.routing, createFxRatesResponseProcessingInformation.routing) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(routing);
+    int hashCode = Objects.hash(routing);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class CreateFxRatesResponseProcessingInformation {
     sb.append("class CreateFxRatesResponseProcessingInformation {\n");
     
     if (routing != null) sb.append("    routing: ").append(SENSITIVE_FIELD_PATTERN.matcher("routing").matches() ? "[REDACTED]" : toIndentedString(routing)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class CreateFxRatesResponseProcessingInformation {
     sb.append("class CreateFxRatesResponseProcessingInformation {\n");
     
     if (routing != null) sb.append("    routing: ").append(toIndentedString(routing)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

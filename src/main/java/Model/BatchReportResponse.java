@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchReportResponse
  */
 
-public class BatchReportResponse {
+public class BatchReportResponse extends ModelExtensions {
   @SerializedName("version")
   private String version = null;
 
@@ -271,12 +272,15 @@ public class BatchReportResponse {
         Objects.equals(this.merchantReference, batchReportResponse.merchantReference) &&
         Objects.equals(this.totals, batchReportResponse.totals) &&
         Objects.equals(this.billing, batchReportResponse.billing) &&
-        Objects.equals(this.records, batchReportResponse.records);
+        Objects.equals(this.records, batchReportResponse.records) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(version, reportCreatedDate, batchId, batchSource, batchCaEndpoints, batchCreatedDate, merchantReference, totals, billing, records);
+    int hashCode = Objects.hash(version, reportCreatedDate, batchId, batchSource, batchCaEndpoints, batchCreatedDate, merchantReference, totals, billing, records);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -313,6 +317,7 @@ public class BatchReportResponse {
     if (totals != null) sb.append("    totals: ").append(SENSITIVE_FIELD_PATTERN.matcher("totals").matches() ? "[REDACTED]" : toIndentedString(totals)).append("\n");
     if (billing != null) sb.append("    billing: ").append(SENSITIVE_FIELD_PATTERN.matcher("billing").matches() ? "[REDACTED]" : toIndentedString(billing)).append("\n");
     if (records != null) sb.append("    records: ").append(SENSITIVE_FIELD_PATTERN.matcher("records").matches() ? "[REDACTED]" : toIndentedString(records)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -341,6 +346,7 @@ public class BatchReportResponse {
     if (totals != null) sb.append("    totals: ").append(toIndentedString(totals)).append("\n");
     if (billing != null) sb.append("    billing: ").append(toIndentedString(billing)).append("\n");
     if (records != null) sb.append("    records: ").append(toIndentedString(records)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

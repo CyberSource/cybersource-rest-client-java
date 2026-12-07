@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BankAccountValidationResponse
  */
 
-public class BankAccountValidationResponse {
+public class BankAccountValidationResponse extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Bavsv1accountvalidationsClientReferenceInformation clientReferenceInformation = null;
 
@@ -128,12 +129,15 @@ public class BankAccountValidationResponse {
     return Objects.equals(this.clientReferenceInformation, bankAccountValidationResponse.clientReferenceInformation) &&
         Objects.equals(this.requestId, bankAccountValidationResponse.requestId) &&
         Objects.equals(this.submitTimeUtc, bankAccountValidationResponse.submitTimeUtc) &&
-        Objects.equals(this.bankAccountValidation, bankAccountValidationResponse.bankAccountValidation);
+        Objects.equals(this.bankAccountValidation, bankAccountValidationResponse.bankAccountValidation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, requestId, submitTimeUtc, bankAccountValidation);
+    int hashCode = Objects.hash(clientReferenceInformation, requestId, submitTimeUtc, bankAccountValidation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class BankAccountValidationResponse {
     if (requestId != null) sb.append("    requestId: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestId").matches() ? "[REDACTED]" : toIndentedString(requestId)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (bankAccountValidation != null) sb.append("    bankAccountValidation: ").append(SENSITIVE_FIELD_PATTERN.matcher("bankAccountValidation").matches() ? "[REDACTED]" : toIndentedString(bankAccountValidation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class BankAccountValidationResponse {
     if (requestId != null) sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (bankAccountValidation != null) sb.append("    bankAccountValidation: ").append(toIndentedString(bankAccountValidation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,13 +27,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Response object for a registered agent, including its associated public keys.
  */
 @ApiModel(description = "Response object for a registered agent, including its associated public keys.")
 
-public class AgentRegistrationResponse201 {
+public class AgentRegistrationResponse201 extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -315,12 +316,15 @@ public class AgentRegistrationResponse201 {
         Objects.equals(this.isActive, agentRegistrationResponse201.isActive) &&
         Objects.equals(this.createdAt, agentRegistrationResponse201.createdAt) &&
         Objects.equals(this.updatedAt, agentRegistrationResponse201.updatedAt) &&
-        Objects.equals(this.keys, agentRegistrationResponse201.keys);
+        Objects.equals(this.keys, agentRegistrationResponse201.keys) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, domain, description, contactEmail, tokenRequestorId, agentType, agentMetadata, isActive, createdAt, updatedAt, keys);
+    int hashCode = Objects.hash(id, name, domain, description, contactEmail, tokenRequestorId, agentType, agentMetadata, isActive, createdAt, updatedAt, keys);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -359,6 +363,7 @@ public class AgentRegistrationResponse201 {
     if (createdAt != null) sb.append("    createdAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("createdAt").matches() ? "[REDACTED]" : toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("updatedAt").matches() ? "[REDACTED]" : toIndentedString(updatedAt)).append("\n");
     if (keys != null) sb.append("    keys: ").append(SENSITIVE_FIELD_PATTERN.matcher("keys").matches() ? "[REDACTED]" : toIndentedString(keys)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -389,6 +394,7 @@ public class AgentRegistrationResponse201 {
     if (createdAt != null) sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     if (keys != null) sb.append("    keys: ").append(toIndentedString(keys)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

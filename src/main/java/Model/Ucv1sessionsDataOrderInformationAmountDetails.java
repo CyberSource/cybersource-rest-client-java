@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataOrderInformationAmountDetails
  */
 
-public class Ucv1sessionsDataOrderInformationAmountDetails {
+public class Ucv1sessionsDataOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -68,6 +69,15 @@ public class Ucv1sessionsDataOrderInformationAmountDetails {
 
   @SerializedName("taxDetails")
   private List<Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails> taxDetails = null;
+
+  @SerializedName("insuranceAmount")
+  private String insuranceAmount = null;
+
+  @SerializedName("exchangeRate")
+  private String exchangeRate = null;
+
+  @SerializedName("exchangeRateTimeStamp")
+  private String exchangeRateTimeStamp = null;
 
   public Ucv1sessionsDataOrderInformationAmountDetails totalAmount(String totalAmount) {
     this.totalAmount = totalAmount;
@@ -293,6 +303,60 @@ public class Ucv1sessionsDataOrderInformationAmountDetails {
     this.taxDetails = taxDetails;
   }
 
+  public Ucv1sessionsDataOrderInformationAmountDetails insuranceAmount(String insuranceAmount) {
+    this.insuranceAmount = insuranceAmount;
+    return this;
+  }
+
+   /**
+   * Amount being charged for the insurance fee.&lt;br&gt;&lt;br&gt;  Optional field. 
+   * @return insuranceAmount
+  **/
+  @ApiModelProperty(example = "2.00", value = "Amount being charged for the insurance fee.<br><br>  Optional field. ")
+  public String getInsuranceAmount() {
+    return insuranceAmount;
+  }
+
+  public void setInsuranceAmount(String insuranceAmount) {
+    this.insuranceAmount = insuranceAmount;
+  }
+
+  public Ucv1sessionsDataOrderInformationAmountDetails exchangeRate(String exchangeRate) {
+    this.exchangeRate = exchangeRate;
+    return this;
+  }
+
+   /**
+   * Exchange rate returned by the DCC service. Includes a decimal point and a maximum of 4 decimal places.&lt;br&gt;&lt;br&gt;  Optional field. 
+   * @return exchangeRate
+  **/
+  @ApiModelProperty(example = "0.9050", value = "Exchange rate returned by the DCC service. Includes a decimal point and a maximum of 4 decimal places.<br><br>  Optional field. ")
+  public String getExchangeRate() {
+    return exchangeRate;
+  }
+
+  public void setExchangeRate(String exchangeRate) {
+    this.exchangeRate = exchangeRate;
+  }
+
+  public Ucv1sessionsDataOrderInformationAmountDetails exchangeRateTimeStamp(String exchangeRateTimeStamp) {
+    this.exchangeRateTimeStamp = exchangeRateTimeStamp;
+    return this;
+  }
+
+   /**
+   * Time stamp for the exchange rate. This value is returned by the DCC service.&lt;br&gt;&lt;br&gt;  Format: &#x60;YYYYMMDD~HH:MM&#x60; where ~ denotes a space.&lt;br&gt;&lt;br&gt;  Optional field. 
+   * @return exchangeRateTimeStamp
+  **/
+  @ApiModelProperty(example = "20260518~10:30", value = "Time stamp for the exchange rate. This value is returned by the DCC service.<br><br>  Format: `YYYYMMDD~HH:MM` where ~ denotes a space.<br><br>  Optional field. ")
+  public String getExchangeRateTimeStamp() {
+    return exchangeRateTimeStamp;
+  }
+
+  public void setExchangeRateTimeStamp(String exchangeRateTimeStamp) {
+    this.exchangeRateTimeStamp = exchangeRateTimeStamp;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -314,12 +378,18 @@ public class Ucv1sessionsDataOrderInformationAmountDetails {
         Objects.equals(this.subTotalAmount, ucv1sessionsDataOrderInformationAmountDetails.subTotalAmount) &&
         Objects.equals(this.serviceFeeAmount, ucv1sessionsDataOrderInformationAmountDetails.serviceFeeAmount) &&
         Objects.equals(this.taxAmount, ucv1sessionsDataOrderInformationAmountDetails.taxAmount) &&
-        Objects.equals(this.taxDetails, ucv1sessionsDataOrderInformationAmountDetails.taxDetails);
+        Objects.equals(this.taxDetails, ucv1sessionsDataOrderInformationAmountDetails.taxDetails) &&
+        Objects.equals(this.insuranceAmount, ucv1sessionsDataOrderInformationAmountDetails.insuranceAmount) &&
+        Objects.equals(this.exchangeRate, ucv1sessionsDataOrderInformationAmountDetails.exchangeRate) &&
+        Objects.equals(this.exchangeRateTimeStamp, ucv1sessionsDataOrderInformationAmountDetails.exchangeRateTimeStamp) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, freightAmount, dutyAmount, discountAmount, taxAppliedAfterDiscount, taxAppliedLevel, currency, surcharge, subTotalAmount, serviceFeeAmount, taxAmount, taxDetails);
+    int hashCode = Objects.hash(totalAmount, freightAmount, dutyAmount, discountAmount, taxAppliedAfterDiscount, taxAppliedLevel, currency, surcharge, subTotalAmount, serviceFeeAmount, taxAmount, taxDetails, insuranceAmount, exchangeRate, exchangeRateTimeStamp);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -358,6 +428,10 @@ public class Ucv1sessionsDataOrderInformationAmountDetails {
     if (serviceFeeAmount != null) sb.append("    serviceFeeAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceFeeAmount").matches() ? "[REDACTED]" : toIndentedString(serviceFeeAmount)).append("\n");
     if (taxAmount != null) sb.append("    taxAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxAmount").matches() ? "[REDACTED]" : toIndentedString(taxAmount)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxDetails").matches() ? "[REDACTED]" : toIndentedString(taxDetails)).append("\n");
+    if (insuranceAmount != null) sb.append("    insuranceAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("insuranceAmount").matches() ? "[REDACTED]" : toIndentedString(insuranceAmount)).append("\n");
+    if (exchangeRate != null) sb.append("    exchangeRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("exchangeRate").matches() ? "[REDACTED]" : toIndentedString(exchangeRate)).append("\n");
+    if (exchangeRateTimeStamp != null) sb.append("    exchangeRateTimeStamp: ").append(SENSITIVE_FIELD_PATTERN.matcher("exchangeRateTimeStamp").matches() ? "[REDACTED]" : toIndentedString(exchangeRateTimeStamp)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -388,6 +462,10 @@ public class Ucv1sessionsDataOrderInformationAmountDetails {
     if (serviceFeeAmount != null) sb.append("    serviceFeeAmount: ").append(toIndentedString(serviceFeeAmount)).append("\n");
     if (taxAmount != null) sb.append("    taxAmount: ").append(toIndentedString(taxAmount)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(toIndentedString(taxDetails)).append("\n");
+    if (insuranceAmount != null) sb.append("    insuranceAmount: ").append(toIndentedString(insuranceAmount)).append("\n");
+    if (exchangeRate != null) sb.append("    exchangeRate: ").append(toIndentedString(exchangeRate)).append("\n");
+    if (exchangeRateTimeStamp != null) sb.append("    exchangeRateTimeStamp: ").append(toIndentedString(exchangeRateTimeStamp)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

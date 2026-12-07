@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payout fields request parameters 
  */
 @ApiModel(description = "Payout fields request parameters ")
 
-public class Binv1binlookupProcessingInformationPayoutOptions {
+public class Binv1binlookupProcessingInformationPayoutOptions extends ModelExtensions {
   @SerializedName("payoutInquiry")
   private Boolean payoutInquiry = null;
 
@@ -105,12 +106,15 @@ public class Binv1binlookupProcessingInformationPayoutOptions {
     Binv1binlookupProcessingInformationPayoutOptions binv1binlookupProcessingInformationPayoutOptions = (Binv1binlookupProcessingInformationPayoutOptions) o;
     return Objects.equals(this.payoutInquiry, binv1binlookupProcessingInformationPayoutOptions.payoutInquiry) &&
         Objects.equals(this.networkId, binv1binlookupProcessingInformationPayoutOptions.networkId) &&
-        Objects.equals(this.acquirerBin, binv1binlookupProcessingInformationPayoutOptions.acquirerBin);
+        Objects.equals(this.acquirerBin, binv1binlookupProcessingInformationPayoutOptions.acquirerBin) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(payoutInquiry, networkId, acquirerBin);
+    int hashCode = Objects.hash(payoutInquiry, networkId, acquirerBin);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Binv1binlookupProcessingInformationPayoutOptions {
     if (payoutInquiry != null) sb.append("    payoutInquiry: ").append(SENSITIVE_FIELD_PATTERN.matcher("payoutInquiry").matches() ? "[REDACTED]" : toIndentedString(payoutInquiry)).append("\n");
     if (networkId != null) sb.append("    networkId: ").append(SENSITIVE_FIELD_PATTERN.matcher("networkId").matches() ? "[REDACTED]" : toIndentedString(networkId)).append("\n");
     if (acquirerBin != null) sb.append("    acquirerBin: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerBin").matches() ? "[REDACTED]" : toIndentedString(acquirerBin)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Binv1binlookupProcessingInformationPayoutOptions {
     if (payoutInquiry != null) sb.append("    payoutInquiry: ").append(toIndentedString(payoutInquiry)).append("\n");
     if (networkId != null) sb.append("    networkId: ").append(toIndentedString(networkId)).append("\n");
     if (acquirerBin != null) sb.append("    acquirerBin: ").append(toIndentedString(acquirerBin)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

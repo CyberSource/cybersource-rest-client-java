@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMethod
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMethod {
+public class PtsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMethod extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMetho
     }
     PtsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMethod ptsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMethod = (PtsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMethod) o;
     return Objects.equals(this.id, ptsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMethod.id) &&
-        Objects.equals(this.status, ptsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMethod.status);
+        Objects.equals(this.status, ptsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMethod.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status);
+    int hashCode = Objects.hash(id, status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMetho
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationTokenizedPaymentMetho
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

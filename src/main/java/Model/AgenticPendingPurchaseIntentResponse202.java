@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticPendingPurchaseIntentResponse202
  */
 
-public class AgenticPendingPurchaseIntentResponse202 {
+public class AgenticPendingPurchaseIntentResponse202 extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
@@ -42,9 +43,6 @@ public class AgenticPendingPurchaseIntentResponse202 {
 
   @SerializedName("pendingEvents")
   private List<String> pendingEvents = null;
-
-  @SerializedName("propertyName")
-  private String propertyName = null;
 
   public AgenticPendingPurchaseIntentResponse202 clientCorrelationId(String clientCorrelationId) {
     this.clientCorrelationId = clientCorrelationId;
@@ -88,10 +86,10 @@ public class AgenticPendingPurchaseIntentResponse202 {
   }
 
    /**
-   * Purchase status.
+   * Purchase status.   Possible values:   - &#x60;PENDING&#x60; - authentication or another listed pending event must be completed before the intent can proceed.   - &#x60;INPROGRESS&#x60; - the intent is still being processed. Obtain the current state by calling Retrieve payment credentials; there is no separate status-check operation.   - &#x60;ACTIVE&#x60; - the purchase intent is active and can be used.   - &#x60;COMPLETED&#x60; - the purchase intent has been fulfilled. Do not submit further transactions against it.   - &#x60;EXPIRED&#x60; - the intent is no longer usable. Create a new purchase intent.   - &#x60;CANCELLED&#x60; - the purchase intent was cancelled. Create a new purchase intent if the consumer still wants to make the purchase. 
    * @return status
   **/
-  @ApiModelProperty(value = "Purchase status.")
+  @ApiModelProperty(value = "Purchase status.   Possible values:   - `PENDING` - authentication or another listed pending event must be completed before the intent can proceed.   - `INPROGRESS` - the intent is still being processed. Obtain the current state by calling Retrieve payment credentials; there is no separate status-check operation.   - `ACTIVE` - the purchase intent is active and can be used.   - `COMPLETED` - the purchase intent has been fulfilled. Do not submit further transactions against it.   - `EXPIRED` - the intent is no longer usable. Create a new purchase intent.   - `CANCELLED` - the purchase intent was cancelled. Create a new purchase intent if the consumer still wants to make the purchase. ")
   public String getStatus() {
     return status;
   }
@@ -126,24 +124,6 @@ public class AgenticPendingPurchaseIntentResponse202 {
     this.pendingEvents = pendingEvents;
   }
 
-  public AgenticPendingPurchaseIntentResponse202 propertyName(String propertyName) {
-    this.propertyName = propertyName;
-    return this;
-  }
-
-   /**
-   * Name of the property related to the pending event.
-   * @return propertyName
-  **/
-  @ApiModelProperty(value = "Name of the property related to the pending event.")
-  public String getPropertyName() {
-    return propertyName;
-  }
-
-  public void setPropertyName(String propertyName) {
-    this.propertyName = propertyName;
-  }
-
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -158,12 +138,14 @@ public class AgenticPendingPurchaseIntentResponse202 {
         Objects.equals(this.instructionId, agenticPendingPurchaseIntentResponse202.instructionId) &&
         Objects.equals(this.status, agenticPendingPurchaseIntentResponse202.status) &&
         Objects.equals(this.pendingEvents, agenticPendingPurchaseIntentResponse202.pendingEvents) &&
-        Objects.equals(this.propertyName, agenticPendingPurchaseIntentResponse202.propertyName);
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, instructionId, status, pendingEvents, propertyName);
+    int hashCode = Objects.hash(clientCorrelationId, instructionId, status, pendingEvents);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -194,7 +176,7 @@ public class AgenticPendingPurchaseIntentResponse202 {
     if (instructionId != null) sb.append("    instructionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("instructionId").matches() ? "[REDACTED]" : toIndentedString(instructionId)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (pendingEvents != null) sb.append("    pendingEvents: ").append(SENSITIVE_FIELD_PATTERN.matcher("pendingEvents").matches() ? "[REDACTED]" : toIndentedString(pendingEvents)).append("\n");
-    if (propertyName != null) sb.append("    propertyName: ").append(SENSITIVE_FIELD_PATTERN.matcher("propertyName").matches() ? "[REDACTED]" : toIndentedString(propertyName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -217,7 +199,7 @@ public class AgenticPendingPurchaseIntentResponse202 {
     if (instructionId != null) sb.append("    instructionId: ").append(toIndentedString(instructionId)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (pendingEvents != null) sb.append("    pendingEvents: ").append(toIndentedString(pendingEvents)).append("\n");
-    if (propertyName != null) sb.append("    propertyName: ").append(toIndentedString(propertyName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

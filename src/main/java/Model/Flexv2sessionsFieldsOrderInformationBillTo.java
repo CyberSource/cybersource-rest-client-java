@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Flexv2sessionsFieldsOrderInformationBillTo
  */
 
-public class Flexv2sessionsFieldsOrderInformationBillTo {
+public class Flexv2sessionsFieldsOrderInformationBillTo extends ModelExtensions {
   @SerializedName("address1")
   private Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount address1 = null;
 
@@ -325,12 +326,15 @@ public class Flexv2sessionsFieldsOrderInformationBillTo {
         Objects.equals(this.firstName, flexv2sessionsFieldsOrderInformationBillTo.firstName) &&
         Objects.equals(this.lastName, flexv2sessionsFieldsOrderInformationBillTo.lastName) &&
         Objects.equals(this.phoneNumber, flexv2sessionsFieldsOrderInformationBillTo.phoneNumber) &&
-        Objects.equals(this.company, flexv2sessionsFieldsOrderInformationBillTo.company);
+        Objects.equals(this.company, flexv2sessionsFieldsOrderInformationBillTo.company) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address1, address2, administrativeArea, buildingNumber, country, district, locality, postalCode, email, firstName, lastName, phoneNumber, company);
+    int hashCode = Objects.hash(address1, address2, administrativeArea, buildingNumber, country, district, locality, postalCode, email, firstName, lastName, phoneNumber, company);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -370,6 +374,7 @@ public class Flexv2sessionsFieldsOrderInformationBillTo {
     if (lastName != null) sb.append("    lastName: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastName").matches() ? "[REDACTED]" : toIndentedString(lastName)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (company != null) sb.append("    company: ").append(SENSITIVE_FIELD_PATTERN.matcher("company").matches() ? "[REDACTED]" : toIndentedString(company)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -401,6 +406,7 @@ public class Flexv2sessionsFieldsOrderInformationBillTo {
     if (lastName != null) sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (company != null) sb.append("    company: ").append(toIndentedString(company)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

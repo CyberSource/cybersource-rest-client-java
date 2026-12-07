@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv1currencyconversionPointOfSaleInformation
  */
 
-public class Vasv1currencyconversionPointOfSaleInformation {
+public class Vasv1currencyconversionPointOfSaleInformation extends ModelExtensions {
   @SerializedName("terminalId")
   private String terminalId = null;
 
@@ -82,12 +83,15 @@ public class Vasv1currencyconversionPointOfSaleInformation {
     }
     Vasv1currencyconversionPointOfSaleInformation vasv1currencyconversionPointOfSaleInformation = (Vasv1currencyconversionPointOfSaleInformation) o;
     return Objects.equals(this.terminalId, vasv1currencyconversionPointOfSaleInformation.terminalId) &&
-        Objects.equals(this.entryMode, vasv1currencyconversionPointOfSaleInformation.entryMode);
+        Objects.equals(this.entryMode, vasv1currencyconversionPointOfSaleInformation.entryMode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(terminalId, entryMode);
+    int hashCode = Objects.hash(terminalId, entryMode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Vasv1currencyconversionPointOfSaleInformation {
     
     if (terminalId != null) sb.append("    terminalId: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalId").matches() ? "[REDACTED]" : toIndentedString(terminalId)).append("\n");
     if (entryMode != null) sb.append("    entryMode: ").append(SENSITIVE_FIELD_PATTERN.matcher("entryMode").matches() ? "[REDACTED]" : toIndentedString(entryMode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Vasv1currencyconversionPointOfSaleInformation {
     
     if (terminalId != null) sb.append("    terminalId: ").append(toIndentedString(terminalId)).append("\n");
     if (entryMode != null) sb.append("    entryMode: ").append(toIndentedString(entryMode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsCardPresentConnectConfigurationInformation
  */
 
-public class PaymentsProductsCardPresentConnectConfigurationInformation {
+public class PaymentsProductsCardPresentConnectConfigurationInformation extends ModelExtensions {
   @SerializedName("templateId")
   private String templateId = null;
 
@@ -83,12 +84,15 @@ public class PaymentsProductsCardPresentConnectConfigurationInformation {
     }
     PaymentsProductsCardPresentConnectConfigurationInformation paymentsProductsCardPresentConnectConfigurationInformation = (PaymentsProductsCardPresentConnectConfigurationInformation) o;
     return Objects.equals(this.templateId, paymentsProductsCardPresentConnectConfigurationInformation.templateId) &&
-        Objects.equals(this.configurations, paymentsProductsCardPresentConnectConfigurationInformation.configurations);
+        Objects.equals(this.configurations, paymentsProductsCardPresentConnectConfigurationInformation.configurations) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(templateId, configurations);
+    int hashCode = Objects.hash(templateId, configurations);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class PaymentsProductsCardPresentConnectConfigurationInformation {
     
     if (templateId != null) sb.append("    templateId: ").append(SENSITIVE_FIELD_PATTERN.matcher("templateId").matches() ? "[REDACTED]" : toIndentedString(templateId)).append("\n");
     if (configurations != null) sb.append("    configurations: ").append(SENSITIVE_FIELD_PATTERN.matcher("configurations").matches() ? "[REDACTED]" : toIndentedString(configurations)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class PaymentsProductsCardPresentConnectConfigurationInformation {
     
     if (templateId != null) sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     if (configurations != null) sb.append("    configurations: ").append(toIndentedString(configurations)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

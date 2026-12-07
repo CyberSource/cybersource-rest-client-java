@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DefaultMerchantInformationMerchantDescriptor
  */
 
-public class DefaultMerchantInformationMerchantDescriptor {
+public class DefaultMerchantInformationMerchantDescriptor extends ModelExtensions {
   @SerializedName("alternateName")
   private String alternateName = null;
 
@@ -60,12 +61,15 @@ public class DefaultMerchantInformationMerchantDescriptor {
       return false;
     }
     DefaultMerchantInformationMerchantDescriptor defaultMerchantInformationMerchantDescriptor = (DefaultMerchantInformationMerchantDescriptor) o;
-    return Objects.equals(this.alternateName, defaultMerchantInformationMerchantDescriptor.alternateName);
+    return Objects.equals(this.alternateName, defaultMerchantInformationMerchantDescriptor.alternateName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(alternateName);
+    int hashCode = Objects.hash(alternateName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class DefaultMerchantInformationMerchantDescriptor {
     sb.append("class DefaultMerchantInformationMerchantDescriptor {\n");
     
     if (alternateName != null) sb.append("    alternateName: ").append(SENSITIVE_FIELD_PATTERN.matcher("alternateName").matches() ? "[REDACTED]" : toIndentedString(alternateName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class DefaultMerchantInformationMerchantDescriptor {
     sb.append("class DefaultMerchantInformationMerchantDescriptor {\n");
     
     if (alternateName != null) sb.append("    alternateName: ").append(toIndentedString(alternateName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Client-provided identifiers echoed back for end-to-end correlation.
  */
 @ApiModel(description = "Client-provided identifiers echoed back for end-to-end correlation.")
 
-public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSClient {
+public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSClient extends ModelExtensions {
   @SerializedName("referenceId")
   private String referenceId = null;
 
@@ -84,12 +85,15 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSClient {
     }
     UnifiedRiskPost201ResponseResultsRISKINSIGHTSClient unifiedRiskPost201ResponseResultsRISKINSIGHTSClient = (UnifiedRiskPost201ResponseResultsRISKINSIGHTSClient) o;
     return Objects.equals(this.referenceId, unifiedRiskPost201ResponseResultsRISKINSIGHTSClient.referenceId) &&
-        Objects.equals(this.eventTimestamp, unifiedRiskPost201ResponseResultsRISKINSIGHTSClient.eventTimestamp);
+        Objects.equals(this.eventTimestamp, unifiedRiskPost201ResponseResultsRISKINSIGHTSClient.eventTimestamp) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(referenceId, eventTimestamp);
+    int hashCode = Objects.hash(referenceId, eventTimestamp);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSClient {
     
     if (referenceId != null) sb.append("    referenceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("referenceId").matches() ? "[REDACTED]" : toIndentedString(referenceId)).append("\n");
     if (eventTimestamp != null) sb.append("    eventTimestamp: ").append(SENSITIVE_FIELD_PATTERN.matcher("eventTimestamp").matches() ? "[REDACTED]" : toIndentedString(eventTimestamp)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSClient {
     
     if (referenceId != null) sb.append("    referenceId: ").append(toIndentedString(referenceId)).append("\n");
     if (eventTimestamp != null) sb.append("    eventTimestamp: ").append(toIndentedString(eventTimestamp)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

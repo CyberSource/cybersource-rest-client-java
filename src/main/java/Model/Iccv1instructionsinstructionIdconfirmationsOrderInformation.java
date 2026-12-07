@@ -29,12 +29,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Iccv1instructionsinstructionIdconfirmationsOrderInformation
+ * (Conditional) Required (with amountDetail) for purchase intents created with Credentials for instruction; optional for other purchase intents. 
  */
+@ApiModel(description = "(Conditional) Required (with amountDetail) for purchase intents created with Credentials for instruction; optional for other purchase intents. ")
 
-public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
+public class Iccv1instructionsinstructionIdconfirmationsOrderInformation extends ModelExtensions {
   @SerializedName("orderId")
   private String orderId = null;
 
@@ -71,10 +73,10 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
   }
 
    /**
-   * Unique identifier for the order
+   * (Optional) Unique identifier for the order. Ignored for purchase intents created with Credentials for instruction.
    * @return orderId
   **/
-  @ApiModelProperty(value = "Unique identifier for the order")
+  @ApiModelProperty(value = "(Optional) Unique identifier for the order. Ignored for purchase intents created with Credentials for instruction.")
   public String getOrderId() {
     return orderId;
   }
@@ -89,10 +91,10 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
   }
 
    /**
-   * Status of the order
+   * (Optional) Status of the order. Ignored for purchase intents created with Credentials for instruction.
    * @return orderStatus
   **/
-  @ApiModelProperty(value = "Status of the order")
+  @ApiModelProperty(value = "(Optional) Status of the order. Ignored for purchase intents created with Credentials for instruction.")
   public String getOrderStatus() {
     return orderStatus;
   }
@@ -107,10 +109,10 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
   }
 
    /**
-   * Order date (UTC time in Epoch format)
+   * (Optional) Order date (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.
    * @return orderDate
   **/
-  @ApiModelProperty(value = "Order date (UTC time in Epoch format)")
+  @ApiModelProperty(value = "(Optional) Order date (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.")
   public String getOrderDate() {
     return orderDate;
   }
@@ -125,10 +127,10 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
   }
 
    /**
-   * Expected delivery date for the order (UTC time in Epoch format)
+   * (Optional) Expected delivery date for the order (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.
    * @return expectedDeliveryDate
   **/
-  @ApiModelProperty(value = "Expected delivery date for the order (UTC time in Epoch format)")
+  @ApiModelProperty(value = "(Optional) Expected delivery date for the order (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.")
   public String getExpectedDeliveryDate() {
     return expectedDeliveryDate;
   }
@@ -146,7 +148,7 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
    * Get amountDetail
    * @return amountDetail
   **/
-  @ApiModelProperty(value = "")
+  @ApiModelProperty(required = true, value = "")
   public IccAmountDetail getAmountDetail() {
     return amountDetail;
   }
@@ -197,10 +199,10 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
   }
 
    /**
-   * Tracking ID for the shipment
+   * (Optional) Tracking ID for the shipment. Ignored for purchase intents created with Credentials for instruction.
    * @return trackingId
   **/
-  @ApiModelProperty(value = "Tracking ID for the shipment")
+  @ApiModelProperty(value = "(Optional) Tracking ID for the shipment. Ignored for purchase intents created with Credentials for instruction.")
   public String getTrackingId() {
     return trackingId;
   }
@@ -215,10 +217,10 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
   }
 
    /**
-   * Shipping carrier or provider
+   * (Optional) Shipping carrier or provider. Ignored for purchase intents created with Credentials for instruction.
    * @return carrier
   **/
-  @ApiModelProperty(value = "Shipping carrier or provider")
+  @ApiModelProperty(value = "(Optional) Shipping carrier or provider. Ignored for purchase intents created with Credentials for instruction.")
   public String getCarrier() {
     return carrier;
   }
@@ -241,10 +243,10 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
   }
 
    /**
-   * Get lineItems
+   * (Optional) Ignored for purchase intents created with Credentials for instruction.
    * @return lineItems
   **/
-  @ApiModelProperty(value = "")
+  @ApiModelProperty(value = "(Optional) Ignored for purchase intents created with Credentials for instruction.")
   public List<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems> getLineItems() {
     return lineItems;
   }
@@ -272,12 +274,15 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
         Objects.equals(this.shippingDetails, iccv1instructionsinstructionIdconfirmationsOrderInformation.shippingDetails) &&
         Objects.equals(this.trackingId, iccv1instructionsinstructionIdconfirmationsOrderInformation.trackingId) &&
         Objects.equals(this.carrier, iccv1instructionsinstructionIdconfirmationsOrderInformation.carrier) &&
-        Objects.equals(this.lineItems, iccv1instructionsinstructionIdconfirmationsOrderInformation.lineItems);
+        Objects.equals(this.lineItems, iccv1instructionsinstructionIdconfirmationsOrderInformation.lineItems) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(orderId, orderStatus, orderDate, expectedDeliveryDate, amountDetail, shipTo, shippingDetails, trackingId, carrier, lineItems);
+    int hashCode = Objects.hash(orderId, orderStatus, orderDate, expectedDeliveryDate, amountDetail, shipTo, shippingDetails, trackingId, carrier, lineItems);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -314,6 +319,7 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
     if (trackingId != null) sb.append("    trackingId: ").append(SENSITIVE_FIELD_PATTERN.matcher("trackingId").matches() ? "[REDACTED]" : toIndentedString(trackingId)).append("\n");
     if (carrier != null) sb.append("    carrier: ").append(SENSITIVE_FIELD_PATTERN.matcher("carrier").matches() ? "[REDACTED]" : toIndentedString(carrier)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItems").matches() ? "[REDACTED]" : toIndentedString(lineItems)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -342,6 +348,7 @@ public class Iccv1instructionsinstructionIdconfirmationsOrderInformation {
     if (trackingId != null) sb.append("    trackingId: ").append(toIndentedString(trackingId)).append("\n");
     if (carrier != null) sb.append("    carrier: ").append(toIndentedString(carrier)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

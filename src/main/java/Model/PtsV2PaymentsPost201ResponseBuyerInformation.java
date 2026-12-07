@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseBuyerInformation
  */
 
-public class PtsV2PaymentsPost201ResponseBuyerInformation {
+public class PtsV2PaymentsPost201ResponseBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
 
@@ -181,12 +182,15 @@ public class PtsV2PaymentsPost201ResponseBuyerInformation {
         Objects.equals(this.vatRegistrationNumber, ptsV2PaymentsPost201ResponseBuyerInformation.vatRegistrationNumber) &&
         Objects.equals(this.personalIdentification, ptsV2PaymentsPost201ResponseBuyerInformation.personalIdentification) &&
         Objects.equals(this.taxId, ptsV2PaymentsPost201ResponseBuyerInformation.taxId) &&
-        Objects.equals(this.loginId, ptsV2PaymentsPost201ResponseBuyerInformation.loginId);
+        Objects.equals(this.loginId, ptsV2PaymentsPost201ResponseBuyerInformation.loginId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId, dateOfBirth, vatRegistrationNumber, personalIdentification, taxId, loginId);
+    int hashCode = Objects.hash(merchantCustomerId, dateOfBirth, vatRegistrationNumber, personalIdentification, taxId, loginId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -219,6 +223,7 @@ public class PtsV2PaymentsPost201ResponseBuyerInformation {
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
     if (taxId != null) sb.append("    taxId: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxId").matches() ? "[REDACTED]" : toIndentedString(taxId)).append("\n");
     if (loginId != null) sb.append("    loginId: ").append(SENSITIVE_FIELD_PATTERN.matcher("loginId").matches() ? "[REDACTED]" : toIndentedString(loginId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -243,6 +248,7 @@ public class PtsV2PaymentsPost201ResponseBuyerInformation {
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
     if (taxId != null) sb.append("    taxId: ").append(toIndentedString(taxId)).append("\n");
     if (loginId != null) sb.append("    loginId: ").append(toIndentedString(loginId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

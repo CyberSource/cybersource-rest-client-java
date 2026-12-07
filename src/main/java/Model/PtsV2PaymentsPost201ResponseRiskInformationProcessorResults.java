@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseRiskInformationProcessorResults
  */
 
-public class PtsV2PaymentsPost201ResponseRiskInformationProcessorResults {
+public class PtsV2PaymentsPost201ResponseRiskInformationProcessorResults extends ModelExtensions {
   @SerializedName("fraudDecision")
   private String fraudDecision = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationProcessorResults {
     }
     PtsV2PaymentsPost201ResponseRiskInformationProcessorResults ptsV2PaymentsPost201ResponseRiskInformationProcessorResults = (PtsV2PaymentsPost201ResponseRiskInformationProcessorResults) o;
     return Objects.equals(this.fraudDecision, ptsV2PaymentsPost201ResponseRiskInformationProcessorResults.fraudDecision) &&
-        Objects.equals(this.fraudDecisionReason, ptsV2PaymentsPost201ResponseRiskInformationProcessorResults.fraudDecisionReason);
+        Objects.equals(this.fraudDecisionReason, ptsV2PaymentsPost201ResponseRiskInformationProcessorResults.fraudDecisionReason) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fraudDecision, fraudDecisionReason);
+    int hashCode = Objects.hash(fraudDecision, fraudDecisionReason);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationProcessorResults {
     
     if (fraudDecision != null) sb.append("    fraudDecision: ").append(SENSITIVE_FIELD_PATTERN.matcher("fraudDecision").matches() ? "[REDACTED]" : toIndentedString(fraudDecision)).append("\n");
     if (fraudDecisionReason != null) sb.append("    fraudDecisionReason: ").append(SENSITIVE_FIELD_PATTERN.matcher("fraudDecisionReason").matches() ? "[REDACTED]" : toIndentedString(fraudDecisionReason)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationProcessorResults {
     
     if (fraudDecision != null) sb.append("    fraudDecision: ").append(toIndentedString(fraudDecision)).append("\n");
     if (fraudDecisionReason != null) sb.append("    fraudDecisionReason: ").append(toIndentedString(fraudDecisionReason)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

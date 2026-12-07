@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Container for check-specific payment details including MICR line data, deposit location, and split deposit information
  */
 @ApiModel(description = "Container for check-specific payment details including MICR line data, deposit location, and split deposit information")
 
-public class UnifiedriskPaymentCheck {
+public class UnifiedriskPaymentCheck extends ModelExtensions {
   @SerializedName("checkNumber")
   private String checkNumber = null;
 
@@ -260,12 +261,15 @@ public class UnifiedriskPaymentCheck {
         Objects.equals(this.splitAccountId1, unifiedriskPaymentCheck.splitAccountId1) &&
         Objects.equals(this.splitAccountId2, unifiedriskPaymentCheck.splitAccountId2) &&
         Objects.equals(this.splitAccountId3, unifiedriskPaymentCheck.splitAccountId3) &&
-        Objects.equals(this.splitAccountId4, unifiedriskPaymentCheck.splitAccountId4);
+        Objects.equals(this.splitAccountId4, unifiedriskPaymentCheck.splitAccountId4) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(checkNumber, depositSlipId, depositLocation, micrAccountNumber, routingTransitNumber, splitDepositFlag, splitAccountId1, splitAccountId2, splitAccountId3, splitAccountId4);
+    int hashCode = Objects.hash(checkNumber, depositSlipId, depositLocation, micrAccountNumber, routingTransitNumber, splitDepositFlag, splitAccountId1, splitAccountId2, splitAccountId3, splitAccountId4);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -302,6 +306,7 @@ public class UnifiedriskPaymentCheck {
     if (splitAccountId2 != null) sb.append("    splitAccountId2: ").append(SENSITIVE_FIELD_PATTERN.matcher("splitAccountId2").matches() ? "[REDACTED]" : toIndentedString(splitAccountId2)).append("\n");
     if (splitAccountId3 != null) sb.append("    splitAccountId3: ").append(SENSITIVE_FIELD_PATTERN.matcher("splitAccountId3").matches() ? "[REDACTED]" : toIndentedString(splitAccountId3)).append("\n");
     if (splitAccountId4 != null) sb.append("    splitAccountId4: ").append(SENSITIVE_FIELD_PATTERN.matcher("splitAccountId4").matches() ? "[REDACTED]" : toIndentedString(splitAccountId4)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -330,6 +335,7 @@ public class UnifiedriskPaymentCheck {
     if (splitAccountId2 != null) sb.append("    splitAccountId2: ").append(toIndentedString(splitAccountId2)).append("\n");
     if (splitAccountId3 != null) sb.append("    splitAccountId3: ").append(toIndentedString(splitAccountId3)).append("\n");
     if (splitAccountId4 != null) sb.append("    splitAccountId4: ").append(toIndentedString(splitAccountId4)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

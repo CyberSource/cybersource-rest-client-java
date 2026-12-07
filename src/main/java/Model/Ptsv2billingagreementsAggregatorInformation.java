@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsAggregatorInformation
  */
 
-public class Ptsv2billingagreementsAggregatorInformation {
+public class Ptsv2billingagreementsAggregatorInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2billingagreementsAggregatorInformation {
     }
     Ptsv2billingagreementsAggregatorInformation ptsv2billingagreementsAggregatorInformation = (Ptsv2billingagreementsAggregatorInformation) o;
     return Objects.equals(this.name, ptsv2billingagreementsAggregatorInformation.name) &&
-        Objects.equals(this.subMerchant, ptsv2billingagreementsAggregatorInformation.subMerchant);
+        Objects.equals(this.subMerchant, ptsv2billingagreementsAggregatorInformation.subMerchant) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, subMerchant);
+    int hashCode = Objects.hash(name, subMerchant);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2billingagreementsAggregatorInformation {
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (subMerchant != null) sb.append("    subMerchant: ").append(SENSITIVE_FIELD_PATTERN.matcher("subMerchant").matches() ? "[REDACTED]" : toIndentedString(subMerchant)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2billingagreementsAggregatorInformation {
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (subMerchant != null) sb.append("    subMerchant: ").append(toIndentedString(subMerchant)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

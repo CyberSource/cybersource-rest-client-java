@@ -26,13 +26,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Merchant identification, location, category code, and local currency
  */
 @ApiModel(description = "Merchant identification, location, category code, and local currency")
 
-public class UnifiedriskMerchant {
+public class UnifiedriskMerchant extends ModelExtensions {
   @SerializedName("categoryCode")
   private String categoryCode = null;
 
@@ -328,12 +329,15 @@ public class UnifiedriskMerchant {
         Objects.equals(this.tradingAddress, unifiedriskMerchant.tradingAddress) &&
         Objects.equals(this.referenceNumber, unifiedriskMerchant.referenceNumber) &&
         Objects.equals(this.merchantDefinedData, unifiedriskMerchant.merchantDefinedData) &&
-        Objects.equals(this.merchantSellerId, unifiedriskMerchant.merchantSellerId);
+        Objects.equals(this.merchantSellerId, unifiedriskMerchant.merchantSellerId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(categoryCode, merchantId, name, currency, merchantDescriptor, address, industryOfBusiness, status, type, tradingAddress, referenceNumber, merchantDefinedData, merchantSellerId);
+    int hashCode = Objects.hash(categoryCode, merchantId, name, currency, merchantDescriptor, address, industryOfBusiness, status, type, tradingAddress, referenceNumber, merchantDefinedData, merchantSellerId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -373,6 +377,7 @@ public class UnifiedriskMerchant {
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("referenceNumber").matches() ? "[REDACTED]" : toIndentedString(referenceNumber)).append("\n");
     if (merchantDefinedData != null) sb.append("    merchantDefinedData: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedData").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedData)).append("\n");
     if (merchantSellerId != null) sb.append("    merchantSellerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantSellerId").matches() ? "[REDACTED]" : toIndentedString(merchantSellerId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -404,6 +409,7 @@ public class UnifiedriskMerchant {
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(toIndentedString(referenceNumber)).append("\n");
     if (merchantDefinedData != null) sb.append("    merchantDefinedData: ").append(toIndentedString(merchantDefinedData)).append("\n");
     if (merchantSellerId != null) sb.append("    merchantSellerId: ").append(toIndentedString(merchantSellerId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

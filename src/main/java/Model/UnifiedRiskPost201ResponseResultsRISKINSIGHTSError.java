@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Error detail object populated when status is INVALID_REQUEST or SERVER_ERROR; null on successful or partially completed responses.
  */
 @ApiModel(description = "Error detail object populated when status is INVALID_REQUEST or SERVER_ERROR; null on successful or partially completed responses.")
 
-public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSError {
+public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSError extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -83,12 +84,15 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSError {
     }
     UnifiedRiskPost201ResponseResultsRISKINSIGHTSError unifiedRiskPost201ResponseResultsRISKINSIGHTSError = (UnifiedRiskPost201ResponseResultsRISKINSIGHTSError) o;
     return Objects.equals(this.code, unifiedRiskPost201ResponseResultsRISKINSIGHTSError.code) &&
-        Objects.equals(this.description, unifiedRiskPost201ResponseResultsRISKINSIGHTSError.description);
+        Objects.equals(this.description, unifiedRiskPost201ResponseResultsRISKINSIGHTSError.description) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, description);
+    int hashCode = Objects.hash(code, description);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSError {
     
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (description != null) sb.append("    description: ").append(SENSITIVE_FIELD_PATTERN.matcher("description").matches() ? "[REDACTED]" : toIndentedString(description)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSError {
     
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (description != null) sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

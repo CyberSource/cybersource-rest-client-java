@@ -27,13 +27,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A list of purchase or donation links.
  */
 @ApiModel(description = "A list of purchase or donation links.")
 
-public class PblPaymentLinksAllGet200ResponseSdkLinks {
+public class PblPaymentLinksAllGet200ResponseSdkLinks extends ModelExtensions {
   @SerializedName("_links")
   private GetAllPlansResponseLinks links = null;
 
@@ -197,12 +198,15 @@ public class PblPaymentLinksAllGet200ResponseSdkLinks {
         Objects.equals(this.createdDate, pblPaymentLinksAllGet200ResponseSdkLinks.createdDate) &&
         Objects.equals(this.processingInformation, pblPaymentLinksAllGet200ResponseSdkLinks.processingInformation) &&
         Objects.equals(this.purchaseInformation, pblPaymentLinksAllGet200ResponseSdkLinks.purchaseInformation) &&
-        Objects.equals(this.orderInformation, pblPaymentLinksAllGet200ResponseSdkLinks.orderInformation);
+        Objects.equals(this.orderInformation, pblPaymentLinksAllGet200ResponseSdkLinks.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, status, createdDate, processingInformation, purchaseInformation, orderInformation);
+    int hashCode = Objects.hash(links, id, status, createdDate, processingInformation, purchaseInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -236,6 +240,7 @@ public class PblPaymentLinksAllGet200ResponseSdkLinks {
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (purchaseInformation != null) sb.append("    purchaseInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("purchaseInformation").matches() ? "[REDACTED]" : toIndentedString(purchaseInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -261,6 +266,7 @@ public class PblPaymentLinksAllGet200ResponseSdkLinks {
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (purchaseInformation != null) sb.append("    purchaseInformation: ").append(toIndentedString(purchaseInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

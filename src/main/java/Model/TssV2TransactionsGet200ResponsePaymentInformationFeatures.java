@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationFeatures
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationFeatures {
+public class TssV2TransactionsGet200ResponsePaymentInformationFeatures extends ModelExtensions {
   @SerializedName("accountFundingSource")
   private String accountFundingSource = null;
 
@@ -192,12 +193,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationFeatures {
         Objects.equals(this.messageType, tssV2TransactionsGet200ResponsePaymentInformationFeatures.messageType) &&
         Objects.equals(this.acceptanceLevel, tssV2TransactionsGet200ResponsePaymentInformationFeatures.acceptanceLevel) &&
         Objects.equals(this.cardPlatform, tssV2TransactionsGet200ResponsePaymentInformationFeatures.cardPlatform) &&
-        Objects.equals(this.comboCard, tssV2TransactionsGet200ResponsePaymentInformationFeatures.comboCard);
+        Objects.equals(this.comboCard, tssV2TransactionsGet200ResponsePaymentInformationFeatures.comboCard) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountFundingSource, accountFundingSourceSubType, cardProduct, messageType, acceptanceLevel, cardPlatform, comboCard);
+    int hashCode = Objects.hash(accountFundingSource, accountFundingSourceSubType, cardProduct, messageType, acceptanceLevel, cardPlatform, comboCard);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationFeatures {
     if (acceptanceLevel != null) sb.append("    acceptanceLevel: ").append(SENSITIVE_FIELD_PATTERN.matcher("acceptanceLevel").matches() ? "[REDACTED]" : toIndentedString(acceptanceLevel)).append("\n");
     if (cardPlatform != null) sb.append("    cardPlatform: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardPlatform").matches() ? "[REDACTED]" : toIndentedString(cardPlatform)).append("\n");
     if (comboCard != null) sb.append("    comboCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("comboCard").matches() ? "[REDACTED]" : toIndentedString(comboCard)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationFeatures {
     if (acceptanceLevel != null) sb.append("    acceptanceLevel: ").append(toIndentedString(acceptanceLevel)).append("\n");
     if (cardPlatform != null) sb.append("    cardPlatform: ").append(toIndentedString(cardPlatform)).append("\n");
     if (comboCard != null) sb.append("    comboCard: ").append(toIndentedString(comboCard)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

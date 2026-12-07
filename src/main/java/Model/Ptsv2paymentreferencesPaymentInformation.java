@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesPaymentInformation
  */
 
-public class Ptsv2paymentreferencesPaymentInformation {
+public class Ptsv2paymentreferencesPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Ptsv2paymentreferencesPaymentInformationCard card = null;
 
@@ -153,12 +154,15 @@ public class Ptsv2paymentreferencesPaymentInformation {
         Objects.equals(this.bank, ptsv2paymentreferencesPaymentInformation.bank) &&
         Objects.equals(this.eWallet, ptsv2paymentreferencesPaymentInformation.eWallet) &&
         Objects.equals(this.options, ptsv2paymentreferencesPaymentInformation.options) &&
-        Objects.equals(this.paymentType, ptsv2paymentreferencesPaymentInformation.paymentType);
+        Objects.equals(this.paymentType, ptsv2paymentreferencesPaymentInformation.paymentType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, bank, eWallet, options, paymentType);
+    int hashCode = Objects.hash(card, bank, eWallet, options, paymentType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class Ptsv2paymentreferencesPaymentInformation {
     if (eWallet != null) sb.append("    eWallet: ").append(SENSITIVE_FIELD_PATTERN.matcher("eWallet").matches() ? "[REDACTED]" : toIndentedString(eWallet)).append("\n");
     if (options != null) sb.append("    options: ").append(SENSITIVE_FIELD_PATTERN.matcher("options").matches() ? "[REDACTED]" : toIndentedString(options)).append("\n");
     if (paymentType != null) sb.append("    paymentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentType").matches() ? "[REDACTED]" : toIndentedString(paymentType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class Ptsv2paymentreferencesPaymentInformation {
     if (eWallet != null) sb.append("    eWallet: ").append(toIndentedString(eWallet)).append("\n");
     if (options != null) sb.append("    options: ").append(toIndentedString(options)).append("\n");
     if (paymentType != null) sb.append("    paymentType: ").append(toIndentedString(paymentType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

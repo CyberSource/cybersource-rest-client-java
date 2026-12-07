@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Flexv2sessionsFieldsPaymentInformation
  */
 
-public class Flexv2sessionsFieldsPaymentInformation {
+public class Flexv2sessionsFieldsPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Flexv2sessionsFieldsPaymentInformationCard card = null;
 
@@ -61,12 +62,15 @@ public class Flexv2sessionsFieldsPaymentInformation {
       return false;
     }
     Flexv2sessionsFieldsPaymentInformation flexv2sessionsFieldsPaymentInformation = (Flexv2sessionsFieldsPaymentInformation) o;
-    return Objects.equals(this.card, flexv2sessionsFieldsPaymentInformation.card);
+    return Objects.equals(this.card, flexv2sessionsFieldsPaymentInformation.card) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card);
+    int hashCode = Objects.hash(card);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Flexv2sessionsFieldsPaymentInformation {
     sb.append("class Flexv2sessionsFieldsPaymentInformation {\n");
     
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Flexv2sessionsFieldsPaymentInformation {
     sb.append("class Flexv2sessionsFieldsPaymentInformation {\n");
     
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

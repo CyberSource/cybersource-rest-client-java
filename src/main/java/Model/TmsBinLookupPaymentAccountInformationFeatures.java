@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsBinLookupPaymentAccountInformationFeatures
  */
 
-public class TmsBinLookupPaymentAccountInformationFeatures {
+public class TmsBinLookupPaymentAccountInformationFeatures extends ModelExtensions {
   @SerializedName("accountFundingSource")
   private String accountFundingSource = null;
 
@@ -654,12 +655,15 @@ public class TmsBinLookupPaymentAccountInformationFeatures {
         Objects.equals(this.fleetCard, tmsBinLookupPaymentAccountInformationFeatures.fleetCard) &&
         Objects.equals(this.atmEnabled, tmsBinLookupPaymentAccountInformationFeatures.atmEnabled) &&
         Objects.equals(this.posEnabled, tmsBinLookupPaymentAccountInformationFeatures.posEnabled) &&
-        Objects.equals(this.ecomEnabled, tmsBinLookupPaymentAccountInformationFeatures.ecomEnabled);
+        Objects.equals(this.ecomEnabled, tmsBinLookupPaymentAccountInformationFeatures.ecomEnabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountFundingSource, accountFundingSourceSubType, cardProduct, messageType, acceptanceLevel, cardPlatform, comboCard, corporatePurchase, healthCard, sharedBIN, posDomesticOnly, gamblingAllowed, commercialCardLevel2, commercialCardLevel3, exemptBIN, accountLevelManagement, onlineGamblingBlock, autoSubstantiation, flexCredential, productId, productIdSubtype, threeDSSupport, siEligible, emiEligible, fleetCard, atmEnabled, posEnabled, ecomEnabled);
+    int hashCode = Objects.hash(accountFundingSource, accountFundingSourceSubType, cardProduct, messageType, acceptanceLevel, cardPlatform, comboCard, corporatePurchase, healthCard, sharedBIN, posDomesticOnly, gamblingAllowed, commercialCardLevel2, commercialCardLevel3, exemptBIN, accountLevelManagement, onlineGamblingBlock, autoSubstantiation, flexCredential, productId, productIdSubtype, threeDSSupport, siEligible, emiEligible, fleetCard, atmEnabled, posEnabled, ecomEnabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -714,6 +718,7 @@ public class TmsBinLookupPaymentAccountInformationFeatures {
     if (atmEnabled != null) sb.append("    atmEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("atmEnabled").matches() ? "[REDACTED]" : toIndentedString(atmEnabled)).append("\n");
     if (posEnabled != null) sb.append("    posEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("posEnabled").matches() ? "[REDACTED]" : toIndentedString(posEnabled)).append("\n");
     if (ecomEnabled != null) sb.append("    ecomEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("ecomEnabled").matches() ? "[REDACTED]" : toIndentedString(ecomEnabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -760,6 +765,7 @@ public class TmsBinLookupPaymentAccountInformationFeatures {
     if (atmEnabled != null) sb.append("    atmEnabled: ").append(toIndentedString(atmEnabled)).append("\n");
     if (posEnabled != null) sb.append("    posEnabled: ").append(toIndentedString(posEnabled)).append("\n");
     if (ecomEnabled != null) sb.append("    ecomEnabled: ").append(toIndentedString(ecomEnabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains all of the invoice-specific fields, such as the invoice number and due date.
  */
 @ApiModel(description = "Contains all of the invoice-specific fields, such as the invoice number and due date.")
 
-public class Invoicingv2invoicesInvoiceInformation {
+public class Invoicingv2invoicesInvoiceInformation extends ModelExtensions {
   @SerializedName("invoiceNumber")
   private String invoiceNumber = null;
 
@@ -216,12 +217,15 @@ public class Invoicingv2invoicesInvoiceInformation {
         Objects.equals(this.expirationDate, invoicingv2invoicesInvoiceInformation.expirationDate) &&
         Objects.equals(this.sendImmediately, invoicingv2invoicesInvoiceInformation.sendImmediately) &&
         Objects.equals(this.allowPartialPayments, invoicingv2invoicesInvoiceInformation.allowPartialPayments) &&
-        Objects.equals(this.deliveryMode, invoicingv2invoicesInvoiceInformation.deliveryMode);
+        Objects.equals(this.deliveryMode, invoicingv2invoicesInvoiceInformation.deliveryMode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(invoiceNumber, transactionReferenceNumber, description, dueDate, expirationDate, sendImmediately, allowPartialPayments, deliveryMode);
+    int hashCode = Objects.hash(invoiceNumber, transactionReferenceNumber, description, dueDate, expirationDate, sendImmediately, allowPartialPayments, deliveryMode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -256,6 +260,7 @@ public class Invoicingv2invoicesInvoiceInformation {
     if (sendImmediately != null) sb.append("    sendImmediately: ").append(SENSITIVE_FIELD_PATTERN.matcher("sendImmediately").matches() ? "[REDACTED]" : toIndentedString(sendImmediately)).append("\n");
     if (allowPartialPayments != null) sb.append("    allowPartialPayments: ").append(SENSITIVE_FIELD_PATTERN.matcher("allowPartialPayments").matches() ? "[REDACTED]" : toIndentedString(allowPartialPayments)).append("\n");
     if (deliveryMode != null) sb.append("    deliveryMode: ").append(SENSITIVE_FIELD_PATTERN.matcher("deliveryMode").matches() ? "[REDACTED]" : toIndentedString(deliveryMode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -282,6 +287,7 @@ public class Invoicingv2invoicesInvoiceInformation {
     if (sendImmediately != null) sb.append("    sendImmediately: ").append(toIndentedString(sendImmediately)).append("\n");
     if (allowPartialPayments != null) sb.append("    allowPartialPayments: ").append(toIndentedString(allowPartialPayments)).append("\n");
     if (deliveryMode != null) sb.append("    deliveryMode: ").append(toIndentedString(deliveryMode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

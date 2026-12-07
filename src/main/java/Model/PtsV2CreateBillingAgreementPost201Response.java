@@ -29,12 +29,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreateBillingAgreementPost201Response
  */
 
-public class PtsV2CreateBillingAgreementPost201Response {
+public class PtsV2CreateBillingAgreementPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2CreateBillingAgreementPost201ResponseLinks links = null;
 
@@ -264,12 +265,15 @@ public class PtsV2CreateBillingAgreementPost201Response {
         Objects.equals(this.agreementInformation, ptsV2CreateBillingAgreementPost201Response.agreementInformation) &&
         Objects.equals(this.clientReferenceInformation, ptsV2CreateBillingAgreementPost201Response.clientReferenceInformation) &&
         Objects.equals(this.riskInformation, ptsV2CreateBillingAgreementPost201Response.riskInformation) &&
-        Objects.equals(this.reconciliationId, ptsV2CreateBillingAgreementPost201Response.reconciliationId);
+        Objects.equals(this.reconciliationId, ptsV2CreateBillingAgreementPost201Response.reconciliationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, processorInformation, installmentInformation, agreementInformation, clientReferenceInformation, riskInformation, reconciliationId);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, processorInformation, installmentInformation, agreementInformation, clientReferenceInformation, riskInformation, reconciliationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -306,6 +310,7 @@ public class PtsV2CreateBillingAgreementPost201Response {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (riskInformation != null) sb.append("    riskInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("riskInformation").matches() ? "[REDACTED]" : toIndentedString(riskInformation)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -334,6 +339,7 @@ public class PtsV2CreateBillingAgreementPost201Response {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (riskInformation != null) sb.append("    riskInformation: ").append(toIndentedString(riskInformation)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

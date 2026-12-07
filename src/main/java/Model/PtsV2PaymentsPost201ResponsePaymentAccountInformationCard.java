@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentAccountInformationCard
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentAccountInformationCard {
+public class PtsV2PaymentsPost201ResponsePaymentAccountInformationCard extends ModelExtensions {
   @SerializedName("suffix")
   private String suffix = null;
 
@@ -170,12 +171,15 @@ public class PtsV2PaymentsPost201ResponsePaymentAccountInformationCard {
         Objects.equals(this.expirationYear, ptsV2PaymentsPost201ResponsePaymentAccountInformationCard.expirationYear) &&
         Objects.equals(this.type, ptsV2PaymentsPost201ResponsePaymentAccountInformationCard.type) &&
         Objects.equals(this.prefix, ptsV2PaymentsPost201ResponsePaymentAccountInformationCard.prefix) &&
-        Objects.equals(this.hashedNumber, ptsV2PaymentsPost201ResponsePaymentAccountInformationCard.hashedNumber);
+        Objects.equals(this.hashedNumber, ptsV2PaymentsPost201ResponsePaymentAccountInformationCard.hashedNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(suffix, expirationMonth, expirationYear, type, prefix, hashedNumber);
+    int hashCode = Objects.hash(suffix, expirationMonth, expirationYear, type, prefix, hashedNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class PtsV2PaymentsPost201ResponsePaymentAccountInformationCard {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (prefix != null) sb.append("    prefix: ").append(SENSITIVE_FIELD_PATTERN.matcher("prefix").matches() ? "[REDACTED]" : toIndentedString(prefix)).append("\n");
     if (hashedNumber != null) sb.append("    hashedNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("hashedNumber").matches() ? "[REDACTED]" : toIndentedString(hashedNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class PtsV2PaymentsPost201ResponsePaymentAccountInformationCard {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (prefix != null) sb.append("    prefix: ").append(toIndentedString(prefix)).append("\n");
     if (hashedNumber != null) sb.append("    hashedNumber: ").append(toIndentedString(hashedNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

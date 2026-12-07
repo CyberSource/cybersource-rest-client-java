@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder
  */
 
-public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder {
+public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder extends ModelExtensions {
   @SerializedName("date")
   private String date = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrde
       return false;
     }
     Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder = (Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder) o;
-    return Objects.equals(this.date, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder.date);
+    return Objects.equals(this.date, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder.date) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(date);
+    int hashCode = Objects.hash(date);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrde
     sb.append("class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder {\n");
     
     if (date != null) sb.append("    date: ").append(SENSITIVE_FIELD_PATTERN.matcher("date").matches() ? "[REDACTED]" : toIndentedString(date)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrde
     sb.append("class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousOrder {\n");
     
     if (date != null) sb.append("    date: ").append(toIndentedString(date)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

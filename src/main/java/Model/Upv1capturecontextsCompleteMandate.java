@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The completeMandate object is designed to provide instructions for orchestrating payment services.  Unified Checkout is capable of orchestrating a number of services on your behalf.&lt;br&gt;&lt;br&gt;   By providing this field in the capture context Unified Checkout will initiate services on your behalf from the browser, simplifying your integration. 
  */
 @ApiModel(description = "The completeMandate object is designed to provide instructions for orchestrating payment services.  Unified Checkout is capable of orchestrating a number of services on your behalf.<br><br>   By providing this field in the capture context Unified Checkout will initiate services on your behalf from the browser, simplifying your integration. ")
 
-public class Upv1capturecontextsCompleteMandate {
+public class Upv1capturecontextsCompleteMandate extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -128,12 +129,15 @@ public class Upv1capturecontextsCompleteMandate {
     return Objects.equals(this.type, upv1capturecontextsCompleteMandate.type) &&
         Objects.equals(this.tms, upv1capturecontextsCompleteMandate.tms) &&
         Objects.equals(this.decisionManager, upv1capturecontextsCompleteMandate.decisionManager) &&
-        Objects.equals(this.consumerAuthentication, upv1capturecontextsCompleteMandate.consumerAuthentication);
+        Objects.equals(this.consumerAuthentication, upv1capturecontextsCompleteMandate.consumerAuthentication) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, tms, decisionManager, consumerAuthentication);
+    int hashCode = Objects.hash(type, tms, decisionManager, consumerAuthentication);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class Upv1capturecontextsCompleteMandate {
     if (tms != null) sb.append("    tms: ").append(SENSITIVE_FIELD_PATTERN.matcher("tms").matches() ? "[REDACTED]" : toIndentedString(tms)).append("\n");
     if (decisionManager != null) sb.append("    decisionManager: ").append(SENSITIVE_FIELD_PATTERN.matcher("decisionManager").matches() ? "[REDACTED]" : toIndentedString(decisionManager)).append("\n");
     if (consumerAuthentication != null) sb.append("    consumerAuthentication: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumerAuthentication").matches() ? "[REDACTED]" : toIndentedString(consumerAuthentication)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class Upv1capturecontextsCompleteMandate {
     if (tms != null) sb.append("    tms: ").append(toIndentedString(tms)).append("\n");
     if (decisionManager != null) sb.append("    decisionManager: ").append(toIndentedString(decisionManager)).append("\n");
     if (consumerAuthentication != null) sb.append("    consumerAuthentication: ").append(toIndentedString(consumerAuthentication)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

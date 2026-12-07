@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * IncrementAuthRequest
  */
 
-public class IncrementAuthRequest {
+public class IncrementAuthRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv2paymentsidClientReferenceInformation clientReferenceInformation = null;
 
@@ -153,12 +154,15 @@ public class IncrementAuthRequest {
         Objects.equals(this.processingInformation, incrementAuthRequest.processingInformation) &&
         Objects.equals(this.orderInformation, incrementAuthRequest.orderInformation) &&
         Objects.equals(this.merchantInformation, incrementAuthRequest.merchantInformation) &&
-        Objects.equals(this.travelInformation, incrementAuthRequest.travelInformation);
+        Objects.equals(this.travelInformation, incrementAuthRequest.travelInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, orderInformation, merchantInformation, travelInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, orderInformation, merchantInformation, travelInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class IncrementAuthRequest {
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
     if (travelInformation != null) sb.append("    travelInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("travelInformation").matches() ? "[REDACTED]" : toIndentedString(travelInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class IncrementAuthRequest {
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
     if (travelInformation != null) sb.append("    travelInformation: ").append(toIndentedString(travelInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

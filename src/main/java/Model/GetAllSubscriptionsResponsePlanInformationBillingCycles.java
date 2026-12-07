@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAllSubscriptionsResponsePlanInformationBillingCycles
  */
 
-public class GetAllSubscriptionsResponsePlanInformationBillingCycles {
+public class GetAllSubscriptionsResponsePlanInformationBillingCycles extends ModelExtensions {
   @SerializedName("total")
   private String total = null;
 
@@ -82,12 +83,15 @@ public class GetAllSubscriptionsResponsePlanInformationBillingCycles {
     }
     GetAllSubscriptionsResponsePlanInformationBillingCycles getAllSubscriptionsResponsePlanInformationBillingCycles = (GetAllSubscriptionsResponsePlanInformationBillingCycles) o;
     return Objects.equals(this.total, getAllSubscriptionsResponsePlanInformationBillingCycles.total) &&
-        Objects.equals(this.current, getAllSubscriptionsResponsePlanInformationBillingCycles.current);
+        Objects.equals(this.current, getAllSubscriptionsResponsePlanInformationBillingCycles.current) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(total, current);
+    int hashCode = Objects.hash(total, current);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class GetAllSubscriptionsResponsePlanInformationBillingCycles {
     
     if (total != null) sb.append("    total: ").append(SENSITIVE_FIELD_PATTERN.matcher("total").matches() ? "[REDACTED]" : toIndentedString(total)).append("\n");
     if (current != null) sb.append("    current: ").append(SENSITIVE_FIELD_PATTERN.matcher("current").matches() ? "[REDACTED]" : toIndentedString(current)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class GetAllSubscriptionsResponsePlanInformationBillingCycles {
     
     if (total != null) sb.append("    total: ").append(toIndentedString(total)).append("\n");
     if (current != null) sb.append("    current: ").append(toIndentedString(current)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

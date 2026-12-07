@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataOrderInformationLineItems
  */
 
-public class Upv1capturecontextsDataOrderInformationLineItems {
+public class Upv1capturecontextsDataOrderInformationLineItems extends ModelExtensions {
   @SerializedName("productCode")
   private String productCode = null;
 
@@ -746,12 +747,15 @@ public class Upv1capturecontextsDataOrderInformationLineItems {
         Objects.equals(this.giftCardCurrency, upv1capturecontextsDataOrderInformationLineItems.giftCardCurrency) &&
         Objects.equals(this.shippingDestinationTypes, upv1capturecontextsDataOrderInformationLineItems.shippingDestinationTypes) &&
         Objects.equals(this.gift, upv1capturecontextsDataOrderInformationLineItems.gift) &&
-        Objects.equals(this.passenger, upv1capturecontextsDataOrderInformationLineItems.passenger);
+        Objects.equals(this.passenger, upv1capturecontextsDataOrderInformationLineItems.passenger) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productCode, productName, productSku, quantity, unitPrice, unitOfMeasure, totalAmount, taxAmount, taxRate, taxAppliedAfterDiscount, taxStatusIndicator, taxTypeCode, amountIncludesTax, typeOfSupply, commodityCode, discountAmount, discountApplied, discountRate, invoiceNumber, taxDetails, fulfillmentType, weight, weightIdentifier, weightUnit, referenceDataCode, referenceDataNumber, unitTaxAmount, productDescription, giftCardCurrency, shippingDestinationTypes, gift, passenger);
+    int hashCode = Objects.hash(productCode, productName, productSku, quantity, unitPrice, unitOfMeasure, totalAmount, taxAmount, taxRate, taxAppliedAfterDiscount, taxStatusIndicator, taxTypeCode, amountIncludesTax, typeOfSupply, commodityCode, discountAmount, discountApplied, discountRate, invoiceNumber, taxDetails, fulfillmentType, weight, weightIdentifier, weightUnit, referenceDataCode, referenceDataNumber, unitTaxAmount, productDescription, giftCardCurrency, shippingDestinationTypes, gift, passenger);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -810,6 +814,7 @@ public class Upv1capturecontextsDataOrderInformationLineItems {
     if (shippingDestinationTypes != null) sb.append("    shippingDestinationTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingDestinationTypes").matches() ? "[REDACTED]" : toIndentedString(shippingDestinationTypes)).append("\n");
     if (gift != null) sb.append("    gift: ").append(SENSITIVE_FIELD_PATTERN.matcher("gift").matches() ? "[REDACTED]" : toIndentedString(gift)).append("\n");
     if (passenger != null) sb.append("    passenger: ").append(SENSITIVE_FIELD_PATTERN.matcher("passenger").matches() ? "[REDACTED]" : toIndentedString(passenger)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -860,6 +865,7 @@ public class Upv1capturecontextsDataOrderInformationLineItems {
     if (shippingDestinationTypes != null) sb.append("    shippingDestinationTypes: ").append(toIndentedString(shippingDestinationTypes)).append("\n");
     if (gift != null) sb.append("    gift: ").append(toIndentedString(gift)).append("\n");
     if (passenger != null) sb.append("    passenger: ").append(toIndentedString(passenger)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

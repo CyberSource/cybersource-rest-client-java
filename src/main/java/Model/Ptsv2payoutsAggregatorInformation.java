@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsAggregatorInformation
  */
 
-public class Ptsv2payoutsAggregatorInformation {
+public class Ptsv2payoutsAggregatorInformation extends ModelExtensions {
   @SerializedName("aggregatorId")
   private String aggregatorId = null;
 
@@ -237,12 +238,15 @@ public class Ptsv2payoutsAggregatorInformation {
         Objects.equals(this.city, ptsv2payoutsAggregatorInformation.city) &&
         Objects.equals(this.state, ptsv2payoutsAggregatorInformation.state) &&
         Objects.equals(this.postalCode, ptsv2payoutsAggregatorInformation.postalCode) &&
-        Objects.equals(this.country, ptsv2payoutsAggregatorInformation.country);
+        Objects.equals(this.country, ptsv2payoutsAggregatorInformation.country) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aggregatorId, name, independentSalesOrganizationID, subMerchant, streetAddress, city, state, postalCode, country);
+    int hashCode = Objects.hash(aggregatorId, name, independentSalesOrganizationID, subMerchant, streetAddress, city, state, postalCode, country);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class Ptsv2payoutsAggregatorInformation {
     if (state != null) sb.append("    state: ").append(SENSITIVE_FIELD_PATTERN.matcher("state").matches() ? "[REDACTED]" : toIndentedString(state)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class Ptsv2payoutsAggregatorInformation {
     if (state != null) sb.append("    state: ").append(toIndentedString(state)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

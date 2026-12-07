@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * IccLineItemAdditionalInfo
  */
 
-public class IccLineItemAdditionalInfo {
+public class IccLineItemAdditionalInfo extends ModelExtensions {
   @SerializedName("key")
   private String key = null;
 
@@ -41,10 +42,10 @@ public class IccLineItemAdditionalInfo {
   }
 
    /**
-   * Key for the additional information.
+   * (Optional) Key for the additional information.
    * @return key
   **/
-  @ApiModelProperty(value = "Key for the additional information.")
+  @ApiModelProperty(value = "(Optional) Key for the additional information.")
   public String getKey() {
     return key;
   }
@@ -59,10 +60,10 @@ public class IccLineItemAdditionalInfo {
   }
 
    /**
-   * Value for the additional information.
+   * (Optional) Value for the additional information.
    * @return value
   **/
-  @ApiModelProperty(value = "Value for the additional information.")
+  @ApiModelProperty(value = "(Optional) Value for the additional information.")
   public String getValue() {
     return value;
   }
@@ -82,12 +83,15 @@ public class IccLineItemAdditionalInfo {
     }
     IccLineItemAdditionalInfo iccLineItemAdditionalInfo = (IccLineItemAdditionalInfo) o;
     return Objects.equals(this.key, iccLineItemAdditionalInfo.key) &&
-        Objects.equals(this.value, iccLineItemAdditionalInfo.value);
+        Objects.equals(this.value, iccLineItemAdditionalInfo.value) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, value);
+    int hashCode = Objects.hash(key, value);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class IccLineItemAdditionalInfo {
     
     if (key != null) sb.append("    key: ").append(SENSITIVE_FIELD_PATTERN.matcher("key").matches() ? "[REDACTED]" : toIndentedString(key)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class IccLineItemAdditionalInfo {
     
     if (key != null) sb.append("    key: ").append(toIndentedString(key)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

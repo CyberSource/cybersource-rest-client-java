@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseProcessingInformationCaptureOptions
  */
 
-public class TssV2TransactionsGet200ResponseProcessingInformationCaptureOptions {
+public class TssV2TransactionsGet200ResponseProcessingInformationCaptureOptions extends ModelExtensions {
   @SerializedName("totalCaptureCount")
   private Integer totalCaptureCount = null;
 
@@ -86,12 +87,15 @@ public class TssV2TransactionsGet200ResponseProcessingInformationCaptureOptions 
     }
     TssV2TransactionsGet200ResponseProcessingInformationCaptureOptions tssV2TransactionsGet200ResponseProcessingInformationCaptureOptions = (TssV2TransactionsGet200ResponseProcessingInformationCaptureOptions) o;
     return Objects.equals(this.totalCaptureCount, tssV2TransactionsGet200ResponseProcessingInformationCaptureOptions.totalCaptureCount) &&
-        Objects.equals(this.captureSequenceNumber, tssV2TransactionsGet200ResponseProcessingInformationCaptureOptions.captureSequenceNumber);
+        Objects.equals(this.captureSequenceNumber, tssV2TransactionsGet200ResponseProcessingInformationCaptureOptions.captureSequenceNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalCaptureCount, captureSequenceNumber);
+    int hashCode = Objects.hash(totalCaptureCount, captureSequenceNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -120,6 +124,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformationCaptureOptions 
     
     if (totalCaptureCount != null) sb.append("    totalCaptureCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalCaptureCount").matches() ? "[REDACTED]" : toIndentedString(totalCaptureCount)).append("\n");
     if (captureSequenceNumber != null) sb.append("    captureSequenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("captureSequenceNumber").matches() ? "[REDACTED]" : toIndentedString(captureSequenceNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -140,6 +145,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformationCaptureOptions 
     
     if (totalCaptureCount != null) sb.append("    totalCaptureCount: ").append(toIndentedString(totalCaptureCount)).append("\n");
     if (captureSequenceNumber != null) sb.append("    captureSequenceNumber: ").append(toIndentedString(captureSequenceNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

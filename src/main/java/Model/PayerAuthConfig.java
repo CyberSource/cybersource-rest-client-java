@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PayerAuthConfig
  */
 
-public class PayerAuthConfig {
+public class PayerAuthConfig extends ModelExtensions {
   @SerializedName("cardTypes")
   private PayerAuthConfigCardTypes cardTypes = null;
 
@@ -61,12 +62,15 @@ public class PayerAuthConfig {
       return false;
     }
     PayerAuthConfig payerAuthConfig = (PayerAuthConfig) o;
-    return Objects.equals(this.cardTypes, payerAuthConfig.cardTypes);
+    return Objects.equals(this.cardTypes, payerAuthConfig.cardTypes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardTypes);
+    int hashCode = Objects.hash(cardTypes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PayerAuthConfig {
     sb.append("class PayerAuthConfig {\n");
     
     if (cardTypes != null) sb.append("    cardTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardTypes").matches() ? "[REDACTED]" : toIndentedString(cardTypes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PayerAuthConfig {
     sb.append("class PayerAuthConfig {\n");
     
     if (cardTypes != null) sb.append("    cardTypes: ").append(toIndentedString(cardTypes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Counts of products processed for a feed job.
  */
 @ApiModel(description = "Counts of products processed for a feed job.")
 
-public class FeedProcessingSummary {
+public class FeedProcessingSummary extends ModelExtensions {
   @SerializedName("totalSubmitted")
   private Integer totalSubmitted = null;
 
@@ -105,12 +106,15 @@ public class FeedProcessingSummary {
     FeedProcessingSummary feedProcessingSummary = (FeedProcessingSummary) o;
     return Objects.equals(this.totalSubmitted, feedProcessingSummary.totalSubmitted) &&
         Objects.equals(this.successCount, feedProcessingSummary.successCount) &&
-        Objects.equals(this.failureCount, feedProcessingSummary.failureCount);
+        Objects.equals(this.failureCount, feedProcessingSummary.failureCount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalSubmitted, successCount, failureCount);
+    int hashCode = Objects.hash(totalSubmitted, successCount, failureCount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class FeedProcessingSummary {
     if (totalSubmitted != null) sb.append("    totalSubmitted: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalSubmitted").matches() ? "[REDACTED]" : toIndentedString(totalSubmitted)).append("\n");
     if (successCount != null) sb.append("    successCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("successCount").matches() ? "[REDACTED]" : toIndentedString(successCount)).append("\n");
     if (failureCount != null) sb.append("    failureCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("failureCount").matches() ? "[REDACTED]" : toIndentedString(failureCount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class FeedProcessingSummary {
     if (totalSubmitted != null) sb.append("    totalSubmitted: ").append(toIndentedString(totalSubmitted)).append("\n");
     if (successCount != null) sb.append("    successCount: ").append(toIndentedString(successCount)).append("\n");
     if (failureCount != null) sb.append("    failureCount: ").append(toIndentedString(failureCount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RetrieveOrDeletePaymentTokenResponse
  */
 
-public class RetrieveOrDeletePaymentTokenResponse {
+public class RetrieveOrDeletePaymentTokenResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -128,12 +129,15 @@ public class RetrieveOrDeletePaymentTokenResponse {
     return Objects.equals(this.id, retrieveOrDeletePaymentTokenResponse.id) &&
         Objects.equals(this.status, retrieveOrDeletePaymentTokenResponse.status) &&
         Objects.equals(this.paymentInformation, retrieveOrDeletePaymentTokenResponse.paymentInformation) &&
-        Objects.equals(this.orderInformation, retrieveOrDeletePaymentTokenResponse.orderInformation);
+        Objects.equals(this.orderInformation, retrieveOrDeletePaymentTokenResponse.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, paymentInformation, orderInformation);
+    int hashCode = Objects.hash(id, status, paymentInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class RetrieveOrDeletePaymentTokenResponse {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class RetrieveOrDeletePaymentTokenResponse {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

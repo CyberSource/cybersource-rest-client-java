@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentVerification
  */
 
-public class UnifiedriskPaymentVerification {
+public class UnifiedriskPaymentVerification extends ModelExtensions {
   @SerializedName("result")
   private String result = null;
 
@@ -152,12 +153,15 @@ public class UnifiedriskPaymentVerification {
         Objects.equals(this.cardSecurity, unifiedriskPaymentVerification.cardSecurity) &&
         Objects.equals(this.authentication, unifiedriskPaymentVerification.authentication) &&
         Objects.equals(this.additional, unifiedriskPaymentVerification.additional) &&
-        Objects.equals(this.digital, unifiedriskPaymentVerification.digital);
+        Objects.equals(this.digital, unifiedriskPaymentVerification.digital) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(result, cardSecurity, authentication, additional, digital);
+    int hashCode = Objects.hash(result, cardSecurity, authentication, additional, digital);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -189,6 +193,7 @@ public class UnifiedriskPaymentVerification {
     if (authentication != null) sb.append("    authentication: ").append(SENSITIVE_FIELD_PATTERN.matcher("authentication").matches() ? "[REDACTED]" : toIndentedString(authentication)).append("\n");
     if (additional != null) sb.append("    additional: ").append(SENSITIVE_FIELD_PATTERN.matcher("additional").matches() ? "[REDACTED]" : toIndentedString(additional)).append("\n");
     if (digital != null) sb.append("    digital: ").append(SENSITIVE_FIELD_PATTERN.matcher("digital").matches() ? "[REDACTED]" : toIndentedString(digital)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -212,6 +217,7 @@ public class UnifiedriskPaymentVerification {
     if (authentication != null) sb.append("    authentication: ").append(toIndentedString(authentication)).append("\n");
     if (additional != null) sb.append("    additional: ").append(toIndentedString(additional)).append("\n");
     if (digital != null) sb.append("    digital: ").append(toIndentedString(digital)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

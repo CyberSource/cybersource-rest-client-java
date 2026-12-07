@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsRiskInformationBuyerHistoryAccountHistory
  */
 
-public class Ptsv2paymentsRiskInformationBuyerHistoryAccountHistory {
+public class Ptsv2paymentsRiskInformationBuyerHistoryAccountHistory extends ModelExtensions {
   @SerializedName("firstUseOfShippingAddress")
   private Boolean firstUseOfShippingAddress = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryAccountHistory {
     }
     Ptsv2paymentsRiskInformationBuyerHistoryAccountHistory ptsv2paymentsRiskInformationBuyerHistoryAccountHistory = (Ptsv2paymentsRiskInformationBuyerHistoryAccountHistory) o;
     return Objects.equals(this.firstUseOfShippingAddress, ptsv2paymentsRiskInformationBuyerHistoryAccountHistory.firstUseOfShippingAddress) &&
-        Objects.equals(this.shippingAddressUsageDate, ptsv2paymentsRiskInformationBuyerHistoryAccountHistory.shippingAddressUsageDate);
+        Objects.equals(this.shippingAddressUsageDate, ptsv2paymentsRiskInformationBuyerHistoryAccountHistory.shippingAddressUsageDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstUseOfShippingAddress, shippingAddressUsageDate);
+    int hashCode = Objects.hash(firstUseOfShippingAddress, shippingAddressUsageDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryAccountHistory {
     
     if (firstUseOfShippingAddress != null) sb.append("    firstUseOfShippingAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstUseOfShippingAddress").matches() ? "[REDACTED]" : toIndentedString(firstUseOfShippingAddress)).append("\n");
     if (shippingAddressUsageDate != null) sb.append("    shippingAddressUsageDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingAddressUsageDate").matches() ? "[REDACTED]" : toIndentedString(shippingAddressUsageDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryAccountHistory {
     
     if (firstUseOfShippingAddress != null) sb.append("    firstUseOfShippingAddress: ").append(toIndentedString(firstUseOfShippingAddress)).append("\n");
     if (shippingAddressUsageDate != null) sb.append("    shippingAddressUsageDate: ").append(toIndentedString(shippingAddressUsageDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

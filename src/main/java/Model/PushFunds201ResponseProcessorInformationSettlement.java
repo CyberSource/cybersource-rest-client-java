@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFunds201ResponseProcessorInformationSettlement
  */
 
-public class PushFunds201ResponseProcessorInformationSettlement {
+public class PushFunds201ResponseProcessorInformationSettlement extends ModelExtensions {
   @SerializedName("responsibilityFlag")
   private Boolean responsibilityFlag = null;
 
@@ -82,12 +83,15 @@ public class PushFunds201ResponseProcessorInformationSettlement {
     }
     PushFunds201ResponseProcessorInformationSettlement pushFunds201ResponseProcessorInformationSettlement = (PushFunds201ResponseProcessorInformationSettlement) o;
     return Objects.equals(this.responsibilityFlag, pushFunds201ResponseProcessorInformationSettlement.responsibilityFlag) &&
-        Objects.equals(this.serviceFlag, pushFunds201ResponseProcessorInformationSettlement.serviceFlag);
+        Objects.equals(this.serviceFlag, pushFunds201ResponseProcessorInformationSettlement.serviceFlag) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(responsibilityFlag, serviceFlag);
+    int hashCode = Objects.hash(responsibilityFlag, serviceFlag);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PushFunds201ResponseProcessorInformationSettlement {
     
     if (responsibilityFlag != null) sb.append("    responsibilityFlag: ").append(SENSITIVE_FIELD_PATTERN.matcher("responsibilityFlag").matches() ? "[REDACTED]" : toIndentedString(responsibilityFlag)).append("\n");
     if (serviceFlag != null) sb.append("    serviceFlag: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceFlag").matches() ? "[REDACTED]" : toIndentedString(serviceFlag)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PushFunds201ResponseProcessorInformationSettlement {
     
     if (responsibilityFlag != null) sb.append("    responsibilityFlag: ").append(toIndentedString(responsibilityFlag)).append("\n");
     if (serviceFlag != null) sb.append("    serviceFlag: ").append(toIndentedString(serviceFlag)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

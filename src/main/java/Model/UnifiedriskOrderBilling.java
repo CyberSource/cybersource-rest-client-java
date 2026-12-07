@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskOrderBilling
  */
 
-public class UnifiedriskOrderBilling {
+public class UnifiedriskOrderBilling extends ModelExtensions {
   @SerializedName("addressLine1")
   private String addressLine1 = null;
 
@@ -280,12 +281,15 @@ public class UnifiedriskOrderBilling {
         Objects.equals(this.phoneNumber, unifiedriskOrderBilling.phoneNumber) &&
         Objects.equals(this.email, unifiedriskOrderBilling.email) &&
         Objects.equals(this.postalCode, unifiedriskOrderBilling.postalCode) &&
-        Objects.equals(this.addressLine3, unifiedriskOrderBilling.addressLine3);
+        Objects.equals(this.addressLine3, unifiedriskOrderBilling.addressLine3) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressLine1, addressLine2, administrativeArea, country, locality, firstName, lastName, phoneNumber, email, postalCode, addressLine3);
+    int hashCode = Objects.hash(addressLine1, addressLine2, administrativeArea, country, locality, firstName, lastName, phoneNumber, email, postalCode, addressLine3);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -323,6 +327,7 @@ public class UnifiedriskOrderBilling {
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (addressLine3 != null) sb.append("    addressLine3: ").append(SENSITIVE_FIELD_PATTERN.matcher("addressLine3").matches() ? "[REDACTED]" : toIndentedString(addressLine3)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class UnifiedriskOrderBilling {
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (addressLine3 != null) sb.append("    addressLine3: ").append(toIndentedString(addressLine3)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

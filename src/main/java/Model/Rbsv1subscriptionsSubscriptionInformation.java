@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Rbsv1subscriptionsSubscriptionInformation
  */
 
-public class Rbsv1subscriptionsSubscriptionInformation {
+public class Rbsv1subscriptionsSubscriptionInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -170,12 +171,15 @@ public class Rbsv1subscriptionsSubscriptionInformation {
         Objects.equals(this.name, rbsv1subscriptionsSubscriptionInformation.name) &&
         Objects.equals(this.startDate, rbsv1subscriptionsSubscriptionInformation.startDate) &&
         Objects.equals(this.originalTransactionId, rbsv1subscriptionsSubscriptionInformation.originalTransactionId) &&
-        Objects.equals(this.originalTransactionAuthorizedAmount, rbsv1subscriptionsSubscriptionInformation.originalTransactionAuthorizedAmount);
+        Objects.equals(this.originalTransactionAuthorizedAmount, rbsv1subscriptionsSubscriptionInformation.originalTransactionAuthorizedAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, planId, name, startDate, originalTransactionId, originalTransactionAuthorizedAmount);
+    int hashCode = Objects.hash(code, planId, name, startDate, originalTransactionId, originalTransactionAuthorizedAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class Rbsv1subscriptionsSubscriptionInformation {
     if (startDate != null) sb.append("    startDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("startDate").matches() ? "[REDACTED]" : toIndentedString(startDate)).append("\n");
     if (originalTransactionId != null) sb.append("    originalTransactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalTransactionId").matches() ? "[REDACTED]" : toIndentedString(originalTransactionId)).append("\n");
     if (originalTransactionAuthorizedAmount != null) sb.append("    originalTransactionAuthorizedAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalTransactionAuthorizedAmount").matches() ? "[REDACTED]" : toIndentedString(originalTransactionAuthorizedAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class Rbsv1subscriptionsSubscriptionInformation {
     if (startDate != null) sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
     if (originalTransactionId != null) sb.append("    originalTransactionId: ").append(toIndentedString(originalTransactionId)).append("\n");
     if (originalTransactionAuthorizedAmount != null) sb.append("    originalTransactionAuthorizedAmount: ").append(toIndentedString(originalTransactionAuthorizedAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

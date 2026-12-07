@@ -13,7 +13,7 @@
 
 package Api;
 
-import Model.InlineResponse4007;
+import Model.InlineResponse4006;
 import Model.UcpCheckoutSessionResponse;
 import Model.UcpCompleteCheckoutRequest;
 import Model.UcpCreateCheckoutSessionRequest;

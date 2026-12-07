@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsOrderInformationShipTo
  */
 
-public class Riskv1decisionsOrderInformationShipTo {
+public class Riskv1decisionsOrderInformationShipTo extends ModelExtensions {
   @SerializedName("address1")
   private String address1 = null;
 
@@ -390,12 +391,15 @@ public class Riskv1decisionsOrderInformationShipTo {
         Objects.equals(this.destinationCode, riskv1decisionsOrderInformationShipTo.destinationCode) &&
         Objects.equals(this.method, riskv1decisionsOrderInformationShipTo.method) &&
         Objects.equals(this.email, riskv1decisionsOrderInformationShipTo.email) &&
-        Objects.equals(this.company, riskv1decisionsOrderInformationShipTo.company);
+        Objects.equals(this.company, riskv1decisionsOrderInformationShipTo.company) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address1, address2, address3, administrativeArea, country, destinationTypes, locality, firstName, lastName, middleName, phoneNumber, postalCode, destinationCode, method, email, company);
+    int hashCode = Objects.hash(address1, address2, address3, administrativeArea, country, destinationTypes, locality, firstName, lastName, middleName, phoneNumber, postalCode, destinationCode, method, email, company);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -438,6 +442,7 @@ public class Riskv1decisionsOrderInformationShipTo {
     if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (company != null) sb.append("    company: ").append(SENSITIVE_FIELD_PATTERN.matcher("company").matches() ? "[REDACTED]" : toIndentedString(company)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -472,6 +477,7 @@ public class Riskv1decisionsOrderInformationShipTo {
     if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (company != null) sb.append("    company: ").append(toIndentedString(company)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

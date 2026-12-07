@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponse404
  */
 
-public class InlineResponse404 {
+public class InlineResponse404 extends ModelExtensions {
   @SerializedName("submitTimeUtc")
   private String submitTimeUtc = null;
 
@@ -82,12 +83,15 @@ public class InlineResponse404 {
     }
     InlineResponse404 inlineResponse404 = (InlineResponse404) o;
     return Objects.equals(this.submitTimeUtc, inlineResponse404.submitTimeUtc) &&
-        Objects.equals(this.status, inlineResponse404.status);
+        Objects.equals(this.status, inlineResponse404.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(submitTimeUtc, status);
+    int hashCode = Objects.hash(submitTimeUtc, status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class InlineResponse404 {
     
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class InlineResponse404 {
     
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

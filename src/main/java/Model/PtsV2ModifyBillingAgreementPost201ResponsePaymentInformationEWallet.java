@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet
  */
 
-public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet {
+public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet extends ModelExtensions {
   @SerializedName("accountId")
   private String accountId = null;
 
@@ -60,12 +61,15 @@ public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet
       return false;
     }
     PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet ptsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet = (PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet) o;
-    return Objects.equals(this.accountId, ptsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet.accountId);
+    return Objects.equals(this.accountId, ptsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet.accountId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId);
+    int hashCode = Objects.hash(accountId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet
     sb.append("class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet {\n");
     
     if (accountId != null) sb.append("    accountId: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountId").matches() ? "[REDACTED]" : toIndentedString(accountId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet
     sb.append("class PtsV2ModifyBillingAgreementPost201ResponsePaymentInformationEWallet {\n");
     
     if (accountId != null) sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusResponseOrderInformationMerchantDescriptor
  */
 
-public class RefreshPaymentStatusResponseOrderInformationMerchantDescriptor {
+public class RefreshPaymentStatusResponseOrderInformationMerchantDescriptor extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -104,12 +105,15 @@ public class RefreshPaymentStatusResponseOrderInformationMerchantDescriptor {
     RefreshPaymentStatusResponseOrderInformationMerchantDescriptor refreshPaymentStatusResponseOrderInformationMerchantDescriptor = (RefreshPaymentStatusResponseOrderInformationMerchantDescriptor) o;
     return Objects.equals(this.name, refreshPaymentStatusResponseOrderInformationMerchantDescriptor.name) &&
         Objects.equals(this.locality, refreshPaymentStatusResponseOrderInformationMerchantDescriptor.locality) &&
-        Objects.equals(this.country, refreshPaymentStatusResponseOrderInformationMerchantDescriptor.country);
+        Objects.equals(this.country, refreshPaymentStatusResponseOrderInformationMerchantDescriptor.country) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, locality, country);
+    int hashCode = Objects.hash(name, locality, country);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class RefreshPaymentStatusResponseOrderInformationMerchantDescriptor {
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class RefreshPaymentStatusResponseOrderInformationMerchantDescriptor {
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

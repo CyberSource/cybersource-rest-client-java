@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv
  */
 
-public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv {
+public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv extends ModelExtensions {
   @SerializedName("tags")
   private String tags = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv {
       return false;
     }
     PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv ptsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv = (PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv) o;
-    return Objects.equals(this.tags, ptsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv.tags);
+    return Objects.equals(this.tags, ptsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv.tags) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tags);
+    int hashCode = Objects.hash(tags);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv {
     sb.append("class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv {\n");
     
     if (tags != null) sb.append("    tags: ").append(SENSITIVE_FIELD_PATTERN.matcher("tags").matches() ? "[REDACTED]" : toIndentedString(tags)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv {
     sb.append("class PtsV2PaymentsReversalsPost201ResponsePointOfSaleInformationEmv {\n");
     
     if (tags != null) sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

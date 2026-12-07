@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv1currencyconversionClientReferenceInformation
  */
 
-public class Vasv1currencyconversionClientReferenceInformation {
+public class Vasv1currencyconversionClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -149,12 +150,15 @@ public class Vasv1currencyconversionClientReferenceInformation {
         Objects.equals(this.applicationName, vasv1currencyconversionClientReferenceInformation.applicationName) &&
         Objects.equals(this.applicationVersion, vasv1currencyconversionClientReferenceInformation.applicationVersion) &&
         Objects.equals(this.applicationUser, vasv1currencyconversionClientReferenceInformation.applicationUser) &&
-        Objects.equals(this.partner, vasv1currencyconversionClientReferenceInformation.partner);
+        Objects.equals(this.partner, vasv1currencyconversionClientReferenceInformation.partner) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, applicationName, applicationVersion, applicationUser, partner);
+    int hashCode = Objects.hash(code, applicationName, applicationVersion, applicationUser, partner);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Vasv1currencyconversionClientReferenceInformation {
     if (applicationVersion != null) sb.append("    applicationVersion: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationVersion").matches() ? "[REDACTED]" : toIndentedString(applicationVersion)).append("\n");
     if (applicationUser != null) sb.append("    applicationUser: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationUser").matches() ? "[REDACTED]" : toIndentedString(applicationUser)).append("\n");
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Vasv1currencyconversionClientReferenceInformation {
     if (applicationVersion != null) sb.append("    applicationVersion: ").append(toIndentedString(applicationVersion)).append("\n");
     if (applicationUser != null) sb.append("    applicationUser: ").append(toIndentedString(applicationUser)).append("\n");
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

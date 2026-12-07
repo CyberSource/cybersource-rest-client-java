@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsPaymentInformationBankAccount
  */
 
-public class Ptsv2paymentsidrefundsPaymentInformationBankAccount {
+public class Ptsv2paymentsidrefundsPaymentInformationBankAccount extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -148,12 +149,15 @@ public class Ptsv2paymentsidrefundsPaymentInformationBankAccount {
         Objects.equals(this.number, ptsv2paymentsidrefundsPaymentInformationBankAccount.number) &&
         Objects.equals(this.encoderId, ptsv2paymentsidrefundsPaymentInformationBankAccount.encoderId) &&
         Objects.equals(this.checkNumber, ptsv2paymentsidrefundsPaymentInformationBankAccount.checkNumber) &&
-        Objects.equals(this.checkImageReferenceNumber, ptsv2paymentsidrefundsPaymentInformationBankAccount.checkImageReferenceNumber);
+        Objects.equals(this.checkImageReferenceNumber, ptsv2paymentsidrefundsPaymentInformationBankAccount.checkImageReferenceNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, number, encoderId, checkNumber, checkImageReferenceNumber);
+    int hashCode = Objects.hash(type, number, encoderId, checkNumber, checkImageReferenceNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ptsv2paymentsidrefundsPaymentInformationBankAccount {
     if (encoderId != null) sb.append("    encoderId: ").append(SENSITIVE_FIELD_PATTERN.matcher("encoderId").matches() ? "[REDACTED]" : toIndentedString(encoderId)).append("\n");
     if (checkNumber != null) sb.append("    checkNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkNumber").matches() ? "[REDACTED]" : toIndentedString(checkNumber)).append("\n");
     if (checkImageReferenceNumber != null) sb.append("    checkImageReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkImageReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(checkImageReferenceNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ptsv2paymentsidrefundsPaymentInformationBankAccount {
     if (encoderId != null) sb.append("    encoderId: ").append(toIndentedString(encoderId)).append("\n");
     if (checkNumber != null) sb.append("    checkNumber: ").append(toIndentedString(checkNumber)).append("\n");
     if (checkImageReferenceNumber != null) sb.append("    checkImageReferenceNumber: ").append(toIndentedString(checkImageReferenceNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

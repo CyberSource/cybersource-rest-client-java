@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Store address for pickup    
  */
 @ApiModel(description = "Store address for pickup    ")
 
-public class UnifiedriskOrderShippingStoreStoreAddress {
+public class UnifiedriskOrderShippingStoreStoreAddress extends ModelExtensions {
   @SerializedName("addressLine1")
   private String addressLine1 = null;
 
@@ -149,12 +150,15 @@ public class UnifiedriskOrderShippingStoreStoreAddress {
         Objects.equals(this.addressLine2, unifiedriskOrderShippingStoreStoreAddress.addressLine2) &&
         Objects.equals(this.addressLine3, unifiedriskOrderShippingStoreStoreAddress.addressLine3) &&
         Objects.equals(this.country, unifiedriskOrderShippingStoreStoreAddress.country) &&
-        Objects.equals(this.locality, unifiedriskOrderShippingStoreStoreAddress.locality);
+        Objects.equals(this.locality, unifiedriskOrderShippingStoreStoreAddress.locality) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressLine1, addressLine2, addressLine3, country, locality);
+    int hashCode = Objects.hash(addressLine1, addressLine2, addressLine3, country, locality);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class UnifiedriskOrderShippingStoreStoreAddress {
     if (addressLine3 != null) sb.append("    addressLine3: ").append(SENSITIVE_FIELD_PATTERN.matcher("addressLine3").matches() ? "[REDACTED]" : toIndentedString(addressLine3)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class UnifiedriskOrderShippingStoreStoreAddress {
     if (addressLine3 != null) sb.append("    addressLine3: ").append(toIndentedString(addressLine3)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

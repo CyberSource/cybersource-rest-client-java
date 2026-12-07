@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskAuthentication
  */
 
-public class UnifiedriskAuthentication {
+public class UnifiedriskAuthentication extends ModelExtensions {
   @SerializedName("authenticationId")
   private String authenticationId = null;
 
@@ -445,12 +446,15 @@ public class UnifiedriskAuthentication {
         Objects.equals(this.languagePreference, unifiedriskAuthentication.languagePreference) &&
         Objects.equals(this.spcSupport, unifiedriskAuthentication.spcSupport) &&
         Objects.equals(this.spcIncompleteIndicator, unifiedriskAuthentication.spcIncompleteIndicator) &&
-        Objects.equals(this.version, unifiedriskAuthentication.version);
+        Objects.equals(this.version, unifiedriskAuthentication.version) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authenticationId, method, mfaSuccessful, phoneNumber, email, other, threeDSRequestorId, threeDSRequestorName, challenge, decoupledIndicator, decoupledMaxTime, threeRIIndicator, authenticationIndicator, authenticationDate, languagePreference, spcSupport, spcIncompleteIndicator, version);
+    int hashCode = Objects.hash(authenticationId, method, mfaSuccessful, phoneNumber, email, other, threeDSRequestorId, threeDSRequestorName, challenge, decoupledIndicator, decoupledMaxTime, threeRIIndicator, authenticationIndicator, authenticationDate, languagePreference, spcSupport, spcIncompleteIndicator, version);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -495,6 +499,7 @@ public class UnifiedriskAuthentication {
     if (spcSupport != null) sb.append("    spcSupport: ").append(SENSITIVE_FIELD_PATTERN.matcher("spcSupport").matches() ? "[REDACTED]" : toIndentedString(spcSupport)).append("\n");
     if (spcIncompleteIndicator != null) sb.append("    spcIncompleteIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("spcIncompleteIndicator").matches() ? "[REDACTED]" : toIndentedString(spcIncompleteIndicator)).append("\n");
     if (version != null) sb.append("    version: ").append(SENSITIVE_FIELD_PATTERN.matcher("version").matches() ? "[REDACTED]" : toIndentedString(version)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -531,6 +536,7 @@ public class UnifiedriskAuthentication {
     if (spcSupport != null) sb.append("    spcSupport: ").append(toIndentedString(spcSupport)).append("\n");
     if (spcIncompleteIndicator != null) sb.append("    spcIncompleteIndicator: ").append(toIndentedString(spcIncompleteIndicator)).append("\n");
     if (version != null) sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

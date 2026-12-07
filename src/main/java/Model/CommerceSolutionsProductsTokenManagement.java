@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CommerceSolutionsProductsTokenManagement
  */
 
-public class CommerceSolutionsProductsTokenManagement {
+public class CommerceSolutionsProductsTokenManagement extends ModelExtensions {
   @SerializedName("subscriptionInformation")
   private PaymentsProductsPayerAuthenticationSubscriptionInformation subscriptionInformation = null;
 
@@ -84,12 +85,15 @@ public class CommerceSolutionsProductsTokenManagement {
     }
     CommerceSolutionsProductsTokenManagement commerceSolutionsProductsTokenManagement = (CommerceSolutionsProductsTokenManagement) o;
     return Objects.equals(this.subscriptionInformation, commerceSolutionsProductsTokenManagement.subscriptionInformation) &&
-        Objects.equals(this.configurationInformation, commerceSolutionsProductsTokenManagement.configurationInformation);
+        Objects.equals(this.configurationInformation, commerceSolutionsProductsTokenManagement.configurationInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(subscriptionInformation, configurationInformation);
+    int hashCode = Objects.hash(subscriptionInformation, configurationInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class CommerceSolutionsProductsTokenManagement {
     
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionInformation").matches() ? "[REDACTED]" : toIndentedString(subscriptionInformation)).append("\n");
     if (configurationInformation != null) sb.append("    configurationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("configurationInformation").matches() ? "[REDACTED]" : toIndentedString(configurationInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class CommerceSolutionsProductsTokenManagement {
     
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(toIndentedString(subscriptionInformation)).append("\n");
     if (configurationInformation != null) sb.append("    configurationInformation: ").append(toIndentedString(configurationInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

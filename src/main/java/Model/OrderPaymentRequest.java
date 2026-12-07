@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * OrderPaymentRequest
  */
 
-public class OrderPaymentRequest {
+public class OrderPaymentRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private PtsV2IncrementalAuthorizationPatch201ResponseClientReferenceInformation clientReferenceInformation = null;
 
@@ -130,12 +131,15 @@ public class OrderPaymentRequest {
     return Objects.equals(this.clientReferenceInformation, orderPaymentRequest.clientReferenceInformation) &&
         Objects.equals(this.processingInformation, orderPaymentRequest.processingInformation) &&
         Objects.equals(this.paymentInformation, orderPaymentRequest.paymentInformation) &&
-        Objects.equals(this.orderInformation, orderPaymentRequest.orderInformation);
+        Objects.equals(this.orderInformation, orderPaymentRequest.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, paymentInformation, orderInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, paymentInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class OrderPaymentRequest {
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class OrderPaymentRequest {
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

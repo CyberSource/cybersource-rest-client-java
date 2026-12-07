@@ -33,12 +33,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateOrderRequest
  */
 
-public class CreateOrderRequest {
+public class CreateOrderRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Ptsv2intentsClientReferenceInformation clientReferenceInformation = null;
 
@@ -268,12 +269,15 @@ public class CreateOrderRequest {
         Objects.equals(this.senderInformation, createOrderRequest.senderInformation) &&
         Objects.equals(this.eventInformation, createOrderRequest.eventInformation) &&
         Objects.equals(this.travelInformation, createOrderRequest.travelInformation) &&
-        Objects.equals(this.recipientInformation, createOrderRequest.recipientInformation);
+        Objects.equals(this.recipientInformation, createOrderRequest.recipientInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, merchantInformation, paymentInformation, orderInformation, buyerInformation, senderInformation, eventInformation, travelInformation, recipientInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, merchantInformation, paymentInformation, orderInformation, buyerInformation, senderInformation, eventInformation, travelInformation, recipientInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -310,6 +314,7 @@ public class CreateOrderRequest {
     if (eventInformation != null) sb.append("    eventInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("eventInformation").matches() ? "[REDACTED]" : toIndentedString(eventInformation)).append("\n");
     if (travelInformation != null) sb.append("    travelInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("travelInformation").matches() ? "[REDACTED]" : toIndentedString(travelInformation)).append("\n");
     if (recipientInformation != null) sb.append("    recipientInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("recipientInformation").matches() ? "[REDACTED]" : toIndentedString(recipientInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -338,6 +343,7 @@ public class CreateOrderRequest {
     if (eventInformation != null) sb.append("    eventInformation: ").append(toIndentedString(eventInformation)).append("\n");
     if (travelInformation != null) sb.append("    travelInformation: ").append(toIndentedString(travelInformation)).append("\n");
     if (recipientInformation != null) sb.append("    recipientInformation: ").append(toIndentedString(recipientInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsPointOfSaleInformation
  */
 
-public class Ptsv2paymentsidrefundsPointOfSaleInformation {
+public class Ptsv2paymentsidrefundsPointOfSaleInformation extends ModelExtensions {
   @SerializedName("emv")
   private Ptsv2paymentsidrefundsPointOfSaleInformationEmv emv = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2paymentsidrefundsPointOfSaleInformation {
     }
     Ptsv2paymentsidrefundsPointOfSaleInformation ptsv2paymentsidrefundsPointOfSaleInformation = (Ptsv2paymentsidrefundsPointOfSaleInformation) o;
     return Objects.equals(this.emv, ptsv2paymentsidrefundsPointOfSaleInformation.emv) &&
-        Objects.equals(this.terminalCategory, ptsv2paymentsidrefundsPointOfSaleInformation.terminalCategory);
+        Objects.equals(this.terminalCategory, ptsv2paymentsidrefundsPointOfSaleInformation.terminalCategory) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(emv, terminalCategory);
+    int hashCode = Objects.hash(emv, terminalCategory);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2paymentsidrefundsPointOfSaleInformation {
     
     if (emv != null) sb.append("    emv: ").append(SENSITIVE_FIELD_PATTERN.matcher("emv").matches() ? "[REDACTED]" : toIndentedString(emv)).append("\n");
     if (terminalCategory != null) sb.append("    terminalCategory: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalCategory").matches() ? "[REDACTED]" : toIndentedString(terminalCategory)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2paymentsidrefundsPointOfSaleInformation {
     
     if (emv != null) sb.append("    emv: ").append(toIndentedString(emv)).append("\n");
     if (terminalCategory != null) sb.append("    terminalCategory: ").append(toIndentedString(terminalCategory)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2TokenizedCard
  */
 
-public class Tmsv2TokenizedCard {
+public class Tmsv2TokenizedCard extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -346,12 +347,15 @@ public class Tmsv2TokenizedCard {
         Objects.equals(this.applicationTransactionCounter, tmsv2TokenizedCard.applicationTransactionCounter) &&
         Objects.equals(this.card, tmsv2TokenizedCard.card) &&
         Objects.equals(this.verificationResults, tmsv2TokenizedCard.verificationResults) &&
-        Objects.equals(this.metadata, tmsv2TokenizedCard.metadata);
+        Objects.equals(this.metadata, tmsv2TokenizedCard.metadata) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, object, source, state, enrollmentId, tokenReferenceId, number, expirationMonth, expirationYear, type, reason, cryptogram, securityCode, eci, requestorId, paymentAccountReference, applicationTransactionCounter, card, verificationResults, metadata);
+    int hashCode = Objects.hash(id, object, source, state, enrollmentId, tokenReferenceId, number, expirationMonth, expirationYear, type, reason, cryptogram, securityCode, eci, requestorId, paymentAccountReference, applicationTransactionCounter, card, verificationResults, metadata);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -398,6 +402,7 @@ public class Tmsv2TokenizedCard {
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
     if (verificationResults != null) sb.append("    verificationResults: ").append(SENSITIVE_FIELD_PATTERN.matcher("verificationResults").matches() ? "[REDACTED]" : toIndentedString(verificationResults)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(SENSITIVE_FIELD_PATTERN.matcher("metadata").matches() ? "[REDACTED]" : toIndentedString(metadata)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -436,6 +441,7 @@ public class Tmsv2TokenizedCard {
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
     if (verificationResults != null) sb.append("    verificationResults: ").append(toIndentedString(verificationResults)).append("\n");
     if (metadata != null) sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

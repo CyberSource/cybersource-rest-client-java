@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single item in an ACP checkout request.
  */
 @ApiModel(description = "A single item in an ACP checkout request.")
 
-public class Iccv1checkoutSessionsItems {
+public class Iccv1checkoutSessionsItems extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -84,12 +85,15 @@ public class Iccv1checkoutSessionsItems {
     }
     Iccv1checkoutSessionsItems iccv1checkoutSessionsItems = (Iccv1checkoutSessionsItems) o;
     return Objects.equals(this.id, iccv1checkoutSessionsItems.id) &&
-        Objects.equals(this.quantity, iccv1checkoutSessionsItems.quantity);
+        Objects.equals(this.quantity, iccv1checkoutSessionsItems.quantity) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, quantity);
+    int hashCode = Objects.hash(id, quantity);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Iccv1checkoutSessionsItems {
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(SENSITIVE_FIELD_PATTERN.matcher("quantity").matches() ? "[REDACTED]" : toIndentedString(quantity)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Iccv1checkoutSessionsItems {
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

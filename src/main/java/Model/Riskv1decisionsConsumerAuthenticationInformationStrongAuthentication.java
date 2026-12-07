@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsConsumerAuthenticationInformationStrongAuthentication
  */
 
-public class Riskv1decisionsConsumerAuthenticationInformationStrongAuthentication {
+public class Riskv1decisionsConsumerAuthenticationInformationStrongAuthentication extends ModelExtensions {
   @SerializedName("authenticationIndicator")
   private String authenticationIndicator = null;
 
@@ -60,12 +61,15 @@ public class Riskv1decisionsConsumerAuthenticationInformationStrongAuthenticatio
       return false;
     }
     Riskv1decisionsConsumerAuthenticationInformationStrongAuthentication riskv1decisionsConsumerAuthenticationInformationStrongAuthentication = (Riskv1decisionsConsumerAuthenticationInformationStrongAuthentication) o;
-    return Objects.equals(this.authenticationIndicator, riskv1decisionsConsumerAuthenticationInformationStrongAuthentication.authenticationIndicator);
+    return Objects.equals(this.authenticationIndicator, riskv1decisionsConsumerAuthenticationInformationStrongAuthentication.authenticationIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authenticationIndicator);
+    int hashCode = Objects.hash(authenticationIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Riskv1decisionsConsumerAuthenticationInformationStrongAuthenticatio
     sb.append("class Riskv1decisionsConsumerAuthenticationInformationStrongAuthentication {\n");
     
     if (authenticationIndicator != null) sb.append("    authenticationIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("authenticationIndicator").matches() ? "[REDACTED]" : toIndentedString(authenticationIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Riskv1decisionsConsumerAuthenticationInformationStrongAuthenticatio
     sb.append("class Riskv1decisionsConsumerAuthenticationInformationStrongAuthentication {\n");
     
     if (authenticationIndicator != null) sb.append("    authenticationIndicator: ").append(toIndentedString(authenticationIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

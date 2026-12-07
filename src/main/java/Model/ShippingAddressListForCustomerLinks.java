@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ShippingAddressListForCustomerLinks
  */
 
-public class ShippingAddressListForCustomerLinks {
+public class ShippingAddressListForCustomerLinks extends ModelExtensions {
   @SerializedName("self")
   private ShippingAddressListForCustomerLinksSelf self = null;
 
@@ -153,12 +154,15 @@ public class ShippingAddressListForCustomerLinks {
         Objects.equals(this.first, shippingAddressListForCustomerLinks.first) &&
         Objects.equals(this.prev, shippingAddressListForCustomerLinks.prev) &&
         Objects.equals(this.next, shippingAddressListForCustomerLinks.next) &&
-        Objects.equals(this.last, shippingAddressListForCustomerLinks.last);
+        Objects.equals(this.last, shippingAddressListForCustomerLinks.last) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, first, prev, next, last);
+    int hashCode = Objects.hash(self, first, prev, next, last);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class ShippingAddressListForCustomerLinks {
     if (prev != null) sb.append("    prev: ").append(SENSITIVE_FIELD_PATTERN.matcher("prev").matches() ? "[REDACTED]" : toIndentedString(prev)).append("\n");
     if (next != null) sb.append("    next: ").append(SENSITIVE_FIELD_PATTERN.matcher("next").matches() ? "[REDACTED]" : toIndentedString(next)).append("\n");
     if (last != null) sb.append("    last: ").append(SENSITIVE_FIELD_PATTERN.matcher("last").matches() ? "[REDACTED]" : toIndentedString(last)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class ShippingAddressListForCustomerLinks {
     if (prev != null) sb.append("    prev: ").append(toIndentedString(prev)).append("\n");
     if (next != null) sb.append("    next: ").append(toIndentedString(next)).append("\n");
     if (last != null) sb.append("    last: ").append(toIndentedString(last)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

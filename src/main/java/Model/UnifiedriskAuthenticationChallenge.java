@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * 3DS challenge preferences including indicator and preferred ACS window dimensions
  */
 @ApiModel(description = "3DS challenge preferences including indicator and preferred ACS window dimensions")
 
-public class UnifiedriskAuthenticationChallenge {
+public class UnifiedriskAuthenticationChallenge extends ModelExtensions {
   @SerializedName("challengeIndicator")
   private String challengeIndicator = null;
 
@@ -83,12 +84,15 @@ public class UnifiedriskAuthenticationChallenge {
     }
     UnifiedriskAuthenticationChallenge unifiedriskAuthenticationChallenge = (UnifiedriskAuthenticationChallenge) o;
     return Objects.equals(this.challengeIndicator, unifiedriskAuthenticationChallenge.challengeIndicator) &&
-        Objects.equals(this.acsWindowSize, unifiedriskAuthenticationChallenge.acsWindowSize);
+        Objects.equals(this.acsWindowSize, unifiedriskAuthenticationChallenge.acsWindowSize) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(challengeIndicator, acsWindowSize);
+    int hashCode = Objects.hash(challengeIndicator, acsWindowSize);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class UnifiedriskAuthenticationChallenge {
     
     if (challengeIndicator != null) sb.append("    challengeIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("challengeIndicator").matches() ? "[REDACTED]" : toIndentedString(challengeIndicator)).append("\n");
     if (acsWindowSize != null) sb.append("    acsWindowSize: ").append(SENSITIVE_FIELD_PATTERN.matcher("acsWindowSize").matches() ? "[REDACTED]" : toIndentedString(acsWindowSize)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class UnifiedriskAuthenticationChallenge {
     
     if (challengeIndicator != null) sb.append("    challengeIndicator: ").append(toIndentedString(challengeIndicator)).append("\n");
     if (acsWindowSize != null) sb.append("    acsWindowSize: ").append(toIndentedString(acsWindowSize)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

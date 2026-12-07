@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxOrderInformationShippingDetails
  */
 
-public class Vasv2taxOrderInformationShippingDetails {
+public class Vasv2taxOrderInformationShippingDetails extends ModelExtensions {
   @SerializedName("shipFromLocality")
   private String shipFromLocality = null;
 
@@ -126,12 +127,15 @@ public class Vasv2taxOrderInformationShippingDetails {
     return Objects.equals(this.shipFromLocality, vasv2taxOrderInformationShippingDetails.shipFromLocality) &&
         Objects.equals(this.shipFromCountry, vasv2taxOrderInformationShippingDetails.shipFromCountry) &&
         Objects.equals(this.shipFromPostalCode, vasv2taxOrderInformationShippingDetails.shipFromPostalCode) &&
-        Objects.equals(this.shipFromAdministrativeArea, vasv2taxOrderInformationShippingDetails.shipFromAdministrativeArea);
+        Objects.equals(this.shipFromAdministrativeArea, vasv2taxOrderInformationShippingDetails.shipFromAdministrativeArea) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(shipFromLocality, shipFromCountry, shipFromPostalCode, shipFromAdministrativeArea);
+    int hashCode = Objects.hash(shipFromLocality, shipFromCountry, shipFromPostalCode, shipFromAdministrativeArea);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Vasv2taxOrderInformationShippingDetails {
     if (shipFromCountry != null) sb.append("    shipFromCountry: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipFromCountry").matches() ? "[REDACTED]" : toIndentedString(shipFromCountry)).append("\n");
     if (shipFromPostalCode != null) sb.append("    shipFromPostalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipFromPostalCode").matches() ? "[REDACTED]" : toIndentedString(shipFromPostalCode)).append("\n");
     if (shipFromAdministrativeArea != null) sb.append("    shipFromAdministrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipFromAdministrativeArea").matches() ? "[REDACTED]" : toIndentedString(shipFromAdministrativeArea)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Vasv2taxOrderInformationShippingDetails {
     if (shipFromCountry != null) sb.append("    shipFromCountry: ").append(toIndentedString(shipFromCountry)).append("\n");
     if (shipFromPostalCode != null) sb.append("    shipFromPostalCode: ").append(toIndentedString(shipFromPostalCode)).append("\n");
     if (shipFromAdministrativeArea != null) sb.append("    shipFromAdministrativeArea: ").append(toIndentedString(shipFromAdministrativeArea)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessingInformationJapanPaymentOptions
  */
 
-public class Ptsv2paymentsProcessingInformationJapanPaymentOptions {
+public class Ptsv2paymentsProcessingInformationJapanPaymentOptions extends ModelExtensions {
   @SerializedName("paymentMethod")
   private String paymentMethod = null;
 
@@ -269,12 +270,15 @@ public class Ptsv2paymentsProcessingInformationJapanPaymentOptions {
         Objects.equals(this.businessName, ptsv2paymentsProcessingInformationJapanPaymentOptions.businessName) &&
         Objects.equals(this.businessNameKatakana, ptsv2paymentsProcessingInformationJapanPaymentOptions.businessNameKatakana) &&
         Objects.equals(this.jis2TrackData, ptsv2paymentsProcessingInformationJapanPaymentOptions.jis2TrackData) &&
-        Objects.equals(this.businessNameAlphaNumeric, ptsv2paymentsProcessingInformationJapanPaymentOptions.businessNameAlphaNumeric);
+        Objects.equals(this.businessNameAlphaNumeric, ptsv2paymentsProcessingInformationJapanPaymentOptions.businessNameAlphaNumeric) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentMethod, bonuses, preapprovalType, installments, terminalId, firstBillingMonth, businessName, businessNameKatakana, jis2TrackData, businessNameAlphaNumeric);
+    int hashCode = Objects.hash(paymentMethod, bonuses, preapprovalType, installments, terminalId, firstBillingMonth, businessName, businessNameKatakana, jis2TrackData, businessNameAlphaNumeric);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -311,6 +315,7 @@ public class Ptsv2paymentsProcessingInformationJapanPaymentOptions {
     if (businessNameKatakana != null) sb.append("    businessNameKatakana: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessNameKatakana").matches() ? "[REDACTED]" : toIndentedString(businessNameKatakana)).append("\n");
     if (jis2TrackData != null) sb.append("    jis2TrackData: ").append(SENSITIVE_FIELD_PATTERN.matcher("jis2TrackData").matches() ? "[REDACTED]" : toIndentedString(jis2TrackData)).append("\n");
     if (businessNameAlphaNumeric != null) sb.append("    businessNameAlphaNumeric: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessNameAlphaNumeric").matches() ? "[REDACTED]" : toIndentedString(businessNameAlphaNumeric)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -339,6 +344,7 @@ public class Ptsv2paymentsProcessingInformationJapanPaymentOptions {
     if (businessNameKatakana != null) sb.append("    businessNameKatakana: ").append(toIndentedString(businessNameKatakana)).append("\n");
     if (jis2TrackData != null) sb.append("    jis2TrackData: ").append(toIndentedString(jis2TrackData)).append("\n");
     if (businessNameAlphaNumeric != null) sb.append("    businessNameAlphaNumeric: ").append(toIndentedString(businessNameAlphaNumeric)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

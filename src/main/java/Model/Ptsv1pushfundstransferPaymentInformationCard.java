@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferPaymentInformationCard
  */
 
-public class Ptsv1pushfundstransferPaymentInformationCard {
+public class Ptsv1pushfundstransferPaymentInformationCard extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -148,12 +149,15 @@ public class Ptsv1pushfundstransferPaymentInformationCard {
         Objects.equals(this.number, ptsv1pushfundstransferPaymentInformationCard.number) &&
         Objects.equals(this.expirationMonth, ptsv1pushfundstransferPaymentInformationCard.expirationMonth) &&
         Objects.equals(this.expirationYear, ptsv1pushfundstransferPaymentInformationCard.expirationYear) &&
-        Objects.equals(this.securityCode, ptsv1pushfundstransferPaymentInformationCard.securityCode);
+        Objects.equals(this.securityCode, ptsv1pushfundstransferPaymentInformationCard.securityCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, number, expirationMonth, expirationYear, securityCode);
+    int hashCode = Objects.hash(type, number, expirationMonth, expirationYear, securityCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ptsv1pushfundstransferPaymentInformationCard {
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationMonth").matches() ? "[REDACTED]" : toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ptsv1pushfundstransferPaymentInformationCard {
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

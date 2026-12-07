@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint {
+public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint extends ModelExtensions {
   @SerializedName("true_ipaddress")
   private String trueIpaddress = null;
 
@@ -104,12 +105,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFin
     TssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint tssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint = (TssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint) o;
     return Objects.equals(this.trueIpaddress, tssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint.trueIpaddress) &&
         Objects.equals(this.hash, tssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint.hash) &&
-        Objects.equals(this.smartId, tssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint.smartId);
+        Objects.equals(this.smartId, tssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint.smartId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(trueIpaddress, hash, smartId);
+    int hashCode = Objects.hash(trueIpaddress, hash, smartId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFin
     if (trueIpaddress != null) sb.append("    trueIpaddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("trueIpaddress").matches() ? "[REDACTED]" : toIndentedString(trueIpaddress)).append("\n");
     if (hash != null) sb.append("    hash: ").append(SENSITIVE_FIELD_PATTERN.matcher("hash").matches() ? "[REDACTED]" : toIndentedString(hash)).append("\n");
     if (smartId != null) sb.append("    smartId: ").append(SENSITIVE_FIELD_PATTERN.matcher("smartId").matches() ? "[REDACTED]" : toIndentedString(smartId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFin
     if (trueIpaddress != null) sb.append("    trueIpaddress: ").append(toIndentedString(trueIpaddress)).append("\n");
     if (hash != null) sb.append("    hash: ").append(toIndentedString(hash)).append("\n");
     if (smartId != null) sb.append("    smartId: ").append(toIndentedString(smartId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

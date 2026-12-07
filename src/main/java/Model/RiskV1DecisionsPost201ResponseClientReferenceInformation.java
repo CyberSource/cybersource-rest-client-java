@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskV1DecisionsPost201ResponseClientReferenceInformation
  */
 
-public class RiskV1DecisionsPost201ResponseClientReferenceInformation {
+public class RiskV1DecisionsPost201ResponseClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -105,12 +106,15 @@ public class RiskV1DecisionsPost201ResponseClientReferenceInformation {
     RiskV1DecisionsPost201ResponseClientReferenceInformation riskV1DecisionsPost201ResponseClientReferenceInformation = (RiskV1DecisionsPost201ResponseClientReferenceInformation) o;
     return Objects.equals(this.code, riskV1DecisionsPost201ResponseClientReferenceInformation.code) &&
         Objects.equals(this.comments, riskV1DecisionsPost201ResponseClientReferenceInformation.comments) &&
-        Objects.equals(this.partner, riskV1DecisionsPost201ResponseClientReferenceInformation.partner);
+        Objects.equals(this.partner, riskV1DecisionsPost201ResponseClientReferenceInformation.partner) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, comments, partner);
+    int hashCode = Objects.hash(code, comments, partner);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class RiskV1DecisionsPost201ResponseClientReferenceInformation {
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (comments != null) sb.append("    comments: ").append(SENSITIVE_FIELD_PATTERN.matcher("comments").matches() ? "[REDACTED]" : toIndentedString(comments)).append("\n");
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class RiskV1DecisionsPost201ResponseClientReferenceInformation {
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (comments != null) sb.append("    comments: ").append(toIndentedString(comments)).append("\n");
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

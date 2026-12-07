@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsOrganizationInformationKYCDepositBankAccount
  */
 
-public class Boardingv1registrationsOrganizationInformationKYCDepositBankAccount {
+public class Boardingv1registrationsOrganizationInformationKYCDepositBankAccount extends ModelExtensions {
   @SerializedName("accountHolderName")
   private String accountHolderName = null;
 
@@ -126,12 +127,15 @@ public class Boardingv1registrationsOrganizationInformationKYCDepositBankAccount
     return Objects.equals(this.accountHolderName, boardingv1registrationsOrganizationInformationKYCDepositBankAccount.accountHolderName) &&
         Objects.equals(this.accountType, boardingv1registrationsOrganizationInformationKYCDepositBankAccount.accountType) &&
         Objects.equals(this.accountRoutingNumber, boardingv1registrationsOrganizationInformationKYCDepositBankAccount.accountRoutingNumber) &&
-        Objects.equals(this.accountNumber, boardingv1registrationsOrganizationInformationKYCDepositBankAccount.accountNumber);
+        Objects.equals(this.accountNumber, boardingv1registrationsOrganizationInformationKYCDepositBankAccount.accountNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountHolderName, accountType, accountRoutingNumber, accountNumber);
+    int hashCode = Objects.hash(accountHolderName, accountType, accountRoutingNumber, accountNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Boardingv1registrationsOrganizationInformationKYCDepositBankAccount
     if (accountType != null) sb.append("    accountType: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountType").matches() ? "[REDACTED]" : toIndentedString(accountType)).append("\n");
     if (accountRoutingNumber != null) sb.append("    accountRoutingNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountRoutingNumber").matches() ? "[REDACTED]" : toIndentedString(accountRoutingNumber)).append("\n");
     if (accountNumber != null) sb.append("    accountNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountNumber").matches() ? "[REDACTED]" : toIndentedString(accountNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Boardingv1registrationsOrganizationInformationKYCDepositBankAccount
     if (accountType != null) sb.append("    accountType: ").append(toIndentedString(accountType)).append("\n");
     if (accountRoutingNumber != null) sb.append("    accountRoutingNumber: ").append(toIndentedString(accountRoutingNumber)).append("\n");
     if (accountNumber != null) sb.append("    accountNumber: ").append(toIndentedString(accountNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

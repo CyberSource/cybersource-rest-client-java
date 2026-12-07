@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Supplementary data enriching the transaction risk assessment, such as card BIN metadata.
  */
 @ApiModel(description = "Supplementary data enriching the transaction risk assessment, such as card BIN metadata.")
 
-public class VpriTransactionInsightsAdditionalData {
+public class VpriTransactionInsightsAdditionalData extends ModelExtensions {
   @SerializedName("cardBinData")
   private VpriTransactionInsightsAdditionalDataCardBinData cardBinData = null;
 
@@ -62,12 +63,15 @@ public class VpriTransactionInsightsAdditionalData {
       return false;
     }
     VpriTransactionInsightsAdditionalData vpriTransactionInsightsAdditionalData = (VpriTransactionInsightsAdditionalData) o;
-    return Objects.equals(this.cardBinData, vpriTransactionInsightsAdditionalData.cardBinData);
+    return Objects.equals(this.cardBinData, vpriTransactionInsightsAdditionalData.cardBinData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardBinData);
+    int hashCode = Objects.hash(cardBinData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -95,6 +99,7 @@ public class VpriTransactionInsightsAdditionalData {
     sb.append("class VpriTransactionInsightsAdditionalData {\n");
     
     if (cardBinData != null) sb.append("    cardBinData: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardBinData").matches() ? "[REDACTED]" : toIndentedString(cardBinData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -114,6 +119,7 @@ public class VpriTransactionInsightsAdditionalData {
     sb.append("class VpriTransactionInsightsAdditionalData {\n");
     
     if (cardBinData != null) sb.append("    cardBinData: ").append(toIndentedString(cardBinData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

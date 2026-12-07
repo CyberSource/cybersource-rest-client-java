@@ -25,13 +25,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Container for payment approval workflow metadata, including required approver IDs and approval status for high-value or flagged transactions
  */
 @ApiModel(description = "Container for payment approval workflow metadata, including required approver IDs and approval status for high-value or flagged transactions")
 
-public class UnifiedriskPaymentApprovals {
+public class UnifiedriskPaymentApprovals extends ModelExtensions {
   @SerializedName("approverIds")
   private List<String> approverIds = null;
 
@@ -71,12 +72,15 @@ public class UnifiedriskPaymentApprovals {
       return false;
     }
     UnifiedriskPaymentApprovals unifiedriskPaymentApprovals = (UnifiedriskPaymentApprovals) o;
-    return Objects.equals(this.approverIds, unifiedriskPaymentApprovals.approverIds);
+    return Objects.equals(this.approverIds, unifiedriskPaymentApprovals.approverIds) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(approverIds);
+    int hashCode = Objects.hash(approverIds);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class UnifiedriskPaymentApprovals {
     sb.append("class UnifiedriskPaymentApprovals {\n");
     
     if (approverIds != null) sb.append("    approverIds: ").append(SENSITIVE_FIELD_PATTERN.matcher("approverIds").matches() ? "[REDACTED]" : toIndentedString(approverIds)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class UnifiedriskPaymentApprovals {
     sb.append("class UnifiedriskPaymentApprovals {\n");
     
     if (approverIds != null) sb.append("    approverIds: ").append(toIndentedString(approverIds)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

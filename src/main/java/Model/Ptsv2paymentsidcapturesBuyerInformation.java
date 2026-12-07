@@ -26,14 +26,18 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesBuyerInformation
  */
 
-public class Ptsv2paymentsidcapturesBuyerInformation {
+public class Ptsv2paymentsidcapturesBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
+
+  @SerializedName("customerAccountId")
+  private String customerAccountId = null;
 
   @SerializedName("vatRegistrationNumber")
   private String vatRegistrationNumber = null;
@@ -66,6 +70,24 @@ public class Ptsv2paymentsidcapturesBuyerInformation {
 
   public void setMerchantCustomerId(String merchantCustomerId) {
     this.merchantCustomerId = merchantCustomerId;
+  }
+
+  public Ptsv2paymentsidcapturesBuyerInformation customerAccountId(String customerAccountId) {
+    this.customerAccountId = customerAccountId;
+    return this;
+  }
+
+   /**
+   * Your identifier for the customer, used to identify the customer account associated with the transaction. 
+   * @return customerAccountId
+  **/
+  @ApiModelProperty(value = "Your identifier for the customer, used to identify the customer account associated with the transaction. ")
+  public String getCustomerAccountId() {
+    return customerAccountId;
+  }
+
+  public void setCustomerAccountId(String customerAccountId) {
+    this.customerAccountId = customerAccountId;
   }
 
   public Ptsv2paymentsidcapturesBuyerInformation vatRegistrationNumber(String vatRegistrationNumber) {
@@ -177,16 +199,20 @@ public class Ptsv2paymentsidcapturesBuyerInformation {
     }
     Ptsv2paymentsidcapturesBuyerInformation ptsv2paymentsidcapturesBuyerInformation = (Ptsv2paymentsidcapturesBuyerInformation) o;
     return Objects.equals(this.merchantCustomerId, ptsv2paymentsidcapturesBuyerInformation.merchantCustomerId) &&
+        Objects.equals(this.customerAccountId, ptsv2paymentsidcapturesBuyerInformation.customerAccountId) &&
         Objects.equals(this.vatRegistrationNumber, ptsv2paymentsidcapturesBuyerInformation.vatRegistrationNumber) &&
         Objects.equals(this.dateOfBirth, ptsv2paymentsidcapturesBuyerInformation.dateOfBirth) &&
         Objects.equals(this.gender, ptsv2paymentsidcapturesBuyerInformation.gender) &&
         Objects.equals(this.language, ptsv2paymentsidcapturesBuyerInformation.language) &&
-        Objects.equals(this.personalIdentification, ptsv2paymentsidcapturesBuyerInformation.personalIdentification);
+        Objects.equals(this.personalIdentification, ptsv2paymentsidcapturesBuyerInformation.personalIdentification) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId, vatRegistrationNumber, dateOfBirth, gender, language, personalIdentification);
+    int hashCode = Objects.hash(merchantCustomerId, customerAccountId, vatRegistrationNumber, dateOfBirth, gender, language, personalIdentification);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -214,11 +240,13 @@ public class Ptsv2paymentsidcapturesBuyerInformation {
     sb.append("class Ptsv2paymentsidcapturesBuyerInformation {\n");
     
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCustomerId").matches() ? "[REDACTED]" : toIndentedString(merchantCustomerId)).append("\n");
+    if (customerAccountId != null) sb.append("    customerAccountId: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerAccountId").matches() ? "[REDACTED]" : toIndentedString(customerAccountId)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("vatRegistrationNumber").matches() ? "[REDACTED]" : toIndentedString(vatRegistrationNumber)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(SENSITIVE_FIELD_PATTERN.matcher("dateOfBirth").matches() ? "[REDACTED]" : toIndentedString(dateOfBirth)).append("\n");
     if (gender != null) sb.append("    gender: ").append(SENSITIVE_FIELD_PATTERN.matcher("gender").matches() ? "[REDACTED]" : toIndentedString(gender)).append("\n");
     if (language != null) sb.append("    language: ").append(SENSITIVE_FIELD_PATTERN.matcher("language").matches() ? "[REDACTED]" : toIndentedString(language)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -238,11 +266,13 @@ public class Ptsv2paymentsidcapturesBuyerInformation {
     sb.append("class Ptsv2paymentsidcapturesBuyerInformation {\n");
     
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(toIndentedString(merchantCustomerId)).append("\n");
+    if (customerAccountId != null) sb.append("    customerAccountId: ").append(toIndentedString(customerAccountId)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(toIndentedString(vatRegistrationNumber)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(toIndentedString(dateOfBirth)).append("\n");
     if (gender != null) sb.append("    gender: ").append(toIndentedString(gender)).append("\n");
     if (language != null) sb.append("    language: ").append(toIndentedString(language)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

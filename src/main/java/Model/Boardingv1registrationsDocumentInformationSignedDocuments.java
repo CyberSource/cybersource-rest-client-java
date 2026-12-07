@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsDocumentInformationSignedDocuments
  */
 
-public class Boardingv1registrationsDocumentInformationSignedDocuments {
+public class Boardingv1registrationsDocumentInformationSignedDocuments extends ModelExtensions {
   @SerializedName("documentId")
   private String documentId = null;
 
@@ -60,12 +61,15 @@ public class Boardingv1registrationsDocumentInformationSignedDocuments {
       return false;
     }
     Boardingv1registrationsDocumentInformationSignedDocuments boardingv1registrationsDocumentInformationSignedDocuments = (Boardingv1registrationsDocumentInformationSignedDocuments) o;
-    return Objects.equals(this.documentId, boardingv1registrationsDocumentInformationSignedDocuments.documentId);
+    return Objects.equals(this.documentId, boardingv1registrationsDocumentInformationSignedDocuments.documentId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(documentId);
+    int hashCode = Objects.hash(documentId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Boardingv1registrationsDocumentInformationSignedDocuments {
     sb.append("class Boardingv1registrationsDocumentInformationSignedDocuments {\n");
     
     if (documentId != null) sb.append("    documentId: ").append(SENSITIVE_FIELD_PATTERN.matcher("documentId").matches() ? "[REDACTED]" : toIndentedString(documentId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Boardingv1registrationsDocumentInformationSignedDocuments {
     sb.append("class Boardingv1registrationsDocumentInformationSignedDocuments {\n");
     
     if (documentId != null) sb.append("    documentId: ").append(toIndentedString(documentId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

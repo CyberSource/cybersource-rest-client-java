@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsCardPresentConnectConfigurationInformationConfigurations
  */
 
-public class PaymentsProductsCardPresentConnectConfigurationInformationConfigurations {
+public class PaymentsProductsCardPresentConnectConfigurationInformationConfigurations extends ModelExtensions {
   @SerializedName("partnerSolutionIdentifier")
   private String partnerSolutionIdentifier = null;
 
@@ -60,12 +61,15 @@ public class PaymentsProductsCardPresentConnectConfigurationInformationConfigura
       return false;
     }
     PaymentsProductsCardPresentConnectConfigurationInformationConfigurations paymentsProductsCardPresentConnectConfigurationInformationConfigurations = (PaymentsProductsCardPresentConnectConfigurationInformationConfigurations) o;
-    return Objects.equals(this.partnerSolutionIdentifier, paymentsProductsCardPresentConnectConfigurationInformationConfigurations.partnerSolutionIdentifier);
+    return Objects.equals(this.partnerSolutionIdentifier, paymentsProductsCardPresentConnectConfigurationInformationConfigurations.partnerSolutionIdentifier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(partnerSolutionIdentifier);
+    int hashCode = Objects.hash(partnerSolutionIdentifier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PaymentsProductsCardPresentConnectConfigurationInformationConfigura
     sb.append("class PaymentsProductsCardPresentConnectConfigurationInformationConfigurations {\n");
     
     if (partnerSolutionIdentifier != null) sb.append("    partnerSolutionIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("partnerSolutionIdentifier").matches() ? "[REDACTED]" : toIndentedString(partnerSolutionIdentifier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PaymentsProductsCardPresentConnectConfigurationInformationConfigura
     sb.append("class PaymentsProductsCardPresentConnectConfigurationInformationConfigurations {\n");
     
     if (partnerSolutionIdentifier != null) sb.append("    partnerSolutionIdentifier: ").append(toIndentedString(partnerSolutionIdentifier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains shipping details information for Klarna Advantage Plus Capture transactions. 
  */
 @ApiModel(description = "Contains shipping details information for Klarna Advantage Plus Capture transactions. ")
 
-public class Ptsv2paymentsidcapturesOrderInformationShippingDetails {
+public class Ptsv2paymentsidcapturesOrderInformationShippingDetails extends ModelExtensions {
   @SerializedName("shipFromPostalCode")
   private String shipFromPostalCode = null;
 
@@ -171,12 +172,15 @@ public class Ptsv2paymentsidcapturesOrderInformationShippingDetails {
         Objects.equals(this.trackingUrl, ptsv2paymentsidcapturesOrderInformationShippingDetails.trackingUrl) &&
         Objects.equals(this.shippingCarrier, ptsv2paymentsidcapturesOrderInformationShippingDetails.shippingCarrier) &&
         Objects.equals(this.estimatedDeliveryDate, ptsv2paymentsidcapturesOrderInformationShippingDetails.estimatedDeliveryDate) &&
-        Objects.equals(this.shippingMethod, ptsv2paymentsidcapturesOrderInformationShippingDetails.shippingMethod);
+        Objects.equals(this.shippingMethod, ptsv2paymentsidcapturesOrderInformationShippingDetails.shippingMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(shipFromPostalCode, trackingNumber, trackingUrl, shippingCarrier, estimatedDeliveryDate, shippingMethod);
+    int hashCode = Objects.hash(shipFromPostalCode, trackingNumber, trackingUrl, shippingCarrier, estimatedDeliveryDate, shippingMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class Ptsv2paymentsidcapturesOrderInformationShippingDetails {
     if (shippingCarrier != null) sb.append("    shippingCarrier: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingCarrier").matches() ? "[REDACTED]" : toIndentedString(shippingCarrier)).append("\n");
     if (estimatedDeliveryDate != null) sb.append("    estimatedDeliveryDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("estimatedDeliveryDate").matches() ? "[REDACTED]" : toIndentedString(estimatedDeliveryDate)).append("\n");
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingMethod").matches() ? "[REDACTED]" : toIndentedString(shippingMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class Ptsv2paymentsidcapturesOrderInformationShippingDetails {
     if (shippingCarrier != null) sb.append("    shippingCarrier: ").append(toIndentedString(shippingCarrier)).append("\n");
     if (estimatedDeliveryDate != null) sb.append("    estimatedDeliveryDate: ").append(toIndentedString(estimatedDeliveryDate)).append("\n");
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(toIndentedString(shippingMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

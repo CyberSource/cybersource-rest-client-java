@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UpdateSubscription
  */
 
-public class UpdateSubscription {
+public class UpdateSubscription extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private GetAllSubscriptionsResponseClientReferenceInformation clientReferenceInformation = null;
 
@@ -153,12 +154,15 @@ public class UpdateSubscription {
         Objects.equals(this.processingInformation, updateSubscription.processingInformation) &&
         Objects.equals(this.planInformation, updateSubscription.planInformation) &&
         Objects.equals(this.subscriptionInformation, updateSubscription.subscriptionInformation) &&
-        Objects.equals(this.orderInformation, updateSubscription.orderInformation);
+        Objects.equals(this.orderInformation, updateSubscription.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, planInformation, subscriptionInformation, orderInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, planInformation, subscriptionInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class UpdateSubscription {
     if (planInformation != null) sb.append("    planInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("planInformation").matches() ? "[REDACTED]" : toIndentedString(planInformation)).append("\n");
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionInformation").matches() ? "[REDACTED]" : toIndentedString(subscriptionInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class UpdateSubscription {
     if (planInformation != null) sb.append("    planInformation: ").append(toIndentedString(planInformation)).append("\n");
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(toIndentedString(subscriptionInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

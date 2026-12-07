@@ -29,7 +29,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 
-import Model.InlineResponse4007;
+import Model.InlineResponse4006;
 import Model.UcpCheckoutSessionResponse;
 import Model.UcpCompleteCheckoutRequest;
 import Model.UcpCreateCheckoutSessionRequest;

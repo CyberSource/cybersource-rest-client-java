@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount
  */
 
-public class Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount {
+public class Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount extends ModelExtensions {
   @SerializedName("required")
   private Boolean required = null;
 
@@ -60,12 +61,15 @@ public class Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount {
       return false;
     }
     Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount = (Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount) o;
-    return Objects.equals(this.required, flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount.required);
+    return Objects.equals(this.required, flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount.required) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(required);
+    int hashCode = Objects.hash(required);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount {
     sb.append("class Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount {\n");
     
     if (required != null) sb.append("    required: ").append(SENSITIVE_FIELD_PATTERN.matcher("required").matches() ? "[REDACTED]" : toIndentedString(required)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount {
     sb.append("class Flexv2sessionsFieldsOrderInformationAmountDetailsTotalAmount {\n");
     
     if (required != null) sb.append("    required: ").append(toIndentedString(required)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

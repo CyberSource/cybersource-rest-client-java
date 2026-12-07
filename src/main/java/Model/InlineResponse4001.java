@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Error Bean
  */
 @ApiModel(description = "Error Bean")
 
-public class InlineResponse4001 {
+public class InlineResponse4001 extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -182,12 +183,15 @@ public class InlineResponse4001 {
         Objects.equals(this.localizationKey, inlineResponse4001.localizationKey) &&
         Objects.equals(this.correlationId, inlineResponse4001.correlationId) &&
         Objects.equals(this.detail, inlineResponse4001.detail) &&
-        Objects.equals(this.fields, inlineResponse4001.fields);
+        Objects.equals(this.fields, inlineResponse4001.fields) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, localizationKey, correlationId, detail, fields);
+    int hashCode = Objects.hash(code, message, localizationKey, correlationId, detail, fields);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -220,6 +224,7 @@ public class InlineResponse4001 {
     if (correlationId != null) sb.append("    correlationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("correlationId").matches() ? "[REDACTED]" : toIndentedString(correlationId)).append("\n");
     if (detail != null) sb.append("    detail: ").append(SENSITIVE_FIELD_PATTERN.matcher("detail").matches() ? "[REDACTED]" : toIndentedString(detail)).append("\n");
     if (fields != null) sb.append("    fields: ").append(SENSITIVE_FIELD_PATTERN.matcher("fields").matches() ? "[REDACTED]" : toIndentedString(fields)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -244,6 +249,7 @@ public class InlineResponse4001 {
     if (correlationId != null) sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
     if (detail != null) sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     if (fields != null) sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

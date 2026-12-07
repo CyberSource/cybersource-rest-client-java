@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAllPlansResponse
  */
 
-public class GetAllPlansResponse {
+public class GetAllPlansResponse extends ModelExtensions {
   @SerializedName("_links")
   private GetAllPlansResponseLinks links = null;
 
@@ -138,12 +139,15 @@ public class GetAllPlansResponse {
     return Objects.equals(this.links, getAllPlansResponse.links) &&
         Objects.equals(this.submitTimeUtc, getAllPlansResponse.submitTimeUtc) &&
         Objects.equals(this.totalCount, getAllPlansResponse.totalCount) &&
-        Objects.equals(this.plans, getAllPlansResponse.plans);
+        Objects.equals(this.plans, getAllPlansResponse.plans) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, submitTimeUtc, totalCount, plans);
+    int hashCode = Objects.hash(links, submitTimeUtc, totalCount, plans);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class GetAllPlansResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (totalCount != null) sb.append("    totalCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalCount").matches() ? "[REDACTED]" : toIndentedString(totalCount)).append("\n");
     if (plans != null) sb.append("    plans: ").append(SENSITIVE_FIELD_PATTERN.matcher("plans").matches() ? "[REDACTED]" : toIndentedString(plans)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +201,7 @@ public class GetAllPlansResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (totalCount != null) sb.append("    totalCount: ").append(toIndentedString(totalCount)).append("\n");
     if (plans != null) sb.append("    plans: ").append(toIndentedString(plans)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

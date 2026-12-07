@@ -6,7 +6,8 @@ set -e
 rm -rf ../src/main/java/Api
 rm -rf ../src/main/java/Invokers
 rm -rf ../src/main/java/Model
-rm -rf ../src/test
+rm -rf ../src/test/java/Api
+rm -rf ../src/test/java/Invokers
 rm -rf ../target
 rm -rf ../docs
 
@@ -31,14 +32,20 @@ git checkout ../src/main/java/Model/AccessTokenResponse.java
 git checkout ../src/main/java/Model/CreateAccessTokenRequest.java
 git checkout ../src/main/java/Invokers/HttpClientFactory.java
 git checkout ../src/main/java/Invokers/HttpClientFactoryAdditionalSettings.java
+git checkout ../src/main/java/Invokers/ClientCertificateCache.java
+git checkout ../src/main/java/Invokers/TimedCache.java
+git checkout ../src/main/java/Invokers/HttpTimeoutDefaults.java
 git checkout ../src/test/java/Invokers/HttpClientFactoryMemoryLeakTest.java
 git checkout ../src/test/java/Invokers/EmptyPostBodyTest.java
 git checkout ../src/test/java/Invokers/ApiClientResilienceTest.java
 git checkout ../src/test/java/Invokers/HttpClientFactoryAdditionalSettingsTest.java
 git checkout ../src/test/java/Invokers/HttpClientFactoryMockWebServerTest.java
 git checkout ../src/test/java/Invokers/HttpClientFactoryResilienceTest.java
+git checkout ../src/test/java/Invokers/ClientCertificateCacheTest.java
 git checkout ../src/test/java/Invokers/ProgressRequestBodyTest.java
-git checkout ../src/main/java/Invokers/TimedCache.java
+git checkout ../src/test/java/Invokers/ApiClientCertificateExpiryTest.java
+git checkout ../src/test/java/Invokers/HttpClientFactoryTimeoutTest.java
+git checkout ../src/test/java/Invokers/ApiClientStreamingTimeoutTest.java
 
 git checkout ../pom.xml
 git checkout ../README.md

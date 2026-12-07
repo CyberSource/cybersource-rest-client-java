@@ -27,13 +27,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Card art associated with the tokenized card. 
  */
 @ApiModel(description = "Card art associated with the tokenized card. ")
 
-public class TmsCardArt {
+public class TmsCardArt extends ModelExtensions {
   @SerializedName("foregroundColor")
   private String foregroundColor = null;
 
@@ -170,12 +171,15 @@ public class TmsCardArt {
         Objects.equals(this.combinedAsset, tmsCardArt.combinedAsset) &&
         Objects.equals(this.brandLogoAsset, tmsCardArt.brandLogoAsset) &&
         Objects.equals(this.issuerLogoAsset, tmsCardArt.issuerLogoAsset) &&
-        Objects.equals(this.iconAsset, tmsCardArt.iconAsset);
+        Objects.equals(this.iconAsset, tmsCardArt.iconAsset) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(foregroundColor, backgroundColor, labelColor, combinedAsset, brandLogoAsset, issuerLogoAsset, iconAsset);
+    int hashCode = Objects.hash(foregroundColor, backgroundColor, labelColor, combinedAsset, brandLogoAsset, issuerLogoAsset, iconAsset);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class TmsCardArt {
     if (brandLogoAsset != null) sb.append("    brandLogoAsset: ").append(SENSITIVE_FIELD_PATTERN.matcher("brandLogoAsset").matches() ? "[REDACTED]" : toIndentedString(brandLogoAsset)).append("\n");
     if (issuerLogoAsset != null) sb.append("    issuerLogoAsset: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuerLogoAsset").matches() ? "[REDACTED]" : toIndentedString(issuerLogoAsset)).append("\n");
     if (iconAsset != null) sb.append("    iconAsset: ").append(SENSITIVE_FIELD_PATTERN.matcher("iconAsset").matches() ? "[REDACTED]" : toIndentedString(iconAsset)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -234,6 +239,7 @@ public class TmsCardArt {
     if (brandLogoAsset != null) sb.append("    brandLogoAsset: ").append(toIndentedString(brandLogoAsset)).append("\n");
     if (issuerLogoAsset != null) sb.append("    issuerLogoAsset: ").append(toIndentedString(issuerLogoAsset)).append("\n");
     if (iconAsset != null) sb.append("    iconAsset: ").append(toIndentedString(iconAsset)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

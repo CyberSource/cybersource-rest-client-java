@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Additional, free form configuration data.
  */
 @ApiModel(description = "Additional, free form configuration data.")
 
-public class Notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalConfig {
+public class Notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalConfig extends ModelExtensions {
   @SerializedName("aud")
   private String aud = null;
 
@@ -127,12 +128,15 @@ public class Notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalCo
     return Objects.equals(this.aud, notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalConfig.aud) &&
         Objects.equals(this.clientId, notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalConfig.clientId) &&
         Objects.equals(this.keyId, notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalConfig.keyId) &&
-        Objects.equals(this.scope, notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalConfig.scope);
+        Objects.equals(this.scope, notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalConfig.scope) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aud, clientId, keyId, scope);
+    int hashCode = Objects.hash(aud, clientId, keyId, scope);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalCo
     if (clientId != null) sb.append("    clientId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientId").matches() ? "[REDACTED]" : toIndentedString(clientId)).append("\n");
     if (keyId != null) sb.append("    keyId: ").append(SENSITIVE_FIELD_PATTERN.matcher("keyId").matches() ? "[REDACTED]" : toIndentedString(keyId)).append("\n");
     if (scope != null) sb.append("    scope: ").append(SENSITIVE_FIELD_PATTERN.matcher("scope").matches() ? "[REDACTED]" : toIndentedString(scope)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Notificationsubscriptionsv2webhooksSecurityPolicyConfigAdditionalCo
     if (clientId != null) sb.append("    clientId: ").append(toIndentedString(clientId)).append("\n");
     if (keyId != null) sb.append("    keyId: ").append(toIndentedString(keyId)).append("\n");
     if (scope != null) sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

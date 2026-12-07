@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails
  */
 
-public class PtsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails {
+public class PtsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails extends ModelExtensions {
   @SerializedName("pointsBeforeRedemption")
   private String pointsBeforeRedemption = null;
 
@@ -170,12 +171,15 @@ public class PtsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails {
         Objects.equals(this.pointsRedeemed, ptsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails.pointsRedeemed) &&
         Objects.equals(this.pointsValueRedeemed, ptsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails.pointsValueRedeemed) &&
         Objects.equals(this.pointsAfterRedemption, ptsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails.pointsAfterRedemption) &&
-        Objects.equals(this.pointsValueAfterRedemption, ptsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails.pointsValueAfterRedemption);
+        Objects.equals(this.pointsValueAfterRedemption, ptsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails.pointsValueAfterRedemption) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pointsBeforeRedemption, pointsValueBeforeRedemption, pointsRedeemed, pointsValueRedeemed, pointsAfterRedemption, pointsValueAfterRedemption);
+    int hashCode = Objects.hash(pointsBeforeRedemption, pointsValueBeforeRedemption, pointsRedeemed, pointsValueRedeemed, pointsAfterRedemption, pointsValueAfterRedemption);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class PtsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails {
     if (pointsValueRedeemed != null) sb.append("    pointsValueRedeemed: ").append(SENSITIVE_FIELD_PATTERN.matcher("pointsValueRedeemed").matches() ? "[REDACTED]" : toIndentedString(pointsValueRedeemed)).append("\n");
     if (pointsAfterRedemption != null) sb.append("    pointsAfterRedemption: ").append(SENSITIVE_FIELD_PATTERN.matcher("pointsAfterRedemption").matches() ? "[REDACTED]" : toIndentedString(pointsAfterRedemption)).append("\n");
     if (pointsValueAfterRedemption != null) sb.append("    pointsValueAfterRedemption: ").append(SENSITIVE_FIELD_PATTERN.matcher("pointsValueAfterRedemption").matches() ? "[REDACTED]" : toIndentedString(pointsValueAfterRedemption)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class PtsV2PaymentsPost201ResponseOrderInformationRewardPointsDetails {
     if (pointsValueRedeemed != null) sb.append("    pointsValueRedeemed: ").append(toIndentedString(pointsValueRedeemed)).append("\n");
     if (pointsAfterRedemption != null) sb.append("    pointsAfterRedemption: ").append(toIndentedString(pointsAfterRedemption)).append("\n");
     if (pointsValueAfterRedemption != null) sb.append("    pointsValueAfterRedemption: ").append(toIndentedString(pointsValueAfterRedemption)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

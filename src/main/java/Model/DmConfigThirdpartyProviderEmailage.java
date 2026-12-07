@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigThirdpartyProviderEmailage
  */
 
-public class DmConfigThirdpartyProviderEmailage {
+public class DmConfigThirdpartyProviderEmailage extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -127,12 +128,15 @@ public class DmConfigThirdpartyProviderEmailage {
     return Objects.equals(this.enabled, dmConfigThirdpartyProviderEmailage.enabled) &&
         Objects.equals(this.enableRealTime, dmConfigThirdpartyProviderEmailage.enableRealTime) &&
         Objects.equals(this.useCybsCredentials, dmConfigThirdpartyProviderEmailage.useCybsCredentials) &&
-        Objects.equals(this.credentials, dmConfigThirdpartyProviderEmailage.credentials);
+        Objects.equals(this.credentials, dmConfigThirdpartyProviderEmailage.credentials) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, enableRealTime, useCybsCredentials, credentials);
+    int hashCode = Objects.hash(enabled, enableRealTime, useCybsCredentials, credentials);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class DmConfigThirdpartyProviderEmailage {
     if (enableRealTime != null) sb.append("    enableRealTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableRealTime").matches() ? "[REDACTED]" : toIndentedString(enableRealTime)).append("\n");
     if (useCybsCredentials != null) sb.append("    useCybsCredentials: ").append(SENSITIVE_FIELD_PATTERN.matcher("useCybsCredentials").matches() ? "[REDACTED]" : toIndentedString(useCybsCredentials)).append("\n");
     if (credentials != null) sb.append("    credentials: ").append(SENSITIVE_FIELD_PATTERN.matcher("credentials").matches() ? "[REDACTED]" : toIndentedString(credentials)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class DmConfigThirdpartyProviderEmailage {
     if (enableRealTime != null) sb.append("    enableRealTime: ").append(toIndentedString(enableRealTime)).append("\n");
     if (useCybsCredentials != null) sb.append("    useCybsCredentials: ").append(toIndentedString(useCybsCredentials)).append("\n");
     if (credentials != null) sb.append("    credentials: ").append(toIndentedString(credentials)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

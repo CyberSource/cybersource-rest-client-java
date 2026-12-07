@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxidClientReferenceInformation
  */
 
-public class Vasv2taxidClientReferenceInformation {
+public class Vasv2taxidClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -105,12 +106,15 @@ public class Vasv2taxidClientReferenceInformation {
     Vasv2taxidClientReferenceInformation vasv2taxidClientReferenceInformation = (Vasv2taxidClientReferenceInformation) o;
     return Objects.equals(this.code, vasv2taxidClientReferenceInformation.code) &&
         Objects.equals(this.comments, vasv2taxidClientReferenceInformation.comments) &&
-        Objects.equals(this.partner, vasv2taxidClientReferenceInformation.partner);
+        Objects.equals(this.partner, vasv2taxidClientReferenceInformation.partner) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, comments, partner);
+    int hashCode = Objects.hash(code, comments, partner);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Vasv2taxidClientReferenceInformation {
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (comments != null) sb.append("    comments: ").append(SENSITIVE_FIELD_PATTERN.matcher("comments").matches() ? "[REDACTED]" : toIndentedString(comments)).append("\n");
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Vasv2taxidClientReferenceInformation {
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (comments != null) sb.append("    comments: ").append(toIndentedString(comments)).append("\n");
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

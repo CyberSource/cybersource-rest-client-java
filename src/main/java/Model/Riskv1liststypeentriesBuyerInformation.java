@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains information about the buyer.
  */
 @ApiModel(description = "Contains information about the buyer.")
 
-public class Riskv1liststypeentriesBuyerInformation {
+public class Riskv1liststypeentriesBuyerInformation extends ModelExtensions {
   @SerializedName("personalIdentification")
   private List<Ptsv2paymentsBuyerInformationPersonalIdentification> personalIdentification = null;
 
@@ -72,12 +73,15 @@ public class Riskv1liststypeentriesBuyerInformation {
       return false;
     }
     Riskv1liststypeentriesBuyerInformation riskv1liststypeentriesBuyerInformation = (Riskv1liststypeentriesBuyerInformation) o;
-    return Objects.equals(this.personalIdentification, riskv1liststypeentriesBuyerInformation.personalIdentification);
+    return Objects.equals(this.personalIdentification, riskv1liststypeentriesBuyerInformation.personalIdentification) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(personalIdentification);
+    int hashCode = Objects.hash(personalIdentification);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -105,6 +109,7 @@ public class Riskv1liststypeentriesBuyerInformation {
     sb.append("class Riskv1liststypeentriesBuyerInformation {\n");
     
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -124,6 +129,7 @@ public class Riskv1liststypeentriesBuyerInformation {
     sb.append("class Riskv1liststypeentriesBuyerInformation {\n");
     
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

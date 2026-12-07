@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPointOfSaleInformation
  */
 
-public class Ptsv2paymentsPointOfSaleInformation {
+public class Ptsv2paymentsPointOfSaleInformation extends ModelExtensions {
   @SerializedName("terminalId")
   private String terminalId = null;
 
@@ -744,12 +745,15 @@ public class Ptsv2paymentsPointOfSaleInformation {
         Objects.equals(this.isDedicatedHardwareTerminal, ptsv2paymentsPointOfSaleInformation.isDedicatedHardwareTerminal) &&
         Objects.equals(this.terminalModel, ptsv2paymentsPointOfSaleInformation.terminalModel) &&
         Objects.equals(this.terminalMake, ptsv2paymentsPointOfSaleInformation.terminalMake) &&
-        Objects.equals(this.serviceCode, ptsv2paymentsPointOfSaleInformation.serviceCode);
+        Objects.equals(this.serviceCode, ptsv2paymentsPointOfSaleInformation.serviceCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(terminalId, terminalSerialNumber, cardholderVerificationMethodUsed, laneNumber, catLevel, entryMode, terminalCapability, operatingEnvironment, emv, amexCapnData, trackData, storeAndForwardIndicator, cardholderVerificationMethod, terminalCategory, terminalInputCapability, terminalCardCaptureCapability, terminalOutputCapability, terminalPinCapability, pinEntrySolution, deviceId, pinBlockEncodingFormat, encryptedPin, encryptedKeySerialNumber, encryptedKeyId, partnerSdkVersion, emvApplicationIdentifierAndDedicatedFileName, terminalCompliance, isDedicatedHardwareTerminal, terminalModel, terminalMake, serviceCode);
+    int hashCode = Objects.hash(terminalId, terminalSerialNumber, cardholderVerificationMethodUsed, laneNumber, catLevel, entryMode, terminalCapability, operatingEnvironment, emv, amexCapnData, trackData, storeAndForwardIndicator, cardholderVerificationMethod, terminalCategory, terminalInputCapability, terminalCardCaptureCapability, terminalOutputCapability, terminalPinCapability, pinEntrySolution, deviceId, pinBlockEncodingFormat, encryptedPin, encryptedKeySerialNumber, encryptedKeyId, partnerSdkVersion, emvApplicationIdentifierAndDedicatedFileName, terminalCompliance, isDedicatedHardwareTerminal, terminalModel, terminalMake, serviceCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -807,6 +811,7 @@ public class Ptsv2paymentsPointOfSaleInformation {
     if (terminalModel != null) sb.append("    terminalModel: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalModel").matches() ? "[REDACTED]" : toIndentedString(terminalModel)).append("\n");
     if (terminalMake != null) sb.append("    terminalMake: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalMake").matches() ? "[REDACTED]" : toIndentedString(terminalMake)).append("\n");
     if (serviceCode != null) sb.append("    serviceCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceCode").matches() ? "[REDACTED]" : toIndentedString(serviceCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -856,6 +861,7 @@ public class Ptsv2paymentsPointOfSaleInformation {
     if (terminalModel != null) sb.append("    terminalModel: ").append(toIndentedString(terminalModel)).append("\n");
     if (terminalMake != null) sb.append("    terminalMake: ").append(toIndentedString(terminalMake)).append("\n");
     if (serviceCode != null) sb.append("    serviceCode: ").append(toIndentedString(serviceCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

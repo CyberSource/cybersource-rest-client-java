@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails
  */
 
-public class TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails {
+public class TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("salesSlipNumber")
   private Integer salesSlipNumber = null;
 
@@ -61,12 +62,15 @@ public class TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails {
       return false;
     }
     TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails tssV2TransactionsGet200ResponseOrderInformationInvoiceDetails = (TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails) o;
-    return Objects.equals(this.salesSlipNumber, tssV2TransactionsGet200ResponseOrderInformationInvoiceDetails.salesSlipNumber);
+    return Objects.equals(this.salesSlipNumber, tssV2TransactionsGet200ResponseOrderInformationInvoiceDetails.salesSlipNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(salesSlipNumber);
+    int hashCode = Objects.hash(salesSlipNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails {
     sb.append("class TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails {\n");
     
     if (salesSlipNumber != null) sb.append("    salesSlipNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("salesSlipNumber").matches() ? "[REDACTED]" : toIndentedString(salesSlipNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails {
     sb.append("class TssV2TransactionsGet200ResponseOrderInformationInvoiceDetails {\n");
     
     if (salesSlipNumber != null) sb.append("    salesSlipNumber: ").append(toIndentedString(salesSlipNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

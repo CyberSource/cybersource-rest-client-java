@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum
  */
 
-public class Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum {
+public class Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum extends ModelExtensions {
   @SerializedName("data")
   private String data = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendu
       return false;
     }
     Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum = (Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum) o;
-    return Objects.equals(this.data, ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum.data);
+    return Objects.equals(this.data, ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum.data) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data);
+    int hashCode = Objects.hash(data);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendu
     sb.append("class Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum {\n");
     
     if (data != null) sb.append("    data: ").append(SENSITIVE_FIELD_PATTERN.matcher("data").matches() ? "[REDACTED]" : toIndentedString(data)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendu
     sb.append("class Ptsv2paymentsOrderInformationInvoiceDetailsTransactionAdviceAddendum {\n");
     
     if (data != null) sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsOrderInformationInvoiceDetails
  */
 
-public class Ptsv2billingagreementsOrderInformationInvoiceDetails {
+public class Ptsv2billingagreementsOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("productDescription")
   private String productDescription = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2billingagreementsOrderInformationInvoiceDetails {
       return false;
     }
     Ptsv2billingagreementsOrderInformationInvoiceDetails ptsv2billingagreementsOrderInformationInvoiceDetails = (Ptsv2billingagreementsOrderInformationInvoiceDetails) o;
-    return Objects.equals(this.productDescription, ptsv2billingagreementsOrderInformationInvoiceDetails.productDescription);
+    return Objects.equals(this.productDescription, ptsv2billingagreementsOrderInformationInvoiceDetails.productDescription) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productDescription);
+    int hashCode = Objects.hash(productDescription);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2billingagreementsOrderInformationInvoiceDetails {
     sb.append("class Ptsv2billingagreementsOrderInformationInvoiceDetails {\n");
     
     if (productDescription != null) sb.append("    productDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("productDescription").matches() ? "[REDACTED]" : toIndentedString(productDescription)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2billingagreementsOrderInformationInvoiceDetails {
     sb.append("class Ptsv2billingagreementsOrderInformationInvoiceDetails {\n");
     
     if (productDescription != null) sb.append("    productDescription: ").append(toIndentedString(productDescription)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsidAgreementInformation
  */
 
-public class Ptsv2billingagreementsidAgreementInformation {
+public class Ptsv2billingagreementsidAgreementInformation extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -148,12 +149,15 @@ public class Ptsv2billingagreementsidAgreementInformation {
         Objects.equals(this.eSignIndicator, ptsv2billingagreementsidAgreementInformation.eSignIndicator) &&
         Objects.equals(this.type, ptsv2billingagreementsidAgreementInformation.type) &&
         Objects.equals(this.frequency, ptsv2billingagreementsidAgreementInformation.frequency) &&
-        Objects.equals(this.dateRevoked, ptsv2billingagreementsidAgreementInformation.dateRevoked);
+        Objects.equals(this.dateRevoked, ptsv2billingagreementsidAgreementInformation.dateRevoked) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, eSignIndicator, type, frequency, dateRevoked);
+    int hashCode = Objects.hash(id, eSignIndicator, type, frequency, dateRevoked);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ptsv2billingagreementsidAgreementInformation {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (frequency != null) sb.append("    frequency: ").append(SENSITIVE_FIELD_PATTERN.matcher("frequency").matches() ? "[REDACTED]" : toIndentedString(frequency)).append("\n");
     if (dateRevoked != null) sb.append("    dateRevoked: ").append(SENSITIVE_FIELD_PATTERN.matcher("dateRevoked").matches() ? "[REDACTED]" : toIndentedString(dateRevoked)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ptsv2billingagreementsidAgreementInformation {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (frequency != null) sb.append("    frequency: ").append(toIndentedString(frequency)).append("\n");
     if (dateRevoked != null) sb.append("    dateRevoked: ").append(toIndentedString(dateRevoked)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

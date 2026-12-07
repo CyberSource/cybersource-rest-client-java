@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ECheckConfigFeaturesAccountValidationServiceInternalOnly
  */
 
-public class ECheckConfigFeaturesAccountValidationServiceInternalOnly {
+public class ECheckConfigFeaturesAccountValidationServiceInternalOnly extends ModelExtensions {
   @SerializedName("processors")
   private Map<String, ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors> processors = null;
 
@@ -72,12 +73,15 @@ public class ECheckConfigFeaturesAccountValidationServiceInternalOnly {
       return false;
     }
     ECheckConfigFeaturesAccountValidationServiceInternalOnly echeckConfigFeaturesAccountValidationServiceInternalOnly = (ECheckConfigFeaturesAccountValidationServiceInternalOnly) o;
-    return Objects.equals(this.processors, echeckConfigFeaturesAccountValidationServiceInternalOnly.processors);
+    return Objects.equals(this.processors, echeckConfigFeaturesAccountValidationServiceInternalOnly.processors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processors);
+    int hashCode = Objects.hash(processors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -105,6 +109,7 @@ public class ECheckConfigFeaturesAccountValidationServiceInternalOnly {
     sb.append("class ECheckConfigFeaturesAccountValidationServiceInternalOnly {\n");
     
     if (processors != null) sb.append("    processors: ").append(SENSITIVE_FIELD_PATTERN.matcher("processors").matches() ? "[REDACTED]" : toIndentedString(processors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -124,6 +129,7 @@ public class ECheckConfigFeaturesAccountValidationServiceInternalOnly {
     sb.append("class ECheckConfigFeaturesAccountValidationServiceInternalOnly {\n");
     
     if (processors != null) sb.append("    processors: ").append(toIndentedString(processors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

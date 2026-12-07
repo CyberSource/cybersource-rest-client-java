@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RbsGetPayment400ErrorResponse
  */
 
-public class RbsGetPayment400ErrorResponse {
+public class RbsGetPayment400ErrorResponse extends ModelExtensions {
   @SerializedName("submitTimeUtc")
   private String submitTimeUtc = null;
 
@@ -159,12 +160,15 @@ public class RbsGetPayment400ErrorResponse {
         Objects.equals(this.status, rbsGetPayment400ErrorResponse.status) &&
         Objects.equals(this.reason, rbsGetPayment400ErrorResponse.reason) &&
         Objects.equals(this.message, rbsGetPayment400ErrorResponse.message) &&
-        Objects.equals(this.details, rbsGetPayment400ErrorResponse.details);
+        Objects.equals(this.details, rbsGetPayment400ErrorResponse.details) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(submitTimeUtc, status, reason, message, details);
+    int hashCode = Objects.hash(submitTimeUtc, status, reason, message, details);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -196,6 +200,7 @@ public class RbsGetPayment400ErrorResponse {
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -219,6 +224,7 @@ public class RbsGetPayment400ErrorResponse {
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

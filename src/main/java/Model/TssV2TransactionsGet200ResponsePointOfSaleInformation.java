@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePointOfSaleInformation
  */
 
-public class TssV2TransactionsGet200ResponsePointOfSaleInformation {
+public class TssV2TransactionsGet200ResponsePointOfSaleInformation extends ModelExtensions {
   @SerializedName("terminalId")
   private String terminalId = null;
 
@@ -151,12 +152,15 @@ public class TssV2TransactionsGet200ResponsePointOfSaleInformation {
         Objects.equals(this.entryMode, tssV2TransactionsGet200ResponsePointOfSaleInformation.entryMode) &&
         Objects.equals(this.terminalCapability, tssV2TransactionsGet200ResponsePointOfSaleInformation.terminalCapability) &&
         Objects.equals(this.cardholderVerificationMethodUsed, tssV2TransactionsGet200ResponsePointOfSaleInformation.cardholderVerificationMethodUsed) &&
-        Objects.equals(this.emv, tssV2TransactionsGet200ResponsePointOfSaleInformation.emv);
+        Objects.equals(this.emv, tssV2TransactionsGet200ResponsePointOfSaleInformation.emv) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(terminalId, entryMode, terminalCapability, cardholderVerificationMethodUsed, emv);
+    int hashCode = Objects.hash(terminalId, entryMode, terminalCapability, cardholderVerificationMethodUsed, emv);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -188,6 +192,7 @@ public class TssV2TransactionsGet200ResponsePointOfSaleInformation {
     if (terminalCapability != null) sb.append("    terminalCapability: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalCapability").matches() ? "[REDACTED]" : toIndentedString(terminalCapability)).append("\n");
     if (cardholderVerificationMethodUsed != null) sb.append("    cardholderVerificationMethodUsed: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardholderVerificationMethodUsed").matches() ? "[REDACTED]" : toIndentedString(cardholderVerificationMethodUsed)).append("\n");
     if (emv != null) sb.append("    emv: ").append(SENSITIVE_FIELD_PATTERN.matcher("emv").matches() ? "[REDACTED]" : toIndentedString(emv)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -211,6 +216,7 @@ public class TssV2TransactionsGet200ResponsePointOfSaleInformation {
     if (terminalCapability != null) sb.append("    terminalCapability: ").append(toIndentedString(terminalCapability)).append("\n");
     if (cardholderVerificationMethodUsed != null) sb.append("    cardholderVerificationMethodUsed: ").append(toIndentedString(cardholderVerificationMethodUsed)).append("\n");
     if (emv != null) sb.append("    emv: ").append(toIndentedString(emv)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

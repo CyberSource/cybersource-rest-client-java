@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigThirdpartyProviderSignifydCredentials
  */
 
-public class DmConfigThirdpartyProviderSignifydCredentials {
+public class DmConfigThirdpartyProviderSignifydCredentials extends ModelExtensions {
   @SerializedName("teamId")
   private String teamId = null;
 
@@ -126,12 +127,15 @@ public class DmConfigThirdpartyProviderSignifydCredentials {
     return Objects.equals(this.teamId, dmConfigThirdpartyProviderSignifydCredentials.teamId) &&
         Objects.equals(this.apiKey, dmConfigThirdpartyProviderSignifydCredentials.apiKey) &&
         Objects.equals(this.secretKeyid, dmConfigThirdpartyProviderSignifydCredentials.secretKeyid) &&
-        Objects.equals(this.secretKey, dmConfigThirdpartyProviderSignifydCredentials.secretKey);
+        Objects.equals(this.secretKey, dmConfigThirdpartyProviderSignifydCredentials.secretKey) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(teamId, apiKey, secretKeyid, secretKey);
+    int hashCode = Objects.hash(teamId, apiKey, secretKeyid, secretKey);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class DmConfigThirdpartyProviderSignifydCredentials {
     if (apiKey != null) sb.append("    apiKey: ").append(SENSITIVE_FIELD_PATTERN.matcher("apiKey").matches() ? "[REDACTED]" : toIndentedString(apiKey)).append("\n");
     if (secretKeyid != null) sb.append("    secretKeyid: ").append(SENSITIVE_FIELD_PATTERN.matcher("secretKeyid").matches() ? "[REDACTED]" : toIndentedString(secretKeyid)).append("\n");
     if (secretKey != null) sb.append("    secretKey: ").append(SENSITIVE_FIELD_PATTERN.matcher("secretKey").matches() ? "[REDACTED]" : toIndentedString(secretKey)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class DmConfigThirdpartyProviderSignifydCredentials {
     if (apiKey != null) sb.append("    apiKey: ").append(toIndentedString(apiKey)).append("\n");
     if (secretKeyid != null) sb.append("    secretKeyid: ").append(toIndentedString(secretKeyid)).append("\n");
     if (secretKey != null) sb.append("    secretKey: ").append(toIndentedString(secretKey)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

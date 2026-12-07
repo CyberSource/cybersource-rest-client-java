@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsOrderInformationBillTo
  */
 
-public class Ptsv2intentsOrderInformationBillTo {
+public class Ptsv2intentsOrderInformationBillTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -258,12 +259,15 @@ public class Ptsv2intentsOrderInformationBillTo {
         Objects.equals(this.administrativeArea, ptsv2intentsOrderInformationBillTo.administrativeArea) &&
         Objects.equals(this.postalCode, ptsv2intentsOrderInformationBillTo.postalCode) &&
         Objects.equals(this.country, ptsv2intentsOrderInformationBillTo.country) &&
-        Objects.equals(this.email, ptsv2intentsOrderInformationBillTo.email);
+        Objects.equals(this.email, ptsv2intentsOrderInformationBillTo.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, phoneNumber, address1, address2, locality, administrativeArea, postalCode, country, email);
+    int hashCode = Objects.hash(firstName, lastName, phoneNumber, address1, address2, locality, administrativeArea, postalCode, country, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -300,6 +304,7 @@ public class Ptsv2intentsOrderInformationBillTo {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -328,6 +333,7 @@ public class Ptsv2intentsOrderInformationBillTo {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

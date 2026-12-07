@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataInstallmentInformation
  */
 
-public class Ucv1sessionsDataInstallmentInformation {
+public class Ucv1sessionsDataInstallmentInformation extends ModelExtensions {
   @SerializedName("sequence")
   private Integer sequence = null;
 
@@ -61,12 +62,15 @@ public class Ucv1sessionsDataInstallmentInformation {
       return false;
     }
     Ucv1sessionsDataInstallmentInformation ucv1sessionsDataInstallmentInformation = (Ucv1sessionsDataInstallmentInformation) o;
-    return Objects.equals(this.sequence, ucv1sessionsDataInstallmentInformation.sequence);
+    return Objects.equals(this.sequence, ucv1sessionsDataInstallmentInformation.sequence) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sequence);
+    int hashCode = Objects.hash(sequence);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ucv1sessionsDataInstallmentInformation {
     sb.append("class Ucv1sessionsDataInstallmentInformation {\n");
     
     if (sequence != null) sb.append("    sequence: ").append(SENSITIVE_FIELD_PATTERN.matcher("sequence").matches() ? "[REDACTED]" : toIndentedString(sequence)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ucv1sessionsDataInstallmentInformation {
     sb.append("class Ucv1sessionsDataInstallmentInformation {\n");
     
     if (sequence != null) sb.append("    sequence: ").append(toIndentedString(sequence)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

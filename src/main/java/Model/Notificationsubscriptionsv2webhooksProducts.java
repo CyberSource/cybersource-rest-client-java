@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Notificationsubscriptionsv2webhooksProducts
  */
 
-public class Notificationsubscriptionsv2webhooksProducts {
+public class Notificationsubscriptionsv2webhooksProducts extends ModelExtensions {
   @SerializedName("productId")
   private String productId = null;
 
@@ -92,12 +93,15 @@ public class Notificationsubscriptionsv2webhooksProducts {
     }
     Notificationsubscriptionsv2webhooksProducts notificationsubscriptionsv2webhooksProducts = (Notificationsubscriptionsv2webhooksProducts) o;
     return Objects.equals(this.productId, notificationsubscriptionsv2webhooksProducts.productId) &&
-        Objects.equals(this.eventTypes, notificationsubscriptionsv2webhooksProducts.eventTypes);
+        Objects.equals(this.eventTypes, notificationsubscriptionsv2webhooksProducts.eventTypes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productId, eventTypes);
+    int hashCode = Objects.hash(productId, eventTypes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -126,6 +130,7 @@ public class Notificationsubscriptionsv2webhooksProducts {
     
     if (productId != null) sb.append("    productId: ").append(SENSITIVE_FIELD_PATTERN.matcher("productId").matches() ? "[REDACTED]" : toIndentedString(productId)).append("\n");
     if (eventTypes != null) sb.append("    eventTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("eventTypes").matches() ? "[REDACTED]" : toIndentedString(eventTypes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -146,6 +151,7 @@ public class Notificationsubscriptionsv2webhooksProducts {
     
     if (productId != null) sb.append("    productId: ").append(toIndentedString(productId)).append("\n");
     if (eventTypes != null) sb.append("    eventTypes: ").append(toIndentedString(eventTypes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

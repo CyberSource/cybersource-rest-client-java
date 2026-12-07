@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AftFundingOptionsInitiator
  */
 
-public class AftFundingOptionsInitiator {
+public class AftFundingOptionsInitiator extends ModelExtensions {
   @SerializedName("originatorInitiatedTransaction")
   private AftFundingOptionsInitiatorOriginatorInitiatedTransaction originatorInitiatedTransaction = null;
 
@@ -127,12 +128,15 @@ public class AftFundingOptionsInitiator {
     return Objects.equals(this.originatorInitiatedTransaction, aftFundingOptionsInitiator.originatorInitiatedTransaction) &&
         Objects.equals(this.type, aftFundingOptionsInitiator.type) &&
         Objects.equals(this.storedCredentialUsed, aftFundingOptionsInitiator.storedCredentialUsed) &&
-        Objects.equals(this.credentialStoredOnFile, aftFundingOptionsInitiator.credentialStoredOnFile);
+        Objects.equals(this.credentialStoredOnFile, aftFundingOptionsInitiator.credentialStoredOnFile) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(originatorInitiatedTransaction, type, storedCredentialUsed, credentialStoredOnFile);
+    int hashCode = Objects.hash(originatorInitiatedTransaction, type, storedCredentialUsed, credentialStoredOnFile);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class AftFundingOptionsInitiator {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (storedCredentialUsed != null) sb.append("    storedCredentialUsed: ").append(SENSITIVE_FIELD_PATTERN.matcher("storedCredentialUsed").matches() ? "[REDACTED]" : toIndentedString(storedCredentialUsed)).append("\n");
     if (credentialStoredOnFile != null) sb.append("    credentialStoredOnFile: ").append(SENSITIVE_FIELD_PATTERN.matcher("credentialStoredOnFile").matches() ? "[REDACTED]" : toIndentedString(credentialStoredOnFile)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class AftFundingOptionsInitiator {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (storedCredentialUsed != null) sb.append("    storedCredentialUsed: ").append(toIndentedString(storedCredentialUsed)).append("\n");
     if (credentialStoredOnFile != null) sb.append("    credentialStoredOnFile: ").append(toIndentedString(credentialStoredOnFile)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

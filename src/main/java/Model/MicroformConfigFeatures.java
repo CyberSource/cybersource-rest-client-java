@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * MicroformConfigFeatures
  */
 
-public class MicroformConfigFeatures {
+public class MicroformConfigFeatures extends ModelExtensions {
   @SerializedName("gatewayAgnostic")
   private MicroformConfigFeaturesGatewayAgnostic gatewayAgnostic = null;
 
@@ -61,12 +62,15 @@ public class MicroformConfigFeatures {
       return false;
     }
     MicroformConfigFeatures microformConfigFeatures = (MicroformConfigFeatures) o;
-    return Objects.equals(this.gatewayAgnostic, microformConfigFeatures.gatewayAgnostic);
+    return Objects.equals(this.gatewayAgnostic, microformConfigFeatures.gatewayAgnostic) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(gatewayAgnostic);
+    int hashCode = Objects.hash(gatewayAgnostic);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class MicroformConfigFeatures {
     sb.append("class MicroformConfigFeatures {\n");
     
     if (gatewayAgnostic != null) sb.append("    gatewayAgnostic: ").append(SENSITIVE_FIELD_PATTERN.matcher("gatewayAgnostic").matches() ? "[REDACTED]" : toIndentedString(gatewayAgnostic)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class MicroformConfigFeatures {
     sb.append("class MicroformConfigFeatures {\n");
     
     if (gatewayAgnostic != null) sb.append("    gatewayAgnostic: ").append(toIndentedString(gatewayAgnostic)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

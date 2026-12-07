@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataOrderInformationInvoiceDetails
  */
 
-public class Upv1capturecontextsDataOrderInformationInvoiceDetails {
+public class Upv1capturecontextsDataOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("invoiceNumber")
   private String invoiceNumber = null;
 
@@ -82,12 +83,15 @@ public class Upv1capturecontextsDataOrderInformationInvoiceDetails {
     }
     Upv1capturecontextsDataOrderInformationInvoiceDetails upv1capturecontextsDataOrderInformationInvoiceDetails = (Upv1capturecontextsDataOrderInformationInvoiceDetails) o;
     return Objects.equals(this.invoiceNumber, upv1capturecontextsDataOrderInformationInvoiceDetails.invoiceNumber) &&
-        Objects.equals(this.productDescription, upv1capturecontextsDataOrderInformationInvoiceDetails.productDescription);
+        Objects.equals(this.productDescription, upv1capturecontextsDataOrderInformationInvoiceDetails.productDescription) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(invoiceNumber, productDescription);
+    int hashCode = Objects.hash(invoiceNumber, productDescription);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Upv1capturecontextsDataOrderInformationInvoiceDetails {
     
     if (invoiceNumber != null) sb.append("    invoiceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceNumber").matches() ? "[REDACTED]" : toIndentedString(invoiceNumber)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("productDescription").matches() ? "[REDACTED]" : toIndentedString(productDescription)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Upv1capturecontextsDataOrderInformationInvoiceDetails {
     
     if (invoiceNumber != null) sb.append("    invoiceNumber: ").append(toIndentedString(invoiceNumber)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(toIndentedString(productDescription)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

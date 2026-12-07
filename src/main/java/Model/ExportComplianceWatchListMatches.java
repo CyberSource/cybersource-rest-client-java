@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ExportComplianceWatchListMatches
  */
 
-public class ExportComplianceWatchListMatches {
+public class ExportComplianceWatchListMatches extends ModelExtensions {
   @SerializedName("addresses")
   private List<String> addresses = null;
 
@@ -152,12 +153,15 @@ public class ExportComplianceWatchListMatches {
     return Objects.equals(this.addresses, exportComplianceWatchListMatches.addresses) &&
         Objects.equals(this.sanctionList, exportComplianceWatchListMatches.sanctionList) &&
         Objects.equals(this.aliases, exportComplianceWatchListMatches.aliases) &&
-        Objects.equals(this.programs, exportComplianceWatchListMatches.programs);
+        Objects.equals(this.programs, exportComplianceWatchListMatches.programs) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addresses, sanctionList, aliases, programs);
+    int hashCode = Objects.hash(addresses, sanctionList, aliases, programs);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -188,6 +192,7 @@ public class ExportComplianceWatchListMatches {
     if (sanctionList != null) sb.append("    sanctionList: ").append(SENSITIVE_FIELD_PATTERN.matcher("sanctionList").matches() ? "[REDACTED]" : toIndentedString(sanctionList)).append("\n");
     if (aliases != null) sb.append("    aliases: ").append(SENSITIVE_FIELD_PATTERN.matcher("aliases").matches() ? "[REDACTED]" : toIndentedString(aliases)).append("\n");
     if (programs != null) sb.append("    programs: ").append(SENSITIVE_FIELD_PATTERN.matcher("programs").matches() ? "[REDACTED]" : toIndentedString(programs)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class ExportComplianceWatchListMatches {
     if (sanctionList != null) sb.append("    sanctionList: ").append(toIndentedString(sanctionList)).append("\n");
     if (aliases != null) sb.append("    aliases: ").append(toIndentedString(aliases)).append("\n");
     if (programs != null) sb.append("    programs: ").append(toIndentedString(programs)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

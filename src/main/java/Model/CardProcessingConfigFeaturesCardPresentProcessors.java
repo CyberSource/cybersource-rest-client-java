@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigFeaturesCardPresentProcessors
  */
 
-public class CardProcessingConfigFeaturesCardPresentProcessors {
+public class CardProcessingConfigFeaturesCardPresentProcessors extends ModelExtensions {
   @SerializedName("defaultPointOfSaleTerminalId")
   private String defaultPointOfSaleTerminalId = null;
 
@@ -202,12 +203,15 @@ public class CardProcessingConfigFeaturesCardPresentProcessors {
         Objects.equals(this.pinDebitNetworkOrder, cardProcessingConfigFeaturesCardPresentProcessors.pinDebitNetworkOrder) &&
         Objects.equals(this.pinDebitReimbursementCode, cardProcessingConfigFeaturesCardPresentProcessors.pinDebitReimbursementCode) &&
         Objects.equals(this.financialInstitutionId, cardProcessingConfigFeaturesCardPresentProcessors.financialInstitutionId) &&
-        Objects.equals(this.enablePinTranslation, cardProcessingConfigFeaturesCardPresentProcessors.enablePinTranslation);
+        Objects.equals(this.enablePinTranslation, cardProcessingConfigFeaturesCardPresentProcessors.enablePinTranslation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(defaultPointOfSaleTerminalId, pointOfSaleTerminalIds, disablePointOfSaleTerminalIdValidation, pinDebitNetworkOrder, pinDebitReimbursementCode, financialInstitutionId, enablePinTranslation);
+    int hashCode = Objects.hash(defaultPointOfSaleTerminalId, pointOfSaleTerminalIds, disablePointOfSaleTerminalIdValidation, pinDebitNetworkOrder, pinDebitReimbursementCode, financialInstitutionId, enablePinTranslation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -241,6 +245,7 @@ public class CardProcessingConfigFeaturesCardPresentProcessors {
     if (pinDebitReimbursementCode != null) sb.append("    pinDebitReimbursementCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("pinDebitReimbursementCode").matches() ? "[REDACTED]" : toIndentedString(pinDebitReimbursementCode)).append("\n");
     if (financialInstitutionId != null) sb.append("    financialInstitutionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("financialInstitutionId").matches() ? "[REDACTED]" : toIndentedString(financialInstitutionId)).append("\n");
     if (enablePinTranslation != null) sb.append("    enablePinTranslation: ").append(SENSITIVE_FIELD_PATTERN.matcher("enablePinTranslation").matches() ? "[REDACTED]" : toIndentedString(enablePinTranslation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -266,6 +271,7 @@ public class CardProcessingConfigFeaturesCardPresentProcessors {
     if (pinDebitReimbursementCode != null) sb.append("    pinDebitReimbursementCode: ").append(toIndentedString(pinDebitReimbursementCode)).append("\n");
     if (financialInstitutionId != null) sb.append("    financialInstitutionId: ").append(toIndentedString(financialInstitutionId)).append("\n");
     if (enablePinTranslation != null) sb.append("    enablePinTranslation: ").append(toIndentedString(enablePinTranslation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

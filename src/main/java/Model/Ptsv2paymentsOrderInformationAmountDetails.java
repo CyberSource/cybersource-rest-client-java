@@ -31,12 +31,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderInformationAmountDetails
  */
 
-public class Ptsv2paymentsOrderInformationAmountDetails {
+public class Ptsv2paymentsOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("refundBalance")
   private String refundBalance = null;
 
@@ -766,12 +767,15 @@ public class Ptsv2paymentsOrderInformationAmountDetails {
         Objects.equals(this.currencyConversion, ptsv2paymentsOrderInformationAmountDetails.currencyConversion) &&
         Objects.equals(this.octSurcharge, ptsv2paymentsOrderInformationAmountDetails.octSurcharge) &&
         Objects.equals(this.order, ptsv2paymentsOrderInformationAmountDetails.order) &&
-        Objects.equals(this.anticipatedAmount, ptsv2paymentsOrderInformationAmountDetails.anticipatedAmount);
+        Objects.equals(this.anticipatedAmount, ptsv2paymentsOrderInformationAmountDetails.anticipatedAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(refundBalance, giftWrapAmount, invoiceAmount, totalAmount, subTotalAmount, currency, discountAmount, dutyAmount, gratuityAmount, taxAmount, nationalTaxIncluded, taxAppliedAfterDiscount, taxAppliedLevel, taxTypeCode, freightAmount, foreignAmount, foreignCurrency, exchangeRate, exchangeRateTimeStamp, surcharge, settlementAmount, settlementCurrency, amexAdditionalAmounts, taxDetails, serviceFeeAmount, originalAmount, originalCurrency, cashbackAmount, currencyConversion, octSurcharge, order, anticipatedAmount);
+    int hashCode = Objects.hash(refundBalance, giftWrapAmount, invoiceAmount, totalAmount, subTotalAmount, currency, discountAmount, dutyAmount, gratuityAmount, taxAmount, nationalTaxIncluded, taxAppliedAfterDiscount, taxAppliedLevel, taxTypeCode, freightAmount, foreignAmount, foreignCurrency, exchangeRate, exchangeRateTimeStamp, surcharge, settlementAmount, settlementCurrency, amexAdditionalAmounts, taxDetails, serviceFeeAmount, originalAmount, originalCurrency, cashbackAmount, currencyConversion, octSurcharge, order, anticipatedAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -830,6 +834,7 @@ public class Ptsv2paymentsOrderInformationAmountDetails {
     if (octSurcharge != null) sb.append("    octSurcharge: ").append(SENSITIVE_FIELD_PATTERN.matcher("octSurcharge").matches() ? "[REDACTED]" : toIndentedString(octSurcharge)).append("\n");
     if (order != null) sb.append("    order: ").append(SENSITIVE_FIELD_PATTERN.matcher("order").matches() ? "[REDACTED]" : toIndentedString(order)).append("\n");
     if (anticipatedAmount != null) sb.append("    anticipatedAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("anticipatedAmount").matches() ? "[REDACTED]" : toIndentedString(anticipatedAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -880,6 +885,7 @@ public class Ptsv2paymentsOrderInformationAmountDetails {
     if (octSurcharge != null) sb.append("    octSurcharge: ").append(toIndentedString(octSurcharge)).append("\n");
     if (order != null) sb.append("    order: ").append(toIndentedString(order)).append("\n");
     if (anticipatedAmount != null) sb.append("    anticipatedAmount: ").append(toIndentedString(anticipatedAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

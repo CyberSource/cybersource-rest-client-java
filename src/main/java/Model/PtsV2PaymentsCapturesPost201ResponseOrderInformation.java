@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsCapturesPost201ResponseOrderInformation
  */
 
-public class PtsV2PaymentsCapturesPost201ResponseOrderInformation {
+public class PtsV2PaymentsCapturesPost201ResponseOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private PtsV2PaymentsCapturesPost201ResponseOrderInformationAmountDetails amountDetails = null;
 
@@ -84,12 +85,15 @@ public class PtsV2PaymentsCapturesPost201ResponseOrderInformation {
     }
     PtsV2PaymentsCapturesPost201ResponseOrderInformation ptsV2PaymentsCapturesPost201ResponseOrderInformation = (PtsV2PaymentsCapturesPost201ResponseOrderInformation) o;
     return Objects.equals(this.amountDetails, ptsV2PaymentsCapturesPost201ResponseOrderInformation.amountDetails) &&
-        Objects.equals(this.invoiceDetails, ptsV2PaymentsCapturesPost201ResponseOrderInformation.invoiceDetails);
+        Objects.equals(this.invoiceDetails, ptsV2PaymentsCapturesPost201ResponseOrderInformation.invoiceDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, invoiceDetails);
+    int hashCode = Objects.hash(amountDetails, invoiceDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PtsV2PaymentsCapturesPost201ResponseOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceDetails").matches() ? "[REDACTED]" : toIndentedString(invoiceDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PtsV2PaymentsCapturesPost201ResponseOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(toIndentedString(invoiceDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

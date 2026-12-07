@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UCP checkout completion payload. If payment context was provided in an earlier Create or Update call, this body may be omitted. When included, &#x60;payment_data&#x60; is required. 
  */
 @ApiModel(description = "UCP checkout completion payload. If payment context was provided in an earlier Create or Update call, this body may be omitted. When included, `payment_data` is required. ")
 
-public class UcpCompleteCheckoutRequest {
+public class UcpCompleteCheckoutRequest extends ModelExtensions {
   @SerializedName("payment_data")
   private Iccv1checkoutsessionsPaymentInstruments paymentData = null;
 
@@ -84,12 +85,15 @@ public class UcpCompleteCheckoutRequest {
     }
     UcpCompleteCheckoutRequest ucpCompleteCheckoutRequest = (UcpCompleteCheckoutRequest) o;
     return Objects.equals(this.paymentData, ucpCompleteCheckoutRequest.paymentData) &&
-        Objects.equals(this.riskSignals, ucpCompleteCheckoutRequest.riskSignals);
+        Objects.equals(this.riskSignals, ucpCompleteCheckoutRequest.riskSignals) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentData, riskSignals);
+    int hashCode = Objects.hash(paymentData, riskSignals);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class UcpCompleteCheckoutRequest {
     
     if (paymentData != null) sb.append("    paymentData: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentData").matches() ? "[REDACTED]" : toIndentedString(paymentData)).append("\n");
     if (riskSignals != null) sb.append("    riskSignals: ").append(SENSITIVE_FIELD_PATTERN.matcher("riskSignals").matches() ? "[REDACTED]" : toIndentedString(riskSignals)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class UcpCompleteCheckoutRequest {
     
     if (paymentData != null) sb.append("    paymentData: ").append(toIndentedString(paymentData)).append("\n");
     if (riskSignals != null) sb.append("    riskSignals: ").append(toIndentedString(riskSignals)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferProcessingInformationPayoutsOptions
  */
 
-public class Ptsv1pullfundstransferProcessingInformationPayoutsOptions {
+public class Ptsv1pullfundstransferProcessingInformationPayoutsOptions extends ModelExtensions {
   @SerializedName("retrievalReferenceNumber")
   private String retrievalReferenceNumber = null;
 
@@ -60,12 +61,15 @@ public class Ptsv1pullfundstransferProcessingInformationPayoutsOptions {
       return false;
     }
     Ptsv1pullfundstransferProcessingInformationPayoutsOptions ptsv1pullfundstransferProcessingInformationPayoutsOptions = (Ptsv1pullfundstransferProcessingInformationPayoutsOptions) o;
-    return Objects.equals(this.retrievalReferenceNumber, ptsv1pullfundstransferProcessingInformationPayoutsOptions.retrievalReferenceNumber);
+    return Objects.equals(this.retrievalReferenceNumber, ptsv1pullfundstransferProcessingInformationPayoutsOptions.retrievalReferenceNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(retrievalReferenceNumber);
+    int hashCode = Objects.hash(retrievalReferenceNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv1pullfundstransferProcessingInformationPayoutsOptions {
     sb.append("class Ptsv1pullfundstransferProcessingInformationPayoutsOptions {\n");
     
     if (retrievalReferenceNumber != null) sb.append("    retrievalReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("retrievalReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(retrievalReferenceNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv1pullfundstransferProcessingInformationPayoutsOptions {
     sb.append("class Ptsv1pullfundstransferProcessingInformationPayoutsOptions {\n");
     
     if (retrievalReferenceNumber != null) sb.append("    retrievalReferenceNumber: ").append(toIndentedString(retrievalReferenceNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2creditsSenderInformation
  */
 
-public class Ptsv2creditsSenderInformation {
+public class Ptsv2creditsSenderInformation extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -193,12 +194,15 @@ public class Ptsv2creditsSenderInformation {
         Objects.equals(this.locality, ptsv2creditsSenderInformation.locality) &&
         Objects.equals(this.countryCode, ptsv2creditsSenderInformation.countryCode) &&
         Objects.equals(this.administrativeArea, ptsv2creditsSenderInformation.administrativeArea) &&
-        Objects.equals(this.account, ptsv2creditsSenderInformation.account);
+        Objects.equals(this.account, ptsv2creditsSenderInformation.account) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, address1, locality, countryCode, administrativeArea, account);
+    int hashCode = Objects.hash(firstName, lastName, address1, locality, countryCode, administrativeArea, account);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class Ptsv2creditsSenderInformation {
     if (countryCode != null) sb.append("    countryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("countryCode").matches() ? "[REDACTED]" : toIndentedString(countryCode)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("administrativeArea").matches() ? "[REDACTED]" : toIndentedString(administrativeArea)).append("\n");
     if (account != null) sb.append("    account: ").append(SENSITIVE_FIELD_PATTERN.matcher("account").matches() ? "[REDACTED]" : toIndentedString(account)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class Ptsv2creditsSenderInformation {
     if (countryCode != null) sb.append("    countryCode: ").append(toIndentedString(countryCode)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(toIndentedString(administrativeArea)).append("\n");
     if (account != null) sb.append("    account: ").append(toIndentedString(account)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

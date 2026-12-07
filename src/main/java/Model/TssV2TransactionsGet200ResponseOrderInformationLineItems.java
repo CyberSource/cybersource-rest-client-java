@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseOrderInformationLineItems
  */
 
-public class TssV2TransactionsGet200ResponseOrderInformationLineItems {
+public class TssV2TransactionsGet200ResponseOrderInformationLineItems extends ModelExtensions {
   @SerializedName("productCode")
   private String productCode = null;
 
@@ -194,12 +195,15 @@ public class TssV2TransactionsGet200ResponseOrderInformationLineItems {
         Objects.equals(this.taxAmount, tssV2TransactionsGet200ResponseOrderInformationLineItems.taxAmount) &&
         Objects.equals(this.quantity, tssV2TransactionsGet200ResponseOrderInformationLineItems.quantity) &&
         Objects.equals(this.unitPrice, tssV2TransactionsGet200ResponseOrderInformationLineItems.unitPrice) &&
-        Objects.equals(this.fulfillmentType, tssV2TransactionsGet200ResponseOrderInformationLineItems.fulfillmentType);
+        Objects.equals(this.fulfillmentType, tssV2TransactionsGet200ResponseOrderInformationLineItems.fulfillmentType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productCode, productName, productSku, taxAmount, quantity, unitPrice, fulfillmentType);
+    int hashCode = Objects.hash(productCode, productName, productSku, taxAmount, quantity, unitPrice, fulfillmentType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -233,6 +237,7 @@ public class TssV2TransactionsGet200ResponseOrderInformationLineItems {
     if (quantity != null) sb.append("    quantity: ").append(SENSITIVE_FIELD_PATTERN.matcher("quantity").matches() ? "[REDACTED]" : toIndentedString(quantity)).append("\n");
     if (unitPrice != null) sb.append("    unitPrice: ").append(SENSITIVE_FIELD_PATTERN.matcher("unitPrice").matches() ? "[REDACTED]" : toIndentedString(unitPrice)).append("\n");
     if (fulfillmentType != null) sb.append("    fulfillmentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("fulfillmentType").matches() ? "[REDACTED]" : toIndentedString(fulfillmentType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -258,6 +263,7 @@ public class TssV2TransactionsGet200ResponseOrderInformationLineItems {
     if (quantity != null) sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     if (unitPrice != null) sb.append("    unitPrice: ").append(toIndentedString(unitPrice)).append("\n");
     if (fulfillmentType != null) sb.append("    fulfillmentType: ").append(toIndentedString(fulfillmentType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

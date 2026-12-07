@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseRiskInformationScore
  */
 
-public class PtsV2PaymentsPost201ResponseRiskInformationScore {
+public class PtsV2PaymentsPost201ResponseRiskInformationScore extends ModelExtensions {
   @SerializedName("factorCodes")
   private List<String> factorCodes = null;
 
@@ -114,12 +115,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationScore {
     PtsV2PaymentsPost201ResponseRiskInformationScore ptsV2PaymentsPost201ResponseRiskInformationScore = (PtsV2PaymentsPost201ResponseRiskInformationScore) o;
     return Objects.equals(this.factorCodes, ptsV2PaymentsPost201ResponseRiskInformationScore.factorCodes) &&
         Objects.equals(this.modelUsed, ptsV2PaymentsPost201ResponseRiskInformationScore.modelUsed) &&
-        Objects.equals(this.result, ptsV2PaymentsPost201ResponseRiskInformationScore.result);
+        Objects.equals(this.result, ptsV2PaymentsPost201ResponseRiskInformationScore.result) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(factorCodes, modelUsed, result);
+    int hashCode = Objects.hash(factorCodes, modelUsed, result);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -149,6 +153,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationScore {
     if (factorCodes != null) sb.append("    factorCodes: ").append(SENSITIVE_FIELD_PATTERN.matcher("factorCodes").matches() ? "[REDACTED]" : toIndentedString(factorCodes)).append("\n");
     if (modelUsed != null) sb.append("    modelUsed: ").append(SENSITIVE_FIELD_PATTERN.matcher("modelUsed").matches() ? "[REDACTED]" : toIndentedString(modelUsed)).append("\n");
     if (result != null) sb.append("    result: ").append(SENSITIVE_FIELD_PATTERN.matcher("result").matches() ? "[REDACTED]" : toIndentedString(result)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -170,6 +175,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationScore {
     if (factorCodes != null) sb.append("    factorCodes: ").append(toIndentedString(factorCodes)).append("\n");
     if (modelUsed != null) sb.append("    modelUsed: ").append(toIndentedString(modelUsed)).append("\n");
     if (result != null) sb.append("    result: ").append(toIndentedString(result)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

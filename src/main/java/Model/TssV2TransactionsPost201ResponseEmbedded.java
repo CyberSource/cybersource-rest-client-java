@@ -15,7 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import Model.TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries;
+import Model.TransactionSummaries;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -26,23 +26,24 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbedded
  */
 
-public class TssV2TransactionsPost201ResponseEmbedded {
+public class TssV2TransactionsPost201ResponseEmbedded extends ModelExtensions {
   @SerializedName("transactionSummaries")
-  private List<TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries> transactionSummaries = null;
+  private List<TransactionSummaries> transactionSummaries = null;
 
-  public TssV2TransactionsPost201ResponseEmbedded transactionSummaries(List<TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries> transactionSummaries) {
+  public TssV2TransactionsPost201ResponseEmbedded transactionSummaries(List<TransactionSummaries> transactionSummaries) {
     this.transactionSummaries = transactionSummaries;
     return this;
   }
 
-  public TssV2TransactionsPost201ResponseEmbedded addTransactionSummariesItem(TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries transactionSummariesItem) {
+  public TssV2TransactionsPost201ResponseEmbedded addTransactionSummariesItem(TransactionSummaries transactionSummariesItem) {
     if (this.transactionSummaries == null) {
-      this.transactionSummaries = new ArrayList<TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries>();
+      this.transactionSummaries = new ArrayList<TransactionSummaries>();
     }
     this.transactionSummaries.add(transactionSummariesItem);
     return this;
@@ -53,11 +54,11 @@ public class TssV2TransactionsPost201ResponseEmbedded {
    * @return transactionSummaries
   **/
   @ApiModelProperty(value = "transaction search summary")
-  public List<TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries> getTransactionSummaries() {
+  public List<TransactionSummaries> getTransactionSummaries() {
     return transactionSummaries;
   }
 
-  public void setTransactionSummaries(List<TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries> transactionSummaries) {
+  public void setTransactionSummaries(List<TransactionSummaries> transactionSummaries) {
     this.transactionSummaries = transactionSummaries;
   }
 
@@ -71,12 +72,15 @@ public class TssV2TransactionsPost201ResponseEmbedded {
       return false;
     }
     TssV2TransactionsPost201ResponseEmbedded tssV2TransactionsPost201ResponseEmbedded = (TssV2TransactionsPost201ResponseEmbedded) o;
-    return Objects.equals(this.transactionSummaries, tssV2TransactionsPost201ResponseEmbedded.transactionSummaries);
+    return Objects.equals(this.transactionSummaries, tssV2TransactionsPost201ResponseEmbedded.transactionSummaries) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionSummaries);
+    int hashCode = Objects.hash(transactionSummaries);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class TssV2TransactionsPost201ResponseEmbedded {
     sb.append("class TssV2TransactionsPost201ResponseEmbedded {\n");
     
     if (transactionSummaries != null) sb.append("    transactionSummaries: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionSummaries").matches() ? "[REDACTED]" : toIndentedString(transactionSummaries)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class TssV2TransactionsPost201ResponseEmbedded {
     sb.append("class TssV2TransactionsPost201ResponseEmbedded {\n");
     
     if (transactionSummaries != null) sb.append("    transactionSummaries: ").append(toIndentedString(transactionSummaries)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

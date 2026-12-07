@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3RetrievalSummariesGet200Response
  */
 
-public class ReportingV3RetrievalSummariesGet200Response {
+public class ReportingV3RetrievalSummariesGet200Response extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -138,12 +139,15 @@ public class ReportingV3RetrievalSummariesGet200Response {
     return Objects.equals(this.organizationId, reportingV3RetrievalSummariesGet200Response.organizationId) &&
         Objects.equals(this.startTime, reportingV3RetrievalSummariesGet200Response.startTime) &&
         Objects.equals(this.endTime, reportingV3RetrievalSummariesGet200Response.endTime) &&
-        Objects.equals(this.retrievalSummaries, reportingV3RetrievalSummariesGet200Response.retrievalSummaries);
+        Objects.equals(this.retrievalSummaries, reportingV3RetrievalSummariesGet200Response.retrievalSummaries) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId, startTime, endTime, retrievalSummaries);
+    int hashCode = Objects.hash(organizationId, startTime, endTime, retrievalSummaries);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class ReportingV3RetrievalSummariesGet200Response {
     if (startTime != null) sb.append("    startTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("startTime").matches() ? "[REDACTED]" : toIndentedString(startTime)).append("\n");
     if (endTime != null) sb.append("    endTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("endTime").matches() ? "[REDACTED]" : toIndentedString(endTime)).append("\n");
     if (retrievalSummaries != null) sb.append("    retrievalSummaries: ").append(SENSITIVE_FIELD_PATTERN.matcher("retrievalSummaries").matches() ? "[REDACTED]" : toIndentedString(retrievalSummaries)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +201,7 @@ public class ReportingV3RetrievalSummariesGet200Response {
     if (startTime != null) sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     if (endTime != null) sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
     if (retrievalSummaries != null) sb.append("    retrievalSummaries: ").append(toIndentedString(retrievalSummaries)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

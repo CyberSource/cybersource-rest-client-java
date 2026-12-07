@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Iccv1instructionsinstructionIdcredentialsMandateReferenceData
  */
 
-public class Iccv1instructionsinstructionIdcredentialsMandateReferenceData {
+public class Iccv1instructionsinstructionIdcredentialsMandateReferenceData extends ModelExtensions {
   @SerializedName("mandateId")
   private String mandateId = null;
 
@@ -38,10 +39,10 @@ public class Iccv1instructionsinstructionIdcredentialsMandateReferenceData {
   }
 
    /**
-   * (Conditional) Unique Mandate identifier associated with the Transaction.
+   * (Conditional) Unique Mandate identifier associated with the Transaction. For purchase intents created with Credentials for instruction, must reference a mandate from the original instruction.
    * @return mandateId
   **/
-  @ApiModelProperty(value = "(Conditional) Unique Mandate identifier associated with the Transaction.")
+  @ApiModelProperty(value = "(Conditional) Unique Mandate identifier associated with the Transaction. For purchase intents created with Credentials for instruction, must reference a mandate from the original instruction.")
   public String getMandateId() {
     return mandateId;
   }
@@ -60,12 +61,15 @@ public class Iccv1instructionsinstructionIdcredentialsMandateReferenceData {
       return false;
     }
     Iccv1instructionsinstructionIdcredentialsMandateReferenceData iccv1instructionsinstructionIdcredentialsMandateReferenceData = (Iccv1instructionsinstructionIdcredentialsMandateReferenceData) o;
-    return Objects.equals(this.mandateId, iccv1instructionsinstructionIdcredentialsMandateReferenceData.mandateId);
+    return Objects.equals(this.mandateId, iccv1instructionsinstructionIdcredentialsMandateReferenceData.mandateId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(mandateId);
+    int hashCode = Objects.hash(mandateId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Iccv1instructionsinstructionIdcredentialsMandateReferenceData {
     sb.append("class Iccv1instructionsinstructionIdcredentialsMandateReferenceData {\n");
     
     if (mandateId != null) sb.append("    mandateId: ").append(SENSITIVE_FIELD_PATTERN.matcher("mandateId").matches() ? "[REDACTED]" : toIndentedString(mandateId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Iccv1instructionsinstructionIdcredentialsMandateReferenceData {
     sb.append("class Iccv1instructionsinstructionIdcredentialsMandateReferenceData {\n");
     
     if (mandateId != null) sb.append("    mandateId: ").append(toIndentedString(mandateId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

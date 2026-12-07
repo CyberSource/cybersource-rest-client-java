@@ -30,12 +30,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFunds201ResponseProcessorInformation
  */
 
-public class PushFunds201ResponseProcessorInformation {
+public class PushFunds201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("transactionId")
   private Integer transactionId = null;
 
@@ -375,12 +376,15 @@ public class PushFunds201ResponseProcessorInformation {
         Objects.equals(this.avs, pushFunds201ResponseProcessorInformation.avs) &&
         Objects.equals(this.customer, pushFunds201ResponseProcessorInformation.customer) &&
         Objects.equals(this.electronicVerificationResults, pushFunds201ResponseProcessorInformation.electronicVerificationResults) &&
-        Objects.equals(this.cardVerification, pushFunds201ResponseProcessorInformation.cardVerification);
+        Objects.equals(this.cardVerification, pushFunds201ResponseProcessorInformation.cardVerification) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, responseCode, systemTraceAuditNumber, retrievalReferenceNumber, actionCode, approvalCode, feeProgramIndicator, name, routing, settlement, merchantAdvice, avs, customer, electronicVerificationResults, cardVerification);
+    int hashCode = Objects.hash(transactionId, responseCode, systemTraceAuditNumber, retrievalReferenceNumber, actionCode, approvalCode, feeProgramIndicator, name, routing, settlement, merchantAdvice, avs, customer, electronicVerificationResults, cardVerification);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -422,6 +426,7 @@ public class PushFunds201ResponseProcessorInformation {
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
     if (electronicVerificationResults != null) sb.append("    electronicVerificationResults: ").append(SENSITIVE_FIELD_PATTERN.matcher("electronicVerificationResults").matches() ? "[REDACTED]" : toIndentedString(electronicVerificationResults)).append("\n");
     if (cardVerification != null) sb.append("    cardVerification: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardVerification").matches() ? "[REDACTED]" : toIndentedString(cardVerification)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -455,6 +460,7 @@ public class PushFunds201ResponseProcessorInformation {
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
     if (electronicVerificationResults != null) sb.append("    electronicVerificationResults: ").append(toIndentedString(electronicVerificationResults)).append("\n");
     if (cardVerification != null) sb.append("    cardVerification: ").append(toIndentedString(cardVerification)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

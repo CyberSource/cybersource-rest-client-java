@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigOrganization
  */
 
-public class DmConfigOrganization {
+public class DmConfigOrganization extends ModelExtensions {
   @SerializedName("hierarchyGroup")
   private String hierarchyGroup = null;
 
@@ -60,12 +61,15 @@ public class DmConfigOrganization {
       return false;
     }
     DmConfigOrganization dmConfigOrganization = (DmConfigOrganization) o;
-    return Objects.equals(this.hierarchyGroup, dmConfigOrganization.hierarchyGroup);
+    return Objects.equals(this.hierarchyGroup, dmConfigOrganization.hierarchyGroup) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(hierarchyGroup);
+    int hashCode = Objects.hash(hierarchyGroup);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class DmConfigOrganization {
     sb.append("class DmConfigOrganization {\n");
     
     if (hierarchyGroup != null) sb.append("    hierarchyGroup: ").append(SENSITIVE_FIELD_PATTERN.matcher("hierarchyGroup").matches() ? "[REDACTED]" : toIndentedString(hierarchyGroup)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class DmConfigOrganization {
     sb.append("class DmConfigOrganization {\n");
     
     if (hierarchyGroup != null) sb.append("    hierarchyGroup: ").append(toIndentedString(hierarchyGroup)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

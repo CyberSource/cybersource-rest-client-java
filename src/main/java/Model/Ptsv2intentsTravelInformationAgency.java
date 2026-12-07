@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsTravelInformationAgency
  */
 
-public class Ptsv2intentsTravelInformationAgency {
+public class Ptsv2intentsTravelInformationAgency extends ModelExtensions {
   @SerializedName("startDate")
   private String startDate = null;
 
@@ -170,12 +171,15 @@ public class Ptsv2intentsTravelInformationAgency {
         Objects.equals(this.changeOfGuest, ptsv2intentsTravelInformationAgency.changeOfGuest) &&
         Objects.equals(this.countryCode, ptsv2intentsTravelInformationAgency.countryCode) &&
         Objects.equals(this.locality, ptsv2intentsTravelInformationAgency.locality) &&
-        Objects.equals(this.postalCode, ptsv2intentsTravelInformationAgency.postalCode);
+        Objects.equals(this.postalCode, ptsv2intentsTravelInformationAgency.postalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(startDate, endDate, changeOfGuest, countryCode, locality, postalCode);
+    int hashCode = Objects.hash(startDate, endDate, changeOfGuest, countryCode, locality, postalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class Ptsv2intentsTravelInformationAgency {
     if (countryCode != null) sb.append("    countryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("countryCode").matches() ? "[REDACTED]" : toIndentedString(countryCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class Ptsv2intentsTravelInformationAgency {
     if (countryCode != null) sb.append("    countryCode: ").append(toIndentedString(countryCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

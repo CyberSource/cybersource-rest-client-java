@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsCardArtIssuerLogoAssetLinks
  */
 
-public class TmsCardArtIssuerLogoAssetLinks {
+public class TmsCardArtIssuerLogoAssetLinks extends ModelExtensions {
   @SerializedName("self")
   private TmsCardArtIssuerLogoAssetLinksSelf self = null;
 
@@ -61,12 +62,15 @@ public class TmsCardArtIssuerLogoAssetLinks {
       return false;
     }
     TmsCardArtIssuerLogoAssetLinks tmsCardArtIssuerLogoAssetLinks = (TmsCardArtIssuerLogoAssetLinks) o;
-    return Objects.equals(this.self, tmsCardArtIssuerLogoAssetLinks.self);
+    return Objects.equals(this.self, tmsCardArtIssuerLogoAssetLinks.self) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self);
+    int hashCode = Objects.hash(self);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TmsCardArtIssuerLogoAssetLinks {
     sb.append("class TmsCardArtIssuerLogoAssetLinks {\n");
     
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TmsCardArtIssuerLogoAssetLinks {
     sb.append("class TmsCardArtIssuerLogoAssetLinks {\n");
     
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

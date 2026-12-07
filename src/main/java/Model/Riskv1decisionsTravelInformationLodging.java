@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsTravelInformationLodging
  */
 
-public class Riskv1decisionsTravelInformationLodging {
+public class Riskv1decisionsTravelInformationLodging extends ModelExtensions {
   @SerializedName("checkInDate")
   private String checkInDate = null;
 
@@ -104,12 +105,15 @@ public class Riskv1decisionsTravelInformationLodging {
     Riskv1decisionsTravelInformationLodging riskv1decisionsTravelInformationLodging = (Riskv1decisionsTravelInformationLodging) o;
     return Objects.equals(this.checkInDate, riskv1decisionsTravelInformationLodging.checkInDate) &&
         Objects.equals(this.checkOutDate, riskv1decisionsTravelInformationLodging.checkOutDate) &&
-        Objects.equals(this.name, riskv1decisionsTravelInformationLodging.name);
+        Objects.equals(this.name, riskv1decisionsTravelInformationLodging.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(checkInDate, checkOutDate, name);
+    int hashCode = Objects.hash(checkInDate, checkOutDate, name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Riskv1decisionsTravelInformationLodging {
     if (checkInDate != null) sb.append("    checkInDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkInDate").matches() ? "[REDACTED]" : toIndentedString(checkInDate)).append("\n");
     if (checkOutDate != null) sb.append("    checkOutDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkOutDate").matches() ? "[REDACTED]" : toIndentedString(checkOutDate)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Riskv1decisionsTravelInformationLodging {
     if (checkInDate != null) sb.append("    checkInDate: ").append(toIndentedString(checkInDate)).append("\n");
     if (checkOutDate != null) sb.append("    checkOutDate: ").append(toIndentedString(checkOutDate)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

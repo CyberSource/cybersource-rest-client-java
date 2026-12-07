@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsOrderInformationBillTo
  */
 
-public class Ptsv2payoutsOrderInformationBillTo {
+public class Ptsv2payoutsOrderInformationBillTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -258,12 +259,15 @@ public class Ptsv2payoutsOrderInformationBillTo {
         Objects.equals(this.administrativeArea, ptsv2payoutsOrderInformationBillTo.administrativeArea) &&
         Objects.equals(this.postalCode, ptsv2payoutsOrderInformationBillTo.postalCode) &&
         Objects.equals(this.phoneNumber, ptsv2payoutsOrderInformationBillTo.phoneNumber) &&
-        Objects.equals(this.phoneType, ptsv2payoutsOrderInformationBillTo.phoneType);
+        Objects.equals(this.phoneType, ptsv2payoutsOrderInformationBillTo.phoneType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, address1, address2, country, locality, administrativeArea, postalCode, phoneNumber, phoneType);
+    int hashCode = Objects.hash(firstName, lastName, address1, address2, country, locality, administrativeArea, postalCode, phoneNumber, phoneType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -300,6 +304,7 @@ public class Ptsv2payoutsOrderInformationBillTo {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (phoneType != null) sb.append("    phoneType: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneType").matches() ? "[REDACTED]" : toIndentedString(phoneType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -328,6 +333,7 @@ public class Ptsv2payoutsOrderInformationBillTo {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (phoneType != null) sb.append("    phoneType: ").append(toIndentedString(phoneType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

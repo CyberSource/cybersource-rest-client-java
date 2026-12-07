@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizeTokenInformationCustomerLinks
  */
 
-public class Tmsv2tokenizeTokenInformationCustomerLinks {
+public class Tmsv2tokenizeTokenInformationCustomerLinks extends ModelExtensions {
   @SerializedName("self")
   private Tmsv2tokenizeTokenInformationCustomerLinksSelf self = null;
 
@@ -107,12 +108,15 @@ public class Tmsv2tokenizeTokenInformationCustomerLinks {
     Tmsv2tokenizeTokenInformationCustomerLinks tmsv2tokenizeTokenInformationCustomerLinks = (Tmsv2tokenizeTokenInformationCustomerLinks) o;
     return Objects.equals(this.self, tmsv2tokenizeTokenInformationCustomerLinks.self) &&
         Objects.equals(this.paymentInstruments, tmsv2tokenizeTokenInformationCustomerLinks.paymentInstruments) &&
-        Objects.equals(this.shippingAddress, tmsv2tokenizeTokenInformationCustomerLinks.shippingAddress);
+        Objects.equals(this.shippingAddress, tmsv2tokenizeTokenInformationCustomerLinks.shippingAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, paymentInstruments, shippingAddress);
+    int hashCode = Objects.hash(self, paymentInstruments, shippingAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class Tmsv2tokenizeTokenInformationCustomerLinks {
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstruments").matches() ? "[REDACTED]" : toIndentedString(paymentInstruments)).append("\n");
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingAddress").matches() ? "[REDACTED]" : toIndentedString(shippingAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class Tmsv2tokenizeTokenInformationCustomerLinks {
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(toIndentedString(paymentInstruments)).append("\n");
     if (shippingAddress != null) sb.append("    shippingAddress: ").append(toIndentedString(shippingAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

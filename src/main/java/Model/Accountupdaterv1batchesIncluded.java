@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Accountupdaterv1batchesIncluded
  */
 
-public class Accountupdaterv1batchesIncluded {
+public class Accountupdaterv1batchesIncluded extends ModelExtensions {
   @SerializedName("tokens")
   private List<Accountupdaterv1batchesIncludedTokens> tokens = null;
 
@@ -71,12 +72,15 @@ public class Accountupdaterv1batchesIncluded {
       return false;
     }
     Accountupdaterv1batchesIncluded accountupdaterv1batchesIncluded = (Accountupdaterv1batchesIncluded) o;
-    return Objects.equals(this.tokens, accountupdaterv1batchesIncluded.tokens);
+    return Objects.equals(this.tokens, accountupdaterv1batchesIncluded.tokens) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tokens);
+    int hashCode = Objects.hash(tokens);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class Accountupdaterv1batchesIncluded {
     sb.append("class Accountupdaterv1batchesIncluded {\n");
     
     if (tokens != null) sb.append("    tokens: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokens").matches() ? "[REDACTED]" : toIndentedString(tokens)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class Accountupdaterv1batchesIncluded {
     sb.append("class Accountupdaterv1batchesIncluded {\n");
     
     if (tokens != null) sb.append("    tokens: ").append(toIndentedString(tokens)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

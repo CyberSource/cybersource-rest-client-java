@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Physical address of the counterparty&#39;s bank branch, used for geographic risk analysis and cross-border payment validation
  */
 @ApiModel(description = "Physical address of the counterparty's bank branch, used for geographic risk analysis and cross-border payment validation")
 
-public class UnifiedriskPaymentCounterpartyBranchAddress {
+public class UnifiedriskPaymentCounterpartyBranchAddress extends ModelExtensions {
   @SerializedName("addressLine1")
   private String addressLine1 = null;
 
@@ -237,12 +238,15 @@ public class UnifiedriskPaymentCounterpartyBranchAddress {
         Objects.equals(this.latitude, unifiedriskPaymentCounterpartyBranchAddress.latitude) &&
         Objects.equals(this.longitude, unifiedriskPaymentCounterpartyBranchAddress.longitude) &&
         Objects.equals(this.postalCode, unifiedriskPaymentCounterpartyBranchAddress.postalCode) &&
-        Objects.equals(this.locality, unifiedriskPaymentCounterpartyBranchAddress.locality);
+        Objects.equals(this.locality, unifiedriskPaymentCounterpartyBranchAddress.locality) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressLine1, addressLine2, addressLine3, country, administrativeArea, latitude, longitude, postalCode, locality);
+    int hashCode = Objects.hash(addressLine1, addressLine2, addressLine3, country, administrativeArea, latitude, longitude, postalCode, locality);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class UnifiedriskPaymentCounterpartyBranchAddress {
     if (longitude != null) sb.append("    longitude: ").append(SENSITIVE_FIELD_PATTERN.matcher("longitude").matches() ? "[REDACTED]" : toIndentedString(longitude)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class UnifiedriskPaymentCounterpartyBranchAddress {
     if (longitude != null) sb.append("    longitude: ").append(toIndentedString(longitude)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

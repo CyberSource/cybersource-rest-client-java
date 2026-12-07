@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv1currencyconversionOrderInformation
  */
 
-public class Vasv1currencyconversionOrderInformation {
+public class Vasv1currencyconversionOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Vasv1currencyconversionOrderInformationAmountDetails amountDetails = null;
 
@@ -84,12 +85,15 @@ public class Vasv1currencyconversionOrderInformation {
     }
     Vasv1currencyconversionOrderInformation vasv1currencyconversionOrderInformation = (Vasv1currencyconversionOrderInformation) o;
     return Objects.equals(this.amountDetails, vasv1currencyconversionOrderInformation.amountDetails) &&
-        Objects.equals(this.currencyConversion, vasv1currencyconversionOrderInformation.currencyConversion);
+        Objects.equals(this.currencyConversion, vasv1currencyconversionOrderInformation.currencyConversion) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, currencyConversion);
+    int hashCode = Objects.hash(amountDetails, currencyConversion);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Vasv1currencyconversionOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (currencyConversion != null) sb.append("    currencyConversion: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencyConversion").matches() ? "[REDACTED]" : toIndentedString(currencyConversion)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Vasv1currencyconversionOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (currencyConversion != null) sb.append("    currencyConversion: ").append(toIndentedString(currencyConversion)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

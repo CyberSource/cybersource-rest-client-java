@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchesListResponseEmbeddedTotals
  */
 
-public class BatchesListResponseEmbeddedTotals {
+public class BatchesListResponseEmbeddedTotals extends ModelExtensions {
   @SerializedName("acceptedRecords")
   private Integer acceptedRecords = null;
 
@@ -148,12 +149,15 @@ public class BatchesListResponseEmbeddedTotals {
         Objects.equals(this.rejectedRecords, batchesListResponseEmbeddedTotals.rejectedRecords) &&
         Objects.equals(this.updatedRecords, batchesListResponseEmbeddedTotals.updatedRecords) &&
         Objects.equals(this.caResponses, batchesListResponseEmbeddedTotals.caResponses) &&
-        Objects.equals(this.caResponsesOmitted, batchesListResponseEmbeddedTotals.caResponsesOmitted);
+        Objects.equals(this.caResponsesOmitted, batchesListResponseEmbeddedTotals.caResponsesOmitted) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acceptedRecords, rejectedRecords, updatedRecords, caResponses, caResponsesOmitted);
+    int hashCode = Objects.hash(acceptedRecords, rejectedRecords, updatedRecords, caResponses, caResponsesOmitted);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class BatchesListResponseEmbeddedTotals {
     if (updatedRecords != null) sb.append("    updatedRecords: ").append(SENSITIVE_FIELD_PATTERN.matcher("updatedRecords").matches() ? "[REDACTED]" : toIndentedString(updatedRecords)).append("\n");
     if (caResponses != null) sb.append("    caResponses: ").append(SENSITIVE_FIELD_PATTERN.matcher("caResponses").matches() ? "[REDACTED]" : toIndentedString(caResponses)).append("\n");
     if (caResponsesOmitted != null) sb.append("    caResponsesOmitted: ").append(SENSITIVE_FIELD_PATTERN.matcher("caResponsesOmitted").matches() ? "[REDACTED]" : toIndentedString(caResponsesOmitted)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class BatchesListResponseEmbeddedTotals {
     if (updatedRecords != null) sb.append("    updatedRecords: ").append(toIndentedString(updatedRecords)).append("\n");
     if (caResponses != null) sb.append("    caResponses: ").append(toIndentedString(caResponses)).append("\n");
     if (caResponsesOmitted != null) sb.append("    caResponsesOmitted: ").append(toIndentedString(caResponsesOmitted)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

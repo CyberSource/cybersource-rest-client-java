@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsCardArtIconAssetLinksSelf
  */
 
-public class TmsCardArtIconAssetLinksSelf {
+public class TmsCardArtIconAssetLinksSelf extends ModelExtensions {
   @SerializedName("href")
   private String href = null;
 
@@ -51,12 +52,15 @@ public class TmsCardArtIconAssetLinksSelf {
       return false;
     }
     TmsCardArtIconAssetLinksSelf tmsCardArtIconAssetLinksSelf = (TmsCardArtIconAssetLinksSelf) o;
-    return Objects.equals(this.href, tmsCardArtIconAssetLinksSelf.href);
+    return Objects.equals(this.href, tmsCardArtIconAssetLinksSelf.href) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(href);
+    int hashCode = Objects.hash(href);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -84,6 +88,7 @@ public class TmsCardArtIconAssetLinksSelf {
     sb.append("class TmsCardArtIconAssetLinksSelf {\n");
     
     if (href != null) sb.append("    href: ").append(SENSITIVE_FIELD_PATTERN.matcher("href").matches() ? "[REDACTED]" : toIndentedString(href)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -103,6 +108,7 @@ public class TmsCardArtIconAssetLinksSelf {
     sb.append("class TmsCardArtIconAssetLinksSelf {\n");
     
     if (href != null) sb.append("    href: ").append(toIndentedString(href)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

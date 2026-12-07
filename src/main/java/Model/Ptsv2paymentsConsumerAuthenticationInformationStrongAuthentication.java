@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication
  */
 
-public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication {
+public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication extends ModelExtensions {
   @SerializedName("issuerInformation")
   private Ptsv2paymentsConsumerAuthenticationInformationStrongAuthenticationIssuerInformation issuerInformation = null;
 
@@ -215,12 +216,15 @@ public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication 
         Objects.equals(this.secureCorporatePaymentIndicator, ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication.secureCorporatePaymentIndicator) &&
         Objects.equals(this.delegatedAuthenticationExemptionIndicator, ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication.delegatedAuthenticationExemptionIndicator) &&
         Objects.equals(this.outageExemptionIndicator, ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication.outageExemptionIndicator) &&
-        Objects.equals(this.authenticationIndicator, ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication.authenticationIndicator);
+        Objects.equals(this.authenticationIndicator, ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication.authenticationIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(issuerInformation, lowValueExemptionIndicator, riskAnalysisExemptionIndicator, trustedMerchantExemptionIndicator, secureCorporatePaymentIndicator, delegatedAuthenticationExemptionIndicator, outageExemptionIndicator, authenticationIndicator);
+    int hashCode = Objects.hash(issuerInformation, lowValueExemptionIndicator, riskAnalysisExemptionIndicator, trustedMerchantExemptionIndicator, secureCorporatePaymentIndicator, delegatedAuthenticationExemptionIndicator, outageExemptionIndicator, authenticationIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -255,6 +259,7 @@ public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication 
     if (delegatedAuthenticationExemptionIndicator != null) sb.append("    delegatedAuthenticationExemptionIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("delegatedAuthenticationExemptionIndicator").matches() ? "[REDACTED]" : toIndentedString(delegatedAuthenticationExemptionIndicator)).append("\n");
     if (outageExemptionIndicator != null) sb.append("    outageExemptionIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("outageExemptionIndicator").matches() ? "[REDACTED]" : toIndentedString(outageExemptionIndicator)).append("\n");
     if (authenticationIndicator != null) sb.append("    authenticationIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("authenticationIndicator").matches() ? "[REDACTED]" : toIndentedString(authenticationIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -281,6 +286,7 @@ public class Ptsv2paymentsConsumerAuthenticationInformationStrongAuthentication 
     if (delegatedAuthenticationExemptionIndicator != null) sb.append("    delegatedAuthenticationExemptionIndicator: ").append(toIndentedString(delegatedAuthenticationExemptionIndicator)).append("\n");
     if (outageExemptionIndicator != null) sb.append("    outageExemptionIndicator: ").append(toIndentedString(outageExemptionIndicator)).append("\n");
     if (authenticationIndicator != null) sb.append("    authenticationIndicator: ").append(toIndentedString(authenticationIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

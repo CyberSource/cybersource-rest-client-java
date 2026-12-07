@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationBusinessDetailsProductServicesSubscription
  */
 
-public class UnderwritingConfigurationBusinessDetailsProductServicesSubscription {
+public class UnderwritingConfigurationBusinessDetailsProductServicesSubscription extends ModelExtensions {
   @SerializedName("productServiceName")
   private String productServiceName = null;
 
@@ -85,12 +86,15 @@ public class UnderwritingConfigurationBusinessDetailsProductServicesSubscription
     }
     UnderwritingConfigurationBusinessDetailsProductServicesSubscription underwritingConfigurationBusinessDetailsProductServicesSubscription = (UnderwritingConfigurationBusinessDetailsProductServicesSubscription) o;
     return Objects.equals(this.productServiceName, underwritingConfigurationBusinessDetailsProductServicesSubscription.productServiceName) &&
-        Objects.equals(this.productServicePercentage, underwritingConfigurationBusinessDetailsProductServicesSubscription.productServicePercentage);
+        Objects.equals(this.productServicePercentage, underwritingConfigurationBusinessDetailsProductServicesSubscription.productServicePercentage) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productServiceName, productServicePercentage);
+    int hashCode = Objects.hash(productServiceName, productServicePercentage);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -119,6 +123,7 @@ public class UnderwritingConfigurationBusinessDetailsProductServicesSubscription
     
     if (productServiceName != null) sb.append("    productServiceName: ").append(SENSITIVE_FIELD_PATTERN.matcher("productServiceName").matches() ? "[REDACTED]" : toIndentedString(productServiceName)).append("\n");
     if (productServicePercentage != null) sb.append("    productServicePercentage: ").append(SENSITIVE_FIELD_PATTERN.matcher("productServicePercentage").matches() ? "[REDACTED]" : toIndentedString(productServicePercentage)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -139,6 +144,7 @@ public class UnderwritingConfigurationBusinessDetailsProductServicesSubscription
     
     if (productServiceName != null) sb.append("    productServiceName: ").append(toIndentedString(productServiceName)).append("\n");
     if (productServicePercentage != null) sb.append("    productServicePercentage: ").append(toIndentedString(productServicePercentage)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

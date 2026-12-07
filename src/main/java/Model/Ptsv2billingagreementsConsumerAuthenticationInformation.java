@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2billingagreementsConsumerAuthenticationInformation
  */
 
-public class Ptsv2billingagreementsConsumerAuthenticationInformation {
+public class Ptsv2billingagreementsConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("authenticationTransactionContextId")
   private String authenticationTransactionContextId = null;
 
@@ -126,12 +127,15 @@ public class Ptsv2billingagreementsConsumerAuthenticationInformation {
     return Objects.equals(this.authenticationTransactionContextId, ptsv2billingagreementsConsumerAuthenticationInformation.authenticationTransactionContextId) &&
         Objects.equals(this.cavv, ptsv2billingagreementsConsumerAuthenticationInformation.cavv) &&
         Objects.equals(this.transactionToken, ptsv2billingagreementsConsumerAuthenticationInformation.transactionToken) &&
-        Objects.equals(this.xid, ptsv2billingagreementsConsumerAuthenticationInformation.xid);
+        Objects.equals(this.xid, ptsv2billingagreementsConsumerAuthenticationInformation.xid) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authenticationTransactionContextId, cavv, transactionToken, xid);
+    int hashCode = Objects.hash(authenticationTransactionContextId, cavv, transactionToken, xid);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv2billingagreementsConsumerAuthenticationInformation {
     if (cavv != null) sb.append("    cavv: ").append(SENSITIVE_FIELD_PATTERN.matcher("cavv").matches() ? "[REDACTED]" : toIndentedString(cavv)).append("\n");
     if (transactionToken != null) sb.append("    transactionToken: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionToken").matches() ? "[REDACTED]" : toIndentedString(transactionToken)).append("\n");
     if (xid != null) sb.append("    xid: ").append(SENSITIVE_FIELD_PATTERN.matcher("xid").matches() ? "[REDACTED]" : toIndentedString(xid)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv2billingagreementsConsumerAuthenticationInformation {
     if (cavv != null) sb.append("    cavv: ").append(toIndentedString(cavv)).append("\n");
     if (transactionToken != null) sb.append("    transactionToken: ").append(toIndentedString(transactionToken)).append("\n");
     if (xid != null) sb.append("    xid: ").append(toIndentedString(xid)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

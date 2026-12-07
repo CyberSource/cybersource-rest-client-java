@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsClientReferenceInformation
  */
 
-public class Ptsv2paymentsidrefundsClientReferenceInformation {
+public class Ptsv2paymentsidrefundsClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -259,12 +260,15 @@ public class Ptsv2paymentsidrefundsClientReferenceInformation {
         Objects.equals(this.partner, ptsv2paymentsidrefundsClientReferenceInformation.partner) &&
         Objects.equals(this.applicationName, ptsv2paymentsidrefundsClientReferenceInformation.applicationName) &&
         Objects.equals(this.applicationVersion, ptsv2paymentsidrefundsClientReferenceInformation.applicationVersion) &&
-        Objects.equals(this.applicationUser, ptsv2paymentsidrefundsClientReferenceInformation.applicationUser);
+        Objects.equals(this.applicationUser, ptsv2paymentsidrefundsClientReferenceInformation.applicationUser) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, reconciliationId, returnReconciliationId, pausedRequestId, transactionId, comments, partner, applicationName, applicationVersion, applicationUser);
+    int hashCode = Objects.hash(code, reconciliationId, returnReconciliationId, pausedRequestId, transactionId, comments, partner, applicationName, applicationVersion, applicationUser);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -301,6 +305,7 @@ public class Ptsv2paymentsidrefundsClientReferenceInformation {
     if (applicationName != null) sb.append("    applicationName: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationName").matches() ? "[REDACTED]" : toIndentedString(applicationName)).append("\n");
     if (applicationVersion != null) sb.append("    applicationVersion: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationVersion").matches() ? "[REDACTED]" : toIndentedString(applicationVersion)).append("\n");
     if (applicationUser != null) sb.append("    applicationUser: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationUser").matches() ? "[REDACTED]" : toIndentedString(applicationUser)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -329,6 +334,7 @@ public class Ptsv2paymentsidrefundsClientReferenceInformation {
     if (applicationName != null) sb.append("    applicationName: ").append(toIndentedString(applicationName)).append("\n");
     if (applicationVersion != null) sb.append("    applicationVersion: ").append(toIndentedString(applicationVersion)).append("\n");
     if (applicationUser != null) sb.append("    applicationUser: ").append(toIndentedString(applicationUser)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

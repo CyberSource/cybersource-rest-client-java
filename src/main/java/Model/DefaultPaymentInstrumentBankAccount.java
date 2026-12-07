@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DefaultPaymentInstrumentBankAccount
  */
 
-public class DefaultPaymentInstrumentBankAccount {
+public class DefaultPaymentInstrumentBankAccount extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -60,12 +61,15 @@ public class DefaultPaymentInstrumentBankAccount {
       return false;
     }
     DefaultPaymentInstrumentBankAccount defaultPaymentInstrumentBankAccount = (DefaultPaymentInstrumentBankAccount) o;
-    return Objects.equals(this.type, defaultPaymentInstrumentBankAccount.type);
+    return Objects.equals(this.type, defaultPaymentInstrumentBankAccount.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type);
+    int hashCode = Objects.hash(type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class DefaultPaymentInstrumentBankAccount {
     sb.append("class DefaultPaymentInstrumentBankAccount {\n");
     
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class DefaultPaymentInstrumentBankAccount {
     sb.append("class DefaultPaymentInstrumentBankAccount {\n");
     
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

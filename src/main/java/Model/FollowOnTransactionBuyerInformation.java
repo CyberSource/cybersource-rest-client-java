@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * FollowOnTransactionBuyerInformation
  */
 
-public class FollowOnTransactionBuyerInformation {
+public class FollowOnTransactionBuyerInformation extends ModelExtensions {
   @SerializedName("companyTaxID")
   private String companyTaxID = null;
 
@@ -138,12 +139,15 @@ public class FollowOnTransactionBuyerInformation {
     return Objects.equals(this.companyTaxID, followOnTransactionBuyerInformation.companyTaxID) &&
         Objects.equals(this.currency, followOnTransactionBuyerInformation.currency) &&
         Objects.equals(this.dateOfBirth, followOnTransactionBuyerInformation.dateOfBirth) &&
-        Objects.equals(this.personalIdentification, followOnTransactionBuyerInformation.personalIdentification);
+        Objects.equals(this.personalIdentification, followOnTransactionBuyerInformation.personalIdentification) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(companyTaxID, currency, dateOfBirth, personalIdentification);
+    int hashCode = Objects.hash(companyTaxID, currency, dateOfBirth, personalIdentification);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class FollowOnTransactionBuyerInformation {
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(SENSITIVE_FIELD_PATTERN.matcher("dateOfBirth").matches() ? "[REDACTED]" : toIndentedString(dateOfBirth)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +201,7 @@ public class FollowOnTransactionBuyerInformation {
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(toIndentedString(dateOfBirth)).append("\n");
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

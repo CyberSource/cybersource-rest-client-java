@@ -30,7 +30,7 @@ import java.io.InputStream;
 
 
 import Model.FeedJobStatusResponse;
-import Model.InlineResponse4007;
+import Model.InlineResponse4006;
 import Model.ProductAcceptedFeedResponse;
 import Model.ProductCatalogResponse;
 import Model.ProductDetailResponse;

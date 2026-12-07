@@ -31,13 +31,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Underwriting configuration containing the complete VMES (Visa Merchant Evaluation Service) payload for merchant risk evaluation. 
  */
 @ApiModel(description = "Underwriting configuration containing the complete VMES (Visa Merchant Evaluation Service) payload for merchant risk evaluation. ")
 
-public class UnderwritingConfiguration {
+public class UnderwritingConfiguration extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private UnderwritingConfigurationClientReferenceInformation clientReferenceInformation = null;
 
@@ -267,12 +268,15 @@ public class UnderwritingConfiguration {
         Objects.equals(this.depositInformation, underwritingConfiguration.depositInformation) &&
         Objects.equals(this.billingInformation, underwritingConfiguration.billingInformation) &&
         Objects.equals(this.saleRepresentativeInformation, underwritingConfiguration.saleRepresentativeInformation) &&
-        Objects.equals(this.fileAttachmentInformation, underwritingConfiguration.fileAttachmentInformation);
+        Objects.equals(this.fileAttachmentInformation, underwritingConfiguration.fileAttachmentInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, merchantApplication, metadata, metadataExternal, organizationInformation, deviceInformation, depositInformation, billingInformation, saleRepresentativeInformation, fileAttachmentInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, merchantApplication, metadata, metadataExternal, organizationInformation, deviceInformation, depositInformation, billingInformation, saleRepresentativeInformation, fileAttachmentInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -309,6 +313,7 @@ public class UnderwritingConfiguration {
     if (billingInformation != null) sb.append("    billingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingInformation").matches() ? "[REDACTED]" : toIndentedString(billingInformation)).append("\n");
     if (saleRepresentativeInformation != null) sb.append("    saleRepresentativeInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("saleRepresentativeInformation").matches() ? "[REDACTED]" : toIndentedString(saleRepresentativeInformation)).append("\n");
     if (fileAttachmentInformation != null) sb.append("    fileAttachmentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("fileAttachmentInformation").matches() ? "[REDACTED]" : toIndentedString(fileAttachmentInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -337,6 +342,7 @@ public class UnderwritingConfiguration {
     if (billingInformation != null) sb.append("    billingInformation: ").append(toIndentedString(billingInformation)).append("\n");
     if (saleRepresentativeInformation != null) sb.append("    saleRepresentativeInformation: ").append(toIndentedString(saleRepresentativeInformation)).append("\n");
     if (fileAttachmentInformation != null) sb.append("    fileAttachmentInformation: ").append(toIndentedString(fileAttachmentInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

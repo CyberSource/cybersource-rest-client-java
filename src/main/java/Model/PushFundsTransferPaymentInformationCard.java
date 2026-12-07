@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFundsTransferPaymentInformationCard
  */
 
-public class PushFundsTransferPaymentInformationCard {
+public class PushFundsTransferPaymentInformationCard extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -217,12 +218,15 @@ public class PushFundsTransferPaymentInformationCard {
         Objects.equals(this.expirationYear, pushFundsTransferPaymentInformationCard.expirationYear) &&
         Objects.equals(this.customer, pushFundsTransferPaymentInformationCard.customer) &&
         Objects.equals(this.paymentInstrument, pushFundsTransferPaymentInformationCard.paymentInstrument) &&
-        Objects.equals(this.instrumentIdentifier, pushFundsTransferPaymentInformationCard.instrumentIdentifier);
+        Objects.equals(this.instrumentIdentifier, pushFundsTransferPaymentInformationCard.instrumentIdentifier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, securityCode, number, expirationMonth, expirationYear, customer, paymentInstrument, instrumentIdentifier);
+    int hashCode = Objects.hash(type, securityCode, number, expirationMonth, expirationYear, customer, paymentInstrument, instrumentIdentifier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -257,6 +261,7 @@ public class PushFundsTransferPaymentInformationCard {
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrument").matches() ? "[REDACTED]" : toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -283,6 +288,7 @@ public class PushFundsTransferPaymentInformationCard {
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

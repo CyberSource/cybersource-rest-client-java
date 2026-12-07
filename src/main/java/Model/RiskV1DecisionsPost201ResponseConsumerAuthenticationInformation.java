@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskV1DecisionsPost201ResponseConsumerAuthenticationInformation
  */
 
-public class RiskV1DecisionsPost201ResponseConsumerAuthenticationInformation {
+public class RiskV1DecisionsPost201ResponseConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("accessToken")
   private String accessToken = null;
 
@@ -1051,12 +1052,15 @@ public class RiskV1DecisionsPost201ResponseConsumerAuthenticationInformation {
         Objects.equals(this.idciDecision, riskV1DecisionsPost201ResponseConsumerAuthenticationInformation.idciDecision) &&
         Objects.equals(this.idciReasonCode1, riskV1DecisionsPost201ResponseConsumerAuthenticationInformation.idciReasonCode1) &&
         Objects.equals(this.idciReasonCode2, riskV1DecisionsPost201ResponseConsumerAuthenticationInformation.idciReasonCode2) &&
-        Objects.equals(this.idciScore, riskV1DecisionsPost201ResponseConsumerAuthenticationInformation.idciScore);
+        Objects.equals(this.idciScore, riskV1DecisionsPost201ResponseConsumerAuthenticationInformation.idciScore) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessToken, acsRenderingType, acsTransactionId, acsUrl, authenticationPath, authorizationPayload, authenticationType, authenticationTransactionId, authenticationTransactionContextId, validityPeriod, cardholderMessage, cavv, cavvAlgorithm, challengeCancelCode, challengeRequired, decoupledAuthenticationIndicator, directoryServerErrorCode, directoryServerErrorDescription, ecommerceIndicator, eci, eciRaw, effectiveAuthenticationType, exemptionDataRaw, ivr, networkScore, pareq, paresStatus, proofXml, proxyPan, sdkTransactionId, signedParesStatusReason, specificationVersion, stepUpUrl, threeDSServerTransactionId, ucafAuthenticationData, ucafCollectionIndicator, veresEnrolled, whiteListStatusSource, xid, directoryServerTransactionId, acsOperatorID, acsReferenceNumber, idciDecision, idciReasonCode1, idciReasonCode2, idciScore);
+    int hashCode = Objects.hash(accessToken, acsRenderingType, acsTransactionId, acsUrl, authenticationPath, authorizationPayload, authenticationType, authenticationTransactionId, authenticationTransactionContextId, validityPeriod, cardholderMessage, cavv, cavvAlgorithm, challengeCancelCode, challengeRequired, decoupledAuthenticationIndicator, directoryServerErrorCode, directoryServerErrorDescription, ecommerceIndicator, eci, eciRaw, effectiveAuthenticationType, exemptionDataRaw, ivr, networkScore, pareq, paresStatus, proofXml, proxyPan, sdkTransactionId, signedParesStatusReason, specificationVersion, stepUpUrl, threeDSServerTransactionId, ucafAuthenticationData, ucafCollectionIndicator, veresEnrolled, whiteListStatusSource, xid, directoryServerTransactionId, acsOperatorID, acsReferenceNumber, idciDecision, idciReasonCode1, idciReasonCode2, idciScore);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1129,6 +1133,7 @@ public class RiskV1DecisionsPost201ResponseConsumerAuthenticationInformation {
     if (idciReasonCode1 != null) sb.append("    idciReasonCode1: ").append(SENSITIVE_FIELD_PATTERN.matcher("idciReasonCode1").matches() ? "[REDACTED]" : toIndentedString(idciReasonCode1)).append("\n");
     if (idciReasonCode2 != null) sb.append("    idciReasonCode2: ").append(SENSITIVE_FIELD_PATTERN.matcher("idciReasonCode2").matches() ? "[REDACTED]" : toIndentedString(idciReasonCode2)).append("\n");
     if (idciScore != null) sb.append("    idciScore: ").append(SENSITIVE_FIELD_PATTERN.matcher("idciScore").matches() ? "[REDACTED]" : toIndentedString(idciScore)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1193,6 +1198,7 @@ public class RiskV1DecisionsPost201ResponseConsumerAuthenticationInformation {
     if (idciReasonCode1 != null) sb.append("    idciReasonCode1: ").append(toIndentedString(idciReasonCode1)).append("\n");
     if (idciReasonCode2 != null) sb.append("    idciReasonCode2: ").append(toIndentedString(idciReasonCode2)).append("\n");
     if (idciScore != null) sb.append("    idciScore: ").append(toIndentedString(idciScore)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

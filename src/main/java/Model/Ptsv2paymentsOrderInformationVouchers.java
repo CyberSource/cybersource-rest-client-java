@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderInformationVouchers
  */
 
-public class Ptsv2paymentsOrderInformationVouchers {
+public class Ptsv2paymentsOrderInformationVouchers extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsOrderInformationVouchers {
       return false;
     }
     Ptsv2paymentsOrderInformationVouchers ptsv2paymentsOrderInformationVouchers = (Ptsv2paymentsOrderInformationVouchers) o;
-    return Objects.equals(this.code, ptsv2paymentsOrderInformationVouchers.code);
+    return Objects.equals(this.code, ptsv2paymentsOrderInformationVouchers.code) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code);
+    int hashCode = Objects.hash(code);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsOrderInformationVouchers {
     sb.append("class Ptsv2paymentsOrderInformationVouchers {\n");
     
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsOrderInformationVouchers {
     sb.append("class Ptsv2paymentsOrderInformationVouchers {\n");
     
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

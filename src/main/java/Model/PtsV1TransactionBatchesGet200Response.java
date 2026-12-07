@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV1TransactionBatchesGet200Response
  */
 
-public class PtsV1TransactionBatchesGet200Response {
+public class PtsV1TransactionBatchesGet200Response extends ModelExtensions {
   @SerializedName("transactionBatches")
   private List<PtsV1TransactionBatchesGet200ResponseTransactionBatches> transactionBatches = null;
 
@@ -116,12 +117,15 @@ public class PtsV1TransactionBatchesGet200Response {
     PtsV1TransactionBatchesGet200Response ptsV1TransactionBatchesGet200Response = (PtsV1TransactionBatchesGet200Response) o;
     return Objects.equals(this.transactionBatches, ptsV1TransactionBatchesGet200Response.transactionBatches) &&
         Objects.equals(this.links, ptsV1TransactionBatchesGet200Response.links) &&
-        Objects.equals(this.submitTimeUtc, ptsV1TransactionBatchesGet200Response.submitTimeUtc);
+        Objects.equals(this.submitTimeUtc, ptsV1TransactionBatchesGet200Response.submitTimeUtc) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionBatches, links, submitTimeUtc);
+    int hashCode = Objects.hash(transactionBatches, links, submitTimeUtc);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -151,6 +155,7 @@ public class PtsV1TransactionBatchesGet200Response {
     if (transactionBatches != null) sb.append("    transactionBatches: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionBatches").matches() ? "[REDACTED]" : toIndentedString(transactionBatches)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -172,6 +177,7 @@ public class PtsV1TransactionBatchesGet200Response {
     if (transactionBatches != null) sb.append("    transactionBatches: ").append(toIndentedString(transactionBatches)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

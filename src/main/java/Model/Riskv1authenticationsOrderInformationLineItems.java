@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsOrderInformationLineItems
  */
 
-public class Riskv1authenticationsOrderInformationLineItems {
+public class Riskv1authenticationsOrderInformationLineItems extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -481,12 +482,15 @@ public class Riskv1authenticationsOrderInformationLineItems {
         Objects.equals(this.shippingMiddleName, riskv1authenticationsOrderInformationLineItems.shippingMiddleName) &&
         Objects.equals(this.shippingPhone, riskv1authenticationsOrderInformationLineItems.shippingPhone) &&
         Objects.equals(this.shippingPostalCode, riskv1authenticationsOrderInformationLineItems.shippingPostalCode) &&
-        Objects.equals(this.shippingState, riskv1authenticationsOrderInformationLineItems.shippingState);
+        Objects.equals(this.shippingState, riskv1authenticationsOrderInformationLineItems.shippingState) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, unitPrice, quantity, giftCardCurrency, productSKU, productDescription, productName, passenger, shippingDestinationTypes, taxAmount, shippingAddress1, shippingAddress2, shippingCity, shippingCountryCode, shippingFirstName, shippingLastName, shippingMiddleName, shippingPhone, shippingPostalCode, shippingState);
+    int hashCode = Objects.hash(totalAmount, unitPrice, quantity, giftCardCurrency, productSKU, productDescription, productName, passenger, shippingDestinationTypes, taxAmount, shippingAddress1, shippingAddress2, shippingCity, shippingCountryCode, shippingFirstName, shippingLastName, shippingMiddleName, shippingPhone, shippingPostalCode, shippingState);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -533,6 +537,7 @@ public class Riskv1authenticationsOrderInformationLineItems {
     if (shippingPhone != null) sb.append("    shippingPhone: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingPhone").matches() ? "[REDACTED]" : toIndentedString(shippingPhone)).append("\n");
     if (shippingPostalCode != null) sb.append("    shippingPostalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingPostalCode").matches() ? "[REDACTED]" : toIndentedString(shippingPostalCode)).append("\n");
     if (shippingState != null) sb.append("    shippingState: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingState").matches() ? "[REDACTED]" : toIndentedString(shippingState)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -571,6 +576,7 @@ public class Riskv1authenticationsOrderInformationLineItems {
     if (shippingPhone != null) sb.append("    shippingPhone: ").append(toIndentedString(shippingPhone)).append("\n");
     if (shippingPostalCode != null) sb.append("    shippingPostalCode: ").append(toIndentedString(shippingPostalCode)).append("\n");
     if (shippingState != null) sb.append("    shippingState: ").append(toIndentedString(shippingState)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

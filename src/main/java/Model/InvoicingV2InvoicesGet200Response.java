@@ -32,12 +32,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoicesGet200Response
  */
 
-public class InvoicingV2InvoicesGet200Response {
+public class InvoicingV2InvoicesGet200Response extends ModelExtensions {
   @SerializedName("_links")
   private InvoicingV2InvoicesAllGet200ResponseLinks links = null;
 
@@ -283,12 +284,15 @@ public class InvoicingV2InvoicesGet200Response {
         Objects.equals(this.invoiceInformation, invoicingV2InvoicesGet200Response.invoiceInformation) &&
         Objects.equals(this.orderInformation, invoicingV2InvoicesGet200Response.orderInformation) &&
         Objects.equals(this.merchantDefinedFieldValuesWithDefinition, invoicingV2InvoicesGet200Response.merchantDefinedFieldValuesWithDefinition) &&
-        Objects.equals(this.invoiceHistory, invoicingV2InvoicesGet200Response.invoiceHistory);
+        Objects.equals(this.invoiceHistory, invoicingV2InvoicesGet200Response.invoiceHistory) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, customerInformation, processingInformation, invoiceInformation, orderInformation, merchantDefinedFieldValuesWithDefinition, invoiceHistory);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, customerInformation, processingInformation, invoiceInformation, orderInformation, merchantDefinedFieldValuesWithDefinition, invoiceHistory);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -325,6 +329,7 @@ public class InvoicingV2InvoicesGet200Response {
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (merchantDefinedFieldValuesWithDefinition != null) sb.append("    merchantDefinedFieldValuesWithDefinition: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedFieldValuesWithDefinition").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedFieldValuesWithDefinition)).append("\n");
     if (invoiceHistory != null) sb.append("    invoiceHistory: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceHistory").matches() ? "[REDACTED]" : toIndentedString(invoiceHistory)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -353,6 +358,7 @@ public class InvoicingV2InvoicesGet200Response {
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (merchantDefinedFieldValuesWithDefinition != null) sb.append("    merchantDefinedFieldValuesWithDefinition: ").append(toIndentedString(merchantDefinedFieldValuesWithDefinition)).append("\n");
     if (invoiceHistory != null) sb.append("    invoiceHistory: ").append(toIndentedString(invoiceHistory)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

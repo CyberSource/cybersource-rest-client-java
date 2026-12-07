@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PayerAuthSetupRequest
  */
 
-public class PayerAuthSetupRequest {
+public class PayerAuthSetupRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Riskv1decisionsClientReferenceInformation clientReferenceInformation = null;
 
@@ -130,12 +131,15 @@ public class PayerAuthSetupRequest {
     return Objects.equals(this.clientReferenceInformation, payerAuthSetupRequest.clientReferenceInformation) &&
         Objects.equals(this.paymentInformation, payerAuthSetupRequest.paymentInformation) &&
         Objects.equals(this.processingInformation, payerAuthSetupRequest.processingInformation) &&
-        Objects.equals(this.tokenInformation, payerAuthSetupRequest.tokenInformation);
+        Objects.equals(this.tokenInformation, payerAuthSetupRequest.tokenInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, paymentInformation, processingInformation, tokenInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, paymentInformation, processingInformation, tokenInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class PayerAuthSetupRequest {
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenInformation").matches() ? "[REDACTED]" : toIndentedString(tokenInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class PayerAuthSetupRequest {
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(toIndentedString(tokenInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

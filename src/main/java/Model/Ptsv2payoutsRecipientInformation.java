@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsRecipientInformation
  */
 
-public class Ptsv2payoutsRecipientInformation {
+public class Ptsv2payoutsRecipientInformation extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -346,12 +347,15 @@ public class Ptsv2payoutsRecipientInformation {
         Objects.equals(this.nationality, ptsv2payoutsRecipientInformation.nationality) &&
         Objects.equals(this.countryOfBirth, ptsv2payoutsRecipientInformation.countryOfBirth) &&
         Objects.equals(this.occupation, ptsv2payoutsRecipientInformation.occupation) &&
-        Objects.equals(this.email, ptsv2payoutsRecipientInformation.email);
+        Objects.equals(this.email, ptsv2payoutsRecipientInformation.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, middleName, lastName, address1, locality, administrativeArea, country, postalCode, phoneNumber, aliasName, nationality, countryOfBirth, occupation, email);
+    int hashCode = Objects.hash(firstName, middleName, lastName, address1, locality, administrativeArea, country, postalCode, phoneNumber, aliasName, nationality, countryOfBirth, occupation, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -392,6 +396,7 @@ public class Ptsv2payoutsRecipientInformation {
     if (countryOfBirth != null) sb.append("    countryOfBirth: ").append(SENSITIVE_FIELD_PATTERN.matcher("countryOfBirth").matches() ? "[REDACTED]" : toIndentedString(countryOfBirth)).append("\n");
     if (occupation != null) sb.append("    occupation: ").append(SENSITIVE_FIELD_PATTERN.matcher("occupation").matches() ? "[REDACTED]" : toIndentedString(occupation)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -424,6 +429,7 @@ public class Ptsv2payoutsRecipientInformation {
     if (countryOfBirth != null) sb.append("    countryOfBirth: ").append(toIndentedString(countryOfBirth)).append("\n");
     if (occupation != null) sb.append("    occupation: ").append(toIndentedString(occupation)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Response from the Visa Protect Risk Insights (VPRI) service, containing the risk score, insight codes, behavioral signals, and supplementary card BIN data for the evaluated transaction.
  */
 @ApiModel(description = "Response from the Visa Protect Risk Insights (VPRI) service, containing the risk score, insight codes, behavioral signals, and supplementary card BIN data for the evaluated transaction.")
 
-public class UnifiedRiskPost201ResponseResultsRISKINSIGHTS {
+public class UnifiedRiskPost201ResponseResultsRISKINSIGHTS extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -241,12 +242,15 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTS {
         Objects.equals(this.message, unifiedRiskPost201ResponseResultsRISKINSIGHTS.message) &&
         Objects.equals(this.client, unifiedRiskPost201ResponseResultsRISKINSIGHTS.client) &&
         Objects.equals(this.packages, unifiedRiskPost201ResponseResultsRISKINSIGHTS.packages) &&
-        Objects.equals(this.error, unifiedRiskPost201ResponseResultsRISKINSIGHTS.error);
+        Objects.equals(this.error, unifiedRiskPost201ResponseResultsRISKINSIGHTS.error) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, responseTimestamp, processingTimeMs, status, reason, message, client, packages, error);
+    int hashCode = Objects.hash(requestId, responseTimestamp, processingTimeMs, status, reason, message, client, packages, error);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -282,6 +286,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTS {
     if (client != null) sb.append("    client: ").append(SENSITIVE_FIELD_PATTERN.matcher("client").matches() ? "[REDACTED]" : toIndentedString(client)).append("\n");
     if (packages != null) sb.append("    packages: ").append(SENSITIVE_FIELD_PATTERN.matcher("packages").matches() ? "[REDACTED]" : toIndentedString(packages)).append("\n");
     if (error != null) sb.append("    error: ").append(SENSITIVE_FIELD_PATTERN.matcher("error").matches() ? "[REDACTED]" : toIndentedString(error)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -309,6 +314,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTS {
     if (client != null) sb.append("    client: ").append(toIndentedString(client)).append("\n");
     if (packages != null) sb.append("    packages: ").append(toIndentedString(packages)).append("\n");
     if (error != null) sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

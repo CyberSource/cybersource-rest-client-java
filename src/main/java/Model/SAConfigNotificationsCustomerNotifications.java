@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Features relating to notifications being sent directly to the payer using the Hosted Checkout.
  */
 @ApiModel(description = "Features relating to notifications being sent directly to the payer using the Hosted Checkout.")
 
-public class SAConfigNotificationsCustomerNotifications {
+public class SAConfigNotificationsCustomerNotifications extends ModelExtensions {
   @SerializedName("customReceiptPageEnabled")
   private Boolean customReceiptPageEnabled = null;
 
@@ -193,12 +194,15 @@ public class SAConfigNotificationsCustomerNotifications {
         Objects.equals(this.customCancelPage, saConfigNotificationsCustomerNotifications.customCancelPage) &&
         Objects.equals(this.customReceiptPage, saConfigNotificationsCustomerNotifications.customReceiptPage) &&
         Objects.equals(this.customCancelPageEnabled, saConfigNotificationsCustomerNotifications.customCancelPageEnabled) &&
-        Objects.equals(this.notificationReceiptEmailEnabled, saConfigNotificationsCustomerNotifications.notificationReceiptEmailEnabled);
+        Objects.equals(this.notificationReceiptEmailEnabled, saConfigNotificationsCustomerNotifications.notificationReceiptEmailEnabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customReceiptPageEnabled, receiptEmailAddress, customerReceiptEmailEnabled, customCancelPage, customReceiptPage, customCancelPageEnabled, notificationReceiptEmailEnabled);
+    int hashCode = Objects.hash(customReceiptPageEnabled, receiptEmailAddress, customerReceiptEmailEnabled, customCancelPage, customReceiptPage, customCancelPageEnabled, notificationReceiptEmailEnabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class SAConfigNotificationsCustomerNotifications {
     if (customReceiptPage != null) sb.append("    customReceiptPage: ").append(SENSITIVE_FIELD_PATTERN.matcher("customReceiptPage").matches() ? "[REDACTED]" : toIndentedString(customReceiptPage)).append("\n");
     if (customCancelPageEnabled != null) sb.append("    customCancelPageEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("customCancelPageEnabled").matches() ? "[REDACTED]" : toIndentedString(customCancelPageEnabled)).append("\n");
     if (notificationReceiptEmailEnabled != null) sb.append("    notificationReceiptEmailEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("notificationReceiptEmailEnabled").matches() ? "[REDACTED]" : toIndentedString(notificationReceiptEmailEnabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class SAConfigNotificationsCustomerNotifications {
     if (customReceiptPage != null) sb.append("    customReceiptPage: ").append(toIndentedString(customReceiptPage)).append("\n");
     if (customCancelPageEnabled != null) sb.append("    customCancelPageEnabled: ").append(toIndentedString(customCancelPageEnabled)).append("\n");
     if (notificationReceiptEmailEnabled != null) sb.append("    notificationReceiptEmailEnabled: ").append(toIndentedString(notificationReceiptEmailEnabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

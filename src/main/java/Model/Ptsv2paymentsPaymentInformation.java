@@ -40,12 +40,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPaymentInformation
  */
 
-public class Ptsv2paymentsPaymentInformation {
+public class Ptsv2paymentsPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Ptsv2paymentsPaymentInformationCard card = null;
 
@@ -473,12 +474,15 @@ public class Ptsv2paymentsPaymentInformation {
         Objects.equals(this.eWallet, ptsv2paymentsPaymentInformation.eWallet) &&
         Objects.equals(this.paymentAccountReference, ptsv2paymentsPaymentInformation.paymentAccountReference) &&
         Objects.equals(this.thirdPartyToken, ptsv2paymentsPaymentInformation.thirdPartyToken) &&
-        Objects.equals(this.merchantLimitedAcceptanceIndicator, ptsv2paymentsPaymentInformation.merchantLimitedAcceptanceIndicator);
+        Objects.equals(this.merchantLimitedAcceptanceIndicator, ptsv2paymentsPaymentInformation.merchantLimitedAcceptanceIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, tokenizedCard, tokenizedPaymentMethod, directDebit, fluidData, customer, paymentInstrument, instrumentIdentifier, shippingAddress, legacyToken, bank, options, paymentType, initiationChannel, sepa, eWallet, paymentAccountReference, thirdPartyToken, merchantLimitedAcceptanceIndicator);
+    int hashCode = Objects.hash(card, tokenizedCard, tokenizedPaymentMethod, directDebit, fluidData, customer, paymentInstrument, instrumentIdentifier, shippingAddress, legacyToken, bank, options, paymentType, initiationChannel, sepa, eWallet, paymentAccountReference, thirdPartyToken, merchantLimitedAcceptanceIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -524,6 +528,7 @@ public class Ptsv2paymentsPaymentInformation {
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountReference").matches() ? "[REDACTED]" : toIndentedString(paymentAccountReference)).append("\n");
     if (thirdPartyToken != null) sb.append("    thirdPartyToken: ").append(SENSITIVE_FIELD_PATTERN.matcher("thirdPartyToken").matches() ? "[REDACTED]" : toIndentedString(thirdPartyToken)).append("\n");
     if (merchantLimitedAcceptanceIndicator != null) sb.append("    merchantLimitedAcceptanceIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantLimitedAcceptanceIndicator").matches() ? "[REDACTED]" : toIndentedString(merchantLimitedAcceptanceIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -561,6 +566,7 @@ public class Ptsv2paymentsPaymentInformation {
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(toIndentedString(paymentAccountReference)).append("\n");
     if (thirdPartyToken != null) sb.append("    thirdPartyToken: ").append(toIndentedString(thirdPartyToken)).append("\n");
     if (merchantLimitedAcceptanceIndicator != null) sb.append("    merchantLimitedAcceptanceIndicator: ").append(toIndentedString(merchantLimitedAcceptanceIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

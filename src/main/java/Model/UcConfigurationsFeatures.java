@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UcConfigurationsFeatures
  */
 
-public class UcConfigurationsFeatures {
+public class UcConfigurationsFeatures extends ModelExtensions {
   @SerializedName("paze")
   private UcConfigurationsFeaturesPaze paze = null;
 
@@ -107,12 +108,15 @@ public class UcConfigurationsFeatures {
     UcConfigurationsFeatures ucConfigurationsFeatures = (UcConfigurationsFeatures) o;
     return Objects.equals(this.paze, ucConfigurationsFeatures.paze) &&
         Objects.equals(this.clickToPay, ucConfigurationsFeatures.clickToPay) &&
-        Objects.equals(this.portfolioAccesstoSensitiveData, ucConfigurationsFeatures.portfolioAccesstoSensitiveData);
+        Objects.equals(this.portfolioAccesstoSensitiveData, ucConfigurationsFeatures.portfolioAccesstoSensitiveData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paze, clickToPay, portfolioAccesstoSensitiveData);
+    int hashCode = Objects.hash(paze, clickToPay, portfolioAccesstoSensitiveData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class UcConfigurationsFeatures {
     if (paze != null) sb.append("    paze: ").append(SENSITIVE_FIELD_PATTERN.matcher("paze").matches() ? "[REDACTED]" : toIndentedString(paze)).append("\n");
     if (clickToPay != null) sb.append("    clickToPay: ").append(SENSITIVE_FIELD_PATTERN.matcher("clickToPay").matches() ? "[REDACTED]" : toIndentedString(clickToPay)).append("\n");
     if (portfolioAccesstoSensitiveData != null) sb.append("    portfolioAccesstoSensitiveData: ").append(SENSITIVE_FIELD_PATTERN.matcher("portfolioAccesstoSensitiveData").matches() ? "[REDACTED]" : toIndentedString(portfolioAccesstoSensitiveData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class UcConfigurationsFeatures {
     if (paze != null) sb.append("    paze: ").append(toIndentedString(paze)).append("\n");
     if (clickToPay != null) sb.append("    clickToPay: ").append(toIndentedString(clickToPay)).append("\n");
     if (portfolioAccesstoSensitiveData != null) sb.append("    portfolioAccesstoSensitiveData: ").append(toIndentedString(portfolioAccesstoSensitiveData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

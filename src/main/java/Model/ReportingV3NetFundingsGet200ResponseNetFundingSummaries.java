@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3NetFundingsGet200ResponseNetFundingSummaries
  */
 
-public class ReportingV3NetFundingsGet200ResponseNetFundingSummaries {
+public class ReportingV3NetFundingsGet200ResponseNetFundingSummaries extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -214,12 +215,15 @@ public class ReportingV3NetFundingsGet200ResponseNetFundingSummaries {
         Objects.equals(this.settledCount, reportingV3NetFundingsGet200ResponseNetFundingSummaries.settledCount) &&
         Objects.equals(this.fundedCount, reportingV3NetFundingsGet200ResponseNetFundingSummaries.fundedCount) &&
         Objects.equals(this.fundedAmount, reportingV3NetFundingsGet200ResponseNetFundingSummaries.fundedAmount) &&
-        Objects.equals(this.currencyCode, reportingV3NetFundingsGet200ResponseNetFundingSummaries.currencyCode);
+        Objects.equals(this.currencyCode, reportingV3NetFundingsGet200ResponseNetFundingSummaries.currencyCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, paymentSubType, conveyedCount, conveyedAmount, settledCount, fundedCount, fundedAmount, currencyCode);
+    int hashCode = Objects.hash(type, paymentSubType, conveyedCount, conveyedAmount, settledCount, fundedCount, fundedAmount, currencyCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class ReportingV3NetFundingsGet200ResponseNetFundingSummaries {
     if (fundedCount != null) sb.append("    fundedCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundedCount").matches() ? "[REDACTED]" : toIndentedString(fundedCount)).append("\n");
     if (fundedAmount != null) sb.append("    fundedAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundedAmount").matches() ? "[REDACTED]" : toIndentedString(fundedAmount)).append("\n");
     if (currencyCode != null) sb.append("    currencyCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencyCode").matches() ? "[REDACTED]" : toIndentedString(currencyCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class ReportingV3NetFundingsGet200ResponseNetFundingSummaries {
     if (fundedCount != null) sb.append("    fundedCount: ").append(toIndentedString(fundedCount)).append("\n");
     if (fundedAmount != null) sb.append("    fundedAmount: ").append(toIndentedString(fundedAmount)).append("\n");
     if (currencyCode != null) sb.append("    currencyCode: ").append(toIndentedString(currencyCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

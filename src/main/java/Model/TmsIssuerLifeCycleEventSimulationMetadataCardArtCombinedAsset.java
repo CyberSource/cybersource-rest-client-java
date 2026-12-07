@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset
  */
 
-public class TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset {
+public class TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset extends ModelExtensions {
   @SerializedName("update")
   private String update = null;
 
@@ -60,12 +61,15 @@ public class TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset {
       return false;
     }
     TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset tmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset = (TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset) o;
-    return Objects.equals(this.update, tmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset.update);
+    return Objects.equals(this.update, tmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset.update) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(update);
+    int hashCode = Objects.hash(update);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset {
     sb.append("class TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset {\n");
     
     if (update != null) sb.append("    update: ").append(SENSITIVE_FIELD_PATTERN.matcher("update").matches() ? "[REDACTED]" : toIndentedString(update)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset {
     sb.append("class TmsIssuerLifeCycleEventSimulationMetadataCardArtCombinedAsset {\n");
     
     if (update != null) sb.append("    update: ").append(toIndentedString(update)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

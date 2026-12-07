@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessorInformationCardVerification
  */
 
-public class PtsV2PaymentsPost201ResponseProcessorInformationCardVerification {
+public class PtsV2PaymentsPost201ResponseProcessorInformationCardVerification extends ModelExtensions {
   @SerializedName("resultCode")
   private String resultCode = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationCardVerification {
     }
     PtsV2PaymentsPost201ResponseProcessorInformationCardVerification ptsV2PaymentsPost201ResponseProcessorInformationCardVerification = (PtsV2PaymentsPost201ResponseProcessorInformationCardVerification) o;
     return Objects.equals(this.resultCode, ptsV2PaymentsPost201ResponseProcessorInformationCardVerification.resultCode) &&
-        Objects.equals(this.resultCodeRaw, ptsV2PaymentsPost201ResponseProcessorInformationCardVerification.resultCodeRaw);
+        Objects.equals(this.resultCodeRaw, ptsV2PaymentsPost201ResponseProcessorInformationCardVerification.resultCodeRaw) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(resultCode, resultCodeRaw);
+    int hashCode = Objects.hash(resultCode, resultCodeRaw);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationCardVerification {
     
     if (resultCode != null) sb.append("    resultCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("resultCode").matches() ? "[REDACTED]" : toIndentedString(resultCode)).append("\n");
     if (resultCodeRaw != null) sb.append("    resultCodeRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("resultCodeRaw").matches() ? "[REDACTED]" : toIndentedString(resultCodeRaw)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationCardVerification {
     
     if (resultCode != null) sb.append("    resultCode: ").append(toIndentedString(resultCode)).append("\n");
     if (resultCodeRaw != null) sb.append("    resultCodeRaw: ").append(toIndentedString(resultCodeRaw)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

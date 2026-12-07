@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains address information related to the order
  */
 @ApiModel(description = "Contains address information related to the order")
 
-public class Riskv1liststypeentriesOrderInformationAddress {
+public class Riskv1liststypeentriesOrderInformationAddress extends ModelExtensions {
   @SerializedName("address1")
   private String address1 = null;
 
@@ -171,12 +172,15 @@ public class Riskv1liststypeentriesOrderInformationAddress {
         Objects.equals(this.locality, riskv1liststypeentriesOrderInformationAddress.locality) &&
         Objects.equals(this.country, riskv1liststypeentriesOrderInformationAddress.country) &&
         Objects.equals(this.administrativeArea, riskv1liststypeentriesOrderInformationAddress.administrativeArea) &&
-        Objects.equals(this.postalCode, riskv1liststypeentriesOrderInformationAddress.postalCode);
+        Objects.equals(this.postalCode, riskv1liststypeentriesOrderInformationAddress.postalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address1, address2, locality, country, administrativeArea, postalCode);
+    int hashCode = Objects.hash(address1, address2, locality, country, administrativeArea, postalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class Riskv1liststypeentriesOrderInformationAddress {
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("administrativeArea").matches() ? "[REDACTED]" : toIndentedString(administrativeArea)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class Riskv1liststypeentriesOrderInformationAddress {
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(toIndentedString(administrativeArea)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

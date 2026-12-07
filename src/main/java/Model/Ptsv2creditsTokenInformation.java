@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2creditsTokenInformation
  */
 
-public class Ptsv2creditsTokenInformation {
+public class Ptsv2creditsTokenInformation extends ModelExtensions {
   @SerializedName("jti")
   private String jti = null;
 
@@ -127,12 +128,15 @@ public class Ptsv2creditsTokenInformation {
     return Objects.equals(this.jti, ptsv2creditsTokenInformation.jti) &&
         Objects.equals(this.transientTokenJwt, ptsv2creditsTokenInformation.transientTokenJwt) &&
         Objects.equals(this.networkTokenOption, ptsv2creditsTokenInformation.networkTokenOption) &&
-        Objects.equals(this.tokenProvisioningInformation, ptsv2creditsTokenInformation.tokenProvisioningInformation);
+        Objects.equals(this.tokenProvisioningInformation, ptsv2creditsTokenInformation.tokenProvisioningInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(jti, transientTokenJwt, networkTokenOption, tokenProvisioningInformation);
+    int hashCode = Objects.hash(jti, transientTokenJwt, networkTokenOption, tokenProvisioningInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Ptsv2creditsTokenInformation {
     if (transientTokenJwt != null) sb.append("    transientTokenJwt: ").append(SENSITIVE_FIELD_PATTERN.matcher("transientTokenJwt").matches() ? "[REDACTED]" : toIndentedString(transientTokenJwt)).append("\n");
     if (networkTokenOption != null) sb.append("    networkTokenOption: ").append(SENSITIVE_FIELD_PATTERN.matcher("networkTokenOption").matches() ? "[REDACTED]" : toIndentedString(networkTokenOption)).append("\n");
     if (tokenProvisioningInformation != null) sb.append("    tokenProvisioningInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenProvisioningInformation").matches() ? "[REDACTED]" : toIndentedString(tokenProvisioningInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Ptsv2creditsTokenInformation {
     if (transientTokenJwt != null) sb.append("    transientTokenJwt: ").append(toIndentedString(transientTokenJwt)).append("\n");
     if (networkTokenOption != null) sb.append("    networkTokenOption: ").append(toIndentedString(networkTokenOption)).append("\n");
     if (tokenProvisioningInformation != null) sb.append("    tokenProvisioningInformation: ").append(toIndentedString(tokenProvisioningInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

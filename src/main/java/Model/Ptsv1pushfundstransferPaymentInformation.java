@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferPaymentInformation
  */
 
-public class Ptsv1pushfundstransferPaymentInformation {
+public class Ptsv1pushfundstransferPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Ptsv1pushfundstransferPaymentInformationCard card = null;
 
@@ -130,12 +131,15 @@ public class Ptsv1pushfundstransferPaymentInformation {
     return Objects.equals(this.card, ptsv1pushfundstransferPaymentInformation.card) &&
         Objects.equals(this.customer, ptsv1pushfundstransferPaymentInformation.customer) &&
         Objects.equals(this.paymentInstrument, ptsv1pushfundstransferPaymentInformation.paymentInstrument) &&
-        Objects.equals(this.instrumentIdentifier, ptsv1pushfundstransferPaymentInformation.instrumentIdentifier);
+        Objects.equals(this.instrumentIdentifier, ptsv1pushfundstransferPaymentInformation.instrumentIdentifier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, customer, paymentInstrument, instrumentIdentifier);
+    int hashCode = Objects.hash(card, customer, paymentInstrument, instrumentIdentifier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class Ptsv1pushfundstransferPaymentInformation {
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrument").matches() ? "[REDACTED]" : toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class Ptsv1pushfundstransferPaymentInformation {
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

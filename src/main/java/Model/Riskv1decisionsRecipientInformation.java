@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsRecipientInformation
  */
 
-public class Riskv1decisionsRecipientInformation {
+public class Riskv1decisionsRecipientInformation extends ModelExtensions {
   @SerializedName("email")
   private String email = null;
 
@@ -412,12 +413,15 @@ public class Riskv1decisionsRecipientInformation {
         Objects.equals(this.countryOfBirth, riskv1decisionsRecipientInformation.countryOfBirth) &&
         Objects.equals(this.occupation, riskv1decisionsRecipientInformation.occupation) &&
         Objects.equals(this.minorCountrySubdivisionCode, riskv1decisionsRecipientInformation.minorCountrySubdivisionCode) &&
-        Objects.equals(this.majorCountrySubdivisionCode, riskv1decisionsRecipientInformation.majorCountrySubdivisionCode);
+        Objects.equals(this.majorCountrySubdivisionCode, riskv1decisionsRecipientInformation.majorCountrySubdivisionCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(email, firstName, middleName, lastName, address1, locality, administrativeArea, country, phoneNumber, postalCode, accountId, accountType, nationality, countryOfBirth, occupation, minorCountrySubdivisionCode, majorCountrySubdivisionCode);
+    int hashCode = Objects.hash(email, firstName, middleName, lastName, address1, locality, administrativeArea, country, phoneNumber, postalCode, accountId, accountType, nationality, countryOfBirth, occupation, minorCountrySubdivisionCode, majorCountrySubdivisionCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -461,6 +465,7 @@ public class Riskv1decisionsRecipientInformation {
     if (occupation != null) sb.append("    occupation: ").append(SENSITIVE_FIELD_PATTERN.matcher("occupation").matches() ? "[REDACTED]" : toIndentedString(occupation)).append("\n");
     if (minorCountrySubdivisionCode != null) sb.append("    minorCountrySubdivisionCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("minorCountrySubdivisionCode").matches() ? "[REDACTED]" : toIndentedString(minorCountrySubdivisionCode)).append("\n");
     if (majorCountrySubdivisionCode != null) sb.append("    majorCountrySubdivisionCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("majorCountrySubdivisionCode").matches() ? "[REDACTED]" : toIndentedString(majorCountrySubdivisionCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -496,6 +501,7 @@ public class Riskv1decisionsRecipientInformation {
     if (occupation != null) sb.append("    occupation: ").append(toIndentedString(occupation)).append("\n");
     if (minorCountrySubdivisionCode != null) sb.append("    minorCountrySubdivisionCode: ").append(toIndentedString(minorCountrySubdivisionCode)).append("\n");
     if (majorCountrySubdivisionCode != null) sb.append("    majorCountrySubdivisionCode: ").append(toIndentedString(majorCountrySubdivisionCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

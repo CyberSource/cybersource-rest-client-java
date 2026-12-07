@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single product line item in a UCP session response.
  */
 @ApiModel(description = "A single product line item in a UCP session response.")
 
-public class UcpCheckoutSessionResponseLineItems {
+public class UcpCheckoutSessionResponseLineItems extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -139,12 +140,15 @@ public class UcpCheckoutSessionResponseLineItems {
     return Objects.equals(this.id, ucpCheckoutSessionResponseLineItems.id) &&
         Objects.equals(this.item, ucpCheckoutSessionResponseLineItems.item) &&
         Objects.equals(this.quantity, ucpCheckoutSessionResponseLineItems.quantity) &&
-        Objects.equals(this.totals, ucpCheckoutSessionResponseLineItems.totals);
+        Objects.equals(this.totals, ucpCheckoutSessionResponseLineItems.totals) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, item, quantity, totals);
+    int hashCode = Objects.hash(id, item, quantity, totals);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -175,6 +179,7 @@ public class UcpCheckoutSessionResponseLineItems {
     if (item != null) sb.append("    item: ").append(SENSITIVE_FIELD_PATTERN.matcher("item").matches() ? "[REDACTED]" : toIndentedString(item)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(SENSITIVE_FIELD_PATTERN.matcher("quantity").matches() ? "[REDACTED]" : toIndentedString(quantity)).append("\n");
     if (totals != null) sb.append("    totals: ").append(SENSITIVE_FIELD_PATTERN.matcher("totals").matches() ? "[REDACTED]" : toIndentedString(totals)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -197,6 +202,7 @@ public class UcpCheckoutSessionResponseLineItems {
     if (item != null) sb.append("    item: ").append(toIndentedString(item)).append("\n");
     if (quantity != null) sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     if (totals != null) sb.append("    totals: ").append(toIndentedString(totals)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

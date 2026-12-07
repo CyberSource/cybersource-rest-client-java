@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponseOrderInformationAmountDetails
  */
 
-public class CreateQueryApiResponseOrderInformationAmountDetails {
+public class CreateQueryApiResponseOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("authorizedAmount")
   private String authorizedAmount = null;
 
@@ -148,12 +149,15 @@ public class CreateQueryApiResponseOrderInformationAmountDetails {
         Objects.equals(this.currency, createQueryApiResponseOrderInformationAmountDetails.currency) &&
         Objects.equals(this.exchangeRate, createQueryApiResponseOrderInformationAmountDetails.exchangeRate) &&
         Objects.equals(this.totalAmount, createQueryApiResponseOrderInformationAmountDetails.totalAmount) &&
-        Objects.equals(this.settlementAmount, createQueryApiResponseOrderInformationAmountDetails.settlementAmount);
+        Objects.equals(this.settlementAmount, createQueryApiResponseOrderInformationAmountDetails.settlementAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authorizedAmount, currency, exchangeRate, totalAmount, settlementAmount);
+    int hashCode = Objects.hash(authorizedAmount, currency, exchangeRate, totalAmount, settlementAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class CreateQueryApiResponseOrderInformationAmountDetails {
     if (exchangeRate != null) sb.append("    exchangeRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("exchangeRate").matches() ? "[REDACTED]" : toIndentedString(exchangeRate)).append("\n");
     if (totalAmount != null) sb.append("    totalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalAmount").matches() ? "[REDACTED]" : toIndentedString(totalAmount)).append("\n");
     if (settlementAmount != null) sb.append("    settlementAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementAmount").matches() ? "[REDACTED]" : toIndentedString(settlementAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class CreateQueryApiResponseOrderInformationAmountDetails {
     if (exchangeRate != null) sb.append("    exchangeRate: ").append(toIndentedString(exchangeRate)).append("\n");
     if (totalAmount != null) sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     if (settlementAmount != null) sb.append("    settlementAmount: ").append(toIndentedString(settlementAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -29,12 +29,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsNetworkTokenServices
  */
 
-public class TmsNetworkTokenServices {
+public class TmsNetworkTokenServices extends ModelExtensions {
   @SerializedName("notifications")
   private TmsNetworkTokenServicesNotifications notifications = null;
 
@@ -176,12 +177,15 @@ public class TmsNetworkTokenServices {
         Objects.equals(this.synchronousProvisioning, tmsNetworkTokenServices.synchronousProvisioning) &&
         Objects.equals(this.visaTokenService, tmsNetworkTokenServices.visaTokenService) &&
         Objects.equals(this.mastercardDigitalEnablementService, tmsNetworkTokenServices.mastercardDigitalEnablementService) &&
-        Objects.equals(this.americanExpressTokenService, tmsNetworkTokenServices.americanExpressTokenService);
+        Objects.equals(this.americanExpressTokenService, tmsNetworkTokenServices.americanExpressTokenService) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(notifications, paymentCredentials, synchronousProvisioning, visaTokenService, mastercardDigitalEnablementService, americanExpressTokenService);
+    int hashCode = Objects.hash(notifications, paymentCredentials, synchronousProvisioning, visaTokenService, mastercardDigitalEnablementService, americanExpressTokenService);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -214,6 +218,7 @@ public class TmsNetworkTokenServices {
     if (visaTokenService != null) sb.append("    visaTokenService: ").append(SENSITIVE_FIELD_PATTERN.matcher("visaTokenService").matches() ? "[REDACTED]" : toIndentedString(visaTokenService)).append("\n");
     if (mastercardDigitalEnablementService != null) sb.append("    mastercardDigitalEnablementService: ").append(SENSITIVE_FIELD_PATTERN.matcher("mastercardDigitalEnablementService").matches() ? "[REDACTED]" : toIndentedString(mastercardDigitalEnablementService)).append("\n");
     if (americanExpressTokenService != null) sb.append("    americanExpressTokenService: ").append(SENSITIVE_FIELD_PATTERN.matcher("americanExpressTokenService").matches() ? "[REDACTED]" : toIndentedString(americanExpressTokenService)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -238,6 +243,7 @@ public class TmsNetworkTokenServices {
     if (visaTokenService != null) sb.append("    visaTokenService: ").append(toIndentedString(visaTokenService)).append("\n");
     if (mastercardDigitalEnablementService != null) sb.append("    mastercardDigitalEnablementService: ").append(toIndentedString(mastercardDigitalEnablementService)).append("\n");
     if (americanExpressTokenService != null) sb.append("    americanExpressTokenService: ").append(toIndentedString(americanExpressTokenService)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationMerchantApplication
  */
 
-public class UnderwritingConfigurationMerchantApplication {
+public class UnderwritingConfigurationMerchantApplication extends ModelExtensions {
   @SerializedName("applicationId")
   private String applicationId = null;
 
@@ -160,12 +161,15 @@ public class UnderwritingConfigurationMerchantApplication {
         Objects.equals(this.products, underwritingConfigurationMerchantApplication.products) &&
         Objects.equals(this.campaignId, underwritingConfigurationMerchantApplication.campaignId) &&
         Objects.equals(this.ocId, underwritingConfigurationMerchantApplication.ocId) &&
-        Objects.equals(this.resellerId, underwritingConfigurationMerchantApplication.resellerId);
+        Objects.equals(this.resellerId, underwritingConfigurationMerchantApplication.resellerId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(applicationId, applicationStatus, products, campaignId, ocId, resellerId);
+    int hashCode = Objects.hash(applicationId, applicationStatus, products, campaignId, ocId, resellerId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -198,6 +202,7 @@ public class UnderwritingConfigurationMerchantApplication {
     if (campaignId != null) sb.append("    campaignId: ").append(SENSITIVE_FIELD_PATTERN.matcher("campaignId").matches() ? "[REDACTED]" : toIndentedString(campaignId)).append("\n");
     if (ocId != null) sb.append("    ocId: ").append(SENSITIVE_FIELD_PATTERN.matcher("ocId").matches() ? "[REDACTED]" : toIndentedString(ocId)).append("\n");
     if (resellerId != null) sb.append("    resellerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("resellerId").matches() ? "[REDACTED]" : toIndentedString(resellerId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -222,6 +227,7 @@ public class UnderwritingConfigurationMerchantApplication {
     if (campaignId != null) sb.append("    campaignId: ").append(toIndentedString(campaignId)).append("\n");
     if (ocId != null) sb.append("    ocId: ").append(toIndentedString(ocId)).append("\n");
     if (resellerId != null) sb.append("    resellerId: ").append(toIndentedString(resellerId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

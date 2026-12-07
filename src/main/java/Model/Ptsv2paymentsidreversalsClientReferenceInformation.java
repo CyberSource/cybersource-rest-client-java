@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidreversalsClientReferenceInformation
  */
 
-public class Ptsv2paymentsidreversalsClientReferenceInformation {
+public class Ptsv2paymentsidreversalsClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -237,12 +238,15 @@ public class Ptsv2paymentsidreversalsClientReferenceInformation {
         Objects.equals(this.applicationVersion, ptsv2paymentsidreversalsClientReferenceInformation.applicationVersion) &&
         Objects.equals(this.applicationUser, ptsv2paymentsidreversalsClientReferenceInformation.applicationUser) &&
         Objects.equals(this.reconciliationId, ptsv2paymentsidreversalsClientReferenceInformation.reconciliationId) &&
-        Objects.equals(this.transactionId, ptsv2paymentsidreversalsClientReferenceInformation.transactionId);
+        Objects.equals(this.transactionId, ptsv2paymentsidreversalsClientReferenceInformation.transactionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, pausedRequestId, comments, partner, applicationName, applicationVersion, applicationUser, reconciliationId, transactionId);
+    int hashCode = Objects.hash(code, pausedRequestId, comments, partner, applicationName, applicationVersion, applicationUser, reconciliationId, transactionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class Ptsv2paymentsidreversalsClientReferenceInformation {
     if (applicationUser != null) sb.append("    applicationUser: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationUser").matches() ? "[REDACTED]" : toIndentedString(applicationUser)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class Ptsv2paymentsidreversalsClientReferenceInformation {
     if (applicationUser != null) sb.append("    applicationUser: ").append(toIndentedString(applicationUser)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

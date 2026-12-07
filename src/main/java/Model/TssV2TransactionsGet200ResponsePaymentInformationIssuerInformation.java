@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationIssuerInformation
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationIssuerInformation {
+public class TssV2TransactionsGet200ResponsePaymentInformationIssuerInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -148,12 +149,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationIssuerInformation 
         Objects.equals(this.country, tssV2TransactionsGet200ResponsePaymentInformationIssuerInformation.country) &&
         Objects.equals(this.binLength, tssV2TransactionsGet200ResponsePaymentInformationIssuerInformation.binLength) &&
         Objects.equals(this.phoneNumber, tssV2TransactionsGet200ResponsePaymentInformationIssuerInformation.phoneNumber) &&
-        Objects.equals(this.transactionInformation, tssV2TransactionsGet200ResponsePaymentInformationIssuerInformation.transactionInformation);
+        Objects.equals(this.transactionInformation, tssV2TransactionsGet200ResponsePaymentInformationIssuerInformation.transactionInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, country, binLength, phoneNumber, transactionInformation);
+    int hashCode = Objects.hash(name, country, binLength, phoneNumber, transactionInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationIssuerInformation 
     if (binLength != null) sb.append("    binLength: ").append(SENSITIVE_FIELD_PATTERN.matcher("binLength").matches() ? "[REDACTED]" : toIndentedString(binLength)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (transactionInformation != null) sb.append("    transactionInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionInformation").matches() ? "[REDACTED]" : toIndentedString(transactionInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationIssuerInformation 
     if (binLength != null) sb.append("    binLength: ").append(toIndentedString(binLength)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (transactionInformation != null) sb.append("    transactionInformation: ").append(toIndentedString(transactionInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

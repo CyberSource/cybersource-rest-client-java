@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The object holds http method and endpoint if the capture is called. 
  */
 @ApiModel(description = "The object holds http method and endpoint if the capture is called. ")
 
-public class CaseManagementActionsResponseEmbeddedCaptureLinksSelf {
+public class CaseManagementActionsResponseEmbeddedCaptureLinksSelf extends ModelExtensions {
   @SerializedName("href")
   private String href = null;
 
@@ -83,12 +84,15 @@ public class CaseManagementActionsResponseEmbeddedCaptureLinksSelf {
     }
     CaseManagementActionsResponseEmbeddedCaptureLinksSelf caseManagementActionsResponseEmbeddedCaptureLinksSelf = (CaseManagementActionsResponseEmbeddedCaptureLinksSelf) o;
     return Objects.equals(this.href, caseManagementActionsResponseEmbeddedCaptureLinksSelf.href) &&
-        Objects.equals(this.method, caseManagementActionsResponseEmbeddedCaptureLinksSelf.method);
+        Objects.equals(this.method, caseManagementActionsResponseEmbeddedCaptureLinksSelf.method) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, method);
+    int hashCode = Objects.hash(href, method);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class CaseManagementActionsResponseEmbeddedCaptureLinksSelf {
     
     if (href != null) sb.append("    href: ").append(SENSITIVE_FIELD_PATTERN.matcher("href").matches() ? "[REDACTED]" : toIndentedString(href)).append("\n");
     if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class CaseManagementActionsResponseEmbeddedCaptureLinksSelf {
     
     if (href != null) sb.append("    href: ").append(toIndentedString(href)).append("\n");
     if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1exportcomplianceinquiriesOrderInformationBillToCompany
  */
 
-public class Riskv1exportcomplianceinquiriesOrderInformationBillToCompany {
+public class Riskv1exportcomplianceinquiriesOrderInformationBillToCompany extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -60,12 +61,15 @@ public class Riskv1exportcomplianceinquiriesOrderInformationBillToCompany {
       return false;
     }
     Riskv1exportcomplianceinquiriesOrderInformationBillToCompany riskv1exportcomplianceinquiriesOrderInformationBillToCompany = (Riskv1exportcomplianceinquiriesOrderInformationBillToCompany) o;
-    return Objects.equals(this.name, riskv1exportcomplianceinquiriesOrderInformationBillToCompany.name);
+    return Objects.equals(this.name, riskv1exportcomplianceinquiriesOrderInformationBillToCompany.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name);
+    int hashCode = Objects.hash(name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Riskv1exportcomplianceinquiriesOrderInformationBillToCompany {
     sb.append("class Riskv1exportcomplianceinquiriesOrderInformationBillToCompany {\n");
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Riskv1exportcomplianceinquiriesOrderInformationBillToCompany {
     sb.append("class Riskv1exportcomplianceinquiriesOrderInformationBillToCompany {\n");
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

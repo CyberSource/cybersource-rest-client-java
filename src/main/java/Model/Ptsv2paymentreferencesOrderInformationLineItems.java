@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * List of the line items from the order, which are included in an invoice.
  */
 @ApiModel(description = "List of the line items from the order, which are included in an invoice.")
 
-public class Ptsv2paymentreferencesOrderInformationLineItems {
+public class Ptsv2paymentreferencesOrderInformationLineItems extends ModelExtensions {
   @SerializedName("productSku")
   private String productSku = null;
 
@@ -283,12 +284,15 @@ public class Ptsv2paymentreferencesOrderInformationLineItems {
         Objects.equals(this.taxRate, ptsv2paymentreferencesOrderInformationLineItems.taxRate) &&
         Objects.equals(this.totalAmount, ptsv2paymentreferencesOrderInformationLineItems.totalAmount) &&
         Objects.equals(this.productCode, ptsv2paymentreferencesOrderInformationLineItems.productCode) &&
-        Objects.equals(this.productDescription, ptsv2paymentreferencesOrderInformationLineItems.productDescription);
+        Objects.equals(this.productDescription, ptsv2paymentreferencesOrderInformationLineItems.productDescription) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productSku, productName, quantity, unitPrice, discountAmount, discountRate, taxAmount, taxRate, totalAmount, productCode, productDescription);
+    int hashCode = Objects.hash(productSku, productName, quantity, unitPrice, discountAmount, discountRate, taxAmount, taxRate, totalAmount, productCode, productDescription);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -326,6 +330,7 @@ public class Ptsv2paymentreferencesOrderInformationLineItems {
     if (totalAmount != null) sb.append("    totalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalAmount").matches() ? "[REDACTED]" : toIndentedString(totalAmount)).append("\n");
     if (productCode != null) sb.append("    productCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("productCode").matches() ? "[REDACTED]" : toIndentedString(productCode)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("productDescription").matches() ? "[REDACTED]" : toIndentedString(productDescription)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -355,6 +360,7 @@ public class Ptsv2paymentreferencesOrderInformationLineItems {
     if (totalAmount != null) sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     if (productCode != null) sb.append("    productCode: ").append(toIndentedString(productCode)).append("\n");
     if (productDescription != null) sb.append("    productDescription: ").append(toIndentedString(productDescription)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

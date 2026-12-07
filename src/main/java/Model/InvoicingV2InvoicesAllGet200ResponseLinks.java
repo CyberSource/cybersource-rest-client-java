@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoicesAllGet200ResponseLinks
  */
 
-public class InvoicingV2InvoicesAllGet200ResponseLinks {
+public class InvoicingV2InvoicesAllGet200ResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private PtsV2PaymentsPost201ResponseLinksSelf self = null;
 
@@ -127,12 +128,15 @@ public class InvoicingV2InvoicesAllGet200ResponseLinks {
     return Objects.equals(this.self, invoicingV2InvoicesAllGet200ResponseLinks.self) &&
         Objects.equals(this.update, invoicingV2InvoicesAllGet200ResponseLinks.update) &&
         Objects.equals(this.deliver, invoicingV2InvoicesAllGet200ResponseLinks.deliver) &&
-        Objects.equals(this.cancel, invoicingV2InvoicesAllGet200ResponseLinks.cancel);
+        Objects.equals(this.cancel, invoicingV2InvoicesAllGet200ResponseLinks.cancel) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, update, deliver, cancel);
+    int hashCode = Objects.hash(self, update, deliver, cancel);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class InvoicingV2InvoicesAllGet200ResponseLinks {
     if (update != null) sb.append("    update: ").append(SENSITIVE_FIELD_PATTERN.matcher("update").matches() ? "[REDACTED]" : toIndentedString(update)).append("\n");
     if (deliver != null) sb.append("    deliver: ").append(SENSITIVE_FIELD_PATTERN.matcher("deliver").matches() ? "[REDACTED]" : toIndentedString(deliver)).append("\n");
     if (cancel != null) sb.append("    cancel: ").append(SENSITIVE_FIELD_PATTERN.matcher("cancel").matches() ? "[REDACTED]" : toIndentedString(cancel)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class InvoicingV2InvoicesAllGet200ResponseLinks {
     if (update != null) sb.append("    update: ").append(toIndentedString(update)).append("\n");
     if (deliver != null) sb.append("    deliver: ").append(toIndentedString(deliver)).append("\n");
     if (cancel != null) sb.append("    cancel: ").append(toIndentedString(cancel)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

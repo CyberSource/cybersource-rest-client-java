@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsProductInformationSelectedProducts
  */
 
-public class Boardingv1registrationsProductInformationSelectedProducts {
+public class Boardingv1registrationsProductInformationSelectedProducts extends ModelExtensions {
   @SerializedName("payments")
   private PaymentsProducts payments = null;
 
@@ -130,12 +131,15 @@ public class Boardingv1registrationsProductInformationSelectedProducts {
     return Objects.equals(this.payments, boardingv1registrationsProductInformationSelectedProducts.payments) &&
         Objects.equals(this.risk, boardingv1registrationsProductInformationSelectedProducts.risk) &&
         Objects.equals(this.commerceSolutions, boardingv1registrationsProductInformationSelectedProducts.commerceSolutions) &&
-        Objects.equals(this.valueAddedServices, boardingv1registrationsProductInformationSelectedProducts.valueAddedServices);
+        Objects.equals(this.valueAddedServices, boardingv1registrationsProductInformationSelectedProducts.valueAddedServices) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(payments, risk, commerceSolutions, valueAddedServices);
+    int hashCode = Objects.hash(payments, risk, commerceSolutions, valueAddedServices);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class Boardingv1registrationsProductInformationSelectedProducts {
     if (risk != null) sb.append("    risk: ").append(SENSITIVE_FIELD_PATTERN.matcher("risk").matches() ? "[REDACTED]" : toIndentedString(risk)).append("\n");
     if (commerceSolutions != null) sb.append("    commerceSolutions: ").append(SENSITIVE_FIELD_PATTERN.matcher("commerceSolutions").matches() ? "[REDACTED]" : toIndentedString(commerceSolutions)).append("\n");
     if (valueAddedServices != null) sb.append("    valueAddedServices: ").append(SENSITIVE_FIELD_PATTERN.matcher("valueAddedServices").matches() ? "[REDACTED]" : toIndentedString(valueAddedServices)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class Boardingv1registrationsProductInformationSelectedProducts {
     if (risk != null) sb.append("    risk: ").append(toIndentedString(risk)).append("\n");
     if (commerceSolutions != null) sb.append("    commerceSolutions: ").append(toIndentedString(commerceSolutions)).append("\n");
     if (valueAddedServices != null) sb.append("    valueAddedServices: ").append(toIndentedString(valueAddedServices)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

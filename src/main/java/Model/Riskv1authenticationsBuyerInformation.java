@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsBuyerInformation
  */
 
-public class Riskv1authenticationsBuyerInformation {
+public class Riskv1authenticationsBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
 
@@ -137,12 +138,15 @@ public class Riskv1authenticationsBuyerInformation {
     return Objects.equals(this.merchantCustomerId, riskv1authenticationsBuyerInformation.merchantCustomerId) &&
         Objects.equals(this.personalIdentification, riskv1authenticationsBuyerInformation.personalIdentification) &&
         Objects.equals(this.mobilePhone, riskv1authenticationsBuyerInformation.mobilePhone) &&
-        Objects.equals(this.workPhone, riskv1authenticationsBuyerInformation.workPhone);
+        Objects.equals(this.workPhone, riskv1authenticationsBuyerInformation.workPhone) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId, personalIdentification, mobilePhone, workPhone);
+    int hashCode = Objects.hash(merchantCustomerId, personalIdentification, mobilePhone, workPhone);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -173,6 +177,7 @@ public class Riskv1authenticationsBuyerInformation {
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(SENSITIVE_FIELD_PATTERN.matcher("personalIdentification").matches() ? "[REDACTED]" : toIndentedString(personalIdentification)).append("\n");
     if (mobilePhone != null) sb.append("    mobilePhone: ").append(SENSITIVE_FIELD_PATTERN.matcher("mobilePhone").matches() ? "[REDACTED]" : toIndentedString(mobilePhone)).append("\n");
     if (workPhone != null) sb.append("    workPhone: ").append(SENSITIVE_FIELD_PATTERN.matcher("workPhone").matches() ? "[REDACTED]" : toIndentedString(workPhone)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -195,6 +200,7 @@ public class Riskv1authenticationsBuyerInformation {
     if (personalIdentification != null) sb.append("    personalIdentification: ").append(toIndentedString(personalIdentification)).append("\n");
     if (mobilePhone != null) sb.append("    mobilePhone: ").append(toIndentedString(mobilePhone)).append("\n");
     if (workPhone != null) sb.append("    workPhone: ").append(toIndentedString(workPhone)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

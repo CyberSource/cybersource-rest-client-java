@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsNetworkTokenServicesAmericanExpressTokenService
  */
 
-public class TmsNetworkTokenServicesAmericanExpressTokenService {
+public class TmsNetworkTokenServicesAmericanExpressTokenService extends ModelExtensions {
   @SerializedName("enableService")
   private Boolean enableService = null;
 
@@ -126,12 +127,15 @@ public class TmsNetworkTokenServicesAmericanExpressTokenService {
     return Objects.equals(this.enableService, tmsNetworkTokenServicesAmericanExpressTokenService.enableService) &&
         Objects.equals(this.enableTransactionalTokens, tmsNetworkTokenServicesAmericanExpressTokenService.enableTransactionalTokens) &&
         Objects.equals(this.tokenRequestorId, tmsNetworkTokenServicesAmericanExpressTokenService.tokenRequestorId) &&
-        Objects.equals(this.seNumber, tmsNetworkTokenServicesAmericanExpressTokenService.seNumber);
+        Objects.equals(this.seNumber, tmsNetworkTokenServicesAmericanExpressTokenService.seNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enableService, enableTransactionalTokens, tokenRequestorId, seNumber);
+    int hashCode = Objects.hash(enableService, enableTransactionalTokens, tokenRequestorId, seNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class TmsNetworkTokenServicesAmericanExpressTokenService {
     if (enableTransactionalTokens != null) sb.append("    enableTransactionalTokens: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableTransactionalTokens").matches() ? "[REDACTED]" : toIndentedString(enableTransactionalTokens)).append("\n");
     if (tokenRequestorId != null) sb.append("    tokenRequestorId: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenRequestorId").matches() ? "[REDACTED]" : toIndentedString(tokenRequestorId)).append("\n");
     if (seNumber != null) sb.append("    seNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("seNumber").matches() ? "[REDACTED]" : toIndentedString(seNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class TmsNetworkTokenServicesAmericanExpressTokenService {
     if (enableTransactionalTokens != null) sb.append("    enableTransactionalTokens: ").append(toIndentedString(enableTransactionalTokens)).append("\n");
     if (tokenRequestorId != null) sb.append("    tokenRequestorId: ").append(toIndentedString(tokenRequestorId)).append("\n");
     if (seNumber != null) sb.append("    seNumber: ").append(toIndentedString(seNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

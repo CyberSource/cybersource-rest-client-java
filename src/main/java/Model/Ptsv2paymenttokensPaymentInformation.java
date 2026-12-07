@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymenttokensPaymentInformation
  */
 
-public class Ptsv2paymenttokensPaymentInformation {
+public class Ptsv2paymenttokensPaymentInformation extends ModelExtensions {
   @SerializedName("paymentType")
   private Ptsv2refreshpaymentstatusidPaymentInformationPaymentType paymentType = null;
 
@@ -84,12 +85,15 @@ public class Ptsv2paymenttokensPaymentInformation {
     }
     Ptsv2paymenttokensPaymentInformation ptsv2paymenttokensPaymentInformation = (Ptsv2paymenttokensPaymentInformation) o;
     return Objects.equals(this.paymentType, ptsv2paymenttokensPaymentInformation.paymentType) &&
-        Objects.equals(this.tokenizedPaymentMethod, ptsv2paymenttokensPaymentInformation.tokenizedPaymentMethod);
+        Objects.equals(this.tokenizedPaymentMethod, ptsv2paymenttokensPaymentInformation.tokenizedPaymentMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentType, tokenizedPaymentMethod);
+    int hashCode = Objects.hash(paymentType, tokenizedPaymentMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Ptsv2paymenttokensPaymentInformation {
     
     if (paymentType != null) sb.append("    paymentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentType").matches() ? "[REDACTED]" : toIndentedString(paymentType)).append("\n");
     if (tokenizedPaymentMethod != null) sb.append("    tokenizedPaymentMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedPaymentMethod").matches() ? "[REDACTED]" : toIndentedString(tokenizedPaymentMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Ptsv2paymenttokensPaymentInformation {
     
     if (paymentType != null) sb.append("    paymentType: ").append(toIndentedString(paymentType)).append("\n");
     if (tokenizedPaymentMethod != null) sb.append("    tokenizedPaymentMethod: ").append(toIndentedString(tokenizedPaymentMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

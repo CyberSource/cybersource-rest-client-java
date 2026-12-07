@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DefaultPaymentInstrumentCardTokenizedInformation
  */
 
-public class DefaultPaymentInstrumentCardTokenizedInformation {
+public class DefaultPaymentInstrumentCardTokenizedInformation extends ModelExtensions {
   @SerializedName("requestorID")
   private String requestorID = null;
 
@@ -82,12 +83,15 @@ public class DefaultPaymentInstrumentCardTokenizedInformation {
     }
     DefaultPaymentInstrumentCardTokenizedInformation defaultPaymentInstrumentCardTokenizedInformation = (DefaultPaymentInstrumentCardTokenizedInformation) o;
     return Objects.equals(this.requestorID, defaultPaymentInstrumentCardTokenizedInformation.requestorID) &&
-        Objects.equals(this.transactionType, defaultPaymentInstrumentCardTokenizedInformation.transactionType);
+        Objects.equals(this.transactionType, defaultPaymentInstrumentCardTokenizedInformation.transactionType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestorID, transactionType);
+    int hashCode = Objects.hash(requestorID, transactionType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class DefaultPaymentInstrumentCardTokenizedInformation {
     
     if (requestorID != null) sb.append("    requestorID: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestorID").matches() ? "[REDACTED]" : toIndentedString(requestorID)).append("\n");
     if (transactionType != null) sb.append("    transactionType: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionType").matches() ? "[REDACTED]" : toIndentedString(transactionType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class DefaultPaymentInstrumentCardTokenizedInformation {
     
     if (requestorID != null) sb.append("    requestorID: ").append(toIndentedString(requestorID)).append("\n");
     if (transactionType != null) sb.append("    transactionType: ").append(toIndentedString(transactionType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

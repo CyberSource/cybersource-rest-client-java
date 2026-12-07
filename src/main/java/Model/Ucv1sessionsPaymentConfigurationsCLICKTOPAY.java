@@ -15,6 +15,8 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import Model.Ucv1sessionsPaymentConfigurationsCLICKTOPAYAuthenticationPreferences;
+import Model.Ucv1sessionsPaymentConfigurationsCLICKTOPAYNetworkConfigurationsAdditionalProperties;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -24,18 +26,30 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsPaymentConfigurationsCLICKTOPAY
  */
 
-public class Ucv1sessionsPaymentConfigurationsCLICKTOPAY {
+public class Ucv1sessionsPaymentConfigurationsCLICKTOPAY extends ModelExtensions {
   @SerializedName("autoCheckEnrollment")
   private Boolean autoCheckEnrollment = null;
 
   @SerializedName("allowedCardNetworks")
   private List<String> allowedCardNetworks = null;
+
+  @SerializedName("recognitionTokens")
+  private List<String> recognitionTokens = null;
+
+  @SerializedName("networkConfigurations")
+  private Map<String, Ucv1sessionsPaymentConfigurationsCLICKTOPAYNetworkConfigurationsAdditionalProperties> networkConfigurations = null;
+
+  @SerializedName("authenticationPreferences")
+  private Ucv1sessionsPaymentConfigurationsCLICKTOPAYAuthenticationPreferences authenticationPreferences = null;
 
   public Ucv1sessionsPaymentConfigurationsCLICKTOPAY autoCheckEnrollment(Boolean autoCheckEnrollment) {
     this.autoCheckEnrollment = autoCheckEnrollment;
@@ -81,6 +95,76 @@ public class Ucv1sessionsPaymentConfigurationsCLICKTOPAY {
     this.allowedCardNetworks = allowedCardNetworks;
   }
 
+  public Ucv1sessionsPaymentConfigurationsCLICKTOPAY recognitionTokens(List<String> recognitionTokens) {
+    this.recognitionTokens = recognitionTokens;
+    return this;
+  }
+
+  public Ucv1sessionsPaymentConfigurationsCLICKTOPAY addRecognitionTokensItem(String recognitionTokensItem) {
+    if (this.recognitionTokens == null) {
+      this.recognitionTokens = new ArrayList<String>();
+    }
+    this.recognitionTokens.add(recognitionTokensItem);
+    return this;
+  }
+
+   /**
+   * Merchant Recognition Tokens (MRT) issued to the merchant for a recognized returning Click to Pay consumer. Pass the MRT issued by the network SRC as received, unmodified. A maximum of 10 MRTs can be provided in a single Sessions request.&lt;br&gt;&lt;br&gt;  allowedPaymentTypes must include CLICKTOPAY for recognitionTokens to have any effect.&lt;br&gt;&lt;br&gt;  ⚠ MRTs are network-specific and are not interchangeable. A Visa MRT is recognised only by Visa and a Mastercard MRT only by Mastercard; one network cannot recognise the consumer from another network&#39;s token. Store the latest MRT returned for the consumer and send all of them (one per network) in recognitionTokens.&lt;br&gt;&lt;br&gt;  Where the MRT is returned: after a Click to Pay checkout, the new MRT is returned inside the transient token when a consumer selects to be recognized on that device. Decode the transient token JWT and read the top-level recognitionToken claim; store it against the consumer and send it back in recognitionTokens the next time a Click to Pay session is loaded for this consumer. The sample tokens are shortened placeholders. Replace them with real tokens returned in your Transient Token response.&lt;br&gt;&lt;br&gt;  Optional field. 
+   * @return recognitionTokens
+  **/
+  @ApiModelProperty(value = "Merchant Recognition Tokens (MRT) issued to the merchant for a recognized returning Click to Pay consumer. Pass the MRT issued by the network SRC as received, unmodified. A maximum of 10 MRTs can be provided in a single Sessions request.<br><br>  allowedPaymentTypes must include CLICKTOPAY for recognitionTokens to have any effect.<br><br>  ⚠ MRTs are network-specific and are not interchangeable. A Visa MRT is recognised only by Visa and a Mastercard MRT only by Mastercard; one network cannot recognise the consumer from another network's token. Store the latest MRT returned for the consumer and send all of them (one per network) in recognitionTokens.<br><br>  Where the MRT is returned: after a Click to Pay checkout, the new MRT is returned inside the transient token when a consumer selects to be recognized on that device. Decode the transient token JWT and read the top-level recognitionToken claim; store it against the consumer and send it back in recognitionTokens the next time a Click to Pay session is loaded for this consumer. The sample tokens are shortened placeholders. Replace them with real tokens returned in your Transient Token response.<br><br>  Optional field. ")
+  public List<String> getRecognitionTokens() {
+    return recognitionTokens;
+  }
+
+  public void setRecognitionTokens(List<String> recognitionTokens) {
+    this.recognitionTokens = recognitionTokens;
+  }
+
+  public Ucv1sessionsPaymentConfigurationsCLICKTOPAY networkConfigurations(Map<String, Ucv1sessionsPaymentConfigurationsCLICKTOPAYNetworkConfigurationsAdditionalProperties> networkConfigurations) {
+    this.networkConfigurations = networkConfigurations;
+    return this;
+  }
+
+  public Ucv1sessionsPaymentConfigurationsCLICKTOPAY putNetworkConfigurationsItem(String key, Ucv1sessionsPaymentConfigurationsCLICKTOPAYNetworkConfigurationsAdditionalProperties networkConfigurationsItem) {
+    if (this.networkConfigurations == null) {
+      this.networkConfigurations = new HashMap<String, Ucv1sessionsPaymentConfigurationsCLICKTOPAYNetworkConfigurationsAdditionalProperties>();
+    }
+    this.networkConfigurations.put(key, networkConfigurationsItem);
+    return this;
+  }
+
+   /**
+   * This is for the use case of Click to Pay performing Authentication only and has no linkage to Payer Authentication or using consumerAuthentication within Unified Checkout Complete Mandate.&lt;br&gt;&lt;br&gt;  networkConfigurations (optional): Per-network acquirer BIN and MID details used for Click to Pay authentication per Click to Pay configured card network. These values can be set in the Enterprise Business Centre (EBC), via Boarding API or passed in via this request. Where values exist within EBC and are passed into the Capture Context request, the Capture Context request will take priority and override EBC values. Supply a block only for the networks that need an override. acquirerBIN and acquirerMerchantId must be sent together for a network; one without the other is rejected. A network without a block uses the values that have been set in EBC or via the Boarding API.&lt;br&gt;&lt;br&gt;  ⚠ You must provide payloadRequested &#x3D; AUTHENTICATED along with the networkConfigurations values in order for Click to Pay to perform Authentication with the newly provided values. If these values are set and payloadRequested &#x3D; NON_AUTHENTICATED then the request is rejected. To suppress Click to Pay authentication when this has been enabled in EBC, send payloadRequested &#x3D; NON_AUTHENTICATED without networkConfigurations. Please note that this will only suppress Click to Pay Authentication and will not impact Payer Authentication or consumerAuthentication via Complete Mandate.&lt;br&gt;&lt;br&gt;  Optional field. 
+   * @return networkConfigurations
+  **/
+  @ApiModelProperty(value = "This is for the use case of Click to Pay performing Authentication only and has no linkage to Payer Authentication or using consumerAuthentication within Unified Checkout Complete Mandate.<br><br>  networkConfigurations (optional): Per-network acquirer BIN and MID details used for Click to Pay authentication per Click to Pay configured card network. These values can be set in the Enterprise Business Centre (EBC), via Boarding API or passed in via this request. Where values exist within EBC and are passed into the Capture Context request, the Capture Context request will take priority and override EBC values. Supply a block only for the networks that need an override. acquirerBIN and acquirerMerchantId must be sent together for a network; one without the other is rejected. A network without a block uses the values that have been set in EBC or via the Boarding API.<br><br>  ⚠ You must provide payloadRequested = AUTHENTICATED along with the networkConfigurations values in order for Click to Pay to perform Authentication with the newly provided values. If these values are set and payloadRequested = NON_AUTHENTICATED then the request is rejected. To suppress Click to Pay authentication when this has been enabled in EBC, send payloadRequested = NON_AUTHENTICATED without networkConfigurations. Please note that this will only suppress Click to Pay Authentication and will not impact Payer Authentication or consumerAuthentication via Complete Mandate.<br><br>  Optional field. ")
+  public Map<String, Ucv1sessionsPaymentConfigurationsCLICKTOPAYNetworkConfigurationsAdditionalProperties> getNetworkConfigurations() {
+    return networkConfigurations;
+  }
+
+  public void setNetworkConfigurations(Map<String, Ucv1sessionsPaymentConfigurationsCLICKTOPAYNetworkConfigurationsAdditionalProperties> networkConfigurations) {
+    this.networkConfigurations = networkConfigurations;
+  }
+
+  public Ucv1sessionsPaymentConfigurationsCLICKTOPAY authenticationPreferences(Ucv1sessionsPaymentConfigurationsCLICKTOPAYAuthenticationPreferences authenticationPreferences) {
+    this.authenticationPreferences = authenticationPreferences;
+    return this;
+  }
+
+   /**
+   * Get authenticationPreferences
+   * @return authenticationPreferences
+  **/
+  @ApiModelProperty(value = "")
+  public Ucv1sessionsPaymentConfigurationsCLICKTOPAYAuthenticationPreferences getAuthenticationPreferences() {
+    return authenticationPreferences;
+  }
+
+  public void setAuthenticationPreferences(Ucv1sessionsPaymentConfigurationsCLICKTOPAYAuthenticationPreferences authenticationPreferences) {
+    this.authenticationPreferences = authenticationPreferences;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -92,12 +176,18 @@ public class Ucv1sessionsPaymentConfigurationsCLICKTOPAY {
     }
     Ucv1sessionsPaymentConfigurationsCLICKTOPAY ucv1sessionsPaymentConfigurationsCLICKTOPAY = (Ucv1sessionsPaymentConfigurationsCLICKTOPAY) o;
     return Objects.equals(this.autoCheckEnrollment, ucv1sessionsPaymentConfigurationsCLICKTOPAY.autoCheckEnrollment) &&
-        Objects.equals(this.allowedCardNetworks, ucv1sessionsPaymentConfigurationsCLICKTOPAY.allowedCardNetworks);
+        Objects.equals(this.allowedCardNetworks, ucv1sessionsPaymentConfigurationsCLICKTOPAY.allowedCardNetworks) &&
+        Objects.equals(this.recognitionTokens, ucv1sessionsPaymentConfigurationsCLICKTOPAY.recognitionTokens) &&
+        Objects.equals(this.networkConfigurations, ucv1sessionsPaymentConfigurationsCLICKTOPAY.networkConfigurations) &&
+        Objects.equals(this.authenticationPreferences, ucv1sessionsPaymentConfigurationsCLICKTOPAY.authenticationPreferences) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(autoCheckEnrollment, allowedCardNetworks);
+    int hashCode = Objects.hash(autoCheckEnrollment, allowedCardNetworks, recognitionTokens, networkConfigurations, authenticationPreferences);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -126,6 +216,10 @@ public class Ucv1sessionsPaymentConfigurationsCLICKTOPAY {
     
     if (autoCheckEnrollment != null) sb.append("    autoCheckEnrollment: ").append(SENSITIVE_FIELD_PATTERN.matcher("autoCheckEnrollment").matches() ? "[REDACTED]" : toIndentedString(autoCheckEnrollment)).append("\n");
     if (allowedCardNetworks != null) sb.append("    allowedCardNetworks: ").append(SENSITIVE_FIELD_PATTERN.matcher("allowedCardNetworks").matches() ? "[REDACTED]" : toIndentedString(allowedCardNetworks)).append("\n");
+    if (recognitionTokens != null) sb.append("    recognitionTokens: ").append(SENSITIVE_FIELD_PATTERN.matcher("recognitionTokens").matches() ? "[REDACTED]" : toIndentedString(recognitionTokens)).append("\n");
+    if (networkConfigurations != null) sb.append("    networkConfigurations: ").append(SENSITIVE_FIELD_PATTERN.matcher("networkConfigurations").matches() ? "[REDACTED]" : toIndentedString(networkConfigurations)).append("\n");
+    if (authenticationPreferences != null) sb.append("    authenticationPreferences: ").append(SENSITIVE_FIELD_PATTERN.matcher("authenticationPreferences").matches() ? "[REDACTED]" : toIndentedString(authenticationPreferences)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -146,6 +240,10 @@ public class Ucv1sessionsPaymentConfigurationsCLICKTOPAY {
     
     if (autoCheckEnrollment != null) sb.append("    autoCheckEnrollment: ").append(toIndentedString(autoCheckEnrollment)).append("\n");
     if (allowedCardNetworks != null) sb.append("    allowedCardNetworks: ").append(toIndentedString(allowedCardNetworks)).append("\n");
+    if (recognitionTokens != null) sb.append("    recognitionTokens: ").append(toIndentedString(recognitionTokens)).append("\n");
+    if (networkConfigurations != null) sb.append("    networkConfigurations: ").append(toIndentedString(networkConfigurations)).append("\n");
+    if (authenticationPreferences != null) sb.append("    authenticationPreferences: ").append(toIndentedString(authenticationPreferences)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

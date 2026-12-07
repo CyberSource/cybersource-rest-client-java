@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsCapturesPost201ResponseProcessorInformation
  */
 
-public class PtsV2PaymentsCapturesPost201ResponseProcessorInformation {
+public class PtsV2PaymentsCapturesPost201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("transactionId")
   private String transactionId = null;
 
@@ -193,12 +194,15 @@ public class PtsV2PaymentsCapturesPost201ResponseProcessorInformation {
         Objects.equals(this.responseCode, ptsV2PaymentsCapturesPost201ResponseProcessorInformation.responseCode) &&
         Objects.equals(this.providerResponse, ptsV2PaymentsCapturesPost201ResponseProcessorInformation.providerResponse) &&
         Objects.equals(this.updateTimeUtc, ptsV2PaymentsCapturesPost201ResponseProcessorInformation.updateTimeUtc) &&
-        Objects.equals(this.network, ptsV2PaymentsCapturesPost201ResponseProcessorInformation.network);
+        Objects.equals(this.network, ptsV2PaymentsCapturesPost201ResponseProcessorInformation.network) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, networkTransactionId, responseDetails, responseCode, providerResponse, updateTimeUtc, network);
+    int hashCode = Objects.hash(transactionId, networkTransactionId, responseDetails, responseCode, providerResponse, updateTimeUtc, network);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class PtsV2PaymentsCapturesPost201ResponseProcessorInformation {
     if (providerResponse != null) sb.append("    providerResponse: ").append(SENSITIVE_FIELD_PATTERN.matcher("providerResponse").matches() ? "[REDACTED]" : toIndentedString(providerResponse)).append("\n");
     if (updateTimeUtc != null) sb.append("    updateTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("updateTimeUtc").matches() ? "[REDACTED]" : toIndentedString(updateTimeUtc)).append("\n");
     if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class PtsV2PaymentsCapturesPost201ResponseProcessorInformation {
     if (providerResponse != null) sb.append("    providerResponse: ").append(toIndentedString(providerResponse)).append("\n");
     if (updateTimeUtc != null) sb.append("    updateTimeUtc: ").append(toIndentedString(updateTimeUtc)).append("\n");
     if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskAccount
  */
 
-public class UnifiedriskAccount {
+public class UnifiedriskAccount extends ModelExtensions {
   @SerializedName("sourceOfFunds")
   private String sourceOfFunds = null;
 
@@ -60,12 +61,15 @@ public class UnifiedriskAccount {
       return false;
     }
     UnifiedriskAccount unifiedriskAccount = (UnifiedriskAccount) o;
-    return Objects.equals(this.sourceOfFunds, unifiedriskAccount.sourceOfFunds);
+    return Objects.equals(this.sourceOfFunds, unifiedriskAccount.sourceOfFunds) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sourceOfFunds);
+    int hashCode = Objects.hash(sourceOfFunds);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class UnifiedriskAccount {
     sb.append("class UnifiedriskAccount {\n");
     
     if (sourceOfFunds != null) sb.append("    sourceOfFunds: ").append(SENSITIVE_FIELD_PATTERN.matcher("sourceOfFunds").matches() ? "[REDACTED]" : toIndentedString(sourceOfFunds)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class UnifiedriskAccount {
     sb.append("class UnifiedriskAccount {\n");
     
     if (sourceOfFunds != null) sb.append("    sourceOfFunds: ").append(toIndentedString(sourceOfFunds)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

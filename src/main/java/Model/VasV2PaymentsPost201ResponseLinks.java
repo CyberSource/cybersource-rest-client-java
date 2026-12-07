@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VasV2PaymentsPost201ResponseLinks
  */
 
-public class VasV2PaymentsPost201ResponseLinks {
+public class VasV2PaymentsPost201ResponseLinks extends ModelExtensions {
   @SerializedName("void")
   private PtsV2PaymentsPost201ResponseLinksSelf _void = null;
 
@@ -61,12 +62,15 @@ public class VasV2PaymentsPost201ResponseLinks {
       return false;
     }
     VasV2PaymentsPost201ResponseLinks vasV2PaymentsPost201ResponseLinks = (VasV2PaymentsPost201ResponseLinks) o;
-    return Objects.equals(this._void, vasV2PaymentsPost201ResponseLinks._void);
+    return Objects.equals(this._void, vasV2PaymentsPost201ResponseLinks._void) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(_void);
+    int hashCode = Objects.hash(_void);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class VasV2PaymentsPost201ResponseLinks {
     sb.append("class VasV2PaymentsPost201ResponseLinks {\n");
     
     if (_void != null) sb.append("    _void: ").append(SENSITIVE_FIELD_PATTERN.matcher("_void").matches() ? "[REDACTED]" : toIndentedString(_void)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class VasV2PaymentsPost201ResponseLinks {
     sb.append("class VasV2PaymentsPost201ResponseLinks {\n");
     
     if (_void != null) sb.append("    _void: ").append(toIndentedString(_void)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

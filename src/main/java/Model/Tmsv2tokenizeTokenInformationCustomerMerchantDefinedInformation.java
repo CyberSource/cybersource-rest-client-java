@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation
  */
 
-public class Tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation {
+public class Tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -82,12 +83,15 @@ public class Tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation {
     }
     Tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation = (Tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation) o;
     return Objects.equals(this.name, tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation.name) &&
-        Objects.equals(this.value, tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation.value);
+        Objects.equals(this.value, tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation.value) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, value);
+    int hashCode = Objects.hash(name, value);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation {
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Tmsv2tokenizeTokenInformationCustomerMerchantDefinedInformation {
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

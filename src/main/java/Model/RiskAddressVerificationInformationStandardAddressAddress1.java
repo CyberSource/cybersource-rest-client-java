@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskAddressVerificationInformationStandardAddressAddress1
  */
 
-public class RiskAddressVerificationInformationStandardAddressAddress1 {
+public class RiskAddressVerificationInformationStandardAddressAddress1 extends ModelExtensions {
   @SerializedName("withApartment")
   private String withApartment = null;
 
@@ -82,12 +83,15 @@ public class RiskAddressVerificationInformationStandardAddressAddress1 {
     }
     RiskAddressVerificationInformationStandardAddressAddress1 riskAddressVerificationInformationStandardAddressAddress1 = (RiskAddressVerificationInformationStandardAddressAddress1) o;
     return Objects.equals(this.withApartment, riskAddressVerificationInformationStandardAddressAddress1.withApartment) &&
-        Objects.equals(this.withoutApartment, riskAddressVerificationInformationStandardAddressAddress1.withoutApartment);
+        Objects.equals(this.withoutApartment, riskAddressVerificationInformationStandardAddressAddress1.withoutApartment) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(withApartment, withoutApartment);
+    int hashCode = Objects.hash(withApartment, withoutApartment);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class RiskAddressVerificationInformationStandardAddressAddress1 {
     
     if (withApartment != null) sb.append("    withApartment: ").append(SENSITIVE_FIELD_PATTERN.matcher("withApartment").matches() ? "[REDACTED]" : toIndentedString(withApartment)).append("\n");
     if (withoutApartment != null) sb.append("    withoutApartment: ").append(SENSITIVE_FIELD_PATTERN.matcher("withoutApartment").matches() ? "[REDACTED]" : toIndentedString(withoutApartment)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class RiskAddressVerificationInformationStandardAddressAddress1 {
     
     if (withApartment != null) sb.append("    withApartment: ").append(toIndentedString(withApartment)).append("\n");
     if (withoutApartment != null) sb.append("    withoutApartment: ").append(toIndentedString(withoutApartment)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

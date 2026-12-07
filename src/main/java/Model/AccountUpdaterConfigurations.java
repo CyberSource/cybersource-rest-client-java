@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AccountUpdaterConfigurations
  */
 
-public class AccountUpdaterConfigurations {
+public class AccountUpdaterConfigurations extends ModelExtensions {
   @SerializedName("masterCard")
   private AccountUpdaterConfigurationsMasterCard masterCard = null;
 
@@ -156,12 +157,15 @@ public class AccountUpdaterConfigurations {
         Objects.equals(this.visa, accountUpdaterConfigurations.visa) &&
         Objects.equals(this.amex, accountUpdaterConfigurations.amex) &&
         Objects.equals(this.preferredDay, accountUpdaterConfigurations.preferredDay) &&
-        Objects.equals(this.daysWindow, accountUpdaterConfigurations.daysWindow);
+        Objects.equals(this.daysWindow, accountUpdaterConfigurations.daysWindow) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(masterCard, visa, amex, preferredDay, daysWindow);
+    int hashCode = Objects.hash(masterCard, visa, amex, preferredDay, daysWindow);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -193,6 +197,7 @@ public class AccountUpdaterConfigurations {
     if (amex != null) sb.append("    amex: ").append(SENSITIVE_FIELD_PATTERN.matcher("amex").matches() ? "[REDACTED]" : toIndentedString(amex)).append("\n");
     if (preferredDay != null) sb.append("    preferredDay: ").append(SENSITIVE_FIELD_PATTERN.matcher("preferredDay").matches() ? "[REDACTED]" : toIndentedString(preferredDay)).append("\n");
     if (daysWindow != null) sb.append("    daysWindow: ").append(SENSITIVE_FIELD_PATTERN.matcher("daysWindow").matches() ? "[REDACTED]" : toIndentedString(daysWindow)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -216,6 +221,7 @@ public class AccountUpdaterConfigurations {
     if (amex != null) sb.append("    amex: ").append(toIndentedString(amex)).append("\n");
     if (preferredDay != null) sb.append("    preferredDay: ").append(toIndentedString(preferredDay)).append("\n");
     if (daysWindow != null) sb.append("    daysWindow: ").append(toIndentedString(daysWindow)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

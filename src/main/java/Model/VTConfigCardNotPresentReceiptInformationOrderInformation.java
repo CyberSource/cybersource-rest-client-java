@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VTConfigCardNotPresentReceiptInformationOrderInformation
  */
 
-public class VTConfigCardNotPresentReceiptInformationOrderInformation {
+public class VTConfigCardNotPresentReceiptInformationOrderInformation extends ModelExtensions {
   @SerializedName("emailAliasName")
   private String emailAliasName = null;
 
@@ -82,12 +83,15 @@ public class VTConfigCardNotPresentReceiptInformationOrderInformation {
     }
     VTConfigCardNotPresentReceiptInformationOrderInformation vtConfigCardNotPresentReceiptInformationOrderInformation = (VTConfigCardNotPresentReceiptInformationOrderInformation) o;
     return Objects.equals(this.emailAliasName, vtConfigCardNotPresentReceiptInformationOrderInformation.emailAliasName) &&
-        Objects.equals(this.customReplyToEmailAddress, vtConfigCardNotPresentReceiptInformationOrderInformation.customReplyToEmailAddress);
+        Objects.equals(this.customReplyToEmailAddress, vtConfigCardNotPresentReceiptInformationOrderInformation.customReplyToEmailAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(emailAliasName, customReplyToEmailAddress);
+    int hashCode = Objects.hash(emailAliasName, customReplyToEmailAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class VTConfigCardNotPresentReceiptInformationOrderInformation {
     
     if (emailAliasName != null) sb.append("    emailAliasName: ").append(SENSITIVE_FIELD_PATTERN.matcher("emailAliasName").matches() ? "[REDACTED]" : toIndentedString(emailAliasName)).append("\n");
     if (customReplyToEmailAddress != null) sb.append("    customReplyToEmailAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("customReplyToEmailAddress").matches() ? "[REDACTED]" : toIndentedString(customReplyToEmailAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class VTConfigCardNotPresentReceiptInformationOrderInformation {
     
     if (emailAliasName != null) sb.append("    emailAliasName: ").append(toIndentedString(emailAliasName)).append("\n");
     if (customReplyToEmailAddress != null) sb.append("    customReplyToEmailAddress: ").append(toIndentedString(customReplyToEmailAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

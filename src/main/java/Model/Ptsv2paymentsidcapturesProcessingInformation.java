@@ -30,12 +30,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesProcessingInformation
  */
 
-public class Ptsv2paymentsidcapturesProcessingInformation {
+public class Ptsv2paymentsidcapturesProcessingInformation extends ModelExtensions {
   @SerializedName("paymentSolution")
   private String paymentSolution = null;
 
@@ -383,12 +384,15 @@ public class Ptsv2paymentsidcapturesProcessingInformation {
         Objects.equals(this.loanOptions, ptsv2paymentsidcapturesProcessingInformation.loanOptions) &&
         Objects.equals(this.payByPointsIndicator, ptsv2paymentsidcapturesProcessingInformation.payByPointsIndicator) &&
         Objects.equals(this.actionList, ptsv2paymentsidcapturesProcessingInformation.actionList) &&
-        Objects.equals(this.japanPaymentOptions, ptsv2paymentsidcapturesProcessingInformation.japanPaymentOptions);
+        Objects.equals(this.japanPaymentOptions, ptsv2paymentsidcapturesProcessingInformation.japanPaymentOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentSolution, reconciliationId, linkId, reportGroup, visaCheckoutId, purchaseLevel, industryDataType, digitalServiceIndicator, issuer, authorizationOptions, captureOptions, loanOptions, payByPointsIndicator, actionList, japanPaymentOptions);
+    int hashCode = Objects.hash(paymentSolution, reconciliationId, linkId, reportGroup, visaCheckoutId, purchaseLevel, industryDataType, digitalServiceIndicator, issuer, authorizationOptions, captureOptions, loanOptions, payByPointsIndicator, actionList, japanPaymentOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -430,6 +434,7 @@ public class Ptsv2paymentsidcapturesProcessingInformation {
     if (payByPointsIndicator != null) sb.append("    payByPointsIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("payByPointsIndicator").matches() ? "[REDACTED]" : toIndentedString(payByPointsIndicator)).append("\n");
     if (actionList != null) sb.append("    actionList: ").append(SENSITIVE_FIELD_PATTERN.matcher("actionList").matches() ? "[REDACTED]" : toIndentedString(actionList)).append("\n");
     if (japanPaymentOptions != null) sb.append("    japanPaymentOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("japanPaymentOptions").matches() ? "[REDACTED]" : toIndentedString(japanPaymentOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -463,6 +468,7 @@ public class Ptsv2paymentsidcapturesProcessingInformation {
     if (payByPointsIndicator != null) sb.append("    payByPointsIndicator: ").append(toIndentedString(payByPointsIndicator)).append("\n");
     if (actionList != null) sb.append("    actionList: ").append(toIndentedString(actionList)).append("\n");
     if (japanPaymentOptions != null) sb.append("    japanPaymentOptions: ").append(toIndentedString(japanPaymentOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

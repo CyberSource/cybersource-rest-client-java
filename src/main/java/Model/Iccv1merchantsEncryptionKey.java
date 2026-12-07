@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Public encryption key used to wrap payment credentials when &#x60;paymentPayloadType&#x60; is ***ENCRYPTED***. Not required for UNENCRYPTED delivery.
  */
 @ApiModel(description = "Public encryption key used to wrap payment credentials when `paymentPayloadType` is ***ENCRYPTED***. Not required for UNENCRYPTED delivery.")
 
-public class Iccv1merchantsEncryptionKey {
+public class Iccv1merchantsEncryptionKey extends ModelExtensions {
   @SerializedName("keyName")
   private String keyName = null;
 
@@ -150,12 +151,15 @@ public class Iccv1merchantsEncryptionKey {
         Objects.equals(this.encryptionKey, iccv1merchantsEncryptionKey.encryptionKey) &&
         Objects.equals(this.algorithm, iccv1merchantsEncryptionKey.algorithm) &&
         Objects.equals(this.encryptionType, iccv1merchantsEncryptionKey.encryptionType) &&
-        Objects.equals(this.expirationDate, iccv1merchantsEncryptionKey.expirationDate);
+        Objects.equals(this.expirationDate, iccv1merchantsEncryptionKey.expirationDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(keyName, encryptionKey, algorithm, encryptionType, expirationDate);
+    int hashCode = Objects.hash(keyName, encryptionKey, algorithm, encryptionType, expirationDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class Iccv1merchantsEncryptionKey {
     if (algorithm != null) sb.append("    algorithm: ").append(SENSITIVE_FIELD_PATTERN.matcher("algorithm").matches() ? "[REDACTED]" : toIndentedString(algorithm)).append("\n");
     if (encryptionType != null) sb.append("    encryptionType: ").append(SENSITIVE_FIELD_PATTERN.matcher("encryptionType").matches() ? "[REDACTED]" : toIndentedString(encryptionType)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationDate").matches() ? "[REDACTED]" : toIndentedString(expirationDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class Iccv1merchantsEncryptionKey {
     if (algorithm != null) sb.append("    algorithm: ").append(toIndentedString(algorithm)).append("\n");
     if (encryptionType != null) sb.append("    encryptionType: ").append(toIndentedString(encryptionType)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

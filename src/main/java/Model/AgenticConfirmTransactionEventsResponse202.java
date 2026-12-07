@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticConfirmTransactionEventsResponse202
  */
 
-public class AgenticConfirmTransactionEventsResponse202 {
+public class AgenticConfirmTransactionEventsResponse202 extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
@@ -60,12 +61,15 @@ public class AgenticConfirmTransactionEventsResponse202 {
       return false;
     }
     AgenticConfirmTransactionEventsResponse202 agenticConfirmTransactionEventsResponse202 = (AgenticConfirmTransactionEventsResponse202) o;
-    return Objects.equals(this.clientCorrelationId, agenticConfirmTransactionEventsResponse202.clientCorrelationId);
+    return Objects.equals(this.clientCorrelationId, agenticConfirmTransactionEventsResponse202.clientCorrelationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId);
+    int hashCode = Objects.hash(clientCorrelationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class AgenticConfirmTransactionEventsResponse202 {
     sb.append("class AgenticConfirmTransactionEventsResponse202 {\n");
     
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientCorrelationId").matches() ? "[REDACTED]" : toIndentedString(clientCorrelationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class AgenticConfirmTransactionEventsResponse202 {
     sb.append("class AgenticConfirmTransactionEventsResponse202 {\n");
     
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(toIndentedString(clientCorrelationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

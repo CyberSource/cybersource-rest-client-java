@@ -27,13 +27,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment information for account validation. Either tokenized payment data or bank account details must be provided, but not both. When token information is provided, the bank object becomes optional. Only one token type may be included per request. 
  */
 @ApiModel(description = "Payment information for account validation. Either tokenized payment data or bank account details must be provided, but not both. When token information is provided, the bank object becomes optional. Only one token type may be included per request. ")
 
-public class Bavsv1accountvalidationsPaymentInformation {
+public class Bavsv1accountvalidationsPaymentInformation extends ModelExtensions {
   @SerializedName("customer")
   private Bavsv1accountvalidationsPaymentInformationCustomer customer = null;
 
@@ -131,12 +132,15 @@ public class Bavsv1accountvalidationsPaymentInformation {
     return Objects.equals(this.customer, bavsv1accountvalidationsPaymentInformation.customer) &&
         Objects.equals(this.paymentInstrument, bavsv1accountvalidationsPaymentInformation.paymentInstrument) &&
         Objects.equals(this.instrumentIdentifier, bavsv1accountvalidationsPaymentInformation.instrumentIdentifier) &&
-        Objects.equals(this.bank, bavsv1accountvalidationsPaymentInformation.bank);
+        Objects.equals(this.bank, bavsv1accountvalidationsPaymentInformation.bank) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customer, paymentInstrument, instrumentIdentifier, bank);
+    int hashCode = Objects.hash(customer, paymentInstrument, instrumentIdentifier, bank);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -167,6 +171,7 @@ public class Bavsv1accountvalidationsPaymentInformation {
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrument").matches() ? "[REDACTED]" : toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
     if (bank != null) sb.append("    bank: ").append(SENSITIVE_FIELD_PATTERN.matcher("bank").matches() ? "[REDACTED]" : toIndentedString(bank)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -189,6 +194,7 @@ public class Bavsv1accountvalidationsPaymentInformation {
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
     if (bank != null) sb.append("    bank: ").append(toIndentedString(bank)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

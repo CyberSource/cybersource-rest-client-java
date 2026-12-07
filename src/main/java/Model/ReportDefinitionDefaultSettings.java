@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportDefinitionDefaultSettings
  */
 
-public class ReportDefinitionDefaultSettings {
+public class ReportDefinitionDefaultSettings extends ModelExtensions {
   @SerializedName("reportMimeType")
   private String reportMimeType = null;
 
@@ -226,12 +227,15 @@ public class ReportDefinitionDefaultSettings {
         Objects.equals(this.startTime, reportDefinitionDefaultSettings.startTime) &&
         Objects.equals(this.startDay, reportDefinitionDefaultSettings.startDay) &&
         Objects.equals(this.reportFilters, reportDefinitionDefaultSettings.reportFilters) &&
-        Objects.equals(this.reportPreferences, reportDefinitionDefaultSettings.reportPreferences);
+        Objects.equals(this.reportPreferences, reportDefinitionDefaultSettings.reportPreferences) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reportMimeType, reportFrequency, reportName, timezone, startTime, startDay, reportFilters, reportPreferences);
+    int hashCode = Objects.hash(reportMimeType, reportFrequency, reportName, timezone, startTime, startDay, reportFilters, reportPreferences);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -266,6 +270,7 @@ public class ReportDefinitionDefaultSettings {
     if (startDay != null) sb.append("    startDay: ").append(SENSITIVE_FIELD_PATTERN.matcher("startDay").matches() ? "[REDACTED]" : toIndentedString(startDay)).append("\n");
     if (reportFilters != null) sb.append("    reportFilters: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportFilters").matches() ? "[REDACTED]" : toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportPreferences").matches() ? "[REDACTED]" : toIndentedString(reportPreferences)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -292,6 +297,7 @@ public class ReportDefinitionDefaultSettings {
     if (startDay != null) sb.append("    startDay: ").append(toIndentedString(startDay)).append("\n");
     if (reportFilters != null) sb.append("    reportFilters: ").append(toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(toIndentedString(reportPreferences)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

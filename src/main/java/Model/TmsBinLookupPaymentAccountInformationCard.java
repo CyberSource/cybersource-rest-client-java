@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsBinLookupPaymentAccountInformationCard
  */
 
-public class TmsBinLookupPaymentAccountInformationCard {
+public class TmsBinLookupPaymentAccountInformationCard extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -181,12 +182,15 @@ public class TmsBinLookupPaymentAccountInformationCard {
         Objects.equals(this.currency, tmsBinLookupPaymentAccountInformationCard.currency) &&
         Objects.equals(this.maxLength, tmsBinLookupPaymentAccountInformationCard.maxLength) &&
         Objects.equals(this.credentialType, tmsBinLookupPaymentAccountInformationCard.credentialType) &&
-        Objects.equals(this.brands, tmsBinLookupPaymentAccountInformationCard.brands);
+        Objects.equals(this.brands, tmsBinLookupPaymentAccountInformationCard.brands) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, brandName, currency, maxLength, credentialType, brands);
+    int hashCode = Objects.hash(type, brandName, currency, maxLength, credentialType, brands);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -219,6 +223,7 @@ public class TmsBinLookupPaymentAccountInformationCard {
     if (maxLength != null) sb.append("    maxLength: ").append(SENSITIVE_FIELD_PATTERN.matcher("maxLength").matches() ? "[REDACTED]" : toIndentedString(maxLength)).append("\n");
     if (credentialType != null) sb.append("    credentialType: ").append(SENSITIVE_FIELD_PATTERN.matcher("credentialType").matches() ? "[REDACTED]" : toIndentedString(credentialType)).append("\n");
     if (brands != null) sb.append("    brands: ").append(SENSITIVE_FIELD_PATTERN.matcher("brands").matches() ? "[REDACTED]" : toIndentedString(brands)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -243,6 +248,7 @@ public class TmsBinLookupPaymentAccountInformationCard {
     if (maxLength != null) sb.append("    maxLength: ").append(toIndentedString(maxLength)).append("\n");
     if (credentialType != null) sb.append("    credentialType: ").append(toIndentedString(credentialType)).append("\n");
     if (brands != null) sb.append("    brands: ").append(toIndentedString(brands)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

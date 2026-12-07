@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Validation error response containing field-level error details.
  */
 @ApiModel(description = "Validation error response containing field-level error details.")
 
-public class MerchantRegistrationValidationErrorResponse422 {
+public class MerchantRegistrationValidationErrorResponse422 extends ModelExtensions {
   @SerializedName("detail")
   private List<MerchantRegistrationValidationErrorResponse422Detail> detail = null;
 
@@ -72,12 +73,15 @@ public class MerchantRegistrationValidationErrorResponse422 {
       return false;
     }
     MerchantRegistrationValidationErrorResponse422 merchantRegistrationValidationErrorResponse422 = (MerchantRegistrationValidationErrorResponse422) o;
-    return Objects.equals(this.detail, merchantRegistrationValidationErrorResponse422.detail);
+    return Objects.equals(this.detail, merchantRegistrationValidationErrorResponse422.detail) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(detail);
+    int hashCode = Objects.hash(detail);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -105,6 +109,7 @@ public class MerchantRegistrationValidationErrorResponse422 {
     sb.append("class MerchantRegistrationValidationErrorResponse422 {\n");
     
     if (detail != null) sb.append("    detail: ").append(SENSITIVE_FIELD_PATTERN.matcher("detail").matches() ? "[REDACTED]" : toIndentedString(detail)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -124,6 +129,7 @@ public class MerchantRegistrationValidationErrorResponse422 {
     sb.append("class MerchantRegistrationValidationErrorResponse422 {\n");
     
     if (detail != null) sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

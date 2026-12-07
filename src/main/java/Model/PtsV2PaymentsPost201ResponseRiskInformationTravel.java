@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseRiskInformationTravel
  */
 
-public class PtsV2PaymentsPost201ResponseRiskInformationTravel {
+public class PtsV2PaymentsPost201ResponseRiskInformationTravel extends ModelExtensions {
   @SerializedName("actualFinalDestination")
   private PtsV2PaymentsPost201ResponseRiskInformationTravelActualFinalDestination actualFinalDestination = null;
 
@@ -130,12 +131,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationTravel {
     return Objects.equals(this.actualFinalDestination, ptsV2PaymentsPost201ResponseRiskInformationTravel.actualFinalDestination) &&
         Objects.equals(this.firstDeparture, ptsV2PaymentsPost201ResponseRiskInformationTravel.firstDeparture) &&
         Objects.equals(this.firstDestination, ptsV2PaymentsPost201ResponseRiskInformationTravel.firstDestination) &&
-        Objects.equals(this.lastDestination, ptsV2PaymentsPost201ResponseRiskInformationTravel.lastDestination);
+        Objects.equals(this.lastDestination, ptsV2PaymentsPost201ResponseRiskInformationTravel.lastDestination) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(actualFinalDestination, firstDeparture, firstDestination, lastDestination);
+    int hashCode = Objects.hash(actualFinalDestination, firstDeparture, firstDestination, lastDestination);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationTravel {
     if (firstDeparture != null) sb.append("    firstDeparture: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstDeparture").matches() ? "[REDACTED]" : toIndentedString(firstDeparture)).append("\n");
     if (firstDestination != null) sb.append("    firstDestination: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstDestination").matches() ? "[REDACTED]" : toIndentedString(firstDestination)).append("\n");
     if (lastDestination != null) sb.append("    lastDestination: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastDestination").matches() ? "[REDACTED]" : toIndentedString(lastDestination)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationTravel {
     if (firstDeparture != null) sb.append("    firstDeparture: ").append(toIndentedString(firstDeparture)).append("\n");
     if (firstDestination != null) sb.append("    firstDestination: ").append(toIndentedString(firstDestination)).append("\n");
     if (lastDestination != null) sb.append("    lastDestination: ").append(toIndentedString(lastDestination)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

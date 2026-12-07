@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationAccountFeatures
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationAccountFeatures {
+public class TssV2TransactionsGet200ResponsePaymentInformationAccountFeatures extends ModelExtensions {
   @SerializedName("balanceAmount")
   private String balanceAmount = null;
 
@@ -104,12 +105,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationAccountFeatures {
     TssV2TransactionsGet200ResponsePaymentInformationAccountFeatures tssV2TransactionsGet200ResponsePaymentInformationAccountFeatures = (TssV2TransactionsGet200ResponsePaymentInformationAccountFeatures) o;
     return Objects.equals(this.balanceAmount, tssV2TransactionsGet200ResponsePaymentInformationAccountFeatures.balanceAmount) &&
         Objects.equals(this.previousBalanceAmount, tssV2TransactionsGet200ResponsePaymentInformationAccountFeatures.previousBalanceAmount) &&
-        Objects.equals(this.currency, tssV2TransactionsGet200ResponsePaymentInformationAccountFeatures.currency);
+        Objects.equals(this.currency, tssV2TransactionsGet200ResponsePaymentInformationAccountFeatures.currency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(balanceAmount, previousBalanceAmount, currency);
+    int hashCode = Objects.hash(balanceAmount, previousBalanceAmount, currency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationAccountFeatures {
     if (balanceAmount != null) sb.append("    balanceAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("balanceAmount").matches() ? "[REDACTED]" : toIndentedString(balanceAmount)).append("\n");
     if (previousBalanceAmount != null) sb.append("    previousBalanceAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("previousBalanceAmount").matches() ? "[REDACTED]" : toIndentedString(previousBalanceAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationAccountFeatures {
     if (balanceAmount != null) sb.append("    balanceAmount: ").append(toIndentedString(balanceAmount)).append("\n");
     if (previousBalanceAmount != null) sb.append("    previousBalanceAmount: ").append(toIndentedString(previousBalanceAmount)).append("\n");
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

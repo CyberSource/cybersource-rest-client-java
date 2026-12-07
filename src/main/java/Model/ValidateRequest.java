@@ -30,12 +30,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ValidateRequest
  */
 
-public class ValidateRequest {
+public class ValidateRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Riskv1decisionsClientReferenceInformation clientReferenceInformation = null;
 
@@ -199,12 +200,15 @@ public class ValidateRequest {
         Objects.equals(this.paymentInformation, validateRequest.paymentInformation) &&
         Objects.equals(this.consumerAuthenticationInformation, validateRequest.consumerAuthenticationInformation) &&
         Objects.equals(this.deviceInformation, validateRequest.deviceInformation) &&
-        Objects.equals(this.tokenInformation, validateRequest.tokenInformation);
+        Objects.equals(this.tokenInformation, validateRequest.tokenInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, orderInformation, paymentInformation, consumerAuthenticationInformation, deviceInformation, tokenInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, orderInformation, paymentInformation, consumerAuthenticationInformation, deviceInformation, tokenInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -238,6 +242,7 @@ public class ValidateRequest {
     if (consumerAuthenticationInformation != null) sb.append("    consumerAuthenticationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumerAuthenticationInformation").matches() ? "[REDACTED]" : toIndentedString(consumerAuthenticationInformation)).append("\n");
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceInformation").matches() ? "[REDACTED]" : toIndentedString(deviceInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenInformation").matches() ? "[REDACTED]" : toIndentedString(tokenInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -263,6 +268,7 @@ public class ValidateRequest {
     if (consumerAuthenticationInformation != null) sb.append("    consumerAuthenticationInformation: ").append(toIndentedString(consumerAuthenticationInformation)).append("\n");
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(toIndentedString(deviceInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(toIndentedString(tokenInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

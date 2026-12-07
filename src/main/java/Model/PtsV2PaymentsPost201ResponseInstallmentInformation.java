@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseInstallmentInformation
  */
 
-public class PtsV2PaymentsPost201ResponseInstallmentInformation {
+public class PtsV2PaymentsPost201ResponseInstallmentInformation extends ModelExtensions {
   @SerializedName("additionalCosts")
   private String additionalCosts = null;
 
@@ -744,12 +745,15 @@ public class PtsV2PaymentsPost201ResponseInstallmentInformation {
         Objects.equals(this.amountType, ptsV2PaymentsPost201ResponseInstallmentInformation.amountType) &&
         Objects.equals(this.percentageDiscount, ptsV2PaymentsPost201ResponseInstallmentInformation.percentageDiscount) &&
         Objects.equals(this.interestIndicator, ptsV2PaymentsPost201ResponseInstallmentInformation.interestIndicator) &&
-        Objects.equals(this.financingCurrency, ptsV2PaymentsPost201ResponseInstallmentInformation.financingCurrency);
+        Objects.equals(this.financingCurrency, ptsV2PaymentsPost201ResponseInstallmentInformation.financingCurrency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(additionalCosts, additionalCostsPercentage, amount, amountFunded, amountRequestedPercentage, annualFinancingCost, annualInterestRate, expenses, expensesPercentage, fees, feesPercentage, frequency, insurance, insurancePercentage, invoiceData, monthlyInterestRate, planType, sequence, taxes, taxesPercentage, totalAmount, totalCount, minimumTotalCount, maximumTotalCount, firstInstallmentAmount, firstInstallmentDate, gracePeriodDuration, paymentType, amountType, percentageDiscount, interestIndicator, financingCurrency);
+    int hashCode = Objects.hash(additionalCosts, additionalCostsPercentage, amount, amountFunded, amountRequestedPercentage, annualFinancingCost, annualInterestRate, expenses, expensesPercentage, fees, feesPercentage, frequency, insurance, insurancePercentage, invoiceData, monthlyInterestRate, planType, sequence, taxes, taxesPercentage, totalAmount, totalCount, minimumTotalCount, maximumTotalCount, firstInstallmentAmount, firstInstallmentDate, gracePeriodDuration, paymentType, amountType, percentageDiscount, interestIndicator, financingCurrency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -808,6 +812,7 @@ public class PtsV2PaymentsPost201ResponseInstallmentInformation {
     if (percentageDiscount != null) sb.append("    percentageDiscount: ").append(SENSITIVE_FIELD_PATTERN.matcher("percentageDiscount").matches() ? "[REDACTED]" : toIndentedString(percentageDiscount)).append("\n");
     if (interestIndicator != null) sb.append("    interestIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("interestIndicator").matches() ? "[REDACTED]" : toIndentedString(interestIndicator)).append("\n");
     if (financingCurrency != null) sb.append("    financingCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("financingCurrency").matches() ? "[REDACTED]" : toIndentedString(financingCurrency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -858,6 +863,7 @@ public class PtsV2PaymentsPost201ResponseInstallmentInformation {
     if (percentageDiscount != null) sb.append("    percentageDiscount: ").append(toIndentedString(percentageDiscount)).append("\n");
     if (interestIndicator != null) sb.append("    interestIndicator: ").append(toIndentedString(interestIndicator)).append("\n");
     if (financingCurrency != null) sb.append("    financingCurrency: ").append(toIndentedString(financingCurrency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

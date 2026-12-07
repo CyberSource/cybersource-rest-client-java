@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateFxRatesResponseErrorInformation
  */
 
-public class CreateFxRatesResponseErrorInformation {
+public class CreateFxRatesResponseErrorInformation extends ModelExtensions {
   @SerializedName("details")
   private List<CreateFxRatesResponseErrorInformationDetails> details = null;
 
@@ -115,12 +116,15 @@ public class CreateFxRatesResponseErrorInformation {
     CreateFxRatesResponseErrorInformation createFxRatesResponseErrorInformation = (CreateFxRatesResponseErrorInformation) o;
     return Objects.equals(this.details, createFxRatesResponseErrorInformation.details) &&
         Objects.equals(this.message, createFxRatesResponseErrorInformation.message) &&
-        Objects.equals(this.reason, createFxRatesResponseErrorInformation.reason);
+        Objects.equals(this.reason, createFxRatesResponseErrorInformation.reason) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(details, message, reason);
+    int hashCode = Objects.hash(details, message, reason);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -150,6 +154,7 @@ public class CreateFxRatesResponseErrorInformation {
     if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -171,6 +176,7 @@ public class CreateFxRatesResponseErrorInformation {
     if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

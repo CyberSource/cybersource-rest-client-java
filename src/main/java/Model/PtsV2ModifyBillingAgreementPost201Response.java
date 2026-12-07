@@ -31,12 +31,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2ModifyBillingAgreementPost201Response
  */
 
-public class PtsV2ModifyBillingAgreementPost201Response {
+public class PtsV2ModifyBillingAgreementPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2ModifyBillingAgreementPost201ResponseLinks links = null;
 
@@ -288,12 +289,15 @@ public class PtsV2ModifyBillingAgreementPost201Response {
         Objects.equals(this.riskInformation, ptsV2ModifyBillingAgreementPost201Response.riskInformation) &&
         Objects.equals(this.agreementInformation, ptsV2ModifyBillingAgreementPost201Response.agreementInformation) &&
         Objects.equals(this.orderInformation, ptsV2ModifyBillingAgreementPost201Response.orderInformation) &&
-        Objects.equals(this.paymentInformation, ptsV2ModifyBillingAgreementPost201Response.paymentInformation);
+        Objects.equals(this.paymentInformation, ptsV2ModifyBillingAgreementPost201Response.paymentInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, processorInformation, installmentInformation, clientReferenceInformation, riskInformation, agreementInformation, orderInformation, paymentInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, processorInformation, installmentInformation, clientReferenceInformation, riskInformation, agreementInformation, orderInformation, paymentInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -331,6 +335,7 @@ public class PtsV2ModifyBillingAgreementPost201Response {
     if (agreementInformation != null) sb.append("    agreementInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("agreementInformation").matches() ? "[REDACTED]" : toIndentedString(agreementInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -360,6 +365,7 @@ public class PtsV2ModifyBillingAgreementPost201Response {
     if (agreementInformation != null) sb.append("    agreementInformation: ").append(toIndentedString(agreementInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

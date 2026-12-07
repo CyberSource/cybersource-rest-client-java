@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsBuyerInformation
  */
 
-public class Ptsv2intentsBuyerInformation {
+public class Ptsv2intentsBuyerInformation extends ModelExtensions {
   @SerializedName("language")
   private String language = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2intentsBuyerInformation {
       return false;
     }
     Ptsv2intentsBuyerInformation ptsv2intentsBuyerInformation = (Ptsv2intentsBuyerInformation) o;
-    return Objects.equals(this.language, ptsv2intentsBuyerInformation.language);
+    return Objects.equals(this.language, ptsv2intentsBuyerInformation.language) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(language);
+    int hashCode = Objects.hash(language);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2intentsBuyerInformation {
     sb.append("class Ptsv2intentsBuyerInformation {\n");
     
     if (language != null) sb.append("    language: ").append(SENSITIVE_FIELD_PATTERN.matcher("language").matches() ? "[REDACTED]" : toIndentedString(language)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2intentsBuyerInformation {
     sb.append("class Ptsv2intentsBuyerInformation {\n");
     
     if (language != null) sb.append("    language: ").append(toIndentedString(language)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

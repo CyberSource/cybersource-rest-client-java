@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizeProcessingInformation
  */
 
-public class Tmsv2tokenizeProcessingInformation {
+public class Tmsv2tokenizeProcessingInformation extends ModelExtensions {
   @SerializedName("actionList")
   private List<String> actionList = null;
 
@@ -100,12 +101,15 @@ public class Tmsv2tokenizeProcessingInformation {
     }
     Tmsv2tokenizeProcessingInformation tmsv2tokenizeProcessingInformation = (Tmsv2tokenizeProcessingInformation) o;
     return Objects.equals(this.actionList, tmsv2tokenizeProcessingInformation.actionList) &&
-        Objects.equals(this.actionTokenTypes, tmsv2tokenizeProcessingInformation.actionTokenTypes);
+        Objects.equals(this.actionTokenTypes, tmsv2tokenizeProcessingInformation.actionTokenTypes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(actionList, actionTokenTypes);
+    int hashCode = Objects.hash(actionList, actionTokenTypes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -134,6 +138,7 @@ public class Tmsv2tokenizeProcessingInformation {
     
     if (actionList != null) sb.append("    actionList: ").append(SENSITIVE_FIELD_PATTERN.matcher("actionList").matches() ? "[REDACTED]" : toIndentedString(actionList)).append("\n");
     if (actionTokenTypes != null) sb.append("    actionTokenTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("actionTokenTypes").matches() ? "[REDACTED]" : toIndentedString(actionTokenTypes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -154,6 +159,7 @@ public class Tmsv2tokenizeProcessingInformation {
     
     if (actionList != null) sb.append("    actionList: ").append(toIndentedString(actionList)).append("\n");
     if (actionTokenTypes != null) sb.append("    actionTokenTypes: ").append(toIndentedString(actionTokenTypes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

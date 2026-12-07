@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Use this for a non-tokenized payment card.
  */
 @ApiModel(description = "Use this for a non-tokenized payment card.")
 
-public class Riskv1decisionsPaymentInformationCard {
+public class Riskv1decisionsPaymentInformationCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -149,12 +150,15 @@ public class Riskv1decisionsPaymentInformationCard {
         Objects.equals(this.type, riskv1decisionsPaymentInformationCard.type) &&
         Objects.equals(this.bin, riskv1decisionsPaymentInformationCard.bin) &&
         Objects.equals(this.expirationMonth, riskv1decisionsPaymentInformationCard.expirationMonth) &&
-        Objects.equals(this.expirationYear, riskv1decisionsPaymentInformationCard.expirationYear);
+        Objects.equals(this.expirationYear, riskv1decisionsPaymentInformationCard.expirationYear) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, type, bin, expirationMonth, expirationYear);
+    int hashCode = Objects.hash(number, type, bin, expirationMonth, expirationYear);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Riskv1decisionsPaymentInformationCard {
     if (bin != null) sb.append("    bin: ").append(SENSITIVE_FIELD_PATTERN.matcher("bin").matches() ? "[REDACTED]" : toIndentedString(bin)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationMonth").matches() ? "[REDACTED]" : toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Riskv1decisionsPaymentInformationCard {
     if (bin != null) sb.append("    bin: ").append(toIndentedString(bin)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

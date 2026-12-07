@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesTravelInformation
  */
 
-public class Ptsv2paymentreferencesTravelInformation {
+public class Ptsv2paymentreferencesTravelInformation extends ModelExtensions {
   @SerializedName("autoRental")
   private Ptsv2paymentreferencesTravelInformationAutoRental autoRental = null;
 
@@ -61,12 +62,15 @@ public class Ptsv2paymentreferencesTravelInformation {
       return false;
     }
     Ptsv2paymentreferencesTravelInformation ptsv2paymentreferencesTravelInformation = (Ptsv2paymentreferencesTravelInformation) o;
-    return Objects.equals(this.autoRental, ptsv2paymentreferencesTravelInformation.autoRental);
+    return Objects.equals(this.autoRental, ptsv2paymentreferencesTravelInformation.autoRental) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(autoRental);
+    int hashCode = Objects.hash(autoRental);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv2paymentreferencesTravelInformation {
     sb.append("class Ptsv2paymentreferencesTravelInformation {\n");
     
     if (autoRental != null) sb.append("    autoRental: ").append(SENSITIVE_FIELD_PATTERN.matcher("autoRental").matches() ? "[REDACTED]" : toIndentedString(autoRental)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv2paymentreferencesTravelInformation {
     sb.append("class Ptsv2paymentreferencesTravelInformation {\n");
     
     if (autoRental != null) sb.append("    autoRental: ").append(toIndentedString(autoRental)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

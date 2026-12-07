@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreditsPost201ResponseTokenInformation
  */
 
-public class PtsV2CreditsPost201ResponseTokenInformation {
+public class PtsV2CreditsPost201ResponseTokenInformation extends ModelExtensions {
   @SerializedName("thirdPartyToken")
   private PtsV2PaymentsPost201ResponseTokenInformationThirdPartyToken thirdPartyToken = null;
 
@@ -61,12 +62,15 @@ public class PtsV2CreditsPost201ResponseTokenInformation {
       return false;
     }
     PtsV2CreditsPost201ResponseTokenInformation ptsV2CreditsPost201ResponseTokenInformation = (PtsV2CreditsPost201ResponseTokenInformation) o;
-    return Objects.equals(this.thirdPartyToken, ptsV2CreditsPost201ResponseTokenInformation.thirdPartyToken);
+    return Objects.equals(this.thirdPartyToken, ptsV2CreditsPost201ResponseTokenInformation.thirdPartyToken) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(thirdPartyToken);
+    int hashCode = Objects.hash(thirdPartyToken);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PtsV2CreditsPost201ResponseTokenInformation {
     sb.append("class PtsV2CreditsPost201ResponseTokenInformation {\n");
     
     if (thirdPartyToken != null) sb.append("    thirdPartyToken: ").append(SENSITIVE_FIELD_PATTERN.matcher("thirdPartyToken").matches() ? "[REDACTED]" : toIndentedString(thirdPartyToken)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PtsV2CreditsPost201ResponseTokenInformation {
     sb.append("class PtsV2CreditsPost201ResponseTokenInformation {\n");
     
     if (thirdPartyToken != null) sb.append("    thirdPartyToken: ").append(toIndentedString(thirdPartyToken)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

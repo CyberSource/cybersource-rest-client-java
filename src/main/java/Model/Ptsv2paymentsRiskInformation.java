@@ -31,13 +31,14 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * This object is only needed when you are requesting both payment and DM services at same time.
  */
 @ApiModel(description = "This object is only needed when you are requesting both payment and DM services at same time.")
 
-public class Ptsv2paymentsRiskInformation {
+public class Ptsv2paymentsRiskInformation extends ModelExtensions {
   @SerializedName("profile")
   private Ptsv2paymentsRiskInformationProfile profile = null;
 
@@ -231,12 +232,15 @@ public class Ptsv2paymentsRiskInformation {
         Objects.equals(this.store, ptsv2paymentsRiskInformation.store) &&
         Objects.equals(this.authenticationType, ptsv2paymentsRiskInformation.authenticationType) &&
         Objects.equals(this.pickupDays, ptsv2paymentsRiskInformation.pickupDays) &&
-        Objects.equals(this.externalScore, ptsv2paymentsRiskInformation.externalScore);
+        Objects.equals(this.externalScore, ptsv2paymentsRiskInformation.externalScore) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(profile, eventType, buyerHistory, auxiliaryData, store, authenticationType, pickupDays, externalScore);
+    int hashCode = Objects.hash(profile, eventType, buyerHistory, auxiliaryData, store, authenticationType, pickupDays, externalScore);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -271,6 +275,7 @@ public class Ptsv2paymentsRiskInformation {
     if (authenticationType != null) sb.append("    authenticationType: ").append(SENSITIVE_FIELD_PATTERN.matcher("authenticationType").matches() ? "[REDACTED]" : toIndentedString(authenticationType)).append("\n");
     if (pickupDays != null) sb.append("    pickupDays: ").append(SENSITIVE_FIELD_PATTERN.matcher("pickupDays").matches() ? "[REDACTED]" : toIndentedString(pickupDays)).append("\n");
     if (externalScore != null) sb.append("    externalScore: ").append(SENSITIVE_FIELD_PATTERN.matcher("externalScore").matches() ? "[REDACTED]" : toIndentedString(externalScore)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -297,6 +302,7 @@ public class Ptsv2paymentsRiskInformation {
     if (authenticationType != null) sb.append("    authenticationType: ").append(toIndentedString(authenticationType)).append("\n");
     if (pickupDays != null) sb.append("    pickupDays: ").append(toIndentedString(pickupDays)).append("\n");
     if (externalScore != null) sb.append("    externalScore: ").append(toIndentedString(externalScore)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsOrderInformationLineItems
  */
 
-public class Ptsv2intentsOrderInformationLineItems {
+public class Ptsv2intentsOrderInformationLineItems extends ModelExtensions {
   @SerializedName("productName")
   private String productName = null;
 
@@ -238,12 +239,15 @@ public class Ptsv2intentsOrderInformationLineItems {
         Objects.equals(this.unitPrice, ptsv2intentsOrderInformationLineItems.unitPrice) &&
         Objects.equals(this.totalAmount, ptsv2intentsOrderInformationLineItems.totalAmount) &&
         Objects.equals(this.taxAmount, ptsv2intentsOrderInformationLineItems.taxAmount) &&
-        Objects.equals(this.shippingPreference, ptsv2intentsOrderInformationLineItems.shippingPreference);
+        Objects.equals(this.shippingPreference, ptsv2intentsOrderInformationLineItems.shippingPreference) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productName, productDescription, productSku, quantity, typeOfSupply, unitPrice, totalAmount, taxAmount, shippingPreference);
+    int hashCode = Objects.hash(productName, productDescription, productSku, quantity, typeOfSupply, unitPrice, totalAmount, taxAmount, shippingPreference);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -279,6 +283,7 @@ public class Ptsv2intentsOrderInformationLineItems {
     if (totalAmount != null) sb.append("    totalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalAmount").matches() ? "[REDACTED]" : toIndentedString(totalAmount)).append("\n");
     if (taxAmount != null) sb.append("    taxAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxAmount").matches() ? "[REDACTED]" : toIndentedString(taxAmount)).append("\n");
     if (shippingPreference != null) sb.append("    shippingPreference: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingPreference").matches() ? "[REDACTED]" : toIndentedString(shippingPreference)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -306,6 +311,7 @@ public class Ptsv2intentsOrderInformationLineItems {
     if (totalAmount != null) sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     if (taxAmount != null) sb.append("    taxAmount: ").append(toIndentedString(taxAmount)).append("\n");
     if (shippingPreference != null) sb.append("    shippingPreference: ").append(toIndentedString(shippingPreference)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

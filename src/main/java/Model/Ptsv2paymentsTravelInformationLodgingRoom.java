@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationLodgingRoom
  */
 
-public class Ptsv2paymentsTravelInformationLodgingRoom {
+public class Ptsv2paymentsTravelInformationLodgingRoom extends ModelExtensions {
   @SerializedName("dailyRate")
   private String dailyRate = null;
 
@@ -84,12 +85,15 @@ public class Ptsv2paymentsTravelInformationLodgingRoom {
     }
     Ptsv2paymentsTravelInformationLodgingRoom ptsv2paymentsTravelInformationLodgingRoom = (Ptsv2paymentsTravelInformationLodgingRoom) o;
     return Objects.equals(this.dailyRate, ptsv2paymentsTravelInformationLodgingRoom.dailyRate) &&
-        Objects.equals(this.numberOfNights, ptsv2paymentsTravelInformationLodgingRoom.numberOfNights);
+        Objects.equals(this.numberOfNights, ptsv2paymentsTravelInformationLodgingRoom.numberOfNights) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(dailyRate, numberOfNights);
+    int hashCode = Objects.hash(dailyRate, numberOfNights);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Ptsv2paymentsTravelInformationLodgingRoom {
     
     if (dailyRate != null) sb.append("    dailyRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("dailyRate").matches() ? "[REDACTED]" : toIndentedString(dailyRate)).append("\n");
     if (numberOfNights != null) sb.append("    numberOfNights: ").append(SENSITIVE_FIELD_PATTERN.matcher("numberOfNights").matches() ? "[REDACTED]" : toIndentedString(numberOfNights)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Ptsv2paymentsTravelInformationLodgingRoom {
     
     if (dailyRate != null) sb.append("    dailyRate: ").append(toIndentedString(dailyRate)).append("\n");
     if (numberOfNights != null) sb.append("    numberOfNights: ").append(toIndentedString(numberOfNights)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

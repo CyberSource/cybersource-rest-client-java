@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataBuyerInformationPersonalIdentification
  */
 
-public class Upv1capturecontextsDataBuyerInformationPersonalIdentification {
+public class Upv1capturecontextsDataBuyerInformationPersonalIdentification extends ModelExtensions {
   @SerializedName("cpf")
   private String cpf = null;
 
@@ -60,12 +61,15 @@ public class Upv1capturecontextsDataBuyerInformationPersonalIdentification {
       return false;
     }
     Upv1capturecontextsDataBuyerInformationPersonalIdentification upv1capturecontextsDataBuyerInformationPersonalIdentification = (Upv1capturecontextsDataBuyerInformationPersonalIdentification) o;
-    return Objects.equals(this.cpf, upv1capturecontextsDataBuyerInformationPersonalIdentification.cpf);
+    return Objects.equals(this.cpf, upv1capturecontextsDataBuyerInformationPersonalIdentification.cpf) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cpf);
+    int hashCode = Objects.hash(cpf);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Upv1capturecontextsDataBuyerInformationPersonalIdentification {
     sb.append("class Upv1capturecontextsDataBuyerInformationPersonalIdentification {\n");
     
     if (cpf != null) sb.append("    cpf: ").append(SENSITIVE_FIELD_PATTERN.matcher("cpf").matches() ? "[REDACTED]" : toIndentedString(cpf)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Upv1capturecontextsDataBuyerInformationPersonalIdentification {
     sb.append("class Upv1capturecontextsDataBuyerInformationPersonalIdentification {\n");
     
     if (cpf != null) sb.append("    cpf: ").append(toIndentedString(cpf)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

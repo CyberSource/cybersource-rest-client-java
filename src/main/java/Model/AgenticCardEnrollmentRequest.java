@@ -20,9 +20,9 @@ import Model.Iccv1tokensBillTo;
 import Model.Iccv1tokensBuyerInformation;
 import Model.Iccv1tokensConsentData;
 import Model.Iccv1tokensConsumerIdentity;
-import Model.Iccv1tokensDeviceInformation;
+import Model.Iccv1tokensEnrollDeviceInformation;
+import Model.Iccv1tokensEnrollPaymentInformation;
 import Model.Iccv1tokensEnrollmentReferenceData;
-import Model.Iccv1tokensPaymentInformation;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,17 +33,18 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticCardEnrollmentRequest
  */
 
-public class AgenticCardEnrollmentRequest {
+public class AgenticCardEnrollmentRequest extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
   @SerializedName("deviceInformation")
-  private Iccv1tokensDeviceInformation deviceInformation = null;
+  private Iccv1tokensEnrollDeviceInformation deviceInformation = null;
 
   @SerializedName("buyerInformation")
   private Iccv1tokensBuyerInformation buyerInformation = null;
@@ -55,7 +56,7 @@ public class AgenticCardEnrollmentRequest {
   private Iccv1tokensConsumerIdentity consumerIdentity = null;
 
   @SerializedName("paymentInformation")
-  private Iccv1tokensPaymentInformation paymentInformation = null;
+  private Iccv1tokensEnrollPaymentInformation paymentInformation = null;
 
   @SerializedName("enrollmentReferenceData")
   private Iccv1tokensEnrollmentReferenceData enrollmentReferenceData = null;
@@ -72,10 +73,10 @@ public class AgenticCardEnrollmentRequest {
   }
 
    /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @return clientCorrelationId
   **/
-  @ApiModelProperty(required = true, value = "Client Correlation Id used during the tokenization or during FIDO assertion.")
+  @ApiModelProperty(required = true, value = "(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.")
   public String getClientCorrelationId() {
     return clientCorrelationId;
   }
@@ -84,7 +85,7 @@ public class AgenticCardEnrollmentRequest {
     this.clientCorrelationId = clientCorrelationId;
   }
 
-  public AgenticCardEnrollmentRequest deviceInformation(Iccv1tokensDeviceInformation deviceInformation) {
+  public AgenticCardEnrollmentRequest deviceInformation(Iccv1tokensEnrollDeviceInformation deviceInformation) {
     this.deviceInformation = deviceInformation;
     return this;
   }
@@ -94,11 +95,11 @@ public class AgenticCardEnrollmentRequest {
    * @return deviceInformation
   **/
   @ApiModelProperty(required = true, value = "")
-  public Iccv1tokensDeviceInformation getDeviceInformation() {
+  public Iccv1tokensEnrollDeviceInformation getDeviceInformation() {
     return deviceInformation;
   }
 
-  public void setDeviceInformation(Iccv1tokensDeviceInformation deviceInformation) {
+  public void setDeviceInformation(Iccv1tokensEnrollDeviceInformation deviceInformation) {
     this.deviceInformation = deviceInformation;
   }
 
@@ -156,7 +157,7 @@ public class AgenticCardEnrollmentRequest {
     this.consumerIdentity = consumerIdentity;
   }
 
-  public AgenticCardEnrollmentRequest paymentInformation(Iccv1tokensPaymentInformation paymentInformation) {
+  public AgenticCardEnrollmentRequest paymentInformation(Iccv1tokensEnrollPaymentInformation paymentInformation) {
     this.paymentInformation = paymentInformation;
     return this;
   }
@@ -166,11 +167,11 @@ public class AgenticCardEnrollmentRequest {
    * @return paymentInformation
   **/
   @ApiModelProperty(required = true, value = "")
-  public Iccv1tokensPaymentInformation getPaymentInformation() {
+  public Iccv1tokensEnrollPaymentInformation getPaymentInformation() {
     return paymentInformation;
   }
 
-  public void setPaymentInformation(Iccv1tokensPaymentInformation paymentInformation) {
+  public void setPaymentInformation(Iccv1tokensEnrollPaymentInformation paymentInformation) {
     this.paymentInformation = paymentInformation;
   }
 
@@ -183,7 +184,7 @@ public class AgenticCardEnrollmentRequest {
    * Get enrollmentReferenceData
    * @return enrollmentReferenceData
   **/
-  @ApiModelProperty(value = "")
+  @ApiModelProperty(required = true, value = "")
   public Iccv1tokensEnrollmentReferenceData getEnrollmentReferenceData() {
     return enrollmentReferenceData;
   }
@@ -206,10 +207,10 @@ public class AgenticCardEnrollmentRequest {
   }
 
    /**
-   * Assurance data.
+   * (Optional) Assurance data.
    * @return assuranceData
   **/
-  @ApiModelProperty(value = "Assurance data.")
+  @ApiModelProperty(value = "(Optional) Assurance data.")
   public List<Iccv1tokensAssuranceData> getAssuranceData() {
     return assuranceData;
   }
@@ -232,10 +233,10 @@ public class AgenticCardEnrollmentRequest {
   }
 
    /**
-   * Consent data.
+   * (Optional) Consent data.
    * @return consentData
   **/
-  @ApiModelProperty(value = "Consent data.")
+  @ApiModelProperty(value = "(Optional) Consent data.")
   public List<Iccv1tokensConsentData> getConsentData() {
     return consentData;
   }
@@ -262,12 +263,15 @@ public class AgenticCardEnrollmentRequest {
         Objects.equals(this.paymentInformation, agenticCardEnrollmentRequest.paymentInformation) &&
         Objects.equals(this.enrollmentReferenceData, agenticCardEnrollmentRequest.enrollmentReferenceData) &&
         Objects.equals(this.assuranceData, agenticCardEnrollmentRequest.assuranceData) &&
-        Objects.equals(this.consentData, agenticCardEnrollmentRequest.consentData);
+        Objects.equals(this.consentData, agenticCardEnrollmentRequest.consentData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, deviceInformation, buyerInformation, billTo, consumerIdentity, paymentInformation, enrollmentReferenceData, assuranceData, consentData);
+    int hashCode = Objects.hash(clientCorrelationId, deviceInformation, buyerInformation, billTo, consumerIdentity, paymentInformation, enrollmentReferenceData, assuranceData, consentData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -303,6 +307,7 @@ public class AgenticCardEnrollmentRequest {
     if (enrollmentReferenceData != null) sb.append("    enrollmentReferenceData: ").append(SENSITIVE_FIELD_PATTERN.matcher("enrollmentReferenceData").matches() ? "[REDACTED]" : toIndentedString(enrollmentReferenceData)).append("\n");
     if (assuranceData != null) sb.append("    assuranceData: ").append(SENSITIVE_FIELD_PATTERN.matcher("assuranceData").matches() ? "[REDACTED]" : toIndentedString(assuranceData)).append("\n");
     if (consentData != null) sb.append("    consentData: ").append(SENSITIVE_FIELD_PATTERN.matcher("consentData").matches() ? "[REDACTED]" : toIndentedString(consentData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -330,6 +335,7 @@ public class AgenticCardEnrollmentRequest {
     if (enrollmentReferenceData != null) sb.append("    enrollmentReferenceData: ").append(toIndentedString(enrollmentReferenceData)).append("\n");
     if (assuranceData != null) sb.append("    assuranceData: ").append(toIndentedString(assuranceData)).append("\n");
     if (consentData != null) sb.append("    consentData: ").append(toIndentedString(consentData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

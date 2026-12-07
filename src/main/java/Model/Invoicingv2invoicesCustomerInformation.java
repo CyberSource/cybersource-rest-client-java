@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains all of the customer-related fields for the invoice.
  */
 @ApiModel(description = "Contains all of the customer-related fields for the invoice.")
 
-public class Invoicingv2invoicesCustomerInformation {
+public class Invoicingv2invoicesCustomerInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -128,12 +129,15 @@ public class Invoicingv2invoicesCustomerInformation {
     return Objects.equals(this.name, invoicingv2invoicesCustomerInformation.name) &&
         Objects.equals(this.email, invoicingv2invoicesCustomerInformation.email) &&
         Objects.equals(this.merchantCustomerId, invoicingv2invoicesCustomerInformation.merchantCustomerId) &&
-        Objects.equals(this.company, invoicingv2invoicesCustomerInformation.company);
+        Objects.equals(this.company, invoicingv2invoicesCustomerInformation.company) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, email, merchantCustomerId, company);
+    int hashCode = Objects.hash(name, email, merchantCustomerId, company);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class Invoicingv2invoicesCustomerInformation {
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCustomerId").matches() ? "[REDACTED]" : toIndentedString(merchantCustomerId)).append("\n");
     if (company != null) sb.append("    company: ").append(SENSITIVE_FIELD_PATTERN.matcher("company").matches() ? "[REDACTED]" : toIndentedString(company)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class Invoicingv2invoicesCustomerInformation {
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(toIndentedString(merchantCustomerId)).append("\n");
     if (company != null) sb.append("    company: ").append(toIndentedString(company)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

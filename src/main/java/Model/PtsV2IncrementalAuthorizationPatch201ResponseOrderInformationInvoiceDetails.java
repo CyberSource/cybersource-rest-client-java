@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails
  */
 
-public class PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails {
+public class PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("productId")
   private String productId = null;
 
@@ -60,12 +61,15 @@ public class PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoic
       return false;
     }
     PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails ptsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails = (PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails) o;
-    return Objects.equals(this.productId, ptsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails.productId);
+    return Objects.equals(this.productId, ptsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails.productId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productId);
+    int hashCode = Objects.hash(productId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoic
     sb.append("class PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails {\n");
     
     if (productId != null) sb.append("    productId: ").append(SENSITIVE_FIELD_PATTERN.matcher("productId").matches() ? "[REDACTED]" : toIndentedString(productId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoic
     sb.append("class PtsV2IncrementalAuthorizationPatch201ResponseOrderInformationInvoiceDetails {\n");
     
     if (productId != null) sb.append("    productId: ").append(toIndentedString(productId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

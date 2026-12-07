@@ -26,12 +26,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import org.joda.time.DateTime;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * V1FileDetailsGet200ResponseFileDetails
  */
 
-public class V1FileDetailsGet200ResponseFileDetails {
+public class V1FileDetailsGet200ResponseFileDetails extends ModelExtensions {
   @SerializedName("fileId")
   private String fileId = null;
 
@@ -195,12 +196,15 @@ public class V1FileDetailsGet200ResponseFileDetails {
         Objects.equals(this.lastModifiedTime, v1FileDetailsGet200ResponseFileDetails.lastModifiedTime) &&
         Objects.equals(this.date, v1FileDetailsGet200ResponseFileDetails.date) &&
         Objects.equals(this.mimeType, v1FileDetailsGet200ResponseFileDetails.mimeType) &&
-        Objects.equals(this.size, v1FileDetailsGet200ResponseFileDetails.size);
+        Objects.equals(this.size, v1FileDetailsGet200ResponseFileDetails.size) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fileId, name, createdTime, lastModifiedTime, date, mimeType, size);
+    int hashCode = Objects.hash(fileId, name, createdTime, lastModifiedTime, date, mimeType, size);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -234,6 +238,7 @@ public class V1FileDetailsGet200ResponseFileDetails {
     if (date != null) sb.append("    date: ").append(SENSITIVE_FIELD_PATTERN.matcher("date").matches() ? "[REDACTED]" : toIndentedString(date)).append("\n");
     if (mimeType != null) sb.append("    mimeType: ").append(SENSITIVE_FIELD_PATTERN.matcher("mimeType").matches() ? "[REDACTED]" : toIndentedString(mimeType)).append("\n");
     if (size != null) sb.append("    size: ").append(SENSITIVE_FIELD_PATTERN.matcher("size").matches() ? "[REDACTED]" : toIndentedString(size)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -259,6 +264,7 @@ public class V1FileDetailsGet200ResponseFileDetails {
     if (date != null) sb.append("    date: ").append(toIndentedString(date)).append("\n");
     if (mimeType != null) sb.append("    mimeType: ").append(toIndentedString(mimeType)).append("\n");
     if (size != null) sb.append("    size: ").append(toIndentedString(size)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesOrderInformationShipTo
  */
 
-public class Ptsv2paymentsidcapturesOrderInformationShipTo {
+public class Ptsv2paymentsidcapturesOrderInformationShipTo extends ModelExtensions {
   @SerializedName("administrativeArea")
   private String administrativeArea = null;
 
@@ -148,12 +149,15 @@ public class Ptsv2paymentsidcapturesOrderInformationShipTo {
         Objects.equals(this.country, ptsv2paymentsidcapturesOrderInformationShipTo.country) &&
         Objects.equals(this.postalCode, ptsv2paymentsidcapturesOrderInformationShipTo.postalCode) &&
         Objects.equals(this.email, ptsv2paymentsidcapturesOrderInformationShipTo.email) &&
-        Objects.equals(this.county, ptsv2paymentsidcapturesOrderInformationShipTo.county);
+        Objects.equals(this.county, ptsv2paymentsidcapturesOrderInformationShipTo.county) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(administrativeArea, country, postalCode, email, county);
+    int hashCode = Objects.hash(administrativeArea, country, postalCode, email, county);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ptsv2paymentsidcapturesOrderInformationShipTo {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (county != null) sb.append("    county: ").append(SENSITIVE_FIELD_PATTERN.matcher("county").matches() ? "[REDACTED]" : toIndentedString(county)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ptsv2paymentsidcapturesOrderInformationShipTo {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (county != null) sb.append("    county: ").append(toIndentedString(county)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

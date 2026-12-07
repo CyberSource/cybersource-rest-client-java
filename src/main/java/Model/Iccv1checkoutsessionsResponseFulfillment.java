@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Fulfillment methods available or confirmed for this session.
  */
 @ApiModel(description = "Fulfillment methods available or confirmed for this session.")
 
-public class Iccv1checkoutsessionsResponseFulfillment {
+public class Iccv1checkoutsessionsResponseFulfillment extends ModelExtensions {
   @SerializedName("methods")
   private List<Iccv1checkoutsessionsFulfillmentMethods> methods = null;
 
@@ -72,12 +73,15 @@ public class Iccv1checkoutsessionsResponseFulfillment {
       return false;
     }
     Iccv1checkoutsessionsResponseFulfillment iccv1checkoutsessionsResponseFulfillment = (Iccv1checkoutsessionsResponseFulfillment) o;
-    return Objects.equals(this.methods, iccv1checkoutsessionsResponseFulfillment.methods);
+    return Objects.equals(this.methods, iccv1checkoutsessionsResponseFulfillment.methods) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(methods);
+    int hashCode = Objects.hash(methods);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -105,6 +109,7 @@ public class Iccv1checkoutsessionsResponseFulfillment {
     sb.append("class Iccv1checkoutsessionsResponseFulfillment {\n");
     
     if (methods != null) sb.append("    methods: ").append(SENSITIVE_FIELD_PATTERN.matcher("methods").matches() ? "[REDACTED]" : toIndentedString(methods)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -124,6 +129,7 @@ public class Iccv1checkoutsessionsResponseFulfillment {
     sb.append("class Iccv1checkoutsessionsResponseFulfillment {\n");
     
     if (methods != null) sb.append("    methods: ").append(toIndentedString(methods)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Paginated product catalog response.
  */
 @ApiModel(description = "Paginated product catalog response.")
 
-public class ProductCatalogResponse {
+public class ProductCatalogResponse extends ModelExtensions {
   @SerializedName("total_count")
   private Integer totalCount = null;
 
@@ -204,12 +205,15 @@ public class ProductCatalogResponse {
         Objects.equals(this.page, productCatalogResponse.page) &&
         Objects.equals(this.size, productCatalogResponse.size) &&
         Objects.equals(this.totalPages, productCatalogResponse.totalPages) &&
-        Objects.equals(this.hasNext, productCatalogResponse.hasNext);
+        Objects.equals(this.hasNext, productCatalogResponse.hasNext) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalCount, merchantId, products, page, size, totalPages, hasNext);
+    int hashCode = Objects.hash(totalCount, merchantId, products, page, size, totalPages, hasNext);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -243,6 +247,7 @@ public class ProductCatalogResponse {
     if (size != null) sb.append("    size: ").append(SENSITIVE_FIELD_PATTERN.matcher("size").matches() ? "[REDACTED]" : toIndentedString(size)).append("\n");
     if (totalPages != null) sb.append("    totalPages: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalPages").matches() ? "[REDACTED]" : toIndentedString(totalPages)).append("\n");
     if (hasNext != null) sb.append("    hasNext: ").append(SENSITIVE_FIELD_PATTERN.matcher("hasNext").matches() ? "[REDACTED]" : toIndentedString(hasNext)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -268,6 +273,7 @@ public class ProductCatalogResponse {
     if (size != null) sb.append("    size: ").append(toIndentedString(size)).append("\n");
     if (totalPages != null) sb.append("    totalPages: ").append(toIndentedString(totalPages)).append("\n");
     if (hasNext != null) sb.append("    hasNext: ").append(toIndentedString(hasNext)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

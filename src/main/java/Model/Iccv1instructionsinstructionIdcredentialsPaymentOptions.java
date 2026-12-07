@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment Options data.
  */
 @ApiModel(description = "Payment Options data.")
 
-public class Iccv1instructionsinstructionIdcredentialsPaymentOptions {
+public class Iccv1instructionsinstructionIdcredentialsPaymentOptions extends ModelExtensions {
   @SerializedName("dpaDynamicDataTtlMinutes")
   private String dpaDynamicDataTtlMinutes = null;
 
@@ -42,10 +43,10 @@ public class Iccv1instructionsinstructionIdcredentialsPaymentOptions {
   }
 
    /**
-   * Requested \&quot;Time to Live\&quot; (expiry period) of the Dynamic Data, specified in minutes.
+   * (Optional) Requested \&quot;Time to Live\&quot; (expiry period) of the Dynamic Data, specified in minutes. Ignored for purchase intents created with Credentials for instruction.
    * @return dpaDynamicDataTtlMinutes
   **/
-  @ApiModelProperty(value = "Requested \"Time to Live\" (expiry period) of the Dynamic Data, specified in minutes.")
+  @ApiModelProperty(value = "(Optional) Requested \"Time to Live\" (expiry period) of the Dynamic Data, specified in minutes. Ignored for purchase intents created with Credentials for instruction.")
   public String getDpaDynamicDataTtlMinutes() {
     return dpaDynamicDataTtlMinutes;
   }
@@ -60,10 +61,10 @@ public class Iccv1instructionsinstructionIdcredentialsPaymentOptions {
   }
 
    /**
-   * Type of Dynamic Data required in the payload   Possible values:     - &#x60;TAVV&#x60;   - &#x60;DAVV&#x60;   - &#x60;NONE&#x60; 
+   * (Optional) Type of Dynamic Data required in the payload   Possible values:     - &#x60;TAVV&#x60;   - &#x60;DAVV&#x60;   - &#x60;NONE&#x60;    For purchase intents created with Credentials for instruction, this field also accepts &#x60;CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM&#x60; (equivalent to &#x60;TAVV&#x60;) and &#x60;DYNAMIC_CARD_SECURITY_CODE&#x60; (equivalent to &#x60;DAVV&#x60;). 
    * @return dynamicDataType
   **/
-  @ApiModelProperty(value = "Type of Dynamic Data required in the payload   Possible values:     - `TAVV`   - `DAVV`   - `NONE` ")
+  @ApiModelProperty(value = "(Optional) Type of Dynamic Data required in the payload   Possible values:     - `TAVV`   - `DAVV`   - `NONE`    For purchase intents created with Credentials for instruction, this field also accepts `CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM` (equivalent to `TAVV`) and `DYNAMIC_CARD_SECURITY_CODE` (equivalent to `DAVV`). ")
   public String getDynamicDataType() {
     return dynamicDataType;
   }
@@ -83,12 +84,15 @@ public class Iccv1instructionsinstructionIdcredentialsPaymentOptions {
     }
     Iccv1instructionsinstructionIdcredentialsPaymentOptions iccv1instructionsinstructionIdcredentialsPaymentOptions = (Iccv1instructionsinstructionIdcredentialsPaymentOptions) o;
     return Objects.equals(this.dpaDynamicDataTtlMinutes, iccv1instructionsinstructionIdcredentialsPaymentOptions.dpaDynamicDataTtlMinutes) &&
-        Objects.equals(this.dynamicDataType, iccv1instructionsinstructionIdcredentialsPaymentOptions.dynamicDataType);
+        Objects.equals(this.dynamicDataType, iccv1instructionsinstructionIdcredentialsPaymentOptions.dynamicDataType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(dpaDynamicDataTtlMinutes, dynamicDataType);
+    int hashCode = Objects.hash(dpaDynamicDataTtlMinutes, dynamicDataType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Iccv1instructionsinstructionIdcredentialsPaymentOptions {
     
     if (dpaDynamicDataTtlMinutes != null) sb.append("    dpaDynamicDataTtlMinutes: ").append(SENSITIVE_FIELD_PATTERN.matcher("dpaDynamicDataTtlMinutes").matches() ? "[REDACTED]" : toIndentedString(dpaDynamicDataTtlMinutes)).append("\n");
     if (dynamicDataType != null) sb.append("    dynamicDataType: ").append(SENSITIVE_FIELD_PATTERN.matcher("dynamicDataType").matches() ? "[REDACTED]" : toIndentedString(dynamicDataType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Iccv1instructionsinstructionIdcredentialsPaymentOptions {
     
     if (dpaDynamicDataTtlMinutes != null) sb.append("    dpaDynamicDataTtlMinutes: ").append(toIndentedString(dpaDynamicDataTtlMinutes)).append("\n");
     if (dynamicDataType != null) sb.append("    dynamicDataType: ").append(toIndentedString(dynamicDataType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

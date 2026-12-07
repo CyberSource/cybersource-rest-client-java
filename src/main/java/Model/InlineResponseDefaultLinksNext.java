@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponseDefaultLinksNext
  */
 
-public class InlineResponseDefaultLinksNext {
+public class InlineResponseDefaultLinksNext extends ModelExtensions {
   @SerializedName("href")
   private String href = null;
 
@@ -104,12 +105,15 @@ public class InlineResponseDefaultLinksNext {
     InlineResponseDefaultLinksNext inlineResponseDefaultLinksNext = (InlineResponseDefaultLinksNext) o;
     return Objects.equals(this.href, inlineResponseDefaultLinksNext.href) &&
         Objects.equals(this.title, inlineResponseDefaultLinksNext.title) &&
-        Objects.equals(this.method, inlineResponseDefaultLinksNext.method);
+        Objects.equals(this.method, inlineResponseDefaultLinksNext.method) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, title, method);
+    int hashCode = Objects.hash(href, title, method);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class InlineResponseDefaultLinksNext {
     if (href != null) sb.append("    href: ").append(SENSITIVE_FIELD_PATTERN.matcher("href").matches() ? "[REDACTED]" : toIndentedString(href)).append("\n");
     if (title != null) sb.append("    title: ").append(SENSITIVE_FIELD_PATTERN.matcher("title").matches() ? "[REDACTED]" : toIndentedString(title)).append("\n");
     if (method != null) sb.append("    method: ").append(SENSITIVE_FIELD_PATTERN.matcher("method").matches() ? "[REDACTED]" : toIndentedString(method)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class InlineResponseDefaultLinksNext {
     if (href != null) sb.append("    href: ").append(toIndentedString(href)).append("\n");
     if (title != null) sb.append("    title: ").append(toIndentedString(title)).append("\n");
     if (method != null) sb.append("    method: ").append(toIndentedString(method)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

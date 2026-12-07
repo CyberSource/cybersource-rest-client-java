@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPaymentInformationCard
  */
 
-public class Ptsv2paymentsPaymentInformationCard {
+public class Ptsv2paymentsPaymentInformationCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -390,12 +391,15 @@ public class Ptsv2paymentsPaymentInformationCard {
         Objects.equals(this.startYear, ptsv2paymentsPaymentInformationCard.startYear) &&
         Objects.equals(this.productName, ptsv2paymentsPaymentInformationCard.productName) &&
         Objects.equals(this.productSubtype, ptsv2paymentsPaymentInformationCard.productSubtype) &&
-        Objects.equals(this.typeSelectionIndicator, ptsv2paymentsPaymentInformationCard.typeSelectionIndicator);
+        Objects.equals(this.typeSelectionIndicator, ptsv2paymentsPaymentInformationCard.typeSelectionIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, expirationMonth, expirationYear, type, useAs, sourceAccountType, sourceAccountTypeDetails, securityCode, securityCodeIndicator, accountEncoderId, issueNumber, startMonth, startYear, productName, productSubtype, typeSelectionIndicator);
+    int hashCode = Objects.hash(number, expirationMonth, expirationYear, type, useAs, sourceAccountType, sourceAccountTypeDetails, securityCode, securityCodeIndicator, accountEncoderId, issueNumber, startMonth, startYear, productName, productSubtype, typeSelectionIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -438,6 +442,7 @@ public class Ptsv2paymentsPaymentInformationCard {
     if (productName != null) sb.append("    productName: ").append(SENSITIVE_FIELD_PATTERN.matcher("productName").matches() ? "[REDACTED]" : toIndentedString(productName)).append("\n");
     if (productSubtype != null) sb.append("    productSubtype: ").append(SENSITIVE_FIELD_PATTERN.matcher("productSubtype").matches() ? "[REDACTED]" : toIndentedString(productSubtype)).append("\n");
     if (typeSelectionIndicator != null) sb.append("    typeSelectionIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("typeSelectionIndicator").matches() ? "[REDACTED]" : toIndentedString(typeSelectionIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -472,6 +477,7 @@ public class Ptsv2paymentsPaymentInformationCard {
     if (productName != null) sb.append("    productName: ").append(toIndentedString(productName)).append("\n");
     if (productSubtype != null) sb.append("    productSubtype: ").append(toIndentedString(productSubtype)).append("\n");
     if (typeSelectionIndicator != null) sb.append("    typeSelectionIndicator: ").append(toIndentedString(typeSelectionIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Session tracking information including session ID and start time
  */
 @ApiModel(description = "Session tracking information including session ID and start time")
 
-public class UnifiedriskSession {
+public class UnifiedriskSession extends ModelExtensions {
   @SerializedName("sessionId")
   private String sessionId = null;
 
@@ -84,12 +85,15 @@ public class UnifiedriskSession {
     }
     UnifiedriskSession unifiedriskSession = (UnifiedriskSession) o;
     return Objects.equals(this.sessionId, unifiedriskSession.sessionId) &&
-        Objects.equals(this.sessionStartTime, unifiedriskSession.sessionStartTime);
+        Objects.equals(this.sessionStartTime, unifiedriskSession.sessionStartTime) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sessionId, sessionStartTime);
+    int hashCode = Objects.hash(sessionId, sessionStartTime);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class UnifiedriskSession {
     
     if (sessionId != null) sb.append("    sessionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("sessionId").matches() ? "[REDACTED]" : toIndentedString(sessionId)).append("\n");
     if (sessionStartTime != null) sb.append("    sessionStartTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("sessionStartTime").matches() ? "[REDACTED]" : toIndentedString(sessionStartTime)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class UnifiedriskSession {
     
     if (sessionId != null) sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
     if (sessionStartTime != null) sb.append("    sessionStartTime: ").append(toIndentedString(sessionStartTime)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

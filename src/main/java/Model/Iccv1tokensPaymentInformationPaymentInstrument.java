@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Payment Instrument data.
+ * (Conditional) Payment Instrument data. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided.
  */
-@ApiModel(description = "Payment Instrument data.")
+@ApiModel(description = "(Conditional) Payment Instrument data. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided.")
 
-public class Iccv1tokensPaymentInformationPaymentInstrument {
+public class Iccv1tokensPaymentInformationPaymentInstrument extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -39,10 +40,10 @@ public class Iccv1tokensPaymentInformationPaymentInstrument {
   }
 
    /**
-   * Unique identifier for the Payment Instrument token used in the transaction.
+   * (Optional) Unique identifier for the Payment Instrument token used in the transaction.
    * @return id
   **/
-  @ApiModelProperty(value = "Unique identifier for the Payment Instrument token used in the transaction.")
+  @ApiModelProperty(value = "(Optional) Unique identifier for the Payment Instrument token used in the transaction.")
   public String getId() {
     return id;
   }
@@ -61,12 +62,15 @@ public class Iccv1tokensPaymentInformationPaymentInstrument {
       return false;
     }
     Iccv1tokensPaymentInformationPaymentInstrument iccv1tokensPaymentInformationPaymentInstrument = (Iccv1tokensPaymentInformationPaymentInstrument) o;
-    return Objects.equals(this.id, iccv1tokensPaymentInformationPaymentInstrument.id);
+    return Objects.equals(this.id, iccv1tokensPaymentInformationPaymentInstrument.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    int hashCode = Objects.hash(id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Iccv1tokensPaymentInformationPaymentInstrument {
     sb.append("class Iccv1tokensPaymentInformationPaymentInstrument {\n");
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Iccv1tokensPaymentInformationPaymentInstrument {
     sb.append("class Iccv1tokensPaymentInformationPaymentInstrument {\n");
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

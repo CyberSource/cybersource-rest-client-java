@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsOrderPost201ResponseOrderInformationBillTo
  */
 
-public class PtsV2PaymentsOrderPost201ResponseOrderInformationBillTo {
+public class PtsV2PaymentsOrderPost201ResponseOrderInformationBillTo extends ModelExtensions {
   @SerializedName("title")
   private String title = null;
 
@@ -346,12 +347,15 @@ public class PtsV2PaymentsOrderPost201ResponseOrderInformationBillTo {
         Objects.equals(this.country, ptsV2PaymentsOrderPost201ResponseOrderInformationBillTo.country) &&
         Objects.equals(this.email, ptsV2PaymentsOrderPost201ResponseOrderInformationBillTo.email) &&
         Objects.equals(this.phoneNumber, ptsV2PaymentsOrderPost201ResponseOrderInformationBillTo.phoneNumber) &&
-        Objects.equals(this.verificationStatus, ptsV2PaymentsOrderPost201ResponseOrderInformationBillTo.verificationStatus);
+        Objects.equals(this.verificationStatus, ptsV2PaymentsOrderPost201ResponseOrderInformationBillTo.verificationStatus) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(title, firstName, middleName, lastName, nameSuffix, address1, address2, locality, postalCode, administrativeArea, country, email, phoneNumber, verificationStatus);
+    int hashCode = Objects.hash(title, firstName, middleName, lastName, nameSuffix, address1, address2, locality, postalCode, administrativeArea, country, email, phoneNumber, verificationStatus);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -392,6 +396,7 @@ public class PtsV2PaymentsOrderPost201ResponseOrderInformationBillTo {
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (verificationStatus != null) sb.append("    verificationStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("verificationStatus").matches() ? "[REDACTED]" : toIndentedString(verificationStatus)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -424,6 +429,7 @@ public class PtsV2PaymentsOrderPost201ResponseOrderInformationBillTo {
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (verificationStatus != null) sb.append("    verificationStatus: ").append(toIndentedString(verificationStatus)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

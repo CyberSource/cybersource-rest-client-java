@@ -28,12 +28,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigCommonAcquirers
  */
 
-public class CardProcessingConfigCommonAcquirers {
+public class CardProcessingConfigCommonAcquirers extends ModelExtensions {
   @SerializedName("institutionId")
   private String institutionId = null;
 
@@ -323,12 +324,15 @@ public class CardProcessingConfigCommonAcquirers {
         Objects.equals(this.allowMultipleBills, cardProcessingConfigCommonAcquirers.allowMultipleBills) &&
         Objects.equals(this.enableTransactionReferenceNumber, cardProcessingConfigCommonAcquirers.enableTransactionReferenceNumber) &&
         Objects.equals(this.paymentTypes, cardProcessingConfigCommonAcquirers.paymentTypes) &&
-        Objects.equals(this.currencies, cardProcessingConfigCommonAcquirers.currencies);
+        Objects.equals(this.currencies, cardProcessingConfigCommonAcquirers.currencies) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(institutionId, interbankCardAssociationId, discoverInstitutionId, countryCode, fileDestinationBin, merchantVerificationValue, merchantId, terminalId, allowMultipleBills, enableTransactionReferenceNumber, paymentTypes, currencies);
+    int hashCode = Objects.hash(institutionId, interbankCardAssociationId, discoverInstitutionId, countryCode, fileDestinationBin, merchantVerificationValue, merchantId, terminalId, allowMultipleBills, enableTransactionReferenceNumber, paymentTypes, currencies);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -367,6 +371,7 @@ public class CardProcessingConfigCommonAcquirers {
     if (enableTransactionReferenceNumber != null) sb.append("    enableTransactionReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableTransactionReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(enableTransactionReferenceNumber)).append("\n");
     if (paymentTypes != null) sb.append("    paymentTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentTypes").matches() ? "[REDACTED]" : toIndentedString(paymentTypes)).append("\n");
     if (currencies != null) sb.append("    currencies: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencies").matches() ? "[REDACTED]" : toIndentedString(currencies)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -397,6 +402,7 @@ public class CardProcessingConfigCommonAcquirers {
     if (enableTransactionReferenceNumber != null) sb.append("    enableTransactionReferenceNumber: ").append(toIndentedString(enableTransactionReferenceNumber)).append("\n");
     if (paymentTypes != null) sb.append("    paymentTypes: ").append(toIndentedString(paymentTypes)).append("\n");
     if (currencies != null) sb.append("    currencies: ").append(toIndentedString(currencies)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * invoice Details
  */
 @ApiModel(description = "invoice Details")
 
-public class Ptsv2paymentsInvoiceDetails {
+public class Ptsv2paymentsInvoiceDetails extends ModelExtensions {
   @SerializedName("barcodeNumber")
   private String barcodeNumber = null;
 
@@ -61,12 +62,15 @@ public class Ptsv2paymentsInvoiceDetails {
       return false;
     }
     Ptsv2paymentsInvoiceDetails ptsv2paymentsInvoiceDetails = (Ptsv2paymentsInvoiceDetails) o;
-    return Objects.equals(this.barcodeNumber, ptsv2paymentsInvoiceDetails.barcodeNumber);
+    return Objects.equals(this.barcodeNumber, ptsv2paymentsInvoiceDetails.barcodeNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(barcodeNumber);
+    int hashCode = Objects.hash(barcodeNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv2paymentsInvoiceDetails {
     sb.append("class Ptsv2paymentsInvoiceDetails {\n");
     
     if (barcodeNumber != null) sb.append("    barcodeNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("barcodeNumber").matches() ? "[REDACTED]" : toIndentedString(barcodeNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv2paymentsInvoiceDetails {
     sb.append("class Ptsv2paymentsInvoiceDetails {\n");
     
     if (barcodeNumber != null) sb.append("    barcodeNumber: ").append(toIndentedString(barcodeNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

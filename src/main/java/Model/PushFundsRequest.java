@@ -32,12 +32,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFundsRequest
  */
 
-public class PushFundsRequest {
+public class PushFundsRequest extends ModelExtensions {
   @SerializedName("aggregatorInformation")
   private Ptsv2payoutsAggregatorInformation aggregatorInformation = null;
 
@@ -245,12 +246,15 @@ public class PushFundsRequest {
         Objects.equals(this.senderInformation, pushFundsRequest.senderInformation) &&
         Objects.equals(this.merchantInformation, pushFundsRequest.merchantInformation) &&
         Objects.equals(this.paymentInformation, pushFundsRequest.paymentInformation) &&
-        Objects.equals(this.pointOfServiceInformation, pushFundsRequest.pointOfServiceInformation);
+        Objects.equals(this.pointOfServiceInformation, pushFundsRequest.pointOfServiceInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aggregatorInformation, clientReferenceInformation, orderInformation, processingInformation, recipientInformation, senderInformation, merchantInformation, paymentInformation, pointOfServiceInformation);
+    int hashCode = Objects.hash(aggregatorInformation, clientReferenceInformation, orderInformation, processingInformation, recipientInformation, senderInformation, merchantInformation, paymentInformation, pointOfServiceInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -286,6 +290,7 @@ public class PushFundsRequest {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (pointOfServiceInformation != null) sb.append("    pointOfServiceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("pointOfServiceInformation").matches() ? "[REDACTED]" : toIndentedString(pointOfServiceInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -313,6 +318,7 @@ public class PushFundsRequest {
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (pointOfServiceInformation != null) sb.append("    pointOfServiceInformation: ").append(toIndentedString(pointOfServiceInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

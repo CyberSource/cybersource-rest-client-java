@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseRiskInformationProfile
  */
 
-public class PtsV2PaymentsPost201ResponseRiskInformationProfile {
+public class PtsV2PaymentsPost201ResponseRiskInformationProfile extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationProfile {
     PtsV2PaymentsPost201ResponseRiskInformationProfile ptsV2PaymentsPost201ResponseRiskInformationProfile = (PtsV2PaymentsPost201ResponseRiskInformationProfile) o;
     return Objects.equals(this.name, ptsV2PaymentsPost201ResponseRiskInformationProfile.name) &&
         Objects.equals(this.desinationQueue, ptsV2PaymentsPost201ResponseRiskInformationProfile.desinationQueue) &&
-        Objects.equals(this.selectorRule, ptsV2PaymentsPost201ResponseRiskInformationProfile.selectorRule);
+        Objects.equals(this.selectorRule, ptsV2PaymentsPost201ResponseRiskInformationProfile.selectorRule) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, desinationQueue, selectorRule);
+    int hashCode = Objects.hash(name, desinationQueue, selectorRule);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationProfile {
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (desinationQueue != null) sb.append("    desinationQueue: ").append(SENSITIVE_FIELD_PATTERN.matcher("desinationQueue").matches() ? "[REDACTED]" : toIndentedString(desinationQueue)).append("\n");
     if (selectorRule != null) sb.append("    selectorRule: ").append(SENSITIVE_FIELD_PATTERN.matcher("selectorRule").matches() ? "[REDACTED]" : toIndentedString(selectorRule)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationProfile {
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (desinationQueue != null) sb.append("    desinationQueue: ").append(toIndentedString(desinationQueue)).append("\n");
     if (selectorRule != null) sb.append("    selectorRule: ").append(toIndentedString(selectorRule)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

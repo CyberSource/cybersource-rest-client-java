@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingRegistrationGetResponseIntegrationInformationTenantConfigurations
  */
 
-public class BoardingRegistrationGetResponseIntegrationInformationTenantConfigurations {
+public class BoardingRegistrationGetResponseIntegrationInformationTenantConfigurations extends ModelExtensions {
   @SerializedName("solutionId")
   private String solutionId = null;
 
@@ -150,12 +151,15 @@ public class BoardingRegistrationGetResponseIntegrationInformationTenantConfigur
         Objects.equals(this.tenantConfigurationId, boardingRegistrationGetResponseIntegrationInformationTenantConfigurations.tenantConfigurationId) &&
         Objects.equals(this.status, boardingRegistrationGetResponseIntegrationInformationTenantConfigurations.status) &&
         Objects.equals(this.submitTimeUtc, boardingRegistrationGetResponseIntegrationInformationTenantConfigurations.submitTimeUtc) &&
-        Objects.equals(this.tenantInformation, boardingRegistrationGetResponseIntegrationInformationTenantConfigurations.tenantInformation);
+        Objects.equals(this.tenantInformation, boardingRegistrationGetResponseIntegrationInformationTenantConfigurations.tenantInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(solutionId, tenantConfigurationId, status, submitTimeUtc, tenantInformation);
+    int hashCode = Objects.hash(solutionId, tenantConfigurationId, status, submitTimeUtc, tenantInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class BoardingRegistrationGetResponseIntegrationInformationTenantConfigur
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (tenantInformation != null) sb.append("    tenantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tenantInformation").matches() ? "[REDACTED]" : toIndentedString(tenantInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class BoardingRegistrationGetResponseIntegrationInformationTenantConfigur
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (tenantInformation != null) sb.append("    tenantInformation: ").append(toIndentedString(tenantInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

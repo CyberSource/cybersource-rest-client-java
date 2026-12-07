@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains all of the order-related fields, such as the amount and line item details.
  */
 @ApiModel(description = "Contains all of the order-related fields, such as the amount and line item details.")
 
-public class PblPaymentLinksPost201ResponseOrderInformation {
+public class PblPaymentLinksPost201ResponseOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private PblPaymentLinksAllGet200ResponseOrderInformationAmountDetails amountDetails = null;
 
@@ -95,12 +96,15 @@ public class PblPaymentLinksPost201ResponseOrderInformation {
     }
     PblPaymentLinksPost201ResponseOrderInformation pblPaymentLinksPost201ResponseOrderInformation = (PblPaymentLinksPost201ResponseOrderInformation) o;
     return Objects.equals(this.amountDetails, pblPaymentLinksPost201ResponseOrderInformation.amountDetails) &&
-        Objects.equals(this.lineItems, pblPaymentLinksPost201ResponseOrderInformation.lineItems);
+        Objects.equals(this.lineItems, pblPaymentLinksPost201ResponseOrderInformation.lineItems) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, lineItems);
+    int hashCode = Objects.hash(amountDetails, lineItems);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -129,6 +133,7 @@ public class PblPaymentLinksPost201ResponseOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItems").matches() ? "[REDACTED]" : toIndentedString(lineItems)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -149,6 +154,7 @@ public class PblPaymentLinksPost201ResponseOrderInformation {
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (lineItems != null) sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

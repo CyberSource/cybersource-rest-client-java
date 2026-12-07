@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Aggregate monetary total of all credit (incoming) entries within this ACH/BACS batch, used for batch-level balancing
  */
 @ApiModel(description = "Aggregate monetary total of all credit (incoming) entries within this ACH/BACS batch, used for batch-level balancing")
 
-public class UnifiedriskTransactionBatchDetailsBatchCreditsAmount {
+public class UnifiedriskTransactionBatchDetailsBatchCreditsAmount extends ModelExtensions {
   @SerializedName("baseCurrency")
   private String baseCurrency = null;
 
@@ -171,12 +172,15 @@ public class UnifiedriskTransactionBatchDetailsBatchCreditsAmount {
         Objects.equals(this.currency, unifiedriskTransactionBatchDetailsBatchCreditsAmount.currency) &&
         Objects.equals(this.value, unifiedriskTransactionBatchDetailsBatchCreditsAmount.value) &&
         Objects.equals(this.merchantCurrency, unifiedriskTransactionBatchDetailsBatchCreditsAmount.merchantCurrency) &&
-        Objects.equals(this.merchantValue, unifiedriskTransactionBatchDetailsBatchCreditsAmount.merchantValue);
+        Objects.equals(this.merchantValue, unifiedriskTransactionBatchDetailsBatchCreditsAmount.merchantValue) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseCurrency, baseValue, currency, value, merchantCurrency, merchantValue);
+    int hashCode = Objects.hash(baseCurrency, baseValue, currency, value, merchantCurrency, merchantValue);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class UnifiedriskTransactionBatchDetailsBatchCreditsAmount {
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCurrency").matches() ? "[REDACTED]" : toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantValue").matches() ? "[REDACTED]" : toIndentedString(merchantValue)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class UnifiedriskTransactionBatchDetailsBatchCreditsAmount {
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(toIndentedString(merchantValue)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

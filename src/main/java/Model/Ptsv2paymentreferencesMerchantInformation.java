@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesMerchantInformation
  */
 
-public class Ptsv2paymentreferencesMerchantInformation {
+public class Ptsv2paymentreferencesMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private Ptsv2paymentsMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -149,12 +150,15 @@ public class Ptsv2paymentreferencesMerchantInformation {
         Objects.equals(this.cancelUrl, ptsv2paymentreferencesMerchantInformation.cancelUrl) &&
         Objects.equals(this.successUrl, ptsv2paymentreferencesMerchantInformation.successUrl) &&
         Objects.equals(this.failureUrl, ptsv2paymentreferencesMerchantInformation.failureUrl) &&
-        Objects.equals(this.noteToBuyer, ptsv2paymentreferencesMerchantInformation.noteToBuyer);
+        Objects.equals(this.noteToBuyer, ptsv2paymentreferencesMerchantInformation.noteToBuyer) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor, cancelUrl, successUrl, failureUrl, noteToBuyer);
+    int hashCode = Objects.hash(merchantDescriptor, cancelUrl, successUrl, failureUrl, noteToBuyer);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Ptsv2paymentreferencesMerchantInformation {
     if (successUrl != null) sb.append("    successUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("successUrl").matches() ? "[REDACTED]" : toIndentedString(successUrl)).append("\n");
     if (failureUrl != null) sb.append("    failureUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("failureUrl").matches() ? "[REDACTED]" : toIndentedString(failureUrl)).append("\n");
     if (noteToBuyer != null) sb.append("    noteToBuyer: ").append(SENSITIVE_FIELD_PATTERN.matcher("noteToBuyer").matches() ? "[REDACTED]" : toIndentedString(noteToBuyer)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Ptsv2paymentreferencesMerchantInformation {
     if (successUrl != null) sb.append("    successUrl: ").append(toIndentedString(successUrl)).append("\n");
     if (failureUrl != null) sb.append("    failureUrl: ").append(toIndentedString(failureUrl)).append("\n");
     if (noteToBuyer != null) sb.append("    noteToBuyer: ").append(toIndentedString(noteToBuyer)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -35,12 +35,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsData
  */
 
-public class Upv1capturecontextsData {
+public class Upv1capturecontextsData extends ModelExtensions {
   @SerializedName("orderInformation")
   private Upv1capturecontextsDataOrderInformation orderInformation = null;
 
@@ -278,12 +279,15 @@ public class Upv1capturecontextsData {
         Objects.equals(this.recipientInformation, upv1capturecontextsData.recipientInformation) &&
         Objects.equals(this.merchantDefinedInformation, upv1capturecontextsData.merchantDefinedInformation) &&
         Objects.equals(this.deviceInformation, upv1capturecontextsData.deviceInformation) &&
-        Objects.equals(this.paymentInformation, upv1capturecontextsData.paymentInformation);
+        Objects.equals(this.paymentInformation, upv1capturecontextsData.paymentInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(orderInformation, buyerInformation, clientReferenceInformation, consumerAuthenticationInformation, merchantInformation, processingInformation, recipientInformation, merchantDefinedInformation, deviceInformation, paymentInformation);
+    int hashCode = Objects.hash(orderInformation, buyerInformation, clientReferenceInformation, consumerAuthenticationInformation, merchantInformation, processingInformation, recipientInformation, merchantDefinedInformation, deviceInformation, paymentInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -320,6 +324,7 @@ public class Upv1capturecontextsData {
     if (merchantDefinedInformation != null) sb.append("    merchantDefinedInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedInformation").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedInformation)).append("\n");
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceInformation").matches() ? "[REDACTED]" : toIndentedString(deviceInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -348,6 +353,7 @@ public class Upv1capturecontextsData {
     if (merchantDefinedInformation != null) sb.append("    merchantDefinedInformation: ").append(toIndentedString(merchantDefinedInformation)).append("\n");
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(toIndentedString(deviceInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

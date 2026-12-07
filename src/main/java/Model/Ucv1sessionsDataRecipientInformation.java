@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataRecipientInformation
  */
 
-public class Ucv1sessionsDataRecipientInformation {
+public class Ucv1sessionsDataRecipientInformation extends ModelExtensions {
   @SerializedName("accountId")
   private String accountId = null;
 
@@ -302,12 +303,15 @@ public class Ucv1sessionsDataRecipientInformation {
         Objects.equals(this.country, ucv1sessionsDataRecipientInformation.country) &&
         Objects.equals(this.phoneNumber, ucv1sessionsDataRecipientInformation.phoneNumber) &&
         Objects.equals(this.dateOfBirth, ucv1sessionsDataRecipientInformation.dateOfBirth) &&
-        Objects.equals(this.locality, ucv1sessionsDataRecipientInformation.locality);
+        Objects.equals(this.locality, ucv1sessionsDataRecipientInformation.locality) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, accountType, firstName, middleName, lastName, address1, administrativeArea, postalCode, country, phoneNumber, dateOfBirth, locality);
+    int hashCode = Objects.hash(accountId, accountType, firstName, middleName, lastName, address1, administrativeArea, postalCode, country, phoneNumber, dateOfBirth, locality);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -346,6 +350,7 @@ public class Ucv1sessionsDataRecipientInformation {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(SENSITIVE_FIELD_PATTERN.matcher("dateOfBirth").matches() ? "[REDACTED]" : toIndentedString(dateOfBirth)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -376,6 +381,7 @@ public class Ucv1sessionsDataRecipientInformation {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(toIndentedString(dateOfBirth)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Customer data.
+ * (Conditional) Customer data. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided.
  */
-@ApiModel(description = "Customer data.")
+@ApiModel(description = "(Conditional) Customer data. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided.")
 
-public class Iccv1tokensPaymentInformationCustomer {
+public class Iccv1tokensPaymentInformationCustomer extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -39,10 +40,10 @@ public class Iccv1tokensPaymentInformationCustomer {
   }
 
    /**
-   * Unique identifier for the Customer token used in the transaction.
+   * (Optional) Unique identifier for the Customer token used in the transaction.
    * @return id
   **/
-  @ApiModelProperty(value = "Unique identifier for the Customer token used in the transaction.")
+  @ApiModelProperty(value = "(Optional) Unique identifier for the Customer token used in the transaction.")
   public String getId() {
     return id;
   }
@@ -61,12 +62,15 @@ public class Iccv1tokensPaymentInformationCustomer {
       return false;
     }
     Iccv1tokensPaymentInformationCustomer iccv1tokensPaymentInformationCustomer = (Iccv1tokensPaymentInformationCustomer) o;
-    return Objects.equals(this.id, iccv1tokensPaymentInformationCustomer.id);
+    return Objects.equals(this.id, iccv1tokensPaymentInformationCustomer.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    int hashCode = Objects.hash(id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Iccv1tokensPaymentInformationCustomer {
     sb.append("class Iccv1tokensPaymentInformationCustomer {\n");
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Iccv1tokensPaymentInformationCustomer {
     sb.append("class Iccv1tokensPaymentInformationCustomer {\n");
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

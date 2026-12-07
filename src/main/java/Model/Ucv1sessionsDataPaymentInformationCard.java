@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataPaymentInformationCard
  */
 
-public class Ucv1sessionsDataPaymentInformationCard {
+public class Ucv1sessionsDataPaymentInformationCard extends ModelExtensions {
   @SerializedName("typeSelectionIndicator")
   private String typeSelectionIndicator = null;
 
@@ -60,12 +61,15 @@ public class Ucv1sessionsDataPaymentInformationCard {
       return false;
     }
     Ucv1sessionsDataPaymentInformationCard ucv1sessionsDataPaymentInformationCard = (Ucv1sessionsDataPaymentInformationCard) o;
-    return Objects.equals(this.typeSelectionIndicator, ucv1sessionsDataPaymentInformationCard.typeSelectionIndicator);
+    return Objects.equals(this.typeSelectionIndicator, ucv1sessionsDataPaymentInformationCard.typeSelectionIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(typeSelectionIndicator);
+    int hashCode = Objects.hash(typeSelectionIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ucv1sessionsDataPaymentInformationCard {
     sb.append("class Ucv1sessionsDataPaymentInformationCard {\n");
     
     if (typeSelectionIndicator != null) sb.append("    typeSelectionIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("typeSelectionIndicator").matches() ? "[REDACTED]" : toIndentedString(typeSelectionIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ucv1sessionsDataPaymentInformationCard {
     sb.append("class Ucv1sessionsDataPaymentInformationCard {\n");
     
     if (typeSelectionIndicator != null) sb.append("    typeSelectionIndicator: ").append(toIndentedString(typeSelectionIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

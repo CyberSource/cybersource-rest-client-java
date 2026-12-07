@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataSenderInformation
  */
 
-public class Ucv1sessionsDataSenderInformation {
+public class Ucv1sessionsDataSenderInformation extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -65,6 +66,9 @@ public class Ucv1sessionsDataSenderInformation {
 
   @SerializedName("account")
   private Ucv1sessionsDataSenderInformationAccount account = null;
+
+  @SerializedName("email")
+  private String email = null;
 
   public Ucv1sessionsDataSenderInformation firstName(String firstName) {
     this.firstName = firstName;
@@ -282,6 +286,24 @@ public class Ucv1sessionsDataSenderInformation {
     this.account = account;
   }
 
+  public Ucv1sessionsDataSenderInformation email(String email) {
+    this.email = email;
+    return this;
+  }
+
+   /**
+   * The email address of the sender.&lt;br&gt;&lt;br&gt;  Optional field. 
+   * @return email
+  **/
+  @ApiModelProperty(example = "sender@example.com", value = "The email address of the sender.<br><br>  Optional field. ")
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(String email) {
+    this.email = email;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -303,12 +325,16 @@ public class Ucv1sessionsDataSenderInformation {
         Objects.equals(this.phoneNumber, ucv1sessionsDataSenderInformation.phoneNumber) &&
         Objects.equals(this.dateOfBirth, ucv1sessionsDataSenderInformation.dateOfBirth) &&
         Objects.equals(this.accountType, ucv1sessionsDataSenderInformation.accountType) &&
-        Objects.equals(this.account, ucv1sessionsDataSenderInformation.account);
+        Objects.equals(this.account, ucv1sessionsDataSenderInformation.account) &&
+        Objects.equals(this.email, ucv1sessionsDataSenderInformation.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, middleName, lastName, address1, locality, administrativeArea, postalCode, countryCode, phoneNumber, dateOfBirth, accountType, account);
+    int hashCode = Objects.hash(firstName, middleName, lastName, address1, locality, administrativeArea, postalCode, countryCode, phoneNumber, dateOfBirth, accountType, account, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -347,6 +373,8 @@ public class Ucv1sessionsDataSenderInformation {
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(SENSITIVE_FIELD_PATTERN.matcher("dateOfBirth").matches() ? "[REDACTED]" : toIndentedString(dateOfBirth)).append("\n");
     if (accountType != null) sb.append("    accountType: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountType").matches() ? "[REDACTED]" : toIndentedString(accountType)).append("\n");
     if (account != null) sb.append("    account: ").append(SENSITIVE_FIELD_PATTERN.matcher("account").matches() ? "[REDACTED]" : toIndentedString(account)).append("\n");
+    if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -377,6 +405,8 @@ public class Ucv1sessionsDataSenderInformation {
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(toIndentedString(dateOfBirth)).append("\n");
     if (accountType != null) sb.append("    accountType: ").append(toIndentedString(accountType)).append("\n");
     if (account != null) sb.append("    account: ").append(toIndentedString(account)).append("\n");
+    if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

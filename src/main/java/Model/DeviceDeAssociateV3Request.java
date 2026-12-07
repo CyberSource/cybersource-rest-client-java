@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DeviceDeAssociateV3Request
  */
 
-public class DeviceDeAssociateV3Request {
+public class DeviceDeAssociateV3Request extends ModelExtensions {
   @SerializedName("deviceId")
   private String deviceId = null;
 
@@ -82,12 +83,15 @@ public class DeviceDeAssociateV3Request {
     }
     DeviceDeAssociateV3Request deviceDeAssociateV3Request = (DeviceDeAssociateV3Request) o;
     return Objects.equals(this.deviceId, deviceDeAssociateV3Request.deviceId) &&
-        Objects.equals(this.organizationId, deviceDeAssociateV3Request.organizationId);
+        Objects.equals(this.organizationId, deviceDeAssociateV3Request.organizationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(deviceId, organizationId);
+    int hashCode = Objects.hash(deviceId, organizationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class DeviceDeAssociateV3Request {
     
     if (deviceId != null) sb.append("    deviceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceId").matches() ? "[REDACTED]" : toIndentedString(deviceId)).append("\n");
     if (organizationId != null) sb.append("    organizationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("organizationId").matches() ? "[REDACTED]" : toIndentedString(organizationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class DeviceDeAssociateV3Request {
     
     if (deviceId != null) sb.append("    deviceId: ").append(toIndentedString(deviceId)).append("\n");
     if (organizationId != null) sb.append("    organizationId: ").append(toIndentedString(organizationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

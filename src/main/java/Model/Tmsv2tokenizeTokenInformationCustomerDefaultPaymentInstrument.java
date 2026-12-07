@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument
  */
 
-public class Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument {
+public class Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -60,12 +61,15 @@ public class Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument {
       return false;
     }
     Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument = (Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument) o;
-    return Objects.equals(this.id, tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument.id);
+    return Objects.equals(this.id, tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    int hashCode = Objects.hash(id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument {
     sb.append("class Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument {\n");
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument {
     sb.append("class Tmsv2tokenizeTokenInformationCustomerDefaultPaymentInstrument {\n");
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

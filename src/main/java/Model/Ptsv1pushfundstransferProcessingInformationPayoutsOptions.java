@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferProcessingInformationPayoutsOptions
  */
 
-public class Ptsv1pushfundstransferProcessingInformationPayoutsOptions {
+public class Ptsv1pushfundstransferProcessingInformationPayoutsOptions extends ModelExtensions {
   @SerializedName("sourceCurrency")
   private String sourceCurrency = null;
 
@@ -148,12 +149,15 @@ public class Ptsv1pushfundstransferProcessingInformationPayoutsOptions {
         Objects.equals(this.destinationCurrency, ptsv1pushfundstransferProcessingInformationPayoutsOptions.destinationCurrency) &&
         Objects.equals(this.sourceAmount, ptsv1pushfundstransferProcessingInformationPayoutsOptions.sourceAmount) &&
         Objects.equals(this.retrievalReferenceNumber, ptsv1pushfundstransferProcessingInformationPayoutsOptions.retrievalReferenceNumber) &&
-        Objects.equals(this.accountFundingReferenceId, ptsv1pushfundstransferProcessingInformationPayoutsOptions.accountFundingReferenceId);
+        Objects.equals(this.accountFundingReferenceId, ptsv1pushfundstransferProcessingInformationPayoutsOptions.accountFundingReferenceId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sourceCurrency, destinationCurrency, sourceAmount, retrievalReferenceNumber, accountFundingReferenceId);
+    int hashCode = Objects.hash(sourceCurrency, destinationCurrency, sourceAmount, retrievalReferenceNumber, accountFundingReferenceId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ptsv1pushfundstransferProcessingInformationPayoutsOptions {
     if (sourceAmount != null) sb.append("    sourceAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("sourceAmount").matches() ? "[REDACTED]" : toIndentedString(sourceAmount)).append("\n");
     if (retrievalReferenceNumber != null) sb.append("    retrievalReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("retrievalReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(retrievalReferenceNumber)).append("\n");
     if (accountFundingReferenceId != null) sb.append("    accountFundingReferenceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountFundingReferenceId").matches() ? "[REDACTED]" : toIndentedString(accountFundingReferenceId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ptsv1pushfundstransferProcessingInformationPayoutsOptions {
     if (sourceAmount != null) sb.append("    sourceAmount: ").append(toIndentedString(sourceAmount)).append("\n");
     if (retrievalReferenceNumber != null) sb.append("    retrievalReferenceNumber: ").append(toIndentedString(retrievalReferenceNumber)).append("\n");
     if (accountFundingReferenceId != null) sb.append("    accountFundingReferenceId: ").append(toIndentedString(accountFundingReferenceId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

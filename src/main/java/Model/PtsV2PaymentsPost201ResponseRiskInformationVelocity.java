@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseRiskInformationVelocity
  */
 
-public class PtsV2PaymentsPost201ResponseRiskInformationVelocity {
+public class PtsV2PaymentsPost201ResponseRiskInformationVelocity extends ModelExtensions {
   @SerializedName("morphing")
   private List<PtsV2PaymentsPost201ResponseRiskInformationVelocityMorphing> morphing = null;
 
@@ -101,12 +102,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationVelocity {
     }
     PtsV2PaymentsPost201ResponseRiskInformationVelocity ptsV2PaymentsPost201ResponseRiskInformationVelocity = (PtsV2PaymentsPost201ResponseRiskInformationVelocity) o;
     return Objects.equals(this.morphing, ptsV2PaymentsPost201ResponseRiskInformationVelocity.morphing) &&
-        Objects.equals(this.address, ptsV2PaymentsPost201ResponseRiskInformationVelocity.address);
+        Objects.equals(this.address, ptsV2PaymentsPost201ResponseRiskInformationVelocity.address) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(morphing, address);
+    int hashCode = Objects.hash(morphing, address);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -135,6 +139,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationVelocity {
     
     if (morphing != null) sb.append("    morphing: ").append(SENSITIVE_FIELD_PATTERN.matcher("morphing").matches() ? "[REDACTED]" : toIndentedString(morphing)).append("\n");
     if (address != null) sb.append("    address: ").append(SENSITIVE_FIELD_PATTERN.matcher("address").matches() ? "[REDACTED]" : toIndentedString(address)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -155,6 +160,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationVelocity {
     
     if (morphing != null) sb.append("    morphing: ").append(toIndentedString(morphing)).append("\n");
     if (address != null) sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

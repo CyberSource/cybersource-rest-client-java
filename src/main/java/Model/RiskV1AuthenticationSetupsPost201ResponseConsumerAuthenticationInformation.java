@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation
  */
 
-public class RiskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation {
+public class RiskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("accessToken")
   private String accessToken = null;
 
@@ -104,12 +105,15 @@ public class RiskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInfo
     RiskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation riskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation = (RiskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation) o;
     return Objects.equals(this.accessToken, riskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation.accessToken) &&
         Objects.equals(this.referenceId, riskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation.referenceId) &&
-        Objects.equals(this.deviceDataCollectionUrl, riskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation.deviceDataCollectionUrl);
+        Objects.equals(this.deviceDataCollectionUrl, riskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInformation.deviceDataCollectionUrl) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessToken, referenceId, deviceDataCollectionUrl);
+    int hashCode = Objects.hash(accessToken, referenceId, deviceDataCollectionUrl);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class RiskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInfo
     if (accessToken != null) sb.append("    accessToken: ").append(SENSITIVE_FIELD_PATTERN.matcher("accessToken").matches() ? "[REDACTED]" : toIndentedString(accessToken)).append("\n");
     if (referenceId != null) sb.append("    referenceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("referenceId").matches() ? "[REDACTED]" : toIndentedString(referenceId)).append("\n");
     if (deviceDataCollectionUrl != null) sb.append("    deviceDataCollectionUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceDataCollectionUrl").matches() ? "[REDACTED]" : toIndentedString(deviceDataCollectionUrl)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class RiskV1AuthenticationSetupsPost201ResponseConsumerAuthenticationInfo
     if (accessToken != null) sb.append("    accessToken: ").append(toIndentedString(accessToken)).append("\n");
     if (referenceId != null) sb.append("    referenceId: ").append(toIndentedString(referenceId)).append("\n");
     if (deviceDataCollectionUrl != null) sb.append("    deviceDataCollectionUrl: ").append(toIndentedString(deviceDataCollectionUrl)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * MPP payment credentials response. The &#39;token&#39; field Contains the RSA-OAEP encrypted network token ciphertext. All other fields are display-only metadata. 
  */
 @ApiModel(description = "MPP payment credentials response. The 'token' field Contains the RSA-OAEP encrypted network token ciphertext. All other fields are display-only metadata. ")
 
-public class MppCredentialsResponse200 {
+public class MppCredentialsResponse200 extends ModelExtensions {
   @SerializedName("token")
   private String token = null;
 
@@ -215,12 +216,15 @@ public class MppCredentialsResponse200 {
         Objects.equals(this.expirationYear, mppCredentialsResponse200.expirationYear) &&
         Objects.equals(this.dynamicData, mppCredentialsResponse200.dynamicData) &&
         Objects.equals(this.eci, mppCredentialsResponse200.eci) &&
-        Objects.equals(this.paymentAccountReference, mppCredentialsResponse200.paymentAccountReference);
+        Objects.equals(this.paymentAccountReference, mppCredentialsResponse200.paymentAccountReference) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(token, network, lastFour, expirationMonth, expirationYear, dynamicData, eci, paymentAccountReference);
+    int hashCode = Objects.hash(token, network, lastFour, expirationMonth, expirationYear, dynamicData, eci, paymentAccountReference);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -255,6 +259,7 @@ public class MppCredentialsResponse200 {
     if (dynamicData != null) sb.append("    dynamicData: ").append(SENSITIVE_FIELD_PATTERN.matcher("dynamicData").matches() ? "[REDACTED]" : toIndentedString(dynamicData)).append("\n");
     if (eci != null) sb.append("    eci: ").append(SENSITIVE_FIELD_PATTERN.matcher("eci").matches() ? "[REDACTED]" : toIndentedString(eci)).append("\n");
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountReference").matches() ? "[REDACTED]" : toIndentedString(paymentAccountReference)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -281,6 +286,7 @@ public class MppCredentialsResponse200 {
     if (dynamicData != null) sb.append("    dynamicData: ").append(toIndentedString(dynamicData)).append("\n");
     if (eci != null) sb.append("    eci: ").append(toIndentedString(eci)).append("\n");
     if (paymentAccountReference != null) sb.append("    paymentAccountReference: ").append(toIndentedString(paymentAccountReference)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Bavsv1accountvalidationsPaymentInformationBank
  */
 
-public class Bavsv1accountvalidationsPaymentInformationBank {
+public class Bavsv1accountvalidationsPaymentInformationBank extends ModelExtensions {
   @SerializedName("routingNumber")
   private String routingNumber = null;
 
@@ -83,12 +84,15 @@ public class Bavsv1accountvalidationsPaymentInformationBank {
     }
     Bavsv1accountvalidationsPaymentInformationBank bavsv1accountvalidationsPaymentInformationBank = (Bavsv1accountvalidationsPaymentInformationBank) o;
     return Objects.equals(this.routingNumber, bavsv1accountvalidationsPaymentInformationBank.routingNumber) &&
-        Objects.equals(this.account, bavsv1accountvalidationsPaymentInformationBank.account);
+        Objects.equals(this.account, bavsv1accountvalidationsPaymentInformationBank.account) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(routingNumber, account);
+    int hashCode = Objects.hash(routingNumber, account);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Bavsv1accountvalidationsPaymentInformationBank {
     
     if (routingNumber != null) sb.append("    routingNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("routingNumber").matches() ? "[REDACTED]" : toIndentedString(routingNumber)).append("\n");
     if (account != null) sb.append("    account: ").append(SENSITIVE_FIELD_PATTERN.matcher("account").matches() ? "[REDACTED]" : toIndentedString(account)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Bavsv1accountvalidationsPaymentInformationBank {
     
     if (routingNumber != null) sb.append("    routingNumber: ").append(toIndentedString(routingNumber)).append("\n");
     if (account != null) sb.append("    account: ").append(toIndentedString(account)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

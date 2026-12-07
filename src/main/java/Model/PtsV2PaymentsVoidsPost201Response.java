@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsVoidsPost201Response
  */
 
-public class PtsV2PaymentsVoidsPost201Response {
+public class PtsV2PaymentsVoidsPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -218,12 +219,15 @@ public class PtsV2PaymentsVoidsPost201Response {
         Objects.equals(this.clientReferenceInformation, ptsV2PaymentsVoidsPost201Response.clientReferenceInformation) &&
         Objects.equals(this.voidAmountDetails, ptsV2PaymentsVoidsPost201Response.voidAmountDetails) &&
         Objects.equals(this.processorInformation, ptsV2PaymentsVoidsPost201Response.processorInformation) &&
-        Objects.equals(this.reconciliationId, ptsV2PaymentsVoidsPost201Response.reconciliationId);
+        Objects.equals(this.reconciliationId, ptsV2PaymentsVoidsPost201Response.reconciliationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, clientReferenceInformation, voidAmountDetails, processorInformation, reconciliationId);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, clientReferenceInformation, voidAmountDetails, processorInformation, reconciliationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -258,6 +262,7 @@ public class PtsV2PaymentsVoidsPost201Response {
     if (voidAmountDetails != null) sb.append("    voidAmountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("voidAmountDetails").matches() ? "[REDACTED]" : toIndentedString(voidAmountDetails)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -284,6 +289,7 @@ public class PtsV2PaymentsVoidsPost201Response {
     if (voidAmountDetails != null) sb.append("    voidAmountDetails: ").append(toIndentedString(voidAmountDetails)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

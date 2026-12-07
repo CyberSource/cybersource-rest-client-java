@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsNetworkTokenServicesVisaTokenService
  */
 
-public class TmsNetworkTokenServicesVisaTokenService {
+public class TmsNetworkTokenServicesVisaTokenService extends ModelExtensions {
   @SerializedName("enableService")
   private Boolean enableService = null;
 
@@ -126,12 +127,15 @@ public class TmsNetworkTokenServicesVisaTokenService {
     return Objects.equals(this.enableService, tmsNetworkTokenServicesVisaTokenService.enableService) &&
         Objects.equals(this.enableTransactionalTokens, tmsNetworkTokenServicesVisaTokenService.enableTransactionalTokens) &&
         Objects.equals(this.tokenRequestorId, tmsNetworkTokenServicesVisaTokenService.tokenRequestorId) &&
-        Objects.equals(this.relationshipId, tmsNetworkTokenServicesVisaTokenService.relationshipId);
+        Objects.equals(this.relationshipId, tmsNetworkTokenServicesVisaTokenService.relationshipId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enableService, enableTransactionalTokens, tokenRequestorId, relationshipId);
+    int hashCode = Objects.hash(enableService, enableTransactionalTokens, tokenRequestorId, relationshipId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class TmsNetworkTokenServicesVisaTokenService {
     if (enableTransactionalTokens != null) sb.append("    enableTransactionalTokens: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableTransactionalTokens").matches() ? "[REDACTED]" : toIndentedString(enableTransactionalTokens)).append("\n");
     if (tokenRequestorId != null) sb.append("    tokenRequestorId: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenRequestorId").matches() ? "[REDACTED]" : toIndentedString(tokenRequestorId)).append("\n");
     if (relationshipId != null) sb.append("    relationshipId: ").append(SENSITIVE_FIELD_PATTERN.matcher("relationshipId").matches() ? "[REDACTED]" : toIndentedString(relationshipId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class TmsNetworkTokenServicesVisaTokenService {
     if (enableTransactionalTokens != null) sb.append("    enableTransactionalTokens: ").append(toIndentedString(enableTransactionalTokens)).append("\n");
     if (tokenRequestorId != null) sb.append("    tokenRequestorId: ").append(toIndentedString(tokenRequestorId)).append("\n");
     if (relationshipId != null) sb.append("    relationshipId: ").append(toIndentedString(relationshipId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

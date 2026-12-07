@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains response information about the payment.
  */
 @ApiModel(description = "Contains response information about the payment.")
 
-public class RiskV1DecisionsPost201ResponsePaymentInformation {
+public class RiskV1DecisionsPost201ResponsePaymentInformation extends ModelExtensions {
   @SerializedName("binCountry")
   private String binCountry = null;
 
@@ -149,12 +150,15 @@ public class RiskV1DecisionsPost201ResponsePaymentInformation {
         Objects.equals(this.accountType, riskV1DecisionsPost201ResponsePaymentInformation.accountType) &&
         Objects.equals(this.issuer, riskV1DecisionsPost201ResponsePaymentInformation.issuer) &&
         Objects.equals(this.scheme, riskV1DecisionsPost201ResponsePaymentInformation.scheme) &&
-        Objects.equals(this.bin, riskV1DecisionsPost201ResponsePaymentInformation.bin);
+        Objects.equals(this.bin, riskV1DecisionsPost201ResponsePaymentInformation.bin) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(binCountry, accountType, issuer, scheme, bin);
+    int hashCode = Objects.hash(binCountry, accountType, issuer, scheme, bin);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class RiskV1DecisionsPost201ResponsePaymentInformation {
     if (issuer != null) sb.append("    issuer: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuer").matches() ? "[REDACTED]" : toIndentedString(issuer)).append("\n");
     if (scheme != null) sb.append("    scheme: ").append(SENSITIVE_FIELD_PATTERN.matcher("scheme").matches() ? "[REDACTED]" : toIndentedString(scheme)).append("\n");
     if (bin != null) sb.append("    bin: ").append(SENSITIVE_FIELD_PATTERN.matcher("bin").matches() ? "[REDACTED]" : toIndentedString(bin)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class RiskV1DecisionsPost201ResponsePaymentInformation {
     if (issuer != null) sb.append("    issuer: ").append(toIndentedString(issuer)).append("\n");
     if (scheme != null) sb.append("    scheme: ").append(toIndentedString(scheme)).append("\n");
     if (bin != null) sb.append("    bin: ").append(toIndentedString(bin)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

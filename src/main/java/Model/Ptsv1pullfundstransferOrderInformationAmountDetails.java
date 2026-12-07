@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferOrderInformationAmountDetails
  */
 
-public class Ptsv1pullfundstransferOrderInformationAmountDetails {
+public class Ptsv1pullfundstransferOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -149,12 +150,15 @@ public class Ptsv1pullfundstransferOrderInformationAmountDetails {
         Objects.equals(this.currency, ptsv1pullfundstransferOrderInformationAmountDetails.currency) &&
         Objects.equals(this.serviceFee, ptsv1pullfundstransferOrderInformationAmountDetails.serviceFee) &&
         Objects.equals(this.foreignExchangeFee, ptsv1pullfundstransferOrderInformationAmountDetails.foreignExchangeFee) &&
-        Objects.equals(this.surcharge, ptsv1pullfundstransferOrderInformationAmountDetails.surcharge);
+        Objects.equals(this.surcharge, ptsv1pullfundstransferOrderInformationAmountDetails.surcharge) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, serviceFee, foreignExchangeFee, surcharge);
+    int hashCode = Objects.hash(totalAmount, currency, serviceFee, foreignExchangeFee, surcharge);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Ptsv1pullfundstransferOrderInformationAmountDetails {
     if (serviceFee != null) sb.append("    serviceFee: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceFee").matches() ? "[REDACTED]" : toIndentedString(serviceFee)).append("\n");
     if (foreignExchangeFee != null) sb.append("    foreignExchangeFee: ").append(SENSITIVE_FIELD_PATTERN.matcher("foreignExchangeFee").matches() ? "[REDACTED]" : toIndentedString(foreignExchangeFee)).append("\n");
     if (surcharge != null) sb.append("    surcharge: ").append(SENSITIVE_FIELD_PATTERN.matcher("surcharge").matches() ? "[REDACTED]" : toIndentedString(surcharge)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Ptsv1pullfundstransferOrderInformationAmountDetails {
     if (serviceFee != null) sb.append("    serviceFee: ").append(toIndentedString(serviceFee)).append("\n");
     if (foreignExchangeFee != null) sb.append("    foreignExchangeFee: ").append(toIndentedString(foreignExchangeFee)).append("\n");
     if (surcharge != null) sb.append("    surcharge: ").append(toIndentedString(surcharge)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

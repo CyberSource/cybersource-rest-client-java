@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Customer information used during Follow-On Transaction.
  */
 @ApiModel(description = "Customer information used during Follow-On Transaction.")
 
-public class GetFollowOnSubscriptionResponseBuyerInformation {
+public class GetFollowOnSubscriptionResponseBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerID")
   private String merchantCustomerID = null;
 
@@ -83,12 +84,15 @@ public class GetFollowOnSubscriptionResponseBuyerInformation {
     }
     GetFollowOnSubscriptionResponseBuyerInformation getFollowOnSubscriptionResponseBuyerInformation = (GetFollowOnSubscriptionResponseBuyerInformation) o;
     return Objects.equals(this.merchantCustomerID, getFollowOnSubscriptionResponseBuyerInformation.merchantCustomerID) &&
-        Objects.equals(this.email, getFollowOnSubscriptionResponseBuyerInformation.email);
+        Objects.equals(this.email, getFollowOnSubscriptionResponseBuyerInformation.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerID, email);
+    int hashCode = Objects.hash(merchantCustomerID, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class GetFollowOnSubscriptionResponseBuyerInformation {
     
     if (merchantCustomerID != null) sb.append("    merchantCustomerID: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCustomerID").matches() ? "[REDACTED]" : toIndentedString(merchantCustomerID)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class GetFollowOnSubscriptionResponseBuyerInformation {
     
     if (merchantCustomerID != null) sb.append("    merchantCustomerID: ").append(toIndentedString(merchantCustomerID)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

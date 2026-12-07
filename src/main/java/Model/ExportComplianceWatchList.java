@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ExportComplianceWatchList
  */
 
-public class ExportComplianceWatchList {
+public class ExportComplianceWatchList extends ModelExtensions {
   @SerializedName("matches")
   private List<ExportComplianceWatchListMatches> matches = null;
 
@@ -71,12 +72,15 @@ public class ExportComplianceWatchList {
       return false;
     }
     ExportComplianceWatchList exportComplianceWatchList = (ExportComplianceWatchList) o;
-    return Objects.equals(this.matches, exportComplianceWatchList.matches);
+    return Objects.equals(this.matches, exportComplianceWatchList.matches) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(matches);
+    int hashCode = Objects.hash(matches);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class ExportComplianceWatchList {
     sb.append("class ExportComplianceWatchList {\n");
     
     if (matches != null) sb.append("    matches: ").append(SENSITIVE_FIELD_PATTERN.matcher("matches").matches() ? "[REDACTED]" : toIndentedString(matches)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class ExportComplianceWatchList {
     sb.append("class ExportComplianceWatchList {\n");
     
     if (matches != null) sb.append("    matches: ").append(toIndentedString(matches)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

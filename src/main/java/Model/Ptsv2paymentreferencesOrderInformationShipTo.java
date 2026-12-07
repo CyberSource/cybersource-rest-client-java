@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesOrderInformationShipTo
  */
 
-public class Ptsv2paymentreferencesOrderInformationShipTo {
+public class Ptsv2paymentreferencesOrderInformationShipTo extends ModelExtensions {
   @SerializedName("email")
   private String email = null;
 
@@ -434,12 +435,15 @@ public class Ptsv2paymentreferencesOrderInformationShipTo {
         Objects.equals(this.phoneNumber, ptsv2paymentreferencesOrderInformationShipTo.phoneNumber) &&
         Objects.equals(this.immutable, ptsv2paymentreferencesOrderInformationShipTo.immutable) &&
         Objects.equals(this.notApplicable, ptsv2paymentreferencesOrderInformationShipTo.notApplicable) &&
-        Objects.equals(this.county, ptsv2paymentreferencesOrderInformationShipTo.county);
+        Objects.equals(this.county, ptsv2paymentreferencesOrderInformationShipTo.county) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(email, title, firstName, middleName, lastName, company, address1, address2, district, locality, administrativeArea, postalCode, country, buildingNumber, phoneNumber, immutable, notApplicable, county);
+    int hashCode = Objects.hash(email, title, firstName, middleName, lastName, company, address1, address2, district, locality, administrativeArea, postalCode, country, buildingNumber, phoneNumber, immutable, notApplicable, county);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -484,6 +488,7 @@ public class Ptsv2paymentreferencesOrderInformationShipTo {
     if (immutable != null) sb.append("    immutable: ").append(SENSITIVE_FIELD_PATTERN.matcher("immutable").matches() ? "[REDACTED]" : toIndentedString(immutable)).append("\n");
     if (notApplicable != null) sb.append("    notApplicable: ").append(SENSITIVE_FIELD_PATTERN.matcher("notApplicable").matches() ? "[REDACTED]" : toIndentedString(notApplicable)).append("\n");
     if (county != null) sb.append("    county: ").append(SENSITIVE_FIELD_PATTERN.matcher("county").matches() ? "[REDACTED]" : toIndentedString(county)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -520,6 +525,7 @@ public class Ptsv2paymentreferencesOrderInformationShipTo {
     if (immutable != null) sb.append("    immutable: ").append(toIndentedString(immutable)).append("\n");
     if (notApplicable != null) sb.append("    notApplicable: ").append(toIndentedString(notApplicable)).append("\n");
     if (county != null) sb.append("    county: ").append(toIndentedString(county)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

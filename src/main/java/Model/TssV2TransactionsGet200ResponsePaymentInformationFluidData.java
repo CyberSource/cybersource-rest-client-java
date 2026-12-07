@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationFluidData
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationFluidData {
+public class TssV2TransactionsGet200ResponsePaymentInformationFluidData extends ModelExtensions {
   @SerializedName("descriptor")
   private String descriptor = null;
 
@@ -60,12 +61,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationFluidData {
       return false;
     }
     TssV2TransactionsGet200ResponsePaymentInformationFluidData tssV2TransactionsGet200ResponsePaymentInformationFluidData = (TssV2TransactionsGet200ResponsePaymentInformationFluidData) o;
-    return Objects.equals(this.descriptor, tssV2TransactionsGet200ResponsePaymentInformationFluidData.descriptor);
+    return Objects.equals(this.descriptor, tssV2TransactionsGet200ResponsePaymentInformationFluidData.descriptor) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(descriptor);
+    int hashCode = Objects.hash(descriptor);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationFluidData {
     sb.append("class TssV2TransactionsGet200ResponsePaymentInformationFluidData {\n");
     
     if (descriptor != null) sb.append("    descriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("descriptor").matches() ? "[REDACTED]" : toIndentedString(descriptor)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationFluidData {
     sb.append("class TssV2TransactionsGet200ResponsePaymentInformationFluidData {\n");
     
     if (descriptor != null) sb.append("    descriptor: ").append(toIndentedString(descriptor)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

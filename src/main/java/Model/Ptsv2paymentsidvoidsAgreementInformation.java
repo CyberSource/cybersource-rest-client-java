@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidvoidsAgreementInformation
  */
 
-public class Ptsv2paymentsidvoidsAgreementInformation {
+public class Ptsv2paymentsidvoidsAgreementInformation extends ModelExtensions {
   @SerializedName("agreementId")
   private String agreementId = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsidvoidsAgreementInformation {
       return false;
     }
     Ptsv2paymentsidvoidsAgreementInformation ptsv2paymentsidvoidsAgreementInformation = (Ptsv2paymentsidvoidsAgreementInformation) o;
-    return Objects.equals(this.agreementId, ptsv2paymentsidvoidsAgreementInformation.agreementId);
+    return Objects.equals(this.agreementId, ptsv2paymentsidvoidsAgreementInformation.agreementId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(agreementId);
+    int hashCode = Objects.hash(agreementId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsidvoidsAgreementInformation {
     sb.append("class Ptsv2paymentsidvoidsAgreementInformation {\n");
     
     if (agreementId != null) sb.append("    agreementId: ").append(SENSITIVE_FIELD_PATTERN.matcher("agreementId").matches() ? "[REDACTED]" : toIndentedString(agreementId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsidvoidsAgreementInformation {
     sb.append("class Ptsv2paymentsidvoidsAgreementInformation {\n");
     
     if (agreementId != null) sb.append("    agreementId: ").append(toIndentedString(agreementId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

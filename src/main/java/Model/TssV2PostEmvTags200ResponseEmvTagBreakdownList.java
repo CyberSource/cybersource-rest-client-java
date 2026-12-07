@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2PostEmvTags200ResponseEmvTagBreakdownList
  */
 
-public class TssV2PostEmvTags200ResponseEmvTagBreakdownList {
+public class TssV2PostEmvTags200ResponseEmvTagBreakdownList extends ModelExtensions {
   @SerializedName("tag")
   private String tag = null;
 
@@ -148,12 +149,15 @@ public class TssV2PostEmvTags200ResponseEmvTagBreakdownList {
         Objects.equals(this.name, tssV2PostEmvTags200ResponseEmvTagBreakdownList.name) &&
         Objects.equals(this.length, tssV2PostEmvTags200ResponseEmvTagBreakdownList.length) &&
         Objects.equals(this.value, tssV2PostEmvTags200ResponseEmvTagBreakdownList.value) &&
-        Objects.equals(this.description, tssV2PostEmvTags200ResponseEmvTagBreakdownList.description);
+        Objects.equals(this.description, tssV2PostEmvTags200ResponseEmvTagBreakdownList.description) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tag, name, length, value, description);
+    int hashCode = Objects.hash(tag, name, length, value, description);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class TssV2PostEmvTags200ResponseEmvTagBreakdownList {
     if (length != null) sb.append("    length: ").append(SENSITIVE_FIELD_PATTERN.matcher("length").matches() ? "[REDACTED]" : toIndentedString(length)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
     if (description != null) sb.append("    description: ").append(SENSITIVE_FIELD_PATTERN.matcher("description").matches() ? "[REDACTED]" : toIndentedString(description)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class TssV2PostEmvTags200ResponseEmvTagBreakdownList {
     if (length != null) sb.append("    length: ").append(toIndentedString(length)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
     if (description != null) sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

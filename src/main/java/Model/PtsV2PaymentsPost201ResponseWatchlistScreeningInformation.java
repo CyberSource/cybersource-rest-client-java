@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseWatchlistScreeningInformation
  */
 
-public class PtsV2PaymentsPost201ResponseWatchlistScreeningInformation {
+public class PtsV2PaymentsPost201ResponseWatchlistScreeningInformation extends ModelExtensions {
   @SerializedName("ipCountryConfidence")
   private Integer ipCountryConfidence = null;
 
@@ -117,12 +118,15 @@ public class PtsV2PaymentsPost201ResponseWatchlistScreeningInformation {
     PtsV2PaymentsPost201ResponseWatchlistScreeningInformation ptsV2PaymentsPost201ResponseWatchlistScreeningInformation = (PtsV2PaymentsPost201ResponseWatchlistScreeningInformation) o;
     return Objects.equals(this.ipCountryConfidence, ptsV2PaymentsPost201ResponseWatchlistScreeningInformation.ipCountryConfidence) &&
         Objects.equals(this.infoCodes, ptsV2PaymentsPost201ResponseWatchlistScreeningInformation.infoCodes) &&
-        Objects.equals(this.watchList, ptsV2PaymentsPost201ResponseWatchlistScreeningInformation.watchList);
+        Objects.equals(this.watchList, ptsV2PaymentsPost201ResponseWatchlistScreeningInformation.watchList) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipCountryConfidence, infoCodes, watchList);
+    int hashCode = Objects.hash(ipCountryConfidence, infoCodes, watchList);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -152,6 +156,7 @@ public class PtsV2PaymentsPost201ResponseWatchlistScreeningInformation {
     if (ipCountryConfidence != null) sb.append("    ipCountryConfidence: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipCountryConfidence").matches() ? "[REDACTED]" : toIndentedString(ipCountryConfidence)).append("\n");
     if (infoCodes != null) sb.append("    infoCodes: ").append(SENSITIVE_FIELD_PATTERN.matcher("infoCodes").matches() ? "[REDACTED]" : toIndentedString(infoCodes)).append("\n");
     if (watchList != null) sb.append("    watchList: ").append(SENSITIVE_FIELD_PATTERN.matcher("watchList").matches() ? "[REDACTED]" : toIndentedString(watchList)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -173,6 +178,7 @@ public class PtsV2PaymentsPost201ResponseWatchlistScreeningInformation {
     if (ipCountryConfidence != null) sb.append("    ipCountryConfidence: ").append(toIndentedString(ipCountryConfidence)).append("\n");
     if (infoCodes != null) sb.append("    infoCodes: ").append(toIndentedString(infoCodes)).append("\n");
     if (watchList != null) sb.append("    watchList: ").append(toIndentedString(watchList)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

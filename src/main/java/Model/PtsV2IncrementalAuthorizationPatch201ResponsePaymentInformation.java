@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation
  */
 
-public class PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation {
+public class PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation extends ModelExtensions {
   @SerializedName("accountFeatures")
   private PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformationAccountFeatures accountFeatures = null;
 
@@ -61,12 +62,15 @@ public class PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation {
       return false;
     }
     PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation ptsV2IncrementalAuthorizationPatch201ResponsePaymentInformation = (PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation) o;
-    return Objects.equals(this.accountFeatures, ptsV2IncrementalAuthorizationPatch201ResponsePaymentInformation.accountFeatures);
+    return Objects.equals(this.accountFeatures, ptsV2IncrementalAuthorizationPatch201ResponsePaymentInformation.accountFeatures) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountFeatures);
+    int hashCode = Objects.hash(accountFeatures);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation {
     sb.append("class PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation {\n");
     
     if (accountFeatures != null) sb.append("    accountFeatures: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountFeatures").matches() ? "[REDACTED]" : toIndentedString(accountFeatures)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation {
     sb.append("class PtsV2IncrementalAuthorizationPatch201ResponsePaymentInformation {\n");
     
     if (accountFeatures != null) sb.append("    accountFeatures: ").append(toIndentedString(accountFeatures)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

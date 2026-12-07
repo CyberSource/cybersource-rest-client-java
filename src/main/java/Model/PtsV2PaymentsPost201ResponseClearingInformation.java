@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseClearingInformation
  */
 
-public class PtsV2PaymentsPost201ResponseClearingInformation {
+public class PtsV2PaymentsPost201ResponseClearingInformation extends ModelExtensions {
   @SerializedName("authorizationCharacteristicsIndicator")
   private String authorizationCharacteristicsIndicator = null;
 
@@ -214,12 +215,15 @@ public class PtsV2PaymentsPost201ResponseClearingInformation {
         Objects.equals(this.posEntryMode, ptsV2PaymentsPost201ResponseClearingInformation.posEntryMode) &&
         Objects.equals(this.electronicCommerceIndicator, ptsV2PaymentsPost201ResponseClearingInformation.electronicCommerceIndicator) &&
         Objects.equals(this.spendQualifiedIndicator, ptsV2PaymentsPost201ResponseClearingInformation.spendQualifiedIndicator) &&
-        Objects.equals(this.validationCode, ptsV2PaymentsPost201ResponseClearingInformation.validationCode);
+        Objects.equals(this.validationCode, ptsV2PaymentsPost201ResponseClearingInformation.validationCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authorizationCharacteristicsIndicator, accountfundingSource, cardholderIdMethod, marketSpecificDataIdentifier, posEntryMode, electronicCommerceIndicator, spendQualifiedIndicator, validationCode);
+    int hashCode = Objects.hash(authorizationCharacteristicsIndicator, accountfundingSource, cardholderIdMethod, marketSpecificDataIdentifier, posEntryMode, electronicCommerceIndicator, spendQualifiedIndicator, validationCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class PtsV2PaymentsPost201ResponseClearingInformation {
     if (electronicCommerceIndicator != null) sb.append("    electronicCommerceIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("electronicCommerceIndicator").matches() ? "[REDACTED]" : toIndentedString(electronicCommerceIndicator)).append("\n");
     if (spendQualifiedIndicator != null) sb.append("    spendQualifiedIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("spendQualifiedIndicator").matches() ? "[REDACTED]" : toIndentedString(spendQualifiedIndicator)).append("\n");
     if (validationCode != null) sb.append("    validationCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("validationCode").matches() ? "[REDACTED]" : toIndentedString(validationCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class PtsV2PaymentsPost201ResponseClearingInformation {
     if (electronicCommerceIndicator != null) sb.append("    electronicCommerceIndicator: ").append(toIndentedString(electronicCommerceIndicator)).append("\n");
     if (spendQualifiedIndicator != null) sb.append("    spendQualifiedIndicator: ").append(toIndentedString(spendQualifiedIndicator)).append("\n");
     if (validationCode != null) sb.append("    validationCode: ").append(toIndentedString(validationCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

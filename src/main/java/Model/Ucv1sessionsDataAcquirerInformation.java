@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataAcquirerInformation
  */
 
-public class Ucv1sessionsDataAcquirerInformation {
+public class Ucv1sessionsDataAcquirerInformation extends ModelExtensions {
   @SerializedName("country")
   private String country = null;
 
@@ -60,12 +61,15 @@ public class Ucv1sessionsDataAcquirerInformation {
       return false;
     }
     Ucv1sessionsDataAcquirerInformation ucv1sessionsDataAcquirerInformation = (Ucv1sessionsDataAcquirerInformation) o;
-    return Objects.equals(this.country, ucv1sessionsDataAcquirerInformation.country);
+    return Objects.equals(this.country, ucv1sessionsDataAcquirerInformation.country) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(country);
+    int hashCode = Objects.hash(country);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ucv1sessionsDataAcquirerInformation {
     sb.append("class Ucv1sessionsDataAcquirerInformation {\n");
     
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ucv1sessionsDataAcquirerInformation {
     sb.append("class Ucv1sessionsDataAcquirerInformation {\n");
     
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

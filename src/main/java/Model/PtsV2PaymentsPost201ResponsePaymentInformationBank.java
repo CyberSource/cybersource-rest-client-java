@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentInformationBank
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentInformationBank {
+public class PtsV2PaymentsPost201ResponsePaymentInformationBank extends ModelExtensions {
   @SerializedName("account")
   private PtsV2PaymentsPost201ResponsePaymentInformationBankAccount account = null;
 
@@ -83,12 +84,15 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationBank {
     }
     PtsV2PaymentsPost201ResponsePaymentInformationBank ptsV2PaymentsPost201ResponsePaymentInformationBank = (PtsV2PaymentsPost201ResponsePaymentInformationBank) o;
     return Objects.equals(this.account, ptsV2PaymentsPost201ResponsePaymentInformationBank.account) &&
-        Objects.equals(this.correctedRoutingNumber, ptsV2PaymentsPost201ResponsePaymentInformationBank.correctedRoutingNumber);
+        Objects.equals(this.correctedRoutingNumber, ptsV2PaymentsPost201ResponsePaymentInformationBank.correctedRoutingNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(account, correctedRoutingNumber);
+    int hashCode = Objects.hash(account, correctedRoutingNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationBank {
     
     if (account != null) sb.append("    account: ").append(SENSITIVE_FIELD_PATTERN.matcher("account").matches() ? "[REDACTED]" : toIndentedString(account)).append("\n");
     if (correctedRoutingNumber != null) sb.append("    correctedRoutingNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("correctedRoutingNumber").matches() ? "[REDACTED]" : toIndentedString(correctedRoutingNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationBank {
     
     if (account != null) sb.append("    account: ").append(toIndentedString(account)).append("\n");
     if (correctedRoutingNumber != null) sb.append("    correctedRoutingNumber: ").append(toIndentedString(correctedRoutingNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

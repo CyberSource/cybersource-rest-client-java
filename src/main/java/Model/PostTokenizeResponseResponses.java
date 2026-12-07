@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostTokenizeResponseResponses
  */
 
-public class PostTokenizeResponseResponses {
+public class PostTokenizeResponseResponses extends ModelExtensions {
   @SerializedName("resource")
   private String resource = null;
 
@@ -137,12 +138,15 @@ public class PostTokenizeResponseResponses {
     return Objects.equals(this.resource, postTokenizeResponseResponses.resource) &&
         Objects.equals(this.httpStatus, postTokenizeResponseResponses.httpStatus) &&
         Objects.equals(this.id, postTokenizeResponseResponses.id) &&
-        Objects.equals(this.errors, postTokenizeResponseResponses.errors);
+        Objects.equals(this.errors, postTokenizeResponseResponses.errors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(resource, httpStatus, id, errors);
+    int hashCode = Objects.hash(resource, httpStatus, id, errors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -173,6 +177,7 @@ public class PostTokenizeResponseResponses {
     if (httpStatus != null) sb.append("    httpStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpStatus").matches() ? "[REDACTED]" : toIndentedString(httpStatus)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (errors != null) sb.append("    errors: ").append(SENSITIVE_FIELD_PATTERN.matcher("errors").matches() ? "[REDACTED]" : toIndentedString(errors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -195,6 +200,7 @@ public class PostTokenizeResponseResponses {
     if (httpStatus != null) sb.append("    httpStatus: ").append(toIndentedString(httpStatus)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (errors != null) sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

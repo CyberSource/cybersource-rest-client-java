@@ -25,13 +25,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Report Search Result Bean
  */
 @ApiModel(description = "Report Search Result Bean")
 
-public class ReportingV3ReportsGet200ResponseReportSearchResults {
+public class ReportingV3ReportsGet200ResponseReportSearchResults extends ModelExtensions {
   @SerializedName("_link")
   private ReportingV3ReportsGet200ResponseLink link = null;
 
@@ -393,12 +394,15 @@ public class ReportingV3ReportsGet200ResponseReportSearchResults {
         Objects.equals(this.reportGeneratingTime, reportingV3ReportsGet200ResponseReportSearchResults.reportGeneratingTime) &&
         Objects.equals(this.reportCompletedTime, reportingV3ReportsGet200ResponseReportSearchResults.reportCompletedTime) &&
         Objects.equals(this.subscriptionType, reportingV3ReportsGet200ResponseReportSearchResults.subscriptionType) &&
-        Objects.equals(this.groupId, reportingV3ReportsGet200ResponseReportSearchResults.groupId);
+        Objects.equals(this.groupId, reportingV3ReportsGet200ResponseReportSearchResults.groupId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(link, reportDefinitionId, reportName, reportMimeType, reportFrequency, status, reportStartTime, reportEndTime, timezone, reportId, organizationId, queuedTime, reportGeneratingTime, reportCompletedTime, subscriptionType, groupId);
+    int hashCode = Objects.hash(link, reportDefinitionId, reportName, reportMimeType, reportFrequency, status, reportStartTime, reportEndTime, timezone, reportId, organizationId, queuedTime, reportGeneratingTime, reportCompletedTime, subscriptionType, groupId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -441,6 +445,7 @@ public class ReportingV3ReportsGet200ResponseReportSearchResults {
     if (reportCompletedTime != null) sb.append("    reportCompletedTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportCompletedTime").matches() ? "[REDACTED]" : toIndentedString(reportCompletedTime)).append("\n");
     if (subscriptionType != null) sb.append("    subscriptionType: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionType").matches() ? "[REDACTED]" : toIndentedString(subscriptionType)).append("\n");
     if (groupId != null) sb.append("    groupId: ").append(SENSITIVE_FIELD_PATTERN.matcher("groupId").matches() ? "[REDACTED]" : toIndentedString(groupId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -475,6 +480,7 @@ public class ReportingV3ReportsGet200ResponseReportSearchResults {
     if (reportCompletedTime != null) sb.append("    reportCompletedTime: ").append(toIndentedString(reportCompletedTime)).append("\n");
     if (subscriptionType != null) sb.append("    subscriptionType: ").append(toIndentedString(subscriptionType)).append("\n");
     if (groupId != null) sb.append("    groupId: ").append(toIndentedString(groupId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

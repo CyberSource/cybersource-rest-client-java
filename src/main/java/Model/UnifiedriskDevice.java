@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Device hardware, network information, location data, and point-of-sale context
  */
 @ApiModel(description = "Device hardware, network information, location data, and point-of-sale context")
 
-public class UnifiedriskDevice {
+public class UnifiedriskDevice extends ModelExtensions {
   @SerializedName("ipAddress")
   private String ipAddress = null;
 
@@ -1010,12 +1011,15 @@ public class UnifiedriskDevice {
         Objects.equals(this.referenceId, unifiedriskDevice.referenceId) &&
         Objects.equals(this.encryptedDeviceData, unifiedriskDevice.encryptedDeviceData) &&
         Objects.equals(this.deviceBindingStatus, unifiedriskDevice.deviceBindingStatus) &&
-        Objects.equals(this.deviceBindingStatusSource, unifiedriskDevice.deviceBindingStatusSource);
+        Objects.equals(this.deviceBindingStatusSource, unifiedriskDevice.deviceBindingStatusSource) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipAddress, hostName, anonymizerInUseFlag, areaCode, browserType, browserVersion, city, clientTimezone, continentCode, cookieId, countryCode, countryName, deviceFingerprint, deviceIMEI, deviceName, flashPlugin, httpHeader, metroCode, mfaSession, mimeTypesPresent, mobileNumberDeviceLink, networkCarrier, operatingSystem, postalCode, proxyDescription, proxyType, region, screenResolution, sessionLatitude, sessionLongitude, timestamp, type, userAgentString, deviceId, deviceFingerprintProvider, pointOfSale, ipAddressV4, ipAddressV6, deviceFingerprintVendor, deviceEntityId, referenceId, encryptedDeviceData, deviceBindingStatus, deviceBindingStatusSource);
+    int hashCode = Objects.hash(ipAddress, hostName, anonymizerInUseFlag, areaCode, browserType, browserVersion, city, clientTimezone, continentCode, cookieId, countryCode, countryName, deviceFingerprint, deviceIMEI, deviceName, flashPlugin, httpHeader, metroCode, mfaSession, mimeTypesPresent, mobileNumberDeviceLink, networkCarrier, operatingSystem, postalCode, proxyDescription, proxyType, region, screenResolution, sessionLatitude, sessionLongitude, timestamp, type, userAgentString, deviceId, deviceFingerprintProvider, pointOfSale, ipAddressV4, ipAddressV6, deviceFingerprintVendor, deviceEntityId, referenceId, encryptedDeviceData, deviceBindingStatus, deviceBindingStatusSource);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1086,6 +1090,7 @@ public class UnifiedriskDevice {
     if (encryptedDeviceData != null) sb.append("    encryptedDeviceData: ").append(SENSITIVE_FIELD_PATTERN.matcher("encryptedDeviceData").matches() ? "[REDACTED]" : toIndentedString(encryptedDeviceData)).append("\n");
     if (deviceBindingStatus != null) sb.append("    deviceBindingStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceBindingStatus").matches() ? "[REDACTED]" : toIndentedString(deviceBindingStatus)).append("\n");
     if (deviceBindingStatusSource != null) sb.append("    deviceBindingStatusSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceBindingStatusSource").matches() ? "[REDACTED]" : toIndentedString(deviceBindingStatusSource)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1148,6 +1153,7 @@ public class UnifiedriskDevice {
     if (encryptedDeviceData != null) sb.append("    encryptedDeviceData: ").append(toIndentedString(encryptedDeviceData)).append("\n");
     if (deviceBindingStatus != null) sb.append("    deviceBindingStatus: ").append(toIndentedString(deviceBindingStatus)).append("\n");
     if (deviceBindingStatusSource != null) sb.append("    deviceBindingStatusSource: ").append(toIndentedString(deviceBindingStatusSource)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

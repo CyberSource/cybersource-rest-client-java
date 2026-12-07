@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTokenInformation
  */
 
-public class Ptsv2paymentsTokenInformation {
+public class Ptsv2paymentsTokenInformation extends ModelExtensions {
   @SerializedName("jti")
   private String jti = null;
 
@@ -218,12 +219,15 @@ public class Ptsv2paymentsTokenInformation {
         Objects.equals(this.networkTokenOption, ptsv2paymentsTokenInformation.networkTokenOption) &&
         Objects.equals(this.tokenProvisioningInformation, ptsv2paymentsTokenInformation.tokenProvisioningInformation) &&
         Objects.equals(this.clientCorrelationId, ptsv2paymentsTokenInformation.clientCorrelationId) &&
-        Objects.equals(this.tokenAuthenticationInformation, ptsv2paymentsTokenInformation.tokenAuthenticationInformation);
+        Objects.equals(this.tokenAuthenticationInformation, ptsv2paymentsTokenInformation.tokenAuthenticationInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(jti, transientTokenJwt, paymentInstrument, shippingAddress, networkTokenOption, tokenProvisioningInformation, clientCorrelationId, tokenAuthenticationInformation);
+    int hashCode = Objects.hash(jti, transientTokenJwt, paymentInstrument, shippingAddress, networkTokenOption, tokenProvisioningInformation, clientCorrelationId, tokenAuthenticationInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -258,6 +262,7 @@ public class Ptsv2paymentsTokenInformation {
     if (tokenProvisioningInformation != null) sb.append("    tokenProvisioningInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenProvisioningInformation").matches() ? "[REDACTED]" : toIndentedString(tokenProvisioningInformation)).append("\n");
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientCorrelationId").matches() ? "[REDACTED]" : toIndentedString(clientCorrelationId)).append("\n");
     if (tokenAuthenticationInformation != null) sb.append("    tokenAuthenticationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenAuthenticationInformation").matches() ? "[REDACTED]" : toIndentedString(tokenAuthenticationInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -284,6 +289,7 @@ public class Ptsv2paymentsTokenInformation {
     if (tokenProvisioningInformation != null) sb.append("    tokenProvisioningInformation: ").append(toIndentedString(tokenProvisioningInformation)).append("\n");
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(toIndentedString(clientCorrelationId)).append("\n");
     if (tokenAuthenticationInformation != null) sb.append("    tokenAuthenticationInformation: ").append(toIndentedString(tokenAuthenticationInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * How a discount amount is allocated to a specific item or cart path.
  */
 @ApiModel(description = "How a discount amount is allocated to a specific item or cart path.")
 
-public class Iccv1checkoutsessionsDiscountsAllocations {
+public class Iccv1checkoutsessionsDiscountsAllocations extends ModelExtensions {
   @SerializedName("path")
   private String path = null;
 
@@ -83,12 +84,15 @@ public class Iccv1checkoutsessionsDiscountsAllocations {
     }
     Iccv1checkoutsessionsDiscountsAllocations iccv1checkoutsessionsDiscountsAllocations = (Iccv1checkoutsessionsDiscountsAllocations) o;
     return Objects.equals(this.path, iccv1checkoutsessionsDiscountsAllocations.path) &&
-        Objects.equals(this.amount, iccv1checkoutsessionsDiscountsAllocations.amount);
+        Objects.equals(this.amount, iccv1checkoutsessionsDiscountsAllocations.amount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(path, amount);
+    int hashCode = Objects.hash(path, amount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Iccv1checkoutsessionsDiscountsAllocations {
     
     if (path != null) sb.append("    path: ").append(SENSITIVE_FIELD_PATTERN.matcher("path").matches() ? "[REDACTED]" : toIndentedString(path)).append("\n");
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Iccv1checkoutsessionsDiscountsAllocations {
     
     if (path != null) sb.append("    path: ").append(toIndentedString(path)).append("\n");
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

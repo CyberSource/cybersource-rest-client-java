@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ECheckConfigFeatures
  */
 
-public class ECheckConfigFeatures {
+public class ECheckConfigFeatures extends ModelExtensions {
   @SerializedName("accountValidationService")
   private ECheckConfigFeaturesAccountValidationService accountValidationService = null;
 
@@ -61,12 +62,15 @@ public class ECheckConfigFeatures {
       return false;
     }
     ECheckConfigFeatures echeckConfigFeatures = (ECheckConfigFeatures) o;
-    return Objects.equals(this.accountValidationService, echeckConfigFeatures.accountValidationService);
+    return Objects.equals(this.accountValidationService, echeckConfigFeatures.accountValidationService) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountValidationService);
+    int hashCode = Objects.hash(accountValidationService);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class ECheckConfigFeatures {
     sb.append("class ECheckConfigFeatures {\n");
     
     if (accountValidationService != null) sb.append("    accountValidationService: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountValidationService").matches() ? "[REDACTED]" : toIndentedString(accountValidationService)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class ECheckConfigFeatures {
     sb.append("class ECheckConfigFeatures {\n");
     
     if (accountValidationService != null) sb.append("    accountValidationService: ").append(toIndentedString(accountValidationService)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

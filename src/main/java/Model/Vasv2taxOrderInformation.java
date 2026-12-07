@@ -33,12 +33,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxOrderInformation
  */
 
-public class Vasv2taxOrderInformation {
+public class Vasv2taxOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private RiskV1DecisionsPost201ResponseOrderInformationAmountDetails amountDetails = null;
 
@@ -232,12 +233,15 @@ public class Vasv2taxOrderInformation {
         Objects.equals(this.lineItems, vasv2taxOrderInformation.lineItems) &&
         Objects.equals(this.invoiceDetails, vasv2taxOrderInformation.invoiceDetails) &&
         Objects.equals(this.orderAcceptance, vasv2taxOrderInformation.orderAcceptance) &&
-        Objects.equals(this.orderOrigin, vasv2taxOrderInformation.orderOrigin);
+        Objects.equals(this.orderOrigin, vasv2taxOrderInformation.orderOrigin) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, billTo, shippingDetails, shipTo, lineItems, invoiceDetails, orderAcceptance, orderOrigin);
+    int hashCode = Objects.hash(amountDetails, billTo, shippingDetails, shipTo, lineItems, invoiceDetails, orderAcceptance, orderOrigin);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -272,6 +276,7 @@ public class Vasv2taxOrderInformation {
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceDetails").matches() ? "[REDACTED]" : toIndentedString(invoiceDetails)).append("\n");
     if (orderAcceptance != null) sb.append("    orderAcceptance: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderAcceptance").matches() ? "[REDACTED]" : toIndentedString(orderAcceptance)).append("\n");
     if (orderOrigin != null) sb.append("    orderOrigin: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderOrigin").matches() ? "[REDACTED]" : toIndentedString(orderOrigin)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -298,6 +303,7 @@ public class Vasv2taxOrderInformation {
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(toIndentedString(invoiceDetails)).append("\n");
     if (orderAcceptance != null) sb.append("    orderAcceptance: ").append(toIndentedString(orderAcceptance)).append("\n");
     if (orderOrigin != null) sb.append("    orderOrigin: ").append(toIndentedString(orderOrigin)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

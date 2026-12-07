@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * External or in-house rating system score information
  */
 @ApiModel(description = "External or in-house rating system score information")
 
-public class Ptsv2paymentsRiskInformationExternalScore {
+public class Ptsv2paymentsRiskInformationExternalScore extends ModelExtensions {
   @SerializedName("value")
   private BigDecimal value = null;
 
@@ -84,12 +85,15 @@ public class Ptsv2paymentsRiskInformationExternalScore {
     }
     Ptsv2paymentsRiskInformationExternalScore ptsv2paymentsRiskInformationExternalScore = (Ptsv2paymentsRiskInformationExternalScore) o;
     return Objects.equals(this.value, ptsv2paymentsRiskInformationExternalScore.value) &&
-        Objects.equals(this.providerName, ptsv2paymentsRiskInformationExternalScore.providerName);
+        Objects.equals(this.providerName, ptsv2paymentsRiskInformationExternalScore.providerName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, providerName);
+    int hashCode = Objects.hash(value, providerName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Ptsv2paymentsRiskInformationExternalScore {
     
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
     if (providerName != null) sb.append("    providerName: ").append(SENSITIVE_FIELD_PATTERN.matcher("providerName").matches() ? "[REDACTED]" : toIndentedString(providerName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Ptsv2paymentsRiskInformationExternalScore {
     
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
     if (providerName != null) sb.append("    providerName: ").append(toIndentedString(providerName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsCapturesPost201ResponseEmbeddedActions
  */
 
-public class PtsV2PaymentsCapturesPost201ResponseEmbeddedActions {
+public class PtsV2PaymentsCapturesPost201ResponseEmbeddedActions extends ModelExtensions {
   @SerializedName("ap_capture")
   private PtsV2PaymentsCapturesPost201ResponseEmbeddedActionsApCapture apCapture = null;
 
@@ -61,12 +62,15 @@ public class PtsV2PaymentsCapturesPost201ResponseEmbeddedActions {
       return false;
     }
     PtsV2PaymentsCapturesPost201ResponseEmbeddedActions ptsV2PaymentsCapturesPost201ResponseEmbeddedActions = (PtsV2PaymentsCapturesPost201ResponseEmbeddedActions) o;
-    return Objects.equals(this.apCapture, ptsV2PaymentsCapturesPost201ResponseEmbeddedActions.apCapture);
+    return Objects.equals(this.apCapture, ptsV2PaymentsCapturesPost201ResponseEmbeddedActions.apCapture) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(apCapture);
+    int hashCode = Objects.hash(apCapture);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PtsV2PaymentsCapturesPost201ResponseEmbeddedActions {
     sb.append("class PtsV2PaymentsCapturesPost201ResponseEmbeddedActions {\n");
     
     if (apCapture != null) sb.append("    apCapture: ").append(SENSITIVE_FIELD_PATTERN.matcher("apCapture").matches() ? "[REDACTED]" : toIndentedString(apCapture)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PtsV2PaymentsCapturesPost201ResponseEmbeddedActions {
     sb.append("class PtsV2PaymentsCapturesPost201ResponseEmbeddedActions {\n");
     
     if (apCapture != null) sb.append("    apCapture: ").append(toIndentedString(apCapture)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

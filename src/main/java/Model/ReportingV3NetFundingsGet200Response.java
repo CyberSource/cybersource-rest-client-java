@@ -28,12 +28,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3NetFundingsGet200Response
  */
 
-public class ReportingV3NetFundingsGet200Response {
+public class ReportingV3NetFundingsGet200Response extends ModelExtensions {
   @SerializedName("startTime")
   private DateTime startTime = null;
 
@@ -267,12 +268,15 @@ public class ReportingV3NetFundingsGet200Response {
         Objects.equals(this.totalRefunds, reportingV3NetFundingsGet200Response.totalRefunds) &&
         Objects.equals(this.totalFees, reportingV3NetFundingsGet200Response.totalFees) &&
         Objects.equals(this.totalChargebacks, reportingV3NetFundingsGet200Response.totalChargebacks) &&
-        Objects.equals(this.netTotal, reportingV3NetFundingsGet200Response.netTotal);
+        Objects.equals(this.netTotal, reportingV3NetFundingsGet200Response.netTotal) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(startTime, endTime, netFundingSummaries, totalPurchases, totalRefunds, totalFees, totalChargebacks, netTotal);
+    int hashCode = Objects.hash(startTime, endTime, netFundingSummaries, totalPurchases, totalRefunds, totalFees, totalChargebacks, netTotal);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -307,6 +311,7 @@ public class ReportingV3NetFundingsGet200Response {
     if (totalFees != null) sb.append("    totalFees: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalFees").matches() ? "[REDACTED]" : toIndentedString(totalFees)).append("\n");
     if (totalChargebacks != null) sb.append("    totalChargebacks: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalChargebacks").matches() ? "[REDACTED]" : toIndentedString(totalChargebacks)).append("\n");
     if (netTotal != null) sb.append("    netTotal: ").append(SENSITIVE_FIELD_PATTERN.matcher("netTotal").matches() ? "[REDACTED]" : toIndentedString(netTotal)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -333,6 +338,7 @@ public class ReportingV3NetFundingsGet200Response {
     if (totalFees != null) sb.append("    totalFees: ").append(toIndentedString(totalFees)).append("\n");
     if (totalChargebacks != null) sb.append("    totalChargebacks: ").append(toIndentedString(totalChargebacks)).append("\n");
     if (netTotal != null) sb.append("    netTotal: ").append(toIndentedString(netTotal)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -33,12 +33,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseProcessorInformation
  */
 
-public class TssV2TransactionsGet200ResponseProcessorInformation {
+public class TssV2TransactionsGet200ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("processor")
   private TssV2TransactionsGet200ResponseProcessorInformationProcessor processor = null;
 
@@ -518,12 +519,15 @@ public class TssV2TransactionsGet200ResponseProcessorInformation {
         Objects.equals(this.responseDetails, tssV2TransactionsGet200ResponseProcessorInformation.responseDetails) &&
         Objects.equals(this.rawResponseLocal, tssV2TransactionsGet200ResponseProcessorInformation.rawResponseLocal) &&
         Objects.equals(this.rawResponse, tssV2TransactionsGet200ResponseProcessorInformation.rawResponse) &&
-        Objects.equals(this.routing, tssV2TransactionsGet200ResponseProcessorInformation.routing);
+        Objects.equals(this.routing, tssV2TransactionsGet200ResponseProcessorInformation.routing) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processor, multiProcessorRouting, transactionId, networkTransactionId, retrievalReferenceNumber, responseId, approvalCode, responseCode, avs, cardVerification, achVerification, electronicVerificationResults, issuerInformation, eventStatus, systemTraceAuditNumber, responseCodeSource, paymentAccountReferenceNumber, responseDetails, rawResponseLocal, rawResponse, routing);
+    int hashCode = Objects.hash(processor, multiProcessorRouting, transactionId, networkTransactionId, retrievalReferenceNumber, responseId, approvalCode, responseCode, avs, cardVerification, achVerification, electronicVerificationResults, issuerInformation, eventStatus, systemTraceAuditNumber, responseCodeSource, paymentAccountReferenceNumber, responseDetails, rawResponseLocal, rawResponse, routing);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -571,6 +575,7 @@ public class TssV2TransactionsGet200ResponseProcessorInformation {
     if (rawResponseLocal != null) sb.append("    rawResponseLocal: ").append(SENSITIVE_FIELD_PATTERN.matcher("rawResponseLocal").matches() ? "[REDACTED]" : toIndentedString(rawResponseLocal)).append("\n");
     if (rawResponse != null) sb.append("    rawResponse: ").append(SENSITIVE_FIELD_PATTERN.matcher("rawResponse").matches() ? "[REDACTED]" : toIndentedString(rawResponse)).append("\n");
     if (routing != null) sb.append("    routing: ").append(SENSITIVE_FIELD_PATTERN.matcher("routing").matches() ? "[REDACTED]" : toIndentedString(routing)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -610,6 +615,7 @@ public class TssV2TransactionsGet200ResponseProcessorInformation {
     if (rawResponseLocal != null) sb.append("    rawResponseLocal: ").append(toIndentedString(rawResponseLocal)).append("\n");
     if (rawResponse != null) sb.append("    rawResponse: ").append(toIndentedString(rawResponse)).append("\n");
     if (routing != null) sb.append("    routing: ").append(toIndentedString(routing)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

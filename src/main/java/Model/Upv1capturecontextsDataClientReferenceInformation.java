@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataClientReferenceInformation
  */
 
-public class Upv1capturecontextsDataClientReferenceInformation {
+public class Upv1capturecontextsDataClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -83,12 +84,15 @@ public class Upv1capturecontextsDataClientReferenceInformation {
     }
     Upv1capturecontextsDataClientReferenceInformation upv1capturecontextsDataClientReferenceInformation = (Upv1capturecontextsDataClientReferenceInformation) o;
     return Objects.equals(this.code, upv1capturecontextsDataClientReferenceInformation.code) &&
-        Objects.equals(this.partner, upv1capturecontextsDataClientReferenceInformation.partner);
+        Objects.equals(this.partner, upv1capturecontextsDataClientReferenceInformation.partner) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, partner);
+    int hashCode = Objects.hash(code, partner);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Upv1capturecontextsDataClientReferenceInformation {
     
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Upv1capturecontextsDataClientReferenceInformation {
     
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

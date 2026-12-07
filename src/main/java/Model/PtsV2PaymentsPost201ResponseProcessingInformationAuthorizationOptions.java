@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions
  */
 
-public class PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions {
+public class PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions extends ModelExtensions {
   @SerializedName("serviceType")
   private String serviceType = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptio
       return false;
     }
     PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions ptsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions = (PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions) o;
-    return Objects.equals(this.serviceType, ptsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions.serviceType);
+    return Objects.equals(this.serviceType, ptsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions.serviceType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(serviceType);
+    int hashCode = Objects.hash(serviceType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptio
     sb.append("class PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions {\n");
     
     if (serviceType != null) sb.append("    serviceType: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceType").matches() ? "[REDACTED]" : toIndentedString(serviceType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptio
     sb.append("class PtsV2PaymentsPost201ResponseProcessingInformationAuthorizationOptions {\n");
     
     if (serviceType != null) sb.append("    serviceType: ").append(toIndentedString(serviceType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

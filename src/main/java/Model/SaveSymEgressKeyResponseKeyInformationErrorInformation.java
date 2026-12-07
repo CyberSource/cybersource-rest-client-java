@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SaveSymEgressKeyResponseKeyInformationErrorInformation
  */
 
-public class SaveSymEgressKeyResponseKeyInformationErrorInformation {
+public class SaveSymEgressKeyResponseKeyInformationErrorInformation extends ModelExtensions {
   @SerializedName("reason")
   private String reason = null;
 
@@ -93,12 +94,15 @@ public class SaveSymEgressKeyResponseKeyInformationErrorInformation {
     }
     SaveSymEgressKeyResponseKeyInformationErrorInformation saveSymEgressKeyResponseKeyInformationErrorInformation = (SaveSymEgressKeyResponseKeyInformationErrorInformation) o;
     return Objects.equals(this.reason, saveSymEgressKeyResponseKeyInformationErrorInformation.reason) &&
-        Objects.equals(this.details, saveSymEgressKeyResponseKeyInformationErrorInformation.details);
+        Objects.equals(this.details, saveSymEgressKeyResponseKeyInformationErrorInformation.details) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason, details);
+    int hashCode = Objects.hash(reason, details);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -127,6 +131,7 @@ public class SaveSymEgressKeyResponseKeyInformationErrorInformation {
     
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -147,6 +152,7 @@ public class SaveSymEgressKeyResponseKeyInformationErrorInformation {
     
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

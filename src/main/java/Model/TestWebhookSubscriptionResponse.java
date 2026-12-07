@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TestWebhookSubscriptionResponse
  */
 
-public class TestWebhookSubscriptionResponse {
+public class TestWebhookSubscriptionResponse extends ModelExtensions {
   @SerializedName("eventDate")
   private String eventDate = null;
 
@@ -237,12 +238,15 @@ public class TestWebhookSubscriptionResponse {
         Objects.equals(this.requestType, testWebhookSubscriptionResponse.requestType) &&
         Objects.equals(this.retryNumber, testWebhookSubscriptionResponse.retryNumber) &&
         Objects.equals(this.transactionTraceId, testWebhookSubscriptionResponse.transactionTraceId) &&
-        Objects.equals(this.webhookId, testWebhookSubscriptionResponse.webhookId);
+        Objects.equals(this.webhookId, testWebhookSubscriptionResponse.webhookId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(eventDate, eventType, organizationId, payloads, productId, requestType, retryNumber, transactionTraceId, webhookId);
+    int hashCode = Objects.hash(eventDate, eventType, organizationId, payloads, productId, requestType, retryNumber, transactionTraceId, webhookId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class TestWebhookSubscriptionResponse {
     if (retryNumber != null) sb.append("    retryNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("retryNumber").matches() ? "[REDACTED]" : toIndentedString(retryNumber)).append("\n");
     if (transactionTraceId != null) sb.append("    transactionTraceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionTraceId").matches() ? "[REDACTED]" : toIndentedString(transactionTraceId)).append("\n");
     if (webhookId != null) sb.append("    webhookId: ").append(SENSITIVE_FIELD_PATTERN.matcher("webhookId").matches() ? "[REDACTED]" : toIndentedString(webhookId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class TestWebhookSubscriptionResponse {
     if (retryNumber != null) sb.append("    retryNumber: ").append(toIndentedString(retryNumber)).append("\n");
     if (transactionTraceId != null) sb.append("    transactionTraceId: ").append(toIndentedString(transactionTraceId)).append("\n");
     if (webhookId != null) sb.append("    webhookId: ").append(toIndentedString(webhookId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

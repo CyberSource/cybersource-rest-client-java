@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard {
+public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard extends ModelExtensions {
   @SerializedName("suffix")
   private String suffix = null;
 
@@ -104,12 +105,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard {
     TssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard tssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard = (TssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard) o;
     return Objects.equals(this.suffix, tssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard.suffix) &&
         Objects.equals(this.prefix, tssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard.prefix) &&
-        Objects.equals(this.type, tssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard.type);
+        Objects.equals(this.type, tssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(suffix, prefix, type);
+    int hashCode = Objects.hash(suffix, prefix, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard {
     if (suffix != null) sb.append("    suffix: ").append(SENSITIVE_FIELD_PATTERN.matcher("suffix").matches() ? "[REDACTED]" : toIndentedString(suffix)).append("\n");
     if (prefix != null) sb.append("    prefix: ").append(SENSITIVE_FIELD_PATTERN.matcher("prefix").matches() ? "[REDACTED]" : toIndentedString(prefix)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPaymentInformationCard {
     if (suffix != null) sb.append("    suffix: ").append(toIndentedString(suffix)).append("\n");
     if (prefix != null) sb.append("    prefix: ").append(toIndentedString(prefix)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

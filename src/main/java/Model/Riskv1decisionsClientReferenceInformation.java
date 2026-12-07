@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsClientReferenceInformation
  */
 
-public class Riskv1decisionsClientReferenceInformation {
+public class Riskv1decisionsClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -127,12 +128,15 @@ public class Riskv1decisionsClientReferenceInformation {
     return Objects.equals(this.code, riskv1decisionsClientReferenceInformation.code) &&
         Objects.equals(this.pausedRequestId, riskv1decisionsClientReferenceInformation.pausedRequestId) &&
         Objects.equals(this.comments, riskv1decisionsClientReferenceInformation.comments) &&
-        Objects.equals(this.partner, riskv1decisionsClientReferenceInformation.partner);
+        Objects.equals(this.partner, riskv1decisionsClientReferenceInformation.partner) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, pausedRequestId, comments, partner);
+    int hashCode = Objects.hash(code, pausedRequestId, comments, partner);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Riskv1decisionsClientReferenceInformation {
     if (pausedRequestId != null) sb.append("    pausedRequestId: ").append(SENSITIVE_FIELD_PATTERN.matcher("pausedRequestId").matches() ? "[REDACTED]" : toIndentedString(pausedRequestId)).append("\n");
     if (comments != null) sb.append("    comments: ").append(SENSITIVE_FIELD_PATTERN.matcher("comments").matches() ? "[REDACTED]" : toIndentedString(comments)).append("\n");
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Riskv1decisionsClientReferenceInformation {
     if (pausedRequestId != null) sb.append("    pausedRequestId: ").append(toIndentedString(pausedRequestId)).append("\n");
     if (comments != null) sb.append("    comments: ").append(toIndentedString(comments)).append("\n");
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

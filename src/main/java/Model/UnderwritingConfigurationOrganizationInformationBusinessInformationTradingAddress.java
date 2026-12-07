@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress
  */
 
-public class UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress {
+public class UnderwritingConfigurationOrganizationInformationBusinessInformationTradingAddress extends ModelExtensions {
   @SerializedName("country")
   private String country = null;
 
@@ -192,12 +193,15 @@ public class UnderwritingConfigurationOrganizationInformationBusinessInformation
         Objects.equals(this.buildingName, underwritingConfigurationOrganizationInformationBusinessInformationTradingAddress.buildingName) &&
         Objects.equals(this.locality, underwritingConfigurationOrganizationInformationBusinessInformationTradingAddress.locality) &&
         Objects.equals(this.administrativeArea, underwritingConfigurationOrganizationInformationBusinessInformationTradingAddress.administrativeArea) &&
-        Objects.equals(this.postalCode, underwritingConfigurationOrganizationInformationBusinessInformationTradingAddress.postalCode);
+        Objects.equals(this.postalCode, underwritingConfigurationOrganizationInformationBusinessInformationTradingAddress.postalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(country, address1, address2, buildingName, locality, administrativeArea, postalCode);
+    int hashCode = Objects.hash(country, address1, address2, buildingName, locality, administrativeArea, postalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class UnderwritingConfigurationOrganizationInformationBusinessInformation
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("administrativeArea").matches() ? "[REDACTED]" : toIndentedString(administrativeArea)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class UnderwritingConfigurationOrganizationInformationBusinessInformation
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(toIndentedString(administrativeArea)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

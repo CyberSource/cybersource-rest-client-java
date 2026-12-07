@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferMerchantInformation
  */
 
-public class Ptsv1pushfundstransferMerchantInformation {
+public class Ptsv1pushfundstransferMerchantInformation extends ModelExtensions {
   @SerializedName("categoryCode")
   private Integer categoryCode = null;
 
@@ -84,12 +85,15 @@ public class Ptsv1pushfundstransferMerchantInformation {
     }
     Ptsv1pushfundstransferMerchantInformation ptsv1pushfundstransferMerchantInformation = (Ptsv1pushfundstransferMerchantInformation) o;
     return Objects.equals(this.categoryCode, ptsv1pushfundstransferMerchantInformation.categoryCode) &&
-        Objects.equals(this.merchantDescriptor, ptsv1pushfundstransferMerchantInformation.merchantDescriptor);
+        Objects.equals(this.merchantDescriptor, ptsv1pushfundstransferMerchantInformation.merchantDescriptor) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(categoryCode, merchantDescriptor);
+    int hashCode = Objects.hash(categoryCode, merchantDescriptor);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Ptsv1pushfundstransferMerchantInformation {
     
     if (categoryCode != null) sb.append("    categoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("categoryCode").matches() ? "[REDACTED]" : toIndentedString(categoryCode)).append("\n");
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Ptsv1pushfundstransferMerchantInformation {
     
     if (categoryCode != null) sb.append("    categoryCode: ").append(toIndentedString(categoryCode)).append("\n");
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

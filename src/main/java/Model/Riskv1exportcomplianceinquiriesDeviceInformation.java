@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1exportcomplianceinquiriesDeviceInformation
  */
 
-public class Riskv1exportcomplianceinquiriesDeviceInformation {
+public class Riskv1exportcomplianceinquiriesDeviceInformation extends ModelExtensions {
   @SerializedName("ipAddress")
   private String ipAddress = null;
 
@@ -82,12 +83,15 @@ public class Riskv1exportcomplianceinquiriesDeviceInformation {
     }
     Riskv1exportcomplianceinquiriesDeviceInformation riskv1exportcomplianceinquiriesDeviceInformation = (Riskv1exportcomplianceinquiriesDeviceInformation) o;
     return Objects.equals(this.ipAddress, riskv1exportcomplianceinquiriesDeviceInformation.ipAddress) &&
-        Objects.equals(this.hostName, riskv1exportcomplianceinquiriesDeviceInformation.hostName);
+        Objects.equals(this.hostName, riskv1exportcomplianceinquiriesDeviceInformation.hostName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipAddress, hostName);
+    int hashCode = Objects.hash(ipAddress, hostName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Riskv1exportcomplianceinquiriesDeviceInformation {
     
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
     if (hostName != null) sb.append("    hostName: ").append(SENSITIVE_FIELD_PATTERN.matcher("hostName").matches() ? "[REDACTED]" : toIndentedString(hostName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Riskv1exportcomplianceinquiriesDeviceInformation {
     
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     if (hostName != null) sb.append("    hostName: ").append(toIndentedString(hostName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VirtualTerminalGlobalPaymentSettings
  */
 
-public class VirtualTerminalGlobalPaymentSettings {
+public class VirtualTerminalGlobalPaymentSettings extends ModelExtensions {
   @SerializedName("basicInformation")
   private VirtualTerminalGlobalPaymentSettingsBasicInformation basicInformation = null;
 
@@ -107,12 +108,15 @@ public class VirtualTerminalGlobalPaymentSettings {
     VirtualTerminalGlobalPaymentSettings virtualTerminalGlobalPaymentSettings = (VirtualTerminalGlobalPaymentSettings) o;
     return Objects.equals(this.basicInformation, virtualTerminalGlobalPaymentSettings.basicInformation) &&
         Objects.equals(this.paymentInformation, virtualTerminalGlobalPaymentSettings.paymentInformation) &&
-        Objects.equals(this.merchantDefinedDataFields, virtualTerminalGlobalPaymentSettings.merchantDefinedDataFields);
+        Objects.equals(this.merchantDefinedDataFields, virtualTerminalGlobalPaymentSettings.merchantDefinedDataFields) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(basicInformation, paymentInformation, merchantDefinedDataFields);
+    int hashCode = Objects.hash(basicInformation, paymentInformation, merchantDefinedDataFields);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class VirtualTerminalGlobalPaymentSettings {
     if (basicInformation != null) sb.append("    basicInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("basicInformation").matches() ? "[REDACTED]" : toIndentedString(basicInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (merchantDefinedDataFields != null) sb.append("    merchantDefinedDataFields: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedDataFields").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedDataFields)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class VirtualTerminalGlobalPaymentSettings {
     if (basicInformation != null) sb.append("    basicInformation: ").append(toIndentedString(basicInformation)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (merchantDefinedDataFields != null) sb.append("    merchantDefinedDataFields: ").append(toIndentedString(merchantDefinedDataFields)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

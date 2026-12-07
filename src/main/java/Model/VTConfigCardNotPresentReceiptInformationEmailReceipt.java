@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VTConfigCardNotPresentReceiptInformationEmailReceipt
  */
 
-public class VTConfigCardNotPresentReceiptInformationEmailReceipt {
+public class VTConfigCardNotPresentReceiptInformationEmailReceipt extends ModelExtensions {
   @SerializedName("sendersEmailAddress")
   private String sendersEmailAddress = null;
 
@@ -60,12 +61,15 @@ public class VTConfigCardNotPresentReceiptInformationEmailReceipt {
       return false;
     }
     VTConfigCardNotPresentReceiptInformationEmailReceipt vtConfigCardNotPresentReceiptInformationEmailReceipt = (VTConfigCardNotPresentReceiptInformationEmailReceipt) o;
-    return Objects.equals(this.sendersEmailAddress, vtConfigCardNotPresentReceiptInformationEmailReceipt.sendersEmailAddress);
+    return Objects.equals(this.sendersEmailAddress, vtConfigCardNotPresentReceiptInformationEmailReceipt.sendersEmailAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sendersEmailAddress);
+    int hashCode = Objects.hash(sendersEmailAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class VTConfigCardNotPresentReceiptInformationEmailReceipt {
     sb.append("class VTConfigCardNotPresentReceiptInformationEmailReceipt {\n");
     
     if (sendersEmailAddress != null) sb.append("    sendersEmailAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("sendersEmailAddress").matches() ? "[REDACTED]" : toIndentedString(sendersEmailAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class VTConfigCardNotPresentReceiptInformationEmailReceipt {
     sb.append("class VTConfigCardNotPresentReceiptInformationEmailReceipt {\n");
     
     if (sendersEmailAddress != null) sb.append("    sendersEmailAddress: ").append(toIndentedString(sendersEmailAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

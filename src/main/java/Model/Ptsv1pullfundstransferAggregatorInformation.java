@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferAggregatorInformation
  */
 
-public class Ptsv1pullfundstransferAggregatorInformation {
+public class Ptsv1pullfundstransferAggregatorInformation extends ModelExtensions {
   @SerializedName("aggregatorId")
   private String aggregatorId = null;
 
@@ -215,12 +216,15 @@ public class Ptsv1pullfundstransferAggregatorInformation {
         Objects.equals(this.country, ptsv1pullfundstransferAggregatorInformation.country) &&
         Objects.equals(this.postalCode, ptsv1pullfundstransferAggregatorInformation.postalCode) &&
         Objects.equals(this.state, ptsv1pullfundstransferAggregatorInformation.state) &&
-        Objects.equals(this.streetAddress, ptsv1pullfundstransferAggregatorInformation.streetAddress);
+        Objects.equals(this.streetAddress, ptsv1pullfundstransferAggregatorInformation.streetAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aggregatorId, name, subMerchant, city, country, postalCode, state, streetAddress);
+    int hashCode = Objects.hash(aggregatorId, name, subMerchant, city, country, postalCode, state, streetAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -255,6 +259,7 @@ public class Ptsv1pullfundstransferAggregatorInformation {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (state != null) sb.append("    state: ").append(SENSITIVE_FIELD_PATTERN.matcher("state").matches() ? "[REDACTED]" : toIndentedString(state)).append("\n");
     if (streetAddress != null) sb.append("    streetAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("streetAddress").matches() ? "[REDACTED]" : toIndentedString(streetAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -281,6 +286,7 @@ public class Ptsv1pullfundstransferAggregatorInformation {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (state != null) sb.append("    state: ").append(toIndentedString(state)).append("\n");
     if (streetAddress != null) sb.append("    streetAddress: ").append(toIndentedString(streetAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

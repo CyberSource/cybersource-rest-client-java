@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Additional resources for the Customer. 
  */
 @ApiModel(description = "Additional resources for the Customer. ")
 
-public class Tmsv2tokenizeTokenInformationCustomerEmbedded {
+public class Tmsv2tokenizeTokenInformationCustomerEmbedded extends ModelExtensions {
   @SerializedName("defaultPaymentInstrument")
   private DefaultPaymentInstrument defaultPaymentInstrument = null;
 
@@ -85,12 +86,15 @@ public class Tmsv2tokenizeTokenInformationCustomerEmbedded {
     }
     Tmsv2tokenizeTokenInformationCustomerEmbedded tmsv2tokenizeTokenInformationCustomerEmbedded = (Tmsv2tokenizeTokenInformationCustomerEmbedded) o;
     return Objects.equals(this.defaultPaymentInstrument, tmsv2tokenizeTokenInformationCustomerEmbedded.defaultPaymentInstrument) &&
-        Objects.equals(this.defaultShippingAddress, tmsv2tokenizeTokenInformationCustomerEmbedded.defaultShippingAddress);
+        Objects.equals(this.defaultShippingAddress, tmsv2tokenizeTokenInformationCustomerEmbedded.defaultShippingAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(defaultPaymentInstrument, defaultShippingAddress);
+    int hashCode = Objects.hash(defaultPaymentInstrument, defaultShippingAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -119,6 +123,7 @@ public class Tmsv2tokenizeTokenInformationCustomerEmbedded {
     
     if (defaultPaymentInstrument != null) sb.append("    defaultPaymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("defaultPaymentInstrument").matches() ? "[REDACTED]" : toIndentedString(defaultPaymentInstrument)).append("\n");
     if (defaultShippingAddress != null) sb.append("    defaultShippingAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("defaultShippingAddress").matches() ? "[REDACTED]" : toIndentedString(defaultShippingAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -139,6 +144,7 @@ public class Tmsv2tokenizeTokenInformationCustomerEmbedded {
     
     if (defaultPaymentInstrument != null) sb.append("    defaultPaymentInstrument: ").append(toIndentedString(defaultPaymentInstrument)).append("\n");
     if (defaultShippingAddress != null) sb.append("    defaultShippingAddress: ").append(toIndentedString(defaultShippingAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

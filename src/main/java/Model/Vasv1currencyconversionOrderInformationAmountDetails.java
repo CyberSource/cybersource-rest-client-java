@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv1currencyconversionOrderInformationAmountDetails
  */
 
-public class Vasv1currencyconversionOrderInformationAmountDetails {
+public class Vasv1currencyconversionOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("originalAmount")
   private String originalAmount = null;
 
@@ -82,12 +83,15 @@ public class Vasv1currencyconversionOrderInformationAmountDetails {
     }
     Vasv1currencyconversionOrderInformationAmountDetails vasv1currencyconversionOrderInformationAmountDetails = (Vasv1currencyconversionOrderInformationAmountDetails) o;
     return Objects.equals(this.originalAmount, vasv1currencyconversionOrderInformationAmountDetails.originalAmount) &&
-        Objects.equals(this.originalCurrency, vasv1currencyconversionOrderInformationAmountDetails.originalCurrency);
+        Objects.equals(this.originalCurrency, vasv1currencyconversionOrderInformationAmountDetails.originalCurrency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(originalAmount, originalCurrency);
+    int hashCode = Objects.hash(originalAmount, originalCurrency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Vasv1currencyconversionOrderInformationAmountDetails {
     
     if (originalAmount != null) sb.append("    originalAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalAmount").matches() ? "[REDACTED]" : toIndentedString(originalAmount)).append("\n");
     if (originalCurrency != null) sb.append("    originalCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("originalCurrency").matches() ? "[REDACTED]" : toIndentedString(originalCurrency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Vasv1currencyconversionOrderInformationAmountDetails {
     
     if (originalAmount != null) sb.append("    originalAmount: ").append(toIndentedString(originalAmount)).append("\n");
     if (originalCurrency != null) sb.append("    originalCurrency: ").append(toIndentedString(originalCurrency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

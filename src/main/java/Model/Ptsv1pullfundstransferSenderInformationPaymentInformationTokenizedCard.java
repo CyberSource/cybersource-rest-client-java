@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedCard
  */
 
-public class Ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedCard {
+public class Ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedCard extends ModelExtensions {
   @SerializedName("cryptogram")
   private String cryptogram = null;
 
@@ -170,12 +171,15 @@ public class Ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedC
         Objects.equals(this.expirationYear, ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedCard.expirationYear) &&
         Objects.equals(this.number, ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedCard.number) &&
         Objects.equals(this.securityCode, ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedCard.securityCode) &&
-        Objects.equals(this.type, ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedCard.type);
+        Objects.equals(this.type, ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedCard.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cryptogram, expirationMonth, expirationYear, number, securityCode, type);
+    int hashCode = Objects.hash(cryptogram, expirationMonth, expirationYear, number, securityCode, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class Ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedC
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class Ptsv1pullfundstransferSenderInformationPaymentInformationTokenizedC
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

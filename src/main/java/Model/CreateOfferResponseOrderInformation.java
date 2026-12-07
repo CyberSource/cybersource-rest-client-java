@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateOfferResponseOrderInformation
  */
 
-public class CreateOfferResponseOrderInformation {
+public class CreateOfferResponseOrderInformation extends ModelExtensions {
   @SerializedName("currencyConversion")
   private CreateOfferResponseOrderInformationCurrencyConversion currencyConversion = null;
 
@@ -61,12 +62,15 @@ public class CreateOfferResponseOrderInformation {
       return false;
     }
     CreateOfferResponseOrderInformation createOfferResponseOrderInformation = (CreateOfferResponseOrderInformation) o;
-    return Objects.equals(this.currencyConversion, createOfferResponseOrderInformation.currencyConversion);
+    return Objects.equals(this.currencyConversion, createOfferResponseOrderInformation.currencyConversion) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(currencyConversion);
+    int hashCode = Objects.hash(currencyConversion);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class CreateOfferResponseOrderInformation {
     sb.append("class CreateOfferResponseOrderInformation {\n");
     
     if (currencyConversion != null) sb.append("    currencyConversion: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencyConversion").matches() ? "[REDACTED]" : toIndentedString(currencyConversion)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class CreateOfferResponseOrderInformation {
     sb.append("class CreateOfferResponseOrderInformation {\n");
     
     if (currencyConversion != null) sb.append("    currencyConversion: ").append(toIndentedString(currencyConversion)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

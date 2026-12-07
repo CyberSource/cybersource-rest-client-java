@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesOrderInformationInvoiceDetails
  */
 
-public class Ptsv2paymentsidcapturesOrderInformationInvoiceDetails {
+public class Ptsv2paymentsidcapturesOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("purchaseOrderNumber")
   private String purchaseOrderNumber = null;
 
@@ -203,12 +204,15 @@ public class Ptsv2paymentsidcapturesOrderInformationInvoiceDetails {
         Objects.equals(this.taxable, ptsv2paymentsidcapturesOrderInformationInvoiceDetails.taxable) &&
         Objects.equals(this.vatInvoiceReferenceNumber, ptsv2paymentsidcapturesOrderInformationInvoiceDetails.vatInvoiceReferenceNumber) &&
         Objects.equals(this.commodityCode, ptsv2paymentsidcapturesOrderInformationInvoiceDetails.commodityCode) &&
-        Objects.equals(this.transactionAdviceAddendum, ptsv2paymentsidcapturesOrderInformationInvoiceDetails.transactionAdviceAddendum);
+        Objects.equals(this.transactionAdviceAddendum, ptsv2paymentsidcapturesOrderInformationInvoiceDetails.transactionAdviceAddendum) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(purchaseOrderNumber, purchaseOrderDate, purchaseContactName, taxable, vatInvoiceReferenceNumber, commodityCode, transactionAdviceAddendum);
+    int hashCode = Objects.hash(purchaseOrderNumber, purchaseOrderDate, purchaseContactName, taxable, vatInvoiceReferenceNumber, commodityCode, transactionAdviceAddendum);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -242,6 +246,7 @@ public class Ptsv2paymentsidcapturesOrderInformationInvoiceDetails {
     if (vatInvoiceReferenceNumber != null) sb.append("    vatInvoiceReferenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("vatInvoiceReferenceNumber").matches() ? "[REDACTED]" : toIndentedString(vatInvoiceReferenceNumber)).append("\n");
     if (commodityCode != null) sb.append("    commodityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("commodityCode").matches() ? "[REDACTED]" : toIndentedString(commodityCode)).append("\n");
     if (transactionAdviceAddendum != null) sb.append("    transactionAdviceAddendum: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionAdviceAddendum").matches() ? "[REDACTED]" : toIndentedString(transactionAdviceAddendum)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -267,6 +272,7 @@ public class Ptsv2paymentsidcapturesOrderInformationInvoiceDetails {
     if (vatInvoiceReferenceNumber != null) sb.append("    vatInvoiceReferenceNumber: ").append(toIndentedString(vatInvoiceReferenceNumber)).append("\n");
     if (commodityCode != null) sb.append("    commodityCode: ").append(toIndentedString(commodityCode)).append("\n");
     if (transactionAdviceAddendum != null) sb.append("    transactionAdviceAddendum: ").append(toIndentedString(transactionAdviceAddendum)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

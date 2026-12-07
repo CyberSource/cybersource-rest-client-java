@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Reportingv3reportsReportFilters
  */
 
-public class Reportingv3reportsReportFilters {
+public class Reportingv3reportsReportFilters extends ModelExtensions {
   @SerializedName("Application.Name")
   private List<String> applicationName = null;
 
@@ -160,12 +161,15 @@ public class Reportingv3reportsReportFilters {
     return Objects.equals(this.applicationName, reportingv3reportsReportFilters.applicationName) &&
         Objects.equals(this.firstName, reportingv3reportsReportFilters.firstName) &&
         Objects.equals(this.lastName, reportingv3reportsReportFilters.lastName) &&
-        Objects.equals(this.email, reportingv3reportsReportFilters.email);
+        Objects.equals(this.email, reportingv3reportsReportFilters.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(applicationName, firstName, lastName, email);
+    int hashCode = Objects.hash(applicationName, firstName, lastName, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -196,6 +200,7 @@ public class Reportingv3reportsReportFilters {
     if (firstName != null) sb.append("    firstName: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstName").matches() ? "[REDACTED]" : toIndentedString(firstName)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastName").matches() ? "[REDACTED]" : toIndentedString(lastName)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -218,6 +223,7 @@ public class Reportingv3reportsReportFilters {
     if (firstName != null) sb.append("    firstName: ").append(toIndentedString(firstName)).append("\n");
     if (lastName != null) sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

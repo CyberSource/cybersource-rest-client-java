@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation {
+public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -149,12 +150,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation 
         Objects.equals(this.applicationName, tssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation.applicationName) &&
         Objects.equals(this.applicationUser, tssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation.applicationUser) &&
         Objects.equals(this.transactionId, tssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation.transactionId) &&
-        Objects.equals(this.partner, tssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation.partner);
+        Objects.equals(this.partner, tssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation.partner) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, applicationName, applicationUser, transactionId, partner);
+    int hashCode = Objects.hash(code, applicationName, applicationUser, transactionId, partner);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation 
     if (applicationUser != null) sb.append("    applicationUser: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationUser").matches() ? "[REDACTED]" : toIndentedString(applicationUser)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedClientReferenceInformation 
     if (applicationUser != null) sb.append("    applicationUser: ").append(toIndentedString(applicationUser)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

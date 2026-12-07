@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Model400UploadBatchFileResponse
  */
 
-public class Model400UploadBatchFileResponse {
+public class Model400UploadBatchFileResponse extends ModelExtensions {
   @SerializedName("error")
   private String error = null;
 
@@ -82,12 +83,15 @@ public class Model400UploadBatchFileResponse {
     }
     Model400UploadBatchFileResponse _400UploadBatchFileResponse = (Model400UploadBatchFileResponse) o;
     return Objects.equals(this.error, _400UploadBatchFileResponse.error) &&
-        Objects.equals(this.message, _400UploadBatchFileResponse.message);
+        Objects.equals(this.message, _400UploadBatchFileResponse.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(error, message);
+    int hashCode = Objects.hash(error, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Model400UploadBatchFileResponse {
     
     if (error != null) sb.append("    error: ").append(SENSITIVE_FIELD_PATTERN.matcher("error").matches() ? "[REDACTED]" : toIndentedString(error)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Model400UploadBatchFileResponse {
     
     if (error != null) sb.append("    error: ").append(toIndentedString(error)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

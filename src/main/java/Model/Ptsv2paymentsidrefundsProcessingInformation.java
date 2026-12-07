@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsProcessingInformation
  */
 
-public class Ptsv2paymentsidrefundsProcessingInformation {
+public class Ptsv2paymentsidrefundsProcessingInformation extends ModelExtensions {
   @SerializedName("actionList")
   private List<String> actionList = null;
 
@@ -336,12 +337,15 @@ public class Ptsv2paymentsidrefundsProcessingInformation {
         Objects.equals(this.paymentType, ptsv2paymentsidrefundsProcessingInformation.paymentType) &&
         Objects.equals(this.refundOptions, ptsv2paymentsidrefundsProcessingInformation.refundOptions) &&
         Objects.equals(this.transactionTypeIndicator, ptsv2paymentsidrefundsProcessingInformation.transactionTypeIndicator) &&
-        Objects.equals(this.merchantVerificationValue, ptsv2paymentsidrefundsProcessingInformation.merchantVerificationValue);
+        Objects.equals(this.merchantVerificationValue, ptsv2paymentsidrefundsProcessingInformation.merchantVerificationValue) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(actionList, paymentSolution, reconciliationId, linkId, reportGroup, visaCheckoutId, purchaseLevel, recurringOptions, industryDataType, paymentType, refundOptions, transactionTypeIndicator, merchantVerificationValue);
+    int hashCode = Objects.hash(actionList, paymentSolution, reconciliationId, linkId, reportGroup, visaCheckoutId, purchaseLevel, recurringOptions, industryDataType, paymentType, refundOptions, transactionTypeIndicator, merchantVerificationValue);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -381,6 +385,7 @@ public class Ptsv2paymentsidrefundsProcessingInformation {
     if (refundOptions != null) sb.append("    refundOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("refundOptions").matches() ? "[REDACTED]" : toIndentedString(refundOptions)).append("\n");
     if (transactionTypeIndicator != null) sb.append("    transactionTypeIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionTypeIndicator").matches() ? "[REDACTED]" : toIndentedString(transactionTypeIndicator)).append("\n");
     if (merchantVerificationValue != null) sb.append("    merchantVerificationValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantVerificationValue").matches() ? "[REDACTED]" : toIndentedString(merchantVerificationValue)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -412,6 +417,7 @@ public class Ptsv2paymentsidrefundsProcessingInformation {
     if (refundOptions != null) sb.append("    refundOptions: ").append(toIndentedString(refundOptions)).append("\n");
     if (transactionTypeIndicator != null) sb.append("    transactionTypeIndicator: ").append(toIndentedString(transactionTypeIndicator)).append("\n");
     if (merchantVerificationValue != null) sb.append("    merchantVerificationValue: ").append(toIndentedString(merchantVerificationValue)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

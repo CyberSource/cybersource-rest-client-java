@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single line in the UCP order cost breakdown. Amounts are in cents (not micros).
  */
 @ApiModel(description = "A single line in the UCP order cost breakdown. Amounts are in cents (not micros).")
 
-public class Iccv1checkoutsessionsFulfillmentTotals {
+public class Iccv1checkoutsessionsFulfillmentTotals extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -83,12 +84,15 @@ public class Iccv1checkoutsessionsFulfillmentTotals {
     }
     Iccv1checkoutsessionsFulfillmentTotals iccv1checkoutsessionsFulfillmentTotals = (Iccv1checkoutsessionsFulfillmentTotals) o;
     return Objects.equals(this.type, iccv1checkoutsessionsFulfillmentTotals.type) &&
-        Objects.equals(this.amount, iccv1checkoutsessionsFulfillmentTotals.amount);
+        Objects.equals(this.amount, iccv1checkoutsessionsFulfillmentTotals.amount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, amount);
+    int hashCode = Objects.hash(type, amount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Iccv1checkoutsessionsFulfillmentTotals {
     
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Iccv1checkoutsessionsFulfillmentTotals {
     
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

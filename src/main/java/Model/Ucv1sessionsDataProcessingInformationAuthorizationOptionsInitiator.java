@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator
  */
 
-public class Ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator {
+public class Ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator extends ModelExtensions {
   @SerializedName("credentialStoredOnFile")
   private Boolean credentialStoredOnFile = null;
 
@@ -83,12 +84,15 @@ public class Ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator 
     }
     Ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator = (Ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator) o;
     return Objects.equals(this.credentialStoredOnFile, ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator.credentialStoredOnFile) &&
-        Objects.equals(this.merchantInitiatedTransaction, ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator.merchantInitiatedTransaction);
+        Objects.equals(this.merchantInitiatedTransaction, ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator.merchantInitiatedTransaction) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(credentialStoredOnFile, merchantInitiatedTransaction);
+    int hashCode = Objects.hash(credentialStoredOnFile, merchantInitiatedTransaction);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator 
     
     if (credentialStoredOnFile != null) sb.append("    credentialStoredOnFile: ").append(SENSITIVE_FIELD_PATTERN.matcher("credentialStoredOnFile").matches() ? "[REDACTED]" : toIndentedString(credentialStoredOnFile)).append("\n");
     if (merchantInitiatedTransaction != null) sb.append("    merchantInitiatedTransaction: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInitiatedTransaction").matches() ? "[REDACTED]" : toIndentedString(merchantInitiatedTransaction)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ucv1sessionsDataProcessingInformationAuthorizationOptionsInitiator 
     
     if (credentialStoredOnFile != null) sb.append("    credentialStoredOnFile: ").append(toIndentedString(credentialStoredOnFile)).append("\n");
     if (merchantInitiatedTransaction != null) sb.append("    merchantInitiatedTransaction: ").append(toIndentedString(merchantInitiatedTransaction)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

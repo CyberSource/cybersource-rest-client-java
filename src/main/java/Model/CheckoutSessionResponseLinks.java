@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A resource link per the ACP specification. Returned in the &#x60;links&#x60; array of ACP session responses. Points to merchant legal or policy pages. 
  */
 @ApiModel(description = "A resource link per the ACP specification. Returned in the `links` array of ACP session responses. Points to merchant legal or policy pages. ")
 
-public class CheckoutSessionResponseLinks {
+public class CheckoutSessionResponseLinks extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -83,12 +84,15 @@ public class CheckoutSessionResponseLinks {
     }
     CheckoutSessionResponseLinks checkoutSessionResponseLinks = (CheckoutSessionResponseLinks) o;
     return Objects.equals(this.type, checkoutSessionResponseLinks.type) &&
-        Objects.equals(this.url, checkoutSessionResponseLinks.url);
+        Objects.equals(this.url, checkoutSessionResponseLinks.url) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, url);
+    int hashCode = Objects.hash(type, url);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class CheckoutSessionResponseLinks {
     
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class CheckoutSessionResponseLinks {
     
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

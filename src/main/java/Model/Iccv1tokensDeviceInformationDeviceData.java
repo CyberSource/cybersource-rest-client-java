@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Device data.
  */
 @ApiModel(description = "Device data.")
 
-public class Iccv1tokensDeviceInformationDeviceData {
+public class Iccv1tokensDeviceInformationDeviceData extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -48,10 +49,10 @@ public class Iccv1tokensDeviceInformationDeviceData {
   }
 
    /**
-   * Type of device being used.   Example values are:   - Mobile Phone - Tablet - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
+   * (Required) Type of device being used. This is a free-text field; the following are example values, not an exhaustive enumeration.   Channel labels such as PC, H5, or APP are not device types and should not be sent here.   Describe the physical device instead (for example, Stationary Computer, Laptop, or Mobile Phone).   Example values are:   - Mobile Phone - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
    * @return type
   **/
-  @ApiModelProperty(required = true, value = "Type of device being used.   Example values are:   - Mobile Phone - Tablet - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other ")
+  @ApiModelProperty(required = true, value = "(Required) Type of device being used. This is a free-text field; the following are example values, not an exhaustive enumeration.   Channel labels such as PC, H5, or APP are not device types and should not be sent here.   Describe the physical device instead (for example, Stationary Computer, Laptop, or Mobile Phone).   Example values are:   - Mobile Phone - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other ")
   public String getType() {
     return type;
   }
@@ -66,10 +67,10 @@ public class Iccv1tokensDeviceInformationDeviceData {
   }
 
    /**
-   * Manufacturer of the device.
+   * (Optional) Manufacturer of the device.
    * @return manufacturer
   **/
-  @ApiModelProperty(value = "Manufacturer of the device.")
+  @ApiModelProperty(value = "(Optional) Manufacturer of the device.")
   public String getManufacturer() {
     return manufacturer;
   }
@@ -84,10 +85,10 @@ public class Iccv1tokensDeviceInformationDeviceData {
   }
 
    /**
-   * Brand name of the device.
+   * (Required) Brand name of the device.
    * @return brand
   **/
-  @ApiModelProperty(required = true, value = "Brand name of the device.")
+  @ApiModelProperty(required = true, value = "(Required) Brand name of the device.")
   public String getBrand() {
     return brand;
   }
@@ -102,10 +103,10 @@ public class Iccv1tokensDeviceInformationDeviceData {
   }
 
    /**
-   * Specific model of the device.
+   * (Optional) Specific model of the device.
    * @return model
   **/
-  @ApiModelProperty(value = "Specific model of the device.")
+  @ApiModelProperty(value = "(Optional) Specific model of the device.")
   public String getModel() {
     return model;
   }
@@ -127,12 +128,15 @@ public class Iccv1tokensDeviceInformationDeviceData {
     return Objects.equals(this.type, iccv1tokensDeviceInformationDeviceData.type) &&
         Objects.equals(this.manufacturer, iccv1tokensDeviceInformationDeviceData.manufacturer) &&
         Objects.equals(this.brand, iccv1tokensDeviceInformationDeviceData.brand) &&
-        Objects.equals(this.model, iccv1tokensDeviceInformationDeviceData.model);
+        Objects.equals(this.model, iccv1tokensDeviceInformationDeviceData.model) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, manufacturer, brand, model);
+    int hashCode = Objects.hash(type, manufacturer, brand, model);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Iccv1tokensDeviceInformationDeviceData {
     if (manufacturer != null) sb.append("    manufacturer: ").append(SENSITIVE_FIELD_PATTERN.matcher("manufacturer").matches() ? "[REDACTED]" : toIndentedString(manufacturer)).append("\n");
     if (brand != null) sb.append("    brand: ").append(SENSITIVE_FIELD_PATTERN.matcher("brand").matches() ? "[REDACTED]" : toIndentedString(brand)).append("\n");
     if (model != null) sb.append("    model: ").append(SENSITIVE_FIELD_PATTERN.matcher("model").matches() ? "[REDACTED]" : toIndentedString(model)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Iccv1tokensDeviceInformationDeviceData {
     if (manufacturer != null) sb.append("    manufacturer: ").append(toIndentedString(manufacturer)).append("\n");
     if (brand != null) sb.append("    brand: ").append(toIndentedString(brand)).append("\n");
     if (model != null) sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderInformationLineItemsExtended
  */
 
-public class Ptsv2paymentsOrderInformationLineItemsExtended {
+public class Ptsv2paymentsOrderInformationLineItemsExtended extends ModelExtensions {
   @SerializedName("productCode")
   private String productCode = null;
 
@@ -860,12 +861,15 @@ public class Ptsv2paymentsOrderInformationLineItemsExtended {
         Objects.equals(this.passenger, ptsv2paymentsOrderInformationLineItemsExtended.passenger) &&
         Objects.equals(this.allowedExportCountries, ptsv2paymentsOrderInformationLineItemsExtended.allowedExportCountries) &&
         Objects.equals(this.restrictedExportCountries, ptsv2paymentsOrderInformationLineItemsExtended.restrictedExportCountries) &&
-        Objects.equals(this.productType, ptsv2paymentsOrderInformationLineItemsExtended.productType);
+        Objects.equals(this.productType, ptsv2paymentsOrderInformationLineItemsExtended.productType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productCode, productName, productSku, quantity, unitPrice, unitOfMeasure, totalAmount, taxAmount, taxRate, taxAppliedAfterDiscount, taxStatusIndicator, taxTypeCode, amountIncludesTax, typeOfSupply, commodityCode, discountAmount, discountApplied, discountRate, invoiceNumber, taxDetails, fulfillmentType, weight, weightIdentifier, weightUnit, referenceDataCode, referenceDataNumber, unitTaxAmount, measurement, productDescription, giftCardCurrency, shippingDestinationTypes, gift, passenger, allowedExportCountries, restrictedExportCountries, productType);
+    int hashCode = Objects.hash(productCode, productName, productSku, quantity, unitPrice, unitOfMeasure, totalAmount, taxAmount, taxRate, taxAppliedAfterDiscount, taxStatusIndicator, taxTypeCode, amountIncludesTax, typeOfSupply, commodityCode, discountAmount, discountApplied, discountRate, invoiceNumber, taxDetails, fulfillmentType, weight, weightIdentifier, weightUnit, referenceDataCode, referenceDataNumber, unitTaxAmount, measurement, productDescription, giftCardCurrency, shippingDestinationTypes, gift, passenger, allowedExportCountries, restrictedExportCountries, productType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -928,6 +932,7 @@ public class Ptsv2paymentsOrderInformationLineItemsExtended {
     if (allowedExportCountries != null) sb.append("    allowedExportCountries: ").append(SENSITIVE_FIELD_PATTERN.matcher("allowedExportCountries").matches() ? "[REDACTED]" : toIndentedString(allowedExportCountries)).append("\n");
     if (restrictedExportCountries != null) sb.append("    restrictedExportCountries: ").append(SENSITIVE_FIELD_PATTERN.matcher("restrictedExportCountries").matches() ? "[REDACTED]" : toIndentedString(restrictedExportCountries)).append("\n");
     if (productType != null) sb.append("    productType: ").append(SENSITIVE_FIELD_PATTERN.matcher("productType").matches() ? "[REDACTED]" : toIndentedString(productType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -982,6 +987,7 @@ public class Ptsv2paymentsOrderInformationLineItemsExtended {
     if (allowedExportCountries != null) sb.append("    allowedExportCountries: ").append(toIndentedString(allowedExportCountries)).append("\n");
     if (restrictedExportCountries != null) sb.append("    restrictedExportCountries: ").append(toIndentedString(restrictedExportCountries)).append("\n");
     if (productType != null) sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

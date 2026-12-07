@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsfxratesAcquirerInformation
  */
 
-public class Ptsv2payoutsfxratesAcquirerInformation {
+public class Ptsv2payoutsfxratesAcquirerInformation extends ModelExtensions {
   @SerializedName("acquirerBin")
   private String acquirerBin = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2payoutsfxratesAcquirerInformation {
       return false;
     }
     Ptsv2payoutsfxratesAcquirerInformation ptsv2payoutsfxratesAcquirerInformation = (Ptsv2payoutsfxratesAcquirerInformation) o;
-    return Objects.equals(this.acquirerBin, ptsv2payoutsfxratesAcquirerInformation.acquirerBin);
+    return Objects.equals(this.acquirerBin, ptsv2payoutsfxratesAcquirerInformation.acquirerBin) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerBin);
+    int hashCode = Objects.hash(acquirerBin);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2payoutsfxratesAcquirerInformation {
     sb.append("class Ptsv2payoutsfxratesAcquirerInformation {\n");
     
     if (acquirerBin != null) sb.append("    acquirerBin: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerBin").matches() ? "[REDACTED]" : toIndentedString(acquirerBin)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2payoutsfxratesAcquirerInformation {
     sb.append("class Ptsv2payoutsfxratesAcquirerInformation {\n");
     
     if (acquirerBin != null) sb.append("    acquirerBin: ").append(toIndentedString(acquirerBin)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

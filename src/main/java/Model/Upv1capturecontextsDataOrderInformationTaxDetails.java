@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataOrderInformationTaxDetails
  */
 
-public class Upv1capturecontextsDataOrderInformationTaxDetails {
+public class Upv1capturecontextsDataOrderInformationTaxDetails extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -192,12 +193,15 @@ public class Upv1capturecontextsDataOrderInformationTaxDetails {
         Objects.equals(this.code, upv1capturecontextsDataOrderInformationTaxDetails.code) &&
         Objects.equals(this.taxId, upv1capturecontextsDataOrderInformationTaxDetails.taxId) &&
         Objects.equals(this.applied, upv1capturecontextsDataOrderInformationTaxDetails.applied) &&
-        Objects.equals(this.exemptionCode, upv1capturecontextsDataOrderInformationTaxDetails.exemptionCode);
+        Objects.equals(this.exemptionCode, upv1capturecontextsDataOrderInformationTaxDetails.exemptionCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, amount, rate, code, taxId, applied, exemptionCode);
+    int hashCode = Objects.hash(type, amount, rate, code, taxId, applied, exemptionCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class Upv1capturecontextsDataOrderInformationTaxDetails {
     if (taxId != null) sb.append("    taxId: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxId").matches() ? "[REDACTED]" : toIndentedString(taxId)).append("\n");
     if (applied != null) sb.append("    applied: ").append(SENSITIVE_FIELD_PATTERN.matcher("applied").matches() ? "[REDACTED]" : toIndentedString(applied)).append("\n");
     if (exemptionCode != null) sb.append("    exemptionCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("exemptionCode").matches() ? "[REDACTED]" : toIndentedString(exemptionCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class Upv1capturecontextsDataOrderInformationTaxDetails {
     if (taxId != null) sb.append("    taxId: ").append(toIndentedString(taxId)).append("\n");
     if (applied != null) sb.append("    applied: ").append(toIndentedString(applied)).append("\n");
     if (exemptionCode != null) sb.append("    exemptionCode: ").append(toIndentedString(exemptionCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

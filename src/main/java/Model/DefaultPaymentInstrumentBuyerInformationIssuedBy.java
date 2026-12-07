@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DefaultPaymentInstrumentBuyerInformationIssuedBy
  */
 
-public class DefaultPaymentInstrumentBuyerInformationIssuedBy {
+public class DefaultPaymentInstrumentBuyerInformationIssuedBy extends ModelExtensions {
   @SerializedName("administrativeArea")
   private String administrativeArea = null;
 
@@ -60,12 +61,15 @@ public class DefaultPaymentInstrumentBuyerInformationIssuedBy {
       return false;
     }
     DefaultPaymentInstrumentBuyerInformationIssuedBy defaultPaymentInstrumentBuyerInformationIssuedBy = (DefaultPaymentInstrumentBuyerInformationIssuedBy) o;
-    return Objects.equals(this.administrativeArea, defaultPaymentInstrumentBuyerInformationIssuedBy.administrativeArea);
+    return Objects.equals(this.administrativeArea, defaultPaymentInstrumentBuyerInformationIssuedBy.administrativeArea) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(administrativeArea);
+    int hashCode = Objects.hash(administrativeArea);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class DefaultPaymentInstrumentBuyerInformationIssuedBy {
     sb.append("class DefaultPaymentInstrumentBuyerInformationIssuedBy {\n");
     
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("administrativeArea").matches() ? "[REDACTED]" : toIndentedString(administrativeArea)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class DefaultPaymentInstrumentBuyerInformationIssuedBy {
     sb.append("class DefaultPaymentInstrumentBuyerInformationIssuedBy {\n");
     
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(toIndentedString(administrativeArea)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

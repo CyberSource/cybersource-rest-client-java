@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxOrderInformationLineItems
  */
 
-public class Vasv2taxOrderInformationLineItems {
+public class Vasv2taxOrderInformationLineItems extends ModelExtensions {
   @SerializedName("productSKU")
   private String productSKU = null;
 
@@ -350,12 +351,15 @@ public class Vasv2taxOrderInformationLineItems {
         Objects.equals(this.shipFromLocality, vasv2taxOrderInformationLineItems.shipFromLocality) &&
         Objects.equals(this.shipFromPostalCode, vasv2taxOrderInformationLineItems.shipFromPostalCode) &&
         Objects.equals(this.buyerVatRegistrationNumber, vasv2taxOrderInformationLineItems.buyerVatRegistrationNumber) &&
-        Objects.equals(this.sellerVatRegistrationNumber, vasv2taxOrderInformationLineItems.sellerVatRegistrationNumber);
+        Objects.equals(this.sellerVatRegistrationNumber, vasv2taxOrderInformationLineItems.sellerVatRegistrationNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productSKU, productCode, quantity, productName, unitPrice, taxAmount, orderAcceptance, orderOrigin, shipFromCountry, shipFromAdministrativeArea, shipFromLocality, shipFromPostalCode, buyerVatRegistrationNumber, sellerVatRegistrationNumber);
+    int hashCode = Objects.hash(productSKU, productCode, quantity, productName, unitPrice, taxAmount, orderAcceptance, orderOrigin, shipFromCountry, shipFromAdministrativeArea, shipFromLocality, shipFromPostalCode, buyerVatRegistrationNumber, sellerVatRegistrationNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -396,6 +400,7 @@ public class Vasv2taxOrderInformationLineItems {
     if (shipFromPostalCode != null) sb.append("    shipFromPostalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipFromPostalCode").matches() ? "[REDACTED]" : toIndentedString(shipFromPostalCode)).append("\n");
     if (buyerVatRegistrationNumber != null) sb.append("    buyerVatRegistrationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerVatRegistrationNumber").matches() ? "[REDACTED]" : toIndentedString(buyerVatRegistrationNumber)).append("\n");
     if (sellerVatRegistrationNumber != null) sb.append("    sellerVatRegistrationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("sellerVatRegistrationNumber").matches() ? "[REDACTED]" : toIndentedString(sellerVatRegistrationNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -428,6 +433,7 @@ public class Vasv2taxOrderInformationLineItems {
     if (shipFromPostalCode != null) sb.append("    shipFromPostalCode: ").append(toIndentedString(shipFromPostalCode)).append("\n");
     if (buyerVatRegistrationNumber != null) sb.append("    buyerVatRegistrationNumber: ").append(toIndentedString(buyerVatRegistrationNumber)).append("\n");
     if (sellerVatRegistrationNumber != null) sb.append("    sellerVatRegistrationNumber: ").append(toIndentedString(sellerVatRegistrationNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

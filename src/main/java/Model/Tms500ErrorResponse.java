@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tms500ErrorResponse
  */
 
-public class Tms500ErrorResponse {
+public class Tms500ErrorResponse extends ModelExtensions {
   @SerializedName("errors")
   private List<Tms500ErrorResponseErrors> errors = null;
 
@@ -54,12 +55,15 @@ public class Tms500ErrorResponse {
       return false;
     }
     Tms500ErrorResponse tms500ErrorResponse = (Tms500ErrorResponse) o;
-    return Objects.equals(this.errors, tms500ErrorResponse.errors);
+    return Objects.equals(this.errors, tms500ErrorResponse.errors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(errors);
+    int hashCode = Objects.hash(errors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -87,6 +91,7 @@ public class Tms500ErrorResponse {
     sb.append("class Tms500ErrorResponse {\n");
     
     if (errors != null) sb.append("    errors: ").append(SENSITIVE_FIELD_PATTERN.matcher("errors").matches() ? "[REDACTED]" : toIndentedString(errors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -106,6 +111,7 @@ public class Tms500ErrorResponse {
     sb.append("class Tms500ErrorResponse {\n");
     
     if (errors != null) sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

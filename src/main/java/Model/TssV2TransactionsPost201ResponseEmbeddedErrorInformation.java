@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedErrorInformation
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedErrorInformation {
+public class TssV2TransactionsPost201ResponseEmbeddedErrorInformation extends ModelExtensions {
   @SerializedName("reason")
   private String reason = null;
 
@@ -60,12 +61,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedErrorInformation {
       return false;
     }
     TssV2TransactionsPost201ResponseEmbeddedErrorInformation tssV2TransactionsPost201ResponseEmbeddedErrorInformation = (TssV2TransactionsPost201ResponseEmbeddedErrorInformation) o;
-    return Objects.equals(this.reason, tssV2TransactionsPost201ResponseEmbeddedErrorInformation.reason);
+    return Objects.equals(this.reason, tssV2TransactionsPost201ResponseEmbeddedErrorInformation.reason) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason);
+    int hashCode = Objects.hash(reason);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedErrorInformation {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedErrorInformation {\n");
     
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedErrorInformation {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedErrorInformation {\n");
     
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationFileAttachmentInformation
  */
 
-public class UnderwritingConfigurationFileAttachmentInformation {
+public class UnderwritingConfigurationFileAttachmentInformation extends ModelExtensions {
   @SerializedName("fileGroupId")
   private String fileGroupId = null;
 
@@ -60,12 +61,15 @@ public class UnderwritingConfigurationFileAttachmentInformation {
       return false;
     }
     UnderwritingConfigurationFileAttachmentInformation underwritingConfigurationFileAttachmentInformation = (UnderwritingConfigurationFileAttachmentInformation) o;
-    return Objects.equals(this.fileGroupId, underwritingConfigurationFileAttachmentInformation.fileGroupId);
+    return Objects.equals(this.fileGroupId, underwritingConfigurationFileAttachmentInformation.fileGroupId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fileGroupId);
+    int hashCode = Objects.hash(fileGroupId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class UnderwritingConfigurationFileAttachmentInformation {
     sb.append("class UnderwritingConfigurationFileAttachmentInformation {\n");
     
     if (fileGroupId != null) sb.append("    fileGroupId: ").append(SENSITIVE_FIELD_PATTERN.matcher("fileGroupId").matches() ? "[REDACTED]" : toIndentedString(fileGroupId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class UnderwritingConfigurationFileAttachmentInformation {
     sb.append("class UnderwritingConfigurationFileAttachmentInformation {\n");
     
     if (fileGroupId != null) sb.append("    fileGroupId: ").append(toIndentedString(fileGroupId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

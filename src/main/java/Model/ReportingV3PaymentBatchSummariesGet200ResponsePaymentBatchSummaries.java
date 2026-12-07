@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries
  */
 
-public class ReportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries {
+public class ReportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries extends ModelExtensions {
   @SerializedName("currencyCode")
   private String currencyCode = null;
 
@@ -303,12 +304,15 @@ public class ReportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries
         Objects.equals(this.accountName, reportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries.accountName) &&
         Objects.equals(this.accountId, reportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries.accountId) &&
         Objects.equals(this.merchantId, reportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries.merchantId) &&
-        Objects.equals(this.merchantName, reportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries.merchantName);
+        Objects.equals(this.merchantName, reportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries.merchantName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(currencyCode, paymentSubTypeDescription, startTime, endTime, salesCount, salesAmount, creditCount, creditAmount, accountName, accountId, merchantId, merchantName);
+    int hashCode = Objects.hash(currencyCode, paymentSubTypeDescription, startTime, endTime, salesCount, salesAmount, creditCount, creditAmount, accountName, accountId, merchantId, merchantName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -347,6 +351,7 @@ public class ReportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries
     if (accountId != null) sb.append("    accountId: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountId").matches() ? "[REDACTED]" : toIndentedString(accountId)).append("\n");
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantName").matches() ? "[REDACTED]" : toIndentedString(merchantName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -377,6 +382,7 @@ public class ReportingV3PaymentBatchSummariesGet200ResponsePaymentBatchSummaries
     if (accountId != null) sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(toIndentedString(merchantName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

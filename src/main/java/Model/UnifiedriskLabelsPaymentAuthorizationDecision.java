@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskLabelsPaymentAuthorizationDecision
  */
 
-public class UnifiedriskLabelsPaymentAuthorizationDecision {
+public class UnifiedriskLabelsPaymentAuthorizationDecision extends ModelExtensions {
   @SerializedName("label")
   private String label = null;
 
@@ -83,12 +84,15 @@ public class UnifiedriskLabelsPaymentAuthorizationDecision {
     }
     UnifiedriskLabelsPaymentAuthorizationDecision unifiedriskLabelsPaymentAuthorizationDecision = (UnifiedriskLabelsPaymentAuthorizationDecision) o;
     return Objects.equals(this.label, unifiedriskLabelsPaymentAuthorizationDecision.label) &&
-        Objects.equals(this.labelTimestamp, unifiedriskLabelsPaymentAuthorizationDecision.labelTimestamp);
+        Objects.equals(this.labelTimestamp, unifiedriskLabelsPaymentAuthorizationDecision.labelTimestamp) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(label, labelTimestamp);
+    int hashCode = Objects.hash(label, labelTimestamp);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class UnifiedriskLabelsPaymentAuthorizationDecision {
     
     if (label != null) sb.append("    label: ").append(SENSITIVE_FIELD_PATTERN.matcher("label").matches() ? "[REDACTED]" : toIndentedString(label)).append("\n");
     if (labelTimestamp != null) sb.append("    labelTimestamp: ").append(SENSITIVE_FIELD_PATTERN.matcher("labelTimestamp").matches() ? "[REDACTED]" : toIndentedString(labelTimestamp)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class UnifiedriskLabelsPaymentAuthorizationDecision {
     
     if (label != null) sb.append("    label: ").append(toIndentedString(label)).append("\n");
     if (labelTimestamp != null) sb.append("    labelTimestamp: ").append(toIndentedString(labelTimestamp)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

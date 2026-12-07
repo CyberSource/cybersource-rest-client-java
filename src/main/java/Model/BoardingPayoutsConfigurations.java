@@ -28,12 +28,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingPayoutsConfigurations
  */
 
-public class BoardingPayoutsConfigurations {
+public class BoardingPayoutsConfigurations extends ModelExtensions {
   @SerializedName("common")
   private BoardingPayoutsConfigurationsCommon common = null;
 
@@ -95,12 +96,15 @@ public class BoardingPayoutsConfigurations {
     }
     BoardingPayoutsConfigurations boardingPayoutsConfigurations = (BoardingPayoutsConfigurations) o;
     return Objects.equals(this.common, boardingPayoutsConfigurations.common) &&
-        Objects.equals(this.processors, boardingPayoutsConfigurations.processors);
+        Objects.equals(this.processors, boardingPayoutsConfigurations.processors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(common, processors);
+    int hashCode = Objects.hash(common, processors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -129,6 +133,7 @@ public class BoardingPayoutsConfigurations {
     
     if (common != null) sb.append("    common: ").append(SENSITIVE_FIELD_PATTERN.matcher("common").matches() ? "[REDACTED]" : toIndentedString(common)).append("\n");
     if (processors != null) sb.append("    processors: ").append(SENSITIVE_FIELD_PATTERN.matcher("processors").matches() ? "[REDACTED]" : toIndentedString(processors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -149,6 +154,7 @@ public class BoardingPayoutsConfigurations {
     
     if (common != null) sb.append("    common: ").append(toIndentedString(common)).append("\n");
     if (processors != null) sb.append("    processors: ").append(toIndentedString(processors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

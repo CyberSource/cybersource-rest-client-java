@@ -30,12 +30,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreatePaymentLinkRequest
  */
 
-public class CreatePaymentLinkRequest {
+public class CreatePaymentLinkRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Invoicingv2invoicesClientReferenceInformation clientReferenceInformation = null;
 
@@ -163,12 +164,15 @@ public class CreatePaymentLinkRequest {
         Objects.equals(this.processingInformation, createPaymentLinkRequest.processingInformation) &&
         Objects.equals(this.purchaseInformation, createPaymentLinkRequest.purchaseInformation) &&
         Objects.equals(this.orderInformation, createPaymentLinkRequest.orderInformation) &&
-        Objects.equals(this.merchantDefinedFieldValues, createPaymentLinkRequest.merchantDefinedFieldValues);
+        Objects.equals(this.merchantDefinedFieldValues, createPaymentLinkRequest.merchantDefinedFieldValues) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, processingInformation, purchaseInformation, orderInformation, merchantDefinedFieldValues);
+    int hashCode = Objects.hash(clientReferenceInformation, processingInformation, purchaseInformation, orderInformation, merchantDefinedFieldValues);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -200,6 +204,7 @@ public class CreatePaymentLinkRequest {
     if (purchaseInformation != null) sb.append("    purchaseInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("purchaseInformation").matches() ? "[REDACTED]" : toIndentedString(purchaseInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (merchantDefinedFieldValues != null) sb.append("    merchantDefinedFieldValues: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedFieldValues").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedFieldValues)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -223,6 +228,7 @@ public class CreatePaymentLinkRequest {
     if (purchaseInformation != null) sb.append("    purchaseInformation: ").append(toIndentedString(purchaseInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (merchantDefinedFieldValues != null) sb.append("    merchantDefinedFieldValues: ").append(toIndentedString(merchantDefinedFieldValues)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

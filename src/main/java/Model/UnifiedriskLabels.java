@@ -28,13 +28,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Post-transaction labeling for fraud outcomes and decisions
  */
 @ApiModel(description = "Post-transaction labeling for fraud outcomes and decisions")
 
-public class UnifiedriskLabels {
+public class UnifiedriskLabels extends ModelExtensions {
   @SerializedName("transactionOutcome")
   private UnifiedriskLabelsTransactionOutcome transactionOutcome = null;
 
@@ -154,12 +155,15 @@ public class UnifiedriskLabels {
         Objects.equals(this.authenticationOutcome, unifiedriskLabels.authenticationOutcome) &&
         Objects.equals(this.transactionDecision, unifiedriskLabels.transactionDecision) &&
         Objects.equals(this.paymentAuthorizationDecision, unifiedriskLabels.paymentAuthorizationDecision) &&
-        Objects.equals(this._return, unifiedriskLabels._return);
+        Objects.equals(this._return, unifiedriskLabels._return) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionOutcome, authenticationOutcome, transactionDecision, paymentAuthorizationDecision, _return);
+    int hashCode = Objects.hash(transactionOutcome, authenticationOutcome, transactionDecision, paymentAuthorizationDecision, _return);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -191,6 +195,7 @@ public class UnifiedriskLabels {
     if (transactionDecision != null) sb.append("    transactionDecision: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionDecision").matches() ? "[REDACTED]" : toIndentedString(transactionDecision)).append("\n");
     if (paymentAuthorizationDecision != null) sb.append("    paymentAuthorizationDecision: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAuthorizationDecision").matches() ? "[REDACTED]" : toIndentedString(paymentAuthorizationDecision)).append("\n");
     if (_return != null) sb.append("    _return: ").append(SENSITIVE_FIELD_PATTERN.matcher("_return").matches() ? "[REDACTED]" : toIndentedString(_return)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -214,6 +219,7 @@ public class UnifiedriskLabels {
     if (transactionDecision != null) sb.append("    transactionDecision: ").append(toIndentedString(transactionDecision)).append("\n");
     if (paymentAuthorizationDecision != null) sb.append("    paymentAuthorizationDecision: ").append(toIndentedString(paymentAuthorizationDecision)).append("\n");
     if (_return != null) sb.append("    _return: ").append(toIndentedString(_return)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

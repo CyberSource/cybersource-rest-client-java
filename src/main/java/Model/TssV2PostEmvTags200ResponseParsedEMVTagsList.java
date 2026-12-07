@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2PostEmvTags200ResponseParsedEMVTagsList
  */
 
-public class TssV2PostEmvTags200ResponseParsedEMVTagsList {
+public class TssV2PostEmvTags200ResponseParsedEMVTagsList extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -115,12 +116,15 @@ public class TssV2PostEmvTags200ResponseParsedEMVTagsList {
     TssV2PostEmvTags200ResponseParsedEMVTagsList tssV2PostEmvTags200ResponseParsedEMVTagsList = (TssV2PostEmvTags200ResponseParsedEMVTagsList) o;
     return Objects.equals(this.requestId, tssV2PostEmvTags200ResponseParsedEMVTagsList.requestId) &&
         Objects.equals(this.totalTags, tssV2PostEmvTags200ResponseParsedEMVTagsList.totalTags) &&
-        Objects.equals(this.emvTagBreakdownList, tssV2PostEmvTags200ResponseParsedEMVTagsList.emvTagBreakdownList);
+        Objects.equals(this.emvTagBreakdownList, tssV2PostEmvTags200ResponseParsedEMVTagsList.emvTagBreakdownList) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, totalTags, emvTagBreakdownList);
+    int hashCode = Objects.hash(requestId, totalTags, emvTagBreakdownList);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -150,6 +154,7 @@ public class TssV2PostEmvTags200ResponseParsedEMVTagsList {
     if (requestId != null) sb.append("    requestId: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestId").matches() ? "[REDACTED]" : toIndentedString(requestId)).append("\n");
     if (totalTags != null) sb.append("    totalTags: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalTags").matches() ? "[REDACTED]" : toIndentedString(totalTags)).append("\n");
     if (emvTagBreakdownList != null) sb.append("    emvTagBreakdownList: ").append(SENSITIVE_FIELD_PATTERN.matcher("emvTagBreakdownList").matches() ? "[REDACTED]" : toIndentedString(emvTagBreakdownList)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -171,6 +176,7 @@ public class TssV2PostEmvTags200ResponseParsedEMVTagsList {
     if (requestId != null) sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     if (totalTags != null) sb.append("    totalTags: ").append(toIndentedString(totalTags)).append("\n");
     if (emvTagBreakdownList != null) sb.append("    emvTagBreakdownList: ").append(toIndentedString(emvTagBreakdownList)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

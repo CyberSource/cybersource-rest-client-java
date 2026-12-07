@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SAConfigPaymentMethods
  */
 
-public class SAConfigPaymentMethods {
+public class SAConfigPaymentMethods extends ModelExtensions {
   @SerializedName("enabledPaymentMethods")
   private List<String> enabledPaymentMethods = null;
 
@@ -70,12 +71,15 @@ public class SAConfigPaymentMethods {
       return false;
     }
     SAConfigPaymentMethods saConfigPaymentMethods = (SAConfigPaymentMethods) o;
-    return Objects.equals(this.enabledPaymentMethods, saConfigPaymentMethods.enabledPaymentMethods);
+    return Objects.equals(this.enabledPaymentMethods, saConfigPaymentMethods.enabledPaymentMethods) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabledPaymentMethods);
+    int hashCode = Objects.hash(enabledPaymentMethods);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -103,6 +107,7 @@ public class SAConfigPaymentMethods {
     sb.append("class SAConfigPaymentMethods {\n");
     
     if (enabledPaymentMethods != null) sb.append("    enabledPaymentMethods: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabledPaymentMethods").matches() ? "[REDACTED]" : toIndentedString(enabledPaymentMethods)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -122,6 +127,7 @@ public class SAConfigPaymentMethods {
     sb.append("class SAConfigPaymentMethods {\n");
     
     if (enabledPaymentMethods != null) sb.append("    enabledPaymentMethods: ").append(toIndentedString(enabledPaymentMethods)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

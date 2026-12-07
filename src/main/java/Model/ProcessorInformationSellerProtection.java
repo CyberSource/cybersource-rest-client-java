@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ProcessorInformationSellerProtection
  */
 
-public class ProcessorInformationSellerProtection {
+public class ProcessorInformationSellerProtection extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -136,12 +137,15 @@ public class ProcessorInformationSellerProtection {
     return Objects.equals(this.type, processorInformationSellerProtection.type) &&
         Objects.equals(this.eligibility, processorInformationSellerProtection.eligibility) &&
         Objects.equals(this.disputeCategories, processorInformationSellerProtection.disputeCategories) &&
-        Objects.equals(this.eligibilityType, processorInformationSellerProtection.eligibilityType);
+        Objects.equals(this.eligibilityType, processorInformationSellerProtection.eligibilityType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, eligibility, disputeCategories, eligibilityType);
+    int hashCode = Objects.hash(type, eligibility, disputeCategories, eligibilityType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -172,6 +176,7 @@ public class ProcessorInformationSellerProtection {
     if (eligibility != null) sb.append("    eligibility: ").append(SENSITIVE_FIELD_PATTERN.matcher("eligibility").matches() ? "[REDACTED]" : toIndentedString(eligibility)).append("\n");
     if (disputeCategories != null) sb.append("    disputeCategories: ").append(SENSITIVE_FIELD_PATTERN.matcher("disputeCategories").matches() ? "[REDACTED]" : toIndentedString(disputeCategories)).append("\n");
     if (eligibilityType != null) sb.append("    eligibilityType: ").append(SENSITIVE_FIELD_PATTERN.matcher("eligibilityType").matches() ? "[REDACTED]" : toIndentedString(eligibilityType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -194,6 +199,7 @@ public class ProcessorInformationSellerProtection {
     if (eligibility != null) sb.append("    eligibility: ").append(toIndentedString(eligibility)).append("\n");
     if (disputeCategories != null) sb.append("    disputeCategories: ").append(toIndentedString(disputeCategories)).append("\n");
     if (eligibilityType != null) sb.append("    eligibilityType: ").append(toIndentedString(eligibilityType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

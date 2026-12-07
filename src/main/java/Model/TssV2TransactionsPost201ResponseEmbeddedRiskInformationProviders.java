@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders {
+public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders extends ModelExtensions {
   @SerializedName("fingerprint")
   private TssV2TransactionsPost201ResponseEmbeddedRiskInformationProvidersFingerprint fingerprint = null;
 
@@ -61,12 +62,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders {
       return false;
     }
     TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders tssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders = (TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders) o;
-    return Objects.equals(this.fingerprint, tssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders.fingerprint);
+    return Objects.equals(this.fingerprint, tssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders.fingerprint) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fingerprint);
+    int hashCode = Objects.hash(fingerprint);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders {\n");
     
     if (fingerprint != null) sb.append("    fingerprint: ").append(SENSITIVE_FIELD_PATTERN.matcher("fingerprint").matches() ? "[REDACTED]" : toIndentedString(fingerprint)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders {\n");
     
     if (fingerprint != null) sb.append("    fingerprint: ").append(toIndentedString(fingerprint)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

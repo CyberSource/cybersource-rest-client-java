@@ -15,7 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import Model.UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings;
+import Model.VpriInsightWarnings;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Card BIN (Bank Identification Number) metadata returned by the BIN lookup service. Present when BIN lookup succeeds; absent on no-match or lookup error.
  */
 @ApiModel(description = "Card BIN (Bank Identification Number) metadata returned by the BIN lookup service. Present when BIN lookup succeeds; absent on no-match or lookup error.")
 
-public class VpriTransactionInsightsAdditionalDataCardBinData {
+public class VpriTransactionInsightsAdditionalDataCardBinData extends ModelExtensions {
   @SerializedName("issuerBin")
   private String issuerBin = null;
 
@@ -64,7 +65,7 @@ public class VpriTransactionInsightsAdditionalDataCardBinData {
   private String status = null;
 
   @SerializedName("warnings")
-  private List<UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings> warnings = null;
+  private List<VpriInsightWarnings> warnings = null;
 
   public VpriTransactionInsightsAdditionalDataCardBinData issuerBin(String issuerBin) {
     this.issuerBin = issuerBin;
@@ -246,14 +247,14 @@ public class VpriTransactionInsightsAdditionalDataCardBinData {
     this.status = status;
   }
 
-  public VpriTransactionInsightsAdditionalDataCardBinData warnings(List<UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings> warnings) {
+  public VpriTransactionInsightsAdditionalDataCardBinData warnings(List<VpriInsightWarnings> warnings) {
     this.warnings = warnings;
     return this;
   }
 
-  public VpriTransactionInsightsAdditionalDataCardBinData addWarningsItem(UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings warningsItem) {
+  public VpriTransactionInsightsAdditionalDataCardBinData addWarningsItem(VpriInsightWarnings warningsItem) {
     if (this.warnings == null) {
-      this.warnings = new ArrayList<UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings>();
+      this.warnings = new ArrayList<VpriInsightWarnings>();
     }
     this.warnings.add(warningsItem);
     return this;
@@ -264,11 +265,11 @@ public class VpriTransactionInsightsAdditionalDataCardBinData {
    * @return warnings
   **/
   @ApiModelProperty(example = "[]", value = "BIN-lookup-specific warnings. An empty array indicates a clean lookup. Warning codes include BIN_NO_MATCH, BIN_INPUT_MISSING, BIN_LOOKUP_ERROR, BIN_AMBIGUOUS, BIN_LOOKUP_INPUT_ERROR.")
-  public List<UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings> getWarnings() {
+  public List<VpriInsightWarnings> getWarnings() {
     return warnings;
   }
 
-  public void setWarnings(List<UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings> warnings) {
+  public void setWarnings(List<VpriInsightWarnings> warnings) {
     this.warnings = warnings;
   }
 
@@ -292,12 +293,15 @@ public class VpriTransactionInsightsAdditionalDataCardBinData {
         Objects.equals(this.cardProductID, vpriTransactionInsightsAdditionalDataCardBinData.cardProductID) &&
         Objects.equals(this.cardProductDescription, vpriTransactionInsightsAdditionalDataCardBinData.cardProductDescription) &&
         Objects.equals(this.status, vpriTransactionInsightsAdditionalDataCardBinData.status) &&
-        Objects.equals(this.warnings, vpriTransactionInsightsAdditionalDataCardBinData.warnings);
+        Objects.equals(this.warnings, vpriTransactionInsightsAdditionalDataCardBinData.warnings) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(issuerBin, issuerBinCountry, issuerName, cardBin, cardFundingSource, cardFundingSourceSubType, cardBrand, cardProductID, cardProductDescription, status, warnings);
+    int hashCode = Objects.hash(issuerBin, issuerBinCountry, issuerName, cardBin, cardFundingSource, cardFundingSourceSubType, cardBrand, cardProductID, cardProductDescription, status, warnings);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -335,6 +339,7 @@ public class VpriTransactionInsightsAdditionalDataCardBinData {
     if (cardProductDescription != null) sb.append("    cardProductDescription: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardProductDescription").matches() ? "[REDACTED]" : toIndentedString(cardProductDescription)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (warnings != null) sb.append("    warnings: ").append(SENSITIVE_FIELD_PATTERN.matcher("warnings").matches() ? "[REDACTED]" : toIndentedString(warnings)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -364,6 +369,7 @@ public class VpriTransactionInsightsAdditionalDataCardBinData {
     if (cardProductDescription != null) sb.append("    cardProductDescription: ").append(toIndentedString(cardProductDescription)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (warnings != null) sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

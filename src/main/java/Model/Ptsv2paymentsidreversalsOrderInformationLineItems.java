@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidreversalsOrderInformationLineItems
  */
 
-public class Ptsv2paymentsidreversalsOrderInformationLineItems {
+public class Ptsv2paymentsidreversalsOrderInformationLineItems extends ModelExtensions {
   @SerializedName("quantity")
   private Integer quantity = null;
 
@@ -84,12 +85,15 @@ public class Ptsv2paymentsidreversalsOrderInformationLineItems {
     }
     Ptsv2paymentsidreversalsOrderInformationLineItems ptsv2paymentsidreversalsOrderInformationLineItems = (Ptsv2paymentsidreversalsOrderInformationLineItems) o;
     return Objects.equals(this.quantity, ptsv2paymentsidreversalsOrderInformationLineItems.quantity) &&
-        Objects.equals(this.unitPrice, ptsv2paymentsidreversalsOrderInformationLineItems.unitPrice);
+        Objects.equals(this.unitPrice, ptsv2paymentsidreversalsOrderInformationLineItems.unitPrice) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(quantity, unitPrice);
+    int hashCode = Objects.hash(quantity, unitPrice);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Ptsv2paymentsidreversalsOrderInformationLineItems {
     
     if (quantity != null) sb.append("    quantity: ").append(SENSITIVE_FIELD_PATTERN.matcher("quantity").matches() ? "[REDACTED]" : toIndentedString(quantity)).append("\n");
     if (unitPrice != null) sb.append("    unitPrice: ").append(SENSITIVE_FIELD_PATTERN.matcher("unitPrice").matches() ? "[REDACTED]" : toIndentedString(unitPrice)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Ptsv2paymentsidreversalsOrderInformationLineItems {
     
     if (quantity != null) sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     if (unitPrice != null) sb.append("    unitPrice: ").append(toIndentedString(unitPrice)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

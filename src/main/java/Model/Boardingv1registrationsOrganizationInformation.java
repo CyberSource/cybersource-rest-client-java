@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsOrganizationInformation
  */
 
-public class Boardingv1registrationsOrganizationInformation {
+public class Boardingv1registrationsOrganizationInformation extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -240,12 +241,15 @@ public class Boardingv1registrationsOrganizationInformation {
         Objects.equals(this.configurable, boardingv1registrationsOrganizationInformation.configurable) &&
         Objects.equals(this.businessInformation, boardingv1registrationsOrganizationInformation.businessInformation) &&
         Objects.equals(this.KYC, boardingv1registrationsOrganizationInformation.KYC) &&
-        Objects.equals(this.owners, boardingv1registrationsOrganizationInformation.owners);
+        Objects.equals(this.owners, boardingv1registrationsOrganizationInformation.owners) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId, parentOrganizationId, childOrganizations, type, status, configurable, businessInformation, KYC, owners);
+    int hashCode = Objects.hash(organizationId, parentOrganizationId, childOrganizations, type, status, configurable, businessInformation, KYC, owners);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -281,6 +285,7 @@ public class Boardingv1registrationsOrganizationInformation {
     if (businessInformation != null) sb.append("    businessInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessInformation").matches() ? "[REDACTED]" : toIndentedString(businessInformation)).append("\n");
     if (KYC != null) sb.append("    KYC: ").append(SENSITIVE_FIELD_PATTERN.matcher("KYC").matches() ? "[REDACTED]" : toIndentedString(KYC)).append("\n");
     if (owners != null) sb.append("    owners: ").append(SENSITIVE_FIELD_PATTERN.matcher("owners").matches() ? "[REDACTED]" : toIndentedString(owners)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -308,6 +313,7 @@ public class Boardingv1registrationsOrganizationInformation {
     if (businessInformation != null) sb.append("    businessInformation: ").append(toIndentedString(businessInformation)).append("\n");
     if (KYC != null) sb.append("    KYC: ").append(toIndentedString(KYC)).append("\n");
     if (owners != null) sb.append("    owners: ").append(toIndentedString(owners)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

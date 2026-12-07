@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge
  */
 
-public class GetAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge {
+public class GetAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge extends ModelExtensions {
   @SerializedName("amount")
   private String amount = null;
 
@@ -82,12 +83,15 @@ public class GetAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge {
     }
     GetAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge getAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge = (GetAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge) o;
     return Objects.equals(this.amount, getAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge.amount) &&
-        Objects.equals(this.description, getAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge.description);
+        Objects.equals(this.description, getAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge.description) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, description);
+    int hashCode = Objects.hash(amount, description);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class GetAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge {
     
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
     if (description != null) sb.append("    description: ").append(SENSITIVE_FIELD_PATTERN.matcher("description").matches() ? "[REDACTED]" : toIndentedString(description)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class GetAllSubscriptionsResponseOrderInformationAmountDetailsSurcharge {
     
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     if (description != null) sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingAcquirerDetailsPaymentOptions
  */
 
-public class BoardingAcquirerDetailsPaymentOptions {
+public class BoardingAcquirerDetailsPaymentOptions extends ModelExtensions {
   @SerializedName("jpPaymentOptionType")
   private List<String> jpPaymentOptionType = null;
 
@@ -70,12 +71,15 @@ public class BoardingAcquirerDetailsPaymentOptions {
       return false;
     }
     BoardingAcquirerDetailsPaymentOptions boardingAcquirerDetailsPaymentOptions = (BoardingAcquirerDetailsPaymentOptions) o;
-    return Objects.equals(this.jpPaymentOptionType, boardingAcquirerDetailsPaymentOptions.jpPaymentOptionType);
+    return Objects.equals(this.jpPaymentOptionType, boardingAcquirerDetailsPaymentOptions.jpPaymentOptionType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(jpPaymentOptionType);
+    int hashCode = Objects.hash(jpPaymentOptionType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -103,6 +107,7 @@ public class BoardingAcquirerDetailsPaymentOptions {
     sb.append("class BoardingAcquirerDetailsPaymentOptions {\n");
     
     if (jpPaymentOptionType != null) sb.append("    jpPaymentOptionType: ").append(SENSITIVE_FIELD_PATTERN.matcher("jpPaymentOptionType").matches() ? "[REDACTED]" : toIndentedString(jpPaymentOptionType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -122,6 +127,7 @@ public class BoardingAcquirerDetailsPaymentOptions {
     sb.append("class BoardingAcquirerDetailsPaymentOptions {\n");
     
     if (jpPaymentOptionType != null) sb.append("    jpPaymentOptionType: ").append(toIndentedString(jpPaymentOptionType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation {
+public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation extends ModelExtensions {
   @SerializedName("terminalId")
   private String terminalId = null;
 
@@ -150,12 +151,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation {
         Objects.equals(this.terminalSerialNumber, tssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation.terminalSerialNumber) &&
         Objects.equals(this.deviceId, tssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation.deviceId) &&
         Objects.equals(this.partner, tssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation.partner) &&
-        Objects.equals(this.emv, tssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation.emv);
+        Objects.equals(this.emv, tssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation.emv) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(terminalId, terminalSerialNumber, deviceId, partner, emv);
+    int hashCode = Objects.hash(terminalId, terminalSerialNumber, deviceId, partner, emv);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation {
     if (deviceId != null) sb.append("    deviceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceId").matches() ? "[REDACTED]" : toIndentedString(deviceId)).append("\n");
     if (partner != null) sb.append("    partner: ").append(SENSITIVE_FIELD_PATTERN.matcher("partner").matches() ? "[REDACTED]" : toIndentedString(partner)).append("\n");
     if (emv != null) sb.append("    emv: ").append(SENSITIVE_FIELD_PATTERN.matcher("emv").matches() ? "[REDACTED]" : toIndentedString(emv)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedPointOfSaleInformation {
     if (deviceId != null) sb.append("    deviceId: ").append(toIndentedString(deviceId)).append("\n");
     if (partner != null) sb.append("    partner: ").append(toIndentedString(partner)).append("\n");
     if (emv != null) sb.append("    emv: ").append(toIndentedString(emv)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

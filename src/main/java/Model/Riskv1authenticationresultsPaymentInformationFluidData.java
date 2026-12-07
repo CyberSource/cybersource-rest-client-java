@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationresultsPaymentInformationFluidData
  */
 
-public class Riskv1authenticationresultsPaymentInformationFluidData {
+public class Riskv1authenticationresultsPaymentInformationFluidData extends ModelExtensions {
   @SerializedName("value")
   private String value = null;
 
@@ -126,12 +127,15 @@ public class Riskv1authenticationresultsPaymentInformationFluidData {
     return Objects.equals(this.value, riskv1authenticationresultsPaymentInformationFluidData.value) &&
         Objects.equals(this.keySerialNumber, riskv1authenticationresultsPaymentInformationFluidData.keySerialNumber) &&
         Objects.equals(this.descriptor, riskv1authenticationresultsPaymentInformationFluidData.descriptor) &&
-        Objects.equals(this.encoding, riskv1authenticationresultsPaymentInformationFluidData.encoding);
+        Objects.equals(this.encoding, riskv1authenticationresultsPaymentInformationFluidData.encoding) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, keySerialNumber, descriptor, encoding);
+    int hashCode = Objects.hash(value, keySerialNumber, descriptor, encoding);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Riskv1authenticationresultsPaymentInformationFluidData {
     if (keySerialNumber != null) sb.append("    keySerialNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("keySerialNumber").matches() ? "[REDACTED]" : toIndentedString(keySerialNumber)).append("\n");
     if (descriptor != null) sb.append("    descriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("descriptor").matches() ? "[REDACTED]" : toIndentedString(descriptor)).append("\n");
     if (encoding != null) sb.append("    encoding: ").append(SENSITIVE_FIELD_PATTERN.matcher("encoding").matches() ? "[REDACTED]" : toIndentedString(encoding)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Riskv1authenticationresultsPaymentInformationFluidData {
     if (keySerialNumber != null) sb.append("    keySerialNumber: ").append(toIndentedString(keySerialNumber)).append("\n");
     if (descriptor != null) sb.append("    descriptor: ").append(toIndentedString(descriptor)).append("\n");
     if (encoding != null) sb.append("    encoding: ").append(toIndentedString(encoding)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

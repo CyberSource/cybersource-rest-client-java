@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsBuyerInformationPersonalIdentification
  */
 
-public class Ptsv2paymentsBuyerInformationPersonalIdentification {
+public class Ptsv2paymentsBuyerInformationPersonalIdentification extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -126,12 +127,15 @@ public class Ptsv2paymentsBuyerInformationPersonalIdentification {
     return Objects.equals(this.type, ptsv2paymentsBuyerInformationPersonalIdentification.type) &&
         Objects.equals(this.id, ptsv2paymentsBuyerInformationPersonalIdentification.id) &&
         Objects.equals(this.issuedBy, ptsv2paymentsBuyerInformationPersonalIdentification.issuedBy) &&
-        Objects.equals(this.verificationResults, ptsv2paymentsBuyerInformationPersonalIdentification.verificationResults);
+        Objects.equals(this.verificationResults, ptsv2paymentsBuyerInformationPersonalIdentification.verificationResults) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, id, issuedBy, verificationResults);
+    int hashCode = Objects.hash(type, id, issuedBy, verificationResults);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv2paymentsBuyerInformationPersonalIdentification {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (issuedBy != null) sb.append("    issuedBy: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuedBy").matches() ? "[REDACTED]" : toIndentedString(issuedBy)).append("\n");
     if (verificationResults != null) sb.append("    verificationResults: ").append(SENSITIVE_FIELD_PATTERN.matcher("verificationResults").matches() ? "[REDACTED]" : toIndentedString(verificationResults)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv2paymentsBuyerInformationPersonalIdentification {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (issuedBy != null) sb.append("    issuedBy: ").append(toIndentedString(issuedBy)).append("\n");
     if (verificationResults != null) sb.append("    verificationResults: ").append(toIndentedString(verificationResults)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

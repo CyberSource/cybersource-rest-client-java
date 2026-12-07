@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Rbsv1plansidProcessingInformation
  */
 
-public class Rbsv1plansidProcessingInformation {
+public class Rbsv1plansidProcessingInformation extends ModelExtensions {
   @SerializedName("subscriptionBillingOptions")
   private Rbsv1plansidProcessingInformationSubscriptionBillingOptions subscriptionBillingOptions = null;
 
@@ -61,12 +62,15 @@ public class Rbsv1plansidProcessingInformation {
       return false;
     }
     Rbsv1plansidProcessingInformation rbsv1plansidProcessingInformation = (Rbsv1plansidProcessingInformation) o;
-    return Objects.equals(this.subscriptionBillingOptions, rbsv1plansidProcessingInformation.subscriptionBillingOptions);
+    return Objects.equals(this.subscriptionBillingOptions, rbsv1plansidProcessingInformation.subscriptionBillingOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(subscriptionBillingOptions);
+    int hashCode = Objects.hash(subscriptionBillingOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Rbsv1plansidProcessingInformation {
     sb.append("class Rbsv1plansidProcessingInformation {\n");
     
     if (subscriptionBillingOptions != null) sb.append("    subscriptionBillingOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionBillingOptions").matches() ? "[REDACTED]" : toIndentedString(subscriptionBillingOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Rbsv1plansidProcessingInformation {
     sb.append("class Rbsv1plansidProcessingInformation {\n");
     
     if (subscriptionBillingOptions != null) sb.append("    subscriptionBillingOptions: ").append(toIndentedString(subscriptionBillingOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

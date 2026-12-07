@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains detailed response information about the customer&#39;s IP address.
  */
 @ApiModel(description = "Contains detailed response information about the customer's IP address.")
 
-public class PtsV2PaymentsPost201ResponseRiskInformationIpAddress {
+public class PtsV2PaymentsPost201ResponseRiskInformationIpAddress extends ModelExtensions {
   @SerializedName("anonymizerStatus")
   private String anonymizerStatus = null;
 
@@ -193,12 +194,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationIpAddress {
         Objects.equals(this.administrativeArea, ptsV2PaymentsPost201ResponseRiskInformationIpAddress.administrativeArea) &&
         Objects.equals(this.routingMethod, ptsV2PaymentsPost201ResponseRiskInformationIpAddress.routingMethod) &&
         Objects.equals(this.carrier, ptsV2PaymentsPost201ResponseRiskInformationIpAddress.carrier) &&
-        Objects.equals(this.organization, ptsV2PaymentsPost201ResponseRiskInformationIpAddress.organization);
+        Objects.equals(this.organization, ptsV2PaymentsPost201ResponseRiskInformationIpAddress.organization) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(anonymizerStatus, locality, country, administrativeArea, routingMethod, carrier, organization);
+    int hashCode = Objects.hash(anonymizerStatus, locality, country, administrativeArea, routingMethod, carrier, organization);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationIpAddress {
     if (routingMethod != null) sb.append("    routingMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("routingMethod").matches() ? "[REDACTED]" : toIndentedString(routingMethod)).append("\n");
     if (carrier != null) sb.append("    carrier: ").append(SENSITIVE_FIELD_PATTERN.matcher("carrier").matches() ? "[REDACTED]" : toIndentedString(carrier)).append("\n");
     if (organization != null) sb.append("    organization: ").append(SENSITIVE_FIELD_PATTERN.matcher("organization").matches() ? "[REDACTED]" : toIndentedString(organization)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationIpAddress {
     if (routingMethod != null) sb.append("    routingMethod: ").append(toIndentedString(routingMethod)).append("\n");
     if (carrier != null) sb.append("    carrier: ").append(toIndentedString(carrier)).append("\n");
     if (organization != null) sb.append("    organization: ").append(toIndentedString(organization)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizedcardsCard
  */
 
-public class Tmsv2tokenizedcardsCard {
+public class Tmsv2tokenizedcardsCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -126,12 +127,15 @@ public class Tmsv2tokenizedcardsCard {
     return Objects.equals(this.number, tmsv2tokenizedcardsCard.number) &&
         Objects.equals(this.expirationMonth, tmsv2tokenizedcardsCard.expirationMonth) &&
         Objects.equals(this.expirationYear, tmsv2tokenizedcardsCard.expirationYear) &&
-        Objects.equals(this.type, tmsv2tokenizedcardsCard.type);
+        Objects.equals(this.type, tmsv2tokenizedcardsCard.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, expirationMonth, expirationYear, type);
+    int hashCode = Objects.hash(number, expirationMonth, expirationYear, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Tmsv2tokenizedcardsCard {
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationMonth").matches() ? "[REDACTED]" : toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Tmsv2tokenizedcardsCard {
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

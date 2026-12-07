@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskRiskAssessmentBuyerHistoryCustomerAccount
  */
 
-public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccount {
+public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccount extends ModelExtensions {
   @SerializedName("lastChangeDate")
   private String lastChangeDate = null;
 
@@ -193,12 +194,15 @@ public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccount {
         Objects.equals(this.passwordHistory, unifiedriskRiskAssessmentBuyerHistoryCustomerAccount.passwordHistory) &&
         Objects.equals(this.createDate, unifiedriskRiskAssessmentBuyerHistoryCustomerAccount.createDate) &&
         Objects.equals(this.passwordChangeDate, unifiedriskRiskAssessmentBuyerHistoryCustomerAccount.passwordChangeDate) &&
-        Objects.equals(this.alertnateAuthentication, unifiedriskRiskAssessmentBuyerHistoryCustomerAccount.alertnateAuthentication);
+        Objects.equals(this.alertnateAuthentication, unifiedriskRiskAssessmentBuyerHistoryCustomerAccount.alertnateAuthentication) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(lastChangeDate, creationHistory, modificationHistory, passwordHistory, createDate, passwordChangeDate, alertnateAuthentication);
+    int hashCode = Objects.hash(lastChangeDate, creationHistory, modificationHistory, passwordHistory, createDate, passwordChangeDate, alertnateAuthentication);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccount {
     if (createDate != null) sb.append("    createDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("createDate").matches() ? "[REDACTED]" : toIndentedString(createDate)).append("\n");
     if (passwordChangeDate != null) sb.append("    passwordChangeDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("passwordChangeDate").matches() ? "[REDACTED]" : toIndentedString(passwordChangeDate)).append("\n");
     if (alertnateAuthentication != null) sb.append("    alertnateAuthentication: ").append(SENSITIVE_FIELD_PATTERN.matcher("alertnateAuthentication").matches() ? "[REDACTED]" : toIndentedString(alertnateAuthentication)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class UnifiedriskRiskAssessmentBuyerHistoryCustomerAccount {
     if (createDate != null) sb.append("    createDate: ").append(toIndentedString(createDate)).append("\n");
     if (passwordChangeDate != null) sb.append("    passwordChangeDate: ").append(toIndentedString(passwordChangeDate)).append("\n");
     if (alertnateAuthentication != null) sb.append("    alertnateAuthentication: ").append(toIndentedString(alertnateAuthentication)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

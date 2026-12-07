@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsHealthCareInformation
  */
 
-public class Ptsv2paymentsHealthCareInformation {
+public class Ptsv2paymentsHealthCareInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private List<Ptsv2paymentsHealthCareInformationAmountDetails> amountDetails = null;
 
@@ -71,12 +72,15 @@ public class Ptsv2paymentsHealthCareInformation {
       return false;
     }
     Ptsv2paymentsHealthCareInformation ptsv2paymentsHealthCareInformation = (Ptsv2paymentsHealthCareInformation) o;
-    return Objects.equals(this.amountDetails, ptsv2paymentsHealthCareInformation.amountDetails);
+    return Objects.equals(this.amountDetails, ptsv2paymentsHealthCareInformation.amountDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails);
+    int hashCode = Objects.hash(amountDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class Ptsv2paymentsHealthCareInformation {
     sb.append("class Ptsv2paymentsHealthCareInformation {\n");
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class Ptsv2paymentsHealthCareInformation {
     sb.append("class Ptsv2paymentsHealthCareInformation {\n");
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

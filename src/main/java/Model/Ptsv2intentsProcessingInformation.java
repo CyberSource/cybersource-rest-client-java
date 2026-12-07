@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsProcessingInformation
  */
 
-public class Ptsv2intentsProcessingInformation {
+public class Ptsv2intentsProcessingInformation extends ModelExtensions {
   @SerializedName("processingInstruction")
   private String processingInstruction = null;
 
@@ -379,12 +380,15 @@ public class Ptsv2intentsProcessingInformation {
         Objects.equals(this.userPassedVerification, ptsv2intentsProcessingInformation.userPassedVerification) &&
         Objects.equals(this.ipAddress, ptsv2intentsProcessingInformation.ipAddress) &&
         Objects.equals(this.transactionDate, ptsv2intentsProcessingInformation.transactionDate) &&
-        Objects.equals(this.tangible, ptsv2intentsProcessingInformation.tangible);
+        Objects.equals(this.tangible, ptsv2intentsProcessingInformation.tangible) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processingInstruction, authorizationOptions, actionList, highRiskTransactionFlag, transactionRetry, lastOneHrTransactionCount, lastOneDayTransactionCount, lastThreeMonthsTxnCount, totalTransactionCount, pinVerification, faceIdVerification, userPassedVerification, ipAddress, transactionDate, tangible);
+    int hashCode = Objects.hash(processingInstruction, authorizationOptions, actionList, highRiskTransactionFlag, transactionRetry, lastOneHrTransactionCount, lastOneDayTransactionCount, lastThreeMonthsTxnCount, totalTransactionCount, pinVerification, faceIdVerification, userPassedVerification, ipAddress, transactionDate, tangible);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -426,6 +430,7 @@ public class Ptsv2intentsProcessingInformation {
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
     if (transactionDate != null) sb.append("    transactionDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionDate").matches() ? "[REDACTED]" : toIndentedString(transactionDate)).append("\n");
     if (tangible != null) sb.append("    tangible: ").append(SENSITIVE_FIELD_PATTERN.matcher("tangible").matches() ? "[REDACTED]" : toIndentedString(tangible)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -459,6 +464,7 @@ public class Ptsv2intentsProcessingInformation {
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     if (transactionDate != null) sb.append("    transactionDate: ").append(toIndentedString(transactionDate)).append("\n");
     if (tangible != null) sb.append("    tangible: ").append(toIndentedString(tangible)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsDeviceInformation
  */
 
-public class Ptsv2paymentsDeviceInformation {
+public class Ptsv2paymentsDeviceInformation extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -511,12 +512,15 @@ public class Ptsv2paymentsDeviceInformation {
         Objects.equals(this.httpBrowserScreenHeight, ptsv2paymentsDeviceInformation.httpBrowserScreenHeight) &&
         Objects.equals(this.httpBrowserScreenWidth, ptsv2paymentsDeviceInformation.httpBrowserScreenWidth) &&
         Objects.equals(this.httpBrowserTimeDifference, ptsv2paymentsDeviceInformation.httpBrowserTimeDifference) &&
-        Objects.equals(this.userAgentBrowserValue, ptsv2paymentsDeviceInformation.userAgentBrowserValue);
+        Objects.equals(this.userAgentBrowserValue, ptsv2paymentsDeviceInformation.userAgentBrowserValue) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, hostName, ipAddress, userAgent, fingerprintSessionId, useRawFingerprintSessionId, deviceType, appUrl, metadata, rawData, httpAcceptBrowserValue, httpAcceptContent, httpBrowserEmail, httpBrowserLanguage, httpBrowserJavaEnabled, httpBrowserJavaScriptEnabled, httpBrowserColorDepth, httpBrowserScreenHeight, httpBrowserScreenWidth, httpBrowserTimeDifference, userAgentBrowserValue);
+    int hashCode = Objects.hash(id, hostName, ipAddress, userAgent, fingerprintSessionId, useRawFingerprintSessionId, deviceType, appUrl, metadata, rawData, httpAcceptBrowserValue, httpAcceptContent, httpBrowserEmail, httpBrowserLanguage, httpBrowserJavaEnabled, httpBrowserJavaScriptEnabled, httpBrowserColorDepth, httpBrowserScreenHeight, httpBrowserScreenWidth, httpBrowserTimeDifference, userAgentBrowserValue);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -564,6 +568,7 @@ public class Ptsv2paymentsDeviceInformation {
     if (httpBrowserScreenWidth != null) sb.append("    httpBrowserScreenWidth: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpBrowserScreenWidth").matches() ? "[REDACTED]" : toIndentedString(httpBrowserScreenWidth)).append("\n");
     if (httpBrowserTimeDifference != null) sb.append("    httpBrowserTimeDifference: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpBrowserTimeDifference").matches() ? "[REDACTED]" : toIndentedString(httpBrowserTimeDifference)).append("\n");
     if (userAgentBrowserValue != null) sb.append("    userAgentBrowserValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("userAgentBrowserValue").matches() ? "[REDACTED]" : toIndentedString(userAgentBrowserValue)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -603,6 +608,7 @@ public class Ptsv2paymentsDeviceInformation {
     if (httpBrowserScreenWidth != null) sb.append("    httpBrowserScreenWidth: ").append(toIndentedString(httpBrowserScreenWidth)).append("\n");
     if (httpBrowserTimeDifference != null) sb.append("    httpBrowserTimeDifference: ").append(toIndentedString(httpBrowserTimeDifference)).append("\n");
     if (userAgentBrowserValue != null) sb.append("    userAgentBrowserValue: ").append(toIndentedString(userAgentBrowserValue)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

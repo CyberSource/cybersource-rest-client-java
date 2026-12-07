@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponseDefaultLinks
  */
 
-public class InlineResponseDefaultLinks {
+public class InlineResponseDefaultLinks extends ModelExtensions {
   @SerializedName("next")
   private List<InlineResponseDefaultLinksNext> next = null;
 
@@ -123,12 +124,15 @@ public class InlineResponseDefaultLinks {
     InlineResponseDefaultLinks inlineResponseDefaultLinks = (InlineResponseDefaultLinks) o;
     return Objects.equals(this.next, inlineResponseDefaultLinks.next) &&
         Objects.equals(this.documentation, inlineResponseDefaultLinks.documentation) &&
-        Objects.equals(this.self, inlineResponseDefaultLinks.self);
+        Objects.equals(this.self, inlineResponseDefaultLinks.self) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(next, documentation, self);
+    int hashCode = Objects.hash(next, documentation, self);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -158,6 +162,7 @@ public class InlineResponseDefaultLinks {
     if (next != null) sb.append("    next: ").append(SENSITIVE_FIELD_PATTERN.matcher("next").matches() ? "[REDACTED]" : toIndentedString(next)).append("\n");
     if (documentation != null) sb.append("    documentation: ").append(SENSITIVE_FIELD_PATTERN.matcher("documentation").matches() ? "[REDACTED]" : toIndentedString(documentation)).append("\n");
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -179,6 +184,7 @@ public class InlineResponseDefaultLinks {
     if (next != null) sb.append("    next: ").append(toIndentedString(next)).append("\n");
     if (documentation != null) sb.append("    documentation: ").append(toIndentedString(documentation)).append("\n");
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

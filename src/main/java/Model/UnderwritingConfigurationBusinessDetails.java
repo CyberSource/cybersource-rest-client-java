@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationBusinessDetails
  */
 
-public class UnderwritingConfigurationBusinessDetails {
+public class UnderwritingConfigurationBusinessDetails extends ModelExtensions {
   @SerializedName("customerType")
   private String customerType = null;
 
@@ -662,12 +663,15 @@ public class UnderwritingConfigurationBusinessDetails {
         Objects.equals(this.countryTransactions, underwritingConfigurationBusinessDetails.countryTransactions) &&
         Objects.equals(this.currenciesIn, underwritingConfigurationBusinessDetails.currenciesIn) &&
         Objects.equals(this.currenciesOut, underwritingConfigurationBusinessDetails.currenciesOut) &&
-        Objects.equals(this.productServicesSubscription, underwritingConfigurationBusinessDetails.productServicesSubscription);
+        Objects.equals(this.productServicesSubscription, underwritingConfigurationBusinessDetails.productServicesSubscription) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerType, percentageSplitByB2B, percentageSplitByB2C, interactionTypes, percentageSplitByF2F, percentageSplitByCNP, whenIsCustomerCharged, whenIsCustomerChargedDescription, offerSubscriptions, monthlySubscriptionPercent, quarterlySubscriptionPercent, semiannualSubscriptionPercent, annualSubscriptionPercent, currencyType, estimatedMonthlySales, averageOrderAmount, largestExpectedOrderAmount, primaryAccountUsage, sourceOfFunds, receiveMoney3rdParties, receiveTransactionFrequency, estimatedMonthlySpend, countryTransactions, currenciesIn, currenciesOut, productServicesSubscription);
+    int hashCode = Objects.hash(customerType, percentageSplitByB2B, percentageSplitByB2C, interactionTypes, percentageSplitByF2F, percentageSplitByCNP, whenIsCustomerCharged, whenIsCustomerChargedDescription, offerSubscriptions, monthlySubscriptionPercent, quarterlySubscriptionPercent, semiannualSubscriptionPercent, annualSubscriptionPercent, currencyType, estimatedMonthlySales, averageOrderAmount, largestExpectedOrderAmount, primaryAccountUsage, sourceOfFunds, receiveMoney3rdParties, receiveTransactionFrequency, estimatedMonthlySpend, countryTransactions, currenciesIn, currenciesOut, productServicesSubscription);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -720,6 +724,7 @@ public class UnderwritingConfigurationBusinessDetails {
     if (currenciesIn != null) sb.append("    currenciesIn: ").append(SENSITIVE_FIELD_PATTERN.matcher("currenciesIn").matches() ? "[REDACTED]" : toIndentedString(currenciesIn)).append("\n");
     if (currenciesOut != null) sb.append("    currenciesOut: ").append(SENSITIVE_FIELD_PATTERN.matcher("currenciesOut").matches() ? "[REDACTED]" : toIndentedString(currenciesOut)).append("\n");
     if (productServicesSubscription != null) sb.append("    productServicesSubscription: ").append(SENSITIVE_FIELD_PATTERN.matcher("productServicesSubscription").matches() ? "[REDACTED]" : toIndentedString(productServicesSubscription)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -764,6 +769,7 @@ public class UnderwritingConfigurationBusinessDetails {
     if (currenciesIn != null) sb.append("    currenciesIn: ").append(toIndentedString(currenciesIn)).append("\n");
     if (currenciesOut != null) sb.append("    currenciesOut: ").append(toIndentedString(currenciesOut)).append("\n");
     if (productServicesSubscription != null) sb.append("    productServicesSubscription: ").append(toIndentedString(productServicesSubscription)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

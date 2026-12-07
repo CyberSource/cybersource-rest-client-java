@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The completeMandate object is designed to provide instructions for orchestrating payment services.  Unified Checkout is capable of orchestrating a number of services on your behalf.&lt;br&gt;&lt;br&gt;   By providing this field in the capture context Unified Checkout will initiate services on your behalf from the browser, simplifying your integration. 
  */
 @ApiModel(description = "The completeMandate object is designed to provide instructions for orchestrating payment services.  Unified Checkout is capable of orchestrating a number of services on your behalf.<br><br>   By providing this field in the capture context Unified Checkout will initiate services on your behalf from the browser, simplifying your integration. ")
 
-public class Ucv1sessionsCompleteMandate {
+public class Ucv1sessionsCompleteMandate extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -106,10 +107,10 @@ public class Ucv1sessionsCompleteMandate {
   }
 
    /**
-   * Configure Unified Checkout to determine whether Consumer Authentication is invoked during service orchestration.  Possible values:   - PASSKEY  - 3DS  - NONE&lt;br&gt;&lt;br&gt;  Setting this value to PASSKEY performs Payer Authentication with an existing Visa Payment Passkey or create a new Passkey (Post a traditional 3DS Authentication) attempt to perform authentication using the Payer Authentication Service.&lt;br&gt; Setting this value to 3DS will attempt to perform authentication using the Payer Authentication Service.&lt;br&gt; Setting this value to NONE indicates that you do not wish to perform authentication using the Payer Authentication Service.&lt;br&gt;&lt;br&gt;  Optional field: This field can be configured through the Merchant Experience screens in the Business Center. The configured value may be overridden on a per‑transaction basis in the uc/v1/sessions API request. 
+   * Configure Unified Checkout to determine whether Consumer Authentication is invoked during service orchestration.  Possible values:   - 3DS  - NONE&lt;br&gt;&lt;br&gt;  Setting this value to 3DS will attempt to perform authentication using the Payer Authentication Service.&lt;br&gt; Setting this value to NONE indicates that you do not wish to perform authentication using the Payer Authentication Service.&lt;br&gt;&lt;br&gt;  Optional field: This field can be configured through the Merchant Experience screens in the Business Center. The configured value may be overridden on a per‑transaction basis in the uc/v1/sessions API request. 
    * @return consumerAuthentication
   **/
-  @ApiModelProperty(value = "Configure Unified Checkout to determine whether Consumer Authentication is invoked during service orchestration.  Possible values:   - PASSKEY  - 3DS  - NONE<br><br>  Setting this value to PASSKEY performs Payer Authentication with an existing Visa Payment Passkey or create a new Passkey (Post a traditional 3DS Authentication) attempt to perform authentication using the Payer Authentication Service.<br> Setting this value to 3DS will attempt to perform authentication using the Payer Authentication Service.<br> Setting this value to NONE indicates that you do not wish to perform authentication using the Payer Authentication Service.<br><br>  Optional field: This field can be configured through the Merchant Experience screens in the Business Center. The configured value may be overridden on a per‑transaction basis in the uc/v1/sessions API request. ")
+  @ApiModelProperty(value = "Configure Unified Checkout to determine whether Consumer Authentication is invoked during service orchestration.  Possible values:   - 3DS  - NONE<br><br>  Setting this value to 3DS will attempt to perform authentication using the Payer Authentication Service.<br> Setting this value to NONE indicates that you do not wish to perform authentication using the Payer Authentication Service.<br><br>  Optional field: This field can be configured through the Merchant Experience screens in the Business Center. The configured value may be overridden on a per‑transaction basis in the uc/v1/sessions API request. ")
   public String getConsumerAuthentication() {
     return consumerAuthentication;
   }
@@ -150,12 +151,15 @@ public class Ucv1sessionsCompleteMandate {
         Objects.equals(this.tms, ucv1sessionsCompleteMandate.tms) &&
         Objects.equals(this.decisionManager, ucv1sessionsCompleteMandate.decisionManager) &&
         Objects.equals(this.consumerAuthentication, ucv1sessionsCompleteMandate.consumerAuthentication) &&
-        Objects.equals(this.suppress, ucv1sessionsCompleteMandate.suppress);
+        Objects.equals(this.suppress, ucv1sessionsCompleteMandate.suppress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, tms, decisionManager, consumerAuthentication, suppress);
+    int hashCode = Objects.hash(type, tms, decisionManager, consumerAuthentication, suppress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class Ucv1sessionsCompleteMandate {
     if (decisionManager != null) sb.append("    decisionManager: ").append(SENSITIVE_FIELD_PATTERN.matcher("decisionManager").matches() ? "[REDACTED]" : toIndentedString(decisionManager)).append("\n");
     if (consumerAuthentication != null) sb.append("    consumerAuthentication: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumerAuthentication").matches() ? "[REDACTED]" : toIndentedString(consumerAuthentication)).append("\n");
     if (suppress != null) sb.append("    suppress: ").append(SENSITIVE_FIELD_PATTERN.matcher("suppress").matches() ? "[REDACTED]" : toIndentedString(suppress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class Ucv1sessionsCompleteMandate {
     if (decisionManager != null) sb.append("    decisionManager: ").append(toIndentedString(decisionManager)).append("\n");
     if (consumerAuthentication != null) sb.append("    consumerAuthentication: ").append(toIndentedString(consumerAuthentication)).append("\n");
     if (suppress != null) sb.append("    suppress: ").append(toIndentedString(suppress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

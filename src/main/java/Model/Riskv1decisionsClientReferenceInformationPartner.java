@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsClientReferenceInformationPartner
  */
 
-public class Riskv1decisionsClientReferenceInformationPartner {
+public class Riskv1decisionsClientReferenceInformationPartner extends ModelExtensions {
   @SerializedName("developerId")
   private String developerId = null;
 
@@ -82,12 +83,15 @@ public class Riskv1decisionsClientReferenceInformationPartner {
     }
     Riskv1decisionsClientReferenceInformationPartner riskv1decisionsClientReferenceInformationPartner = (Riskv1decisionsClientReferenceInformationPartner) o;
     return Objects.equals(this.developerId, riskv1decisionsClientReferenceInformationPartner.developerId) &&
-        Objects.equals(this.solutionId, riskv1decisionsClientReferenceInformationPartner.solutionId);
+        Objects.equals(this.solutionId, riskv1decisionsClientReferenceInformationPartner.solutionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(developerId, solutionId);
+    int hashCode = Objects.hash(developerId, solutionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Riskv1decisionsClientReferenceInformationPartner {
     
     if (developerId != null) sb.append("    developerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("developerId").matches() ? "[REDACTED]" : toIndentedString(developerId)).append("\n");
     if (solutionId != null) sb.append("    solutionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("solutionId").matches() ? "[REDACTED]" : toIndentedString(solutionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Riskv1decisionsClientReferenceInformationPartner {
     
     if (developerId != null) sb.append("    developerId: ").append(toIndentedString(developerId)).append("\n");
     if (solutionId != null) sb.append("    solutionId: ").append(toIndentedString(solutionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

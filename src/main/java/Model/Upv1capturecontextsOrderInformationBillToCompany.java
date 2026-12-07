@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsOrderInformationBillToCompany
  */
 
-public class Upv1capturecontextsOrderInformationBillToCompany {
+public class Upv1capturecontextsOrderInformationBillToCompany extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -280,12 +281,15 @@ public class Upv1capturecontextsOrderInformationBillToCompany {
         Objects.equals(this.buildingNumber, upv1capturecontextsOrderInformationBillToCompany.buildingNumber) &&
         Objects.equals(this.district, upv1capturecontextsOrderInformationBillToCompany.district) &&
         Objects.equals(this.locality, upv1capturecontextsOrderInformationBillToCompany.locality) &&
-        Objects.equals(this.postalCode, upv1capturecontextsOrderInformationBillToCompany.postalCode);
+        Objects.equals(this.postalCode, upv1capturecontextsOrderInformationBillToCompany.postalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, address1, address2, address3, address4, administrativeArea, country, buildingNumber, district, locality, postalCode);
+    int hashCode = Objects.hash(name, address1, address2, address3, address4, administrativeArea, country, buildingNumber, district, locality, postalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -323,6 +327,7 @@ public class Upv1capturecontextsOrderInformationBillToCompany {
     if (district != null) sb.append("    district: ").append(SENSITIVE_FIELD_PATTERN.matcher("district").matches() ? "[REDACTED]" : toIndentedString(district)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class Upv1capturecontextsOrderInformationBillToCompany {
     if (district != null) sb.append("    district: ").append(toIndentedString(district)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

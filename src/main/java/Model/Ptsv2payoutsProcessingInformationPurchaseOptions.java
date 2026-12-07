@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsProcessingInformationPurchaseOptions
  */
 
-public class Ptsv2payoutsProcessingInformationPurchaseOptions {
+public class Ptsv2payoutsProcessingInformationPurchaseOptions extends ModelExtensions {
   @SerializedName("benefitAmount")
   private String benefitAmount = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2payoutsProcessingInformationPurchaseOptions {
     }
     Ptsv2payoutsProcessingInformationPurchaseOptions ptsv2payoutsProcessingInformationPurchaseOptions = (Ptsv2payoutsProcessingInformationPurchaseOptions) o;
     return Objects.equals(this.benefitAmount, ptsv2payoutsProcessingInformationPurchaseOptions.benefitAmount) &&
-        Objects.equals(this.benefitType, ptsv2payoutsProcessingInformationPurchaseOptions.benefitType);
+        Objects.equals(this.benefitType, ptsv2payoutsProcessingInformationPurchaseOptions.benefitType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(benefitAmount, benefitType);
+    int hashCode = Objects.hash(benefitAmount, benefitType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2payoutsProcessingInformationPurchaseOptions {
     
     if (benefitAmount != null) sb.append("    benefitAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("benefitAmount").matches() ? "[REDACTED]" : toIndentedString(benefitAmount)).append("\n");
     if (benefitType != null) sb.append("    benefitType: ").append(SENSITIVE_FIELD_PATTERN.matcher("benefitType").matches() ? "[REDACTED]" : toIndentedString(benefitType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2payoutsProcessingInformationPurchaseOptions {
     
     if (benefitAmount != null) sb.append("    benefitAmount: ").append(toIndentedString(benefitAmount)).append("\n");
     if (benefitType != null) sb.append("    benefitType: ").append(toIndentedString(benefitType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

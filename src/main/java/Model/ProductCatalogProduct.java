@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ProductCatalogProduct
  */
 
-public class ProductCatalogProduct {
+public class ProductCatalogProduct extends ModelExtensions {
   @SerializedName("productId")
   private String productId = null;
 
@@ -115,12 +116,15 @@ public class ProductCatalogProduct {
     ProductCatalogProduct productCatalogProduct = (ProductCatalogProduct) o;
     return Objects.equals(this.productId, productCatalogProduct.productId) &&
         Objects.equals(this.productName, productCatalogProduct.productName) &&
-        Objects.equals(this.eventTypes, productCatalogProduct.eventTypes);
+        Objects.equals(this.eventTypes, productCatalogProduct.eventTypes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productId, productName, eventTypes);
+    int hashCode = Objects.hash(productId, productName, eventTypes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -150,6 +154,7 @@ public class ProductCatalogProduct {
     if (productId != null) sb.append("    productId: ").append(SENSITIVE_FIELD_PATTERN.matcher("productId").matches() ? "[REDACTED]" : toIndentedString(productId)).append("\n");
     if (productName != null) sb.append("    productName: ").append(SENSITIVE_FIELD_PATTERN.matcher("productName").matches() ? "[REDACTED]" : toIndentedString(productName)).append("\n");
     if (eventTypes != null) sb.append("    eventTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("eventTypes").matches() ? "[REDACTED]" : toIndentedString(eventTypes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -171,6 +176,7 @@ public class ProductCatalogProduct {
     if (productId != null) sb.append("    productId: ").append(toIndentedString(productId)).append("\n");
     if (productName != null) sb.append("    productName: ").append(toIndentedString(productName)).append("\n");
     if (eventTypes != null) sb.append("    eventTypes: ").append(toIndentedString(eventTypes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains processing information, such as the type and collection details.
  */
 @ApiModel(description = "Contains processing information, such as the type and collection details.")
 
-public class Iplv2paymentlinksidProcessingInformation {
+public class Iplv2paymentlinksidProcessingInformation extends ModelExtensions {
   @SerializedName("linkType")
   private String linkType = null;
 
@@ -105,12 +106,15 @@ public class Iplv2paymentlinksidProcessingInformation {
     Iplv2paymentlinksidProcessingInformation iplv2paymentlinksidProcessingInformation = (Iplv2paymentlinksidProcessingInformation) o;
     return Objects.equals(this.linkType, iplv2paymentlinksidProcessingInformation.linkType) &&
         Objects.equals(this.requestPhone, iplv2paymentlinksidProcessingInformation.requestPhone) &&
-        Objects.equals(this.requestShipping, iplv2paymentlinksidProcessingInformation.requestShipping);
+        Objects.equals(this.requestShipping, iplv2paymentlinksidProcessingInformation.requestShipping) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(linkType, requestPhone, requestShipping);
+    int hashCode = Objects.hash(linkType, requestPhone, requestShipping);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Iplv2paymentlinksidProcessingInformation {
     if (linkType != null) sb.append("    linkType: ").append(SENSITIVE_FIELD_PATTERN.matcher("linkType").matches() ? "[REDACTED]" : toIndentedString(linkType)).append("\n");
     if (requestPhone != null) sb.append("    requestPhone: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestPhone").matches() ? "[REDACTED]" : toIndentedString(requestPhone)).append("\n");
     if (requestShipping != null) sb.append("    requestShipping: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestShipping").matches() ? "[REDACTED]" : toIndentedString(requestShipping)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Iplv2paymentlinksidProcessingInformation {
     if (linkType != null) sb.append("    linkType: ").append(toIndentedString(linkType)).append("\n");
     if (requestPhone != null) sb.append("    requestPhone: ").append(toIndentedString(requestPhone)).append("\n");
     if (requestShipping != null) sb.append("    requestShipping: ").append(toIndentedString(requestShipping)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DeviceSearchResponse
  */
 
-public class DeviceSearchResponse {
+public class DeviceSearchResponse extends ModelExtensions {
   @SerializedName("totalCount")
   private Integer totalCount = null;
 
@@ -181,12 +182,15 @@ public class DeviceSearchResponse {
         Objects.equals(this.limit, deviceSearchResponse.limit) &&
         Objects.equals(this.sort, deviceSearchResponse.sort) &&
         Objects.equals(this.count, deviceSearchResponse.count) &&
-        Objects.equals(this.devices, deviceSearchResponse.devices);
+        Objects.equals(this.devices, deviceSearchResponse.devices) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalCount, offset, limit, sort, count, devices);
+    int hashCode = Objects.hash(totalCount, offset, limit, sort, count, devices);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -219,6 +223,7 @@ public class DeviceSearchResponse {
     if (sort != null) sb.append("    sort: ").append(SENSITIVE_FIELD_PATTERN.matcher("sort").matches() ? "[REDACTED]" : toIndentedString(sort)).append("\n");
     if (count != null) sb.append("    count: ").append(SENSITIVE_FIELD_PATTERN.matcher("count").matches() ? "[REDACTED]" : toIndentedString(count)).append("\n");
     if (devices != null) sb.append("    devices: ").append(SENSITIVE_FIELD_PATTERN.matcher("devices").matches() ? "[REDACTED]" : toIndentedString(devices)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -243,6 +248,7 @@ public class DeviceSearchResponse {
     if (sort != null) sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
     if (count != null) sb.append("    count: ").append(toIndentedString(count)).append("\n");
     if (devices != null) sb.append("    devices: ").append(toIndentedString(devices)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

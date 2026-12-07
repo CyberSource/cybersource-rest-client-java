@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts
  */
 
-public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts {
+public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts extends ModelExtensions {
   @SerializedName("serviceFeeEnabled")
   private Boolean serviceFeeEnabled = null;
 
@@ -60,12 +61,15 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsPro
       return false;
     }
     PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts paymentsProductsServiceFeeConfigurationInformationConfigurationsProducts = (PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts) o;
-    return Objects.equals(this.serviceFeeEnabled, paymentsProductsServiceFeeConfigurationInformationConfigurationsProducts.serviceFeeEnabled);
+    return Objects.equals(this.serviceFeeEnabled, paymentsProductsServiceFeeConfigurationInformationConfigurationsProducts.serviceFeeEnabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(serviceFeeEnabled);
+    int hashCode = Objects.hash(serviceFeeEnabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsPro
     sb.append("class PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts {\n");
     
     if (serviceFeeEnabled != null) sb.append("    serviceFeeEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceFeeEnabled").matches() ? "[REDACTED]" : toIndentedString(serviceFeeEnabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PaymentsProductsServiceFeeConfigurationInformationConfigurationsPro
     sb.append("class PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts {\n");
     
     if (serviceFeeEnabled != null) sb.append("    serviceFeeEnabled: ").append(toIndentedString(serviceFeeEnabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

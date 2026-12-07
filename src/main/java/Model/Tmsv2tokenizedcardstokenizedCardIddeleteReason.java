@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Reason for deleting the network token. 
  */
 @ApiModel(description = "Reason for deleting the network token. ")
 
-public class Tmsv2tokenizedcardstokenizedCardIddeleteReason {
+public class Tmsv2tokenizedcardstokenizedCardIddeleteReason extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -83,12 +84,15 @@ public class Tmsv2tokenizedcardstokenizedCardIddeleteReason {
     }
     Tmsv2tokenizedcardstokenizedCardIddeleteReason tmsv2tokenizedcardstokenizedCardIddeleteReason = (Tmsv2tokenizedcardstokenizedCardIddeleteReason) o;
     return Objects.equals(this.code, tmsv2tokenizedcardstokenizedCardIddeleteReason.code) &&
-        Objects.equals(this.description, tmsv2tokenizedcardstokenizedCardIddeleteReason.description);
+        Objects.equals(this.description, tmsv2tokenizedcardstokenizedCardIddeleteReason.description) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, description);
+    int hashCode = Objects.hash(code, description);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Tmsv2tokenizedcardstokenizedCardIddeleteReason {
     
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (description != null) sb.append("    description: ").append(SENSITIVE_FIELD_PATTERN.matcher("description").matches() ? "[REDACTED]" : toIndentedString(description)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Tmsv2tokenizedcardstokenizedCardIddeleteReason {
     
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (description != null) sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

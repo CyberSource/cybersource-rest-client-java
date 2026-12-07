@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusRequest
  */
 
-public class RefreshPaymentStatusRequest {
+public class RefreshPaymentStatusRequest extends ModelExtensions {
   @SerializedName("paymentInformation")
   private Ptsv2refreshpaymentstatusidPaymentInformation paymentInformation = null;
 
@@ -130,12 +131,15 @@ public class RefreshPaymentStatusRequest {
     return Objects.equals(this.paymentInformation, refreshPaymentStatusRequest.paymentInformation) &&
         Objects.equals(this.clientReferenceInformation, refreshPaymentStatusRequest.clientReferenceInformation) &&
         Objects.equals(this.agreementInformation, refreshPaymentStatusRequest.agreementInformation) &&
-        Objects.equals(this.processingInformation, refreshPaymentStatusRequest.processingInformation);
+        Objects.equals(this.processingInformation, refreshPaymentStatusRequest.processingInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentInformation, clientReferenceInformation, agreementInformation, processingInformation);
+    int hashCode = Objects.hash(paymentInformation, clientReferenceInformation, agreementInformation, processingInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class RefreshPaymentStatusRequest {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (agreementInformation != null) sb.append("    agreementInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("agreementInformation").matches() ? "[REDACTED]" : toIndentedString(agreementInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class RefreshPaymentStatusRequest {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (agreementInformation != null) sb.append("    agreementInformation: ").append(toIndentedString(agreementInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

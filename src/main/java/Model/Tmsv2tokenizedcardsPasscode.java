@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Passcode by issuer for ID&amp;V. 
  */
 @ApiModel(description = "Passcode by issuer for ID&V. ")
 
-public class Tmsv2tokenizedcardsPasscode {
+public class Tmsv2tokenizedcardsPasscode extends ModelExtensions {
   @SerializedName("value")
   private String value = null;
 
@@ -61,12 +62,15 @@ public class Tmsv2tokenizedcardsPasscode {
       return false;
     }
     Tmsv2tokenizedcardsPasscode tmsv2tokenizedcardsPasscode = (Tmsv2tokenizedcardsPasscode) o;
-    return Objects.equals(this.value, tmsv2tokenizedcardsPasscode.value);
+    return Objects.equals(this.value, tmsv2tokenizedcardsPasscode.value) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value);
+    int hashCode = Objects.hash(value);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Tmsv2tokenizedcardsPasscode {
     sb.append("class Tmsv2tokenizedcardsPasscode {\n");
     
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Tmsv2tokenizedcardsPasscode {
     sb.append("class Tmsv2tokenizedcardsPasscode {\n");
     
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

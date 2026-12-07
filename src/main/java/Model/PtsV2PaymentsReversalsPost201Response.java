@@ -30,12 +30,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsReversalsPost201Response
  */
 
-public class PtsV2PaymentsReversalsPost201Response {
+public class PtsV2PaymentsReversalsPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -287,12 +288,15 @@ public class PtsV2PaymentsReversalsPost201Response {
         Objects.equals(this.processorInformation, ptsV2PaymentsReversalsPost201Response.processorInformation) &&
         Objects.equals(this.issuerInformation, ptsV2PaymentsReversalsPost201Response.issuerInformation) &&
         Objects.equals(this.authorizationInformation, ptsV2PaymentsReversalsPost201Response.authorizationInformation) &&
-        Objects.equals(this.pointOfSaleInformation, ptsV2PaymentsReversalsPost201Response.pointOfSaleInformation);
+        Objects.equals(this.pointOfSaleInformation, ptsV2PaymentsReversalsPost201Response.pointOfSaleInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, reconciliationId, clientReferenceInformation, reversalAmountDetails, processorInformation, issuerInformation, authorizationInformation, pointOfSaleInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, reconciliationId, clientReferenceInformation, reversalAmountDetails, processorInformation, issuerInformation, authorizationInformation, pointOfSaleInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -330,6 +334,7 @@ public class PtsV2PaymentsReversalsPost201Response {
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuerInformation").matches() ? "[REDACTED]" : toIndentedString(issuerInformation)).append("\n");
     if (authorizationInformation != null) sb.append("    authorizationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("authorizationInformation").matches() ? "[REDACTED]" : toIndentedString(authorizationInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("pointOfSaleInformation").matches() ? "[REDACTED]" : toIndentedString(pointOfSaleInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -359,6 +364,7 @@ public class PtsV2PaymentsReversalsPost201Response {
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(toIndentedString(issuerInformation)).append("\n");
     if (authorizationInformation != null) sb.append("    authorizationInformation: ").append(toIndentedString(authorizationInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(toIndentedString(pointOfSaleInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

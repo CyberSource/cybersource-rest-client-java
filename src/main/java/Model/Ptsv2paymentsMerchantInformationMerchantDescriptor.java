@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsMerchantInformationMerchantDescriptor
  */
 
-public class Ptsv2paymentsMerchantInformationMerchantDescriptor {
+public class Ptsv2paymentsMerchantInformationMerchantDescriptor extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -346,12 +347,15 @@ public class Ptsv2paymentsMerchantInformationMerchantDescriptor {
         Objects.equals(this.countryOfOrigin, ptsv2paymentsMerchantInformationMerchantDescriptor.countryOfOrigin) &&
         Objects.equals(this.storeId, ptsv2paymentsMerchantInformationMerchantDescriptor.storeId) &&
         Objects.equals(this.storeName, ptsv2paymentsMerchantInformationMerchantDescriptor.storeName) &&
-        Objects.equals(this.customerServicePhoneNumber, ptsv2paymentsMerchantInformationMerchantDescriptor.customerServicePhoneNumber);
+        Objects.equals(this.customerServicePhoneNumber, ptsv2paymentsMerchantInformationMerchantDescriptor.customerServicePhoneNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, alternateName, contact, address1, locality, country, postalCode, administrativeArea, phone, url, countryOfOrigin, storeId, storeName, customerServicePhoneNumber);
+    int hashCode = Objects.hash(name, alternateName, contact, address1, locality, country, postalCode, administrativeArea, phone, url, countryOfOrigin, storeId, storeName, customerServicePhoneNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -392,6 +396,7 @@ public class Ptsv2paymentsMerchantInformationMerchantDescriptor {
     if (storeId != null) sb.append("    storeId: ").append(SENSITIVE_FIELD_PATTERN.matcher("storeId").matches() ? "[REDACTED]" : toIndentedString(storeId)).append("\n");
     if (storeName != null) sb.append("    storeName: ").append(SENSITIVE_FIELD_PATTERN.matcher("storeName").matches() ? "[REDACTED]" : toIndentedString(storeName)).append("\n");
     if (customerServicePhoneNumber != null) sb.append("    customerServicePhoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerServicePhoneNumber").matches() ? "[REDACTED]" : toIndentedString(customerServicePhoneNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -424,6 +429,7 @@ public class Ptsv2paymentsMerchantInformationMerchantDescriptor {
     if (storeId != null) sb.append("    storeId: ").append(toIndentedString(storeId)).append("\n");
     if (storeName != null) sb.append("    storeName: ").append(toIndentedString(storeName)).append("\n");
     if (customerServicePhoneNumber != null) sb.append("    customerServicePhoneNumber: ").append(toIndentedString(customerServicePhoneNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

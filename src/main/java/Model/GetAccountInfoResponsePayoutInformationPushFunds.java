@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAccountInfoResponsePayoutInformationPushFunds
  */
 
-public class GetAccountInfoResponsePayoutInformationPushFunds {
+public class GetAccountInfoResponsePayoutInformationPushFunds extends ModelExtensions {
   @SerializedName("moneyTransferFastFundsCrossBorder")
   private String moneyTransferFastFundsCrossBorder = null;
 
@@ -346,12 +347,15 @@ public class GetAccountInfoResponsePayoutInformationPushFunds {
         Objects.equals(this.onlineGamblingCrossBorder, getAccountInfoResponsePayoutInformationPushFunds.onlineGamblingCrossBorder) &&
         Objects.equals(this.onlineGamblingDomestic, getAccountInfoResponsePayoutInformationPushFunds.onlineGamblingDomestic) &&
         Objects.equals(this.domesticParticipant, getAccountInfoResponsePayoutInformationPushFunds.domesticParticipant) &&
-        Objects.equals(this.crossBorderParticipant, getAccountInfoResponsePayoutInformationPushFunds.crossBorderParticipant);
+        Objects.equals(this.crossBorderParticipant, getAccountInfoResponsePayoutInformationPushFunds.crossBorderParticipant) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(moneyTransferFastFundsCrossBorder, moneyTransferFastFundsDomestic, moneyTransferCrossBorder, moneyTransferDomestic, nonMoneyTransferFastFundsCrossBorder, nonMoneyTransferFastFundsDomestic, nonMoneyTransferCrossBorder, nonMoneyTransferDomestic, onlineGamblingFastFundsCrossBorder, onlineGamblingFastFundsDomestic, onlineGamblingCrossBorder, onlineGamblingDomestic, domesticParticipant, crossBorderParticipant);
+    int hashCode = Objects.hash(moneyTransferFastFundsCrossBorder, moneyTransferFastFundsDomestic, moneyTransferCrossBorder, moneyTransferDomestic, nonMoneyTransferFastFundsCrossBorder, nonMoneyTransferFastFundsDomestic, nonMoneyTransferCrossBorder, nonMoneyTransferDomestic, onlineGamblingFastFundsCrossBorder, onlineGamblingFastFundsDomestic, onlineGamblingCrossBorder, onlineGamblingDomestic, domesticParticipant, crossBorderParticipant);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -392,6 +396,7 @@ public class GetAccountInfoResponsePayoutInformationPushFunds {
     if (onlineGamblingDomestic != null) sb.append("    onlineGamblingDomestic: ").append(SENSITIVE_FIELD_PATTERN.matcher("onlineGamblingDomestic").matches() ? "[REDACTED]" : toIndentedString(onlineGamblingDomestic)).append("\n");
     if (domesticParticipant != null) sb.append("    domesticParticipant: ").append(SENSITIVE_FIELD_PATTERN.matcher("domesticParticipant").matches() ? "[REDACTED]" : toIndentedString(domesticParticipant)).append("\n");
     if (crossBorderParticipant != null) sb.append("    crossBorderParticipant: ").append(SENSITIVE_FIELD_PATTERN.matcher("crossBorderParticipant").matches() ? "[REDACTED]" : toIndentedString(crossBorderParticipant)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -424,6 +429,7 @@ public class GetAccountInfoResponsePayoutInformationPushFunds {
     if (onlineGamblingDomestic != null) sb.append("    onlineGamblingDomestic: ").append(toIndentedString(onlineGamblingDomestic)).append("\n");
     if (domesticParticipant != null) sb.append("    domesticParticipant: ").append(toIndentedString(domesticParticipant)).append("\n");
     if (crossBorderParticipant != null) sb.append("    crossBorderParticipant: ").append(toIndentedString(crossBorderParticipant)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

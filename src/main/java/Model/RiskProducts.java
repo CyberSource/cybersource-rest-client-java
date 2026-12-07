@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskProducts
  */
 
-public class RiskProducts {
+public class RiskProducts extends ModelExtensions {
   @SerializedName("fraudManagementEssentials")
   private RiskProductsFraudManagementEssentials fraudManagementEssentials = null;
 
@@ -153,12 +154,15 @@ public class RiskProducts {
         Objects.equals(this.decisionManager, riskProducts.decisionManager) &&
         Objects.equals(this.portfolioRiskControls, riskProducts.portfolioRiskControls) &&
         Objects.equals(this.enhancedAuthentication, riskProducts.enhancedAuthentication) &&
-        Objects.equals(this.vpri, riskProducts.vpri);
+        Objects.equals(this.vpri, riskProducts.vpri) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fraudManagementEssentials, decisionManager, portfolioRiskControls, enhancedAuthentication, vpri);
+    int hashCode = Objects.hash(fraudManagementEssentials, decisionManager, portfolioRiskControls, enhancedAuthentication, vpri);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class RiskProducts {
     if (portfolioRiskControls != null) sb.append("    portfolioRiskControls: ").append(SENSITIVE_FIELD_PATTERN.matcher("portfolioRiskControls").matches() ? "[REDACTED]" : toIndentedString(portfolioRiskControls)).append("\n");
     if (enhancedAuthentication != null) sb.append("    enhancedAuthentication: ").append(SENSITIVE_FIELD_PATTERN.matcher("enhancedAuthentication").matches() ? "[REDACTED]" : toIndentedString(enhancedAuthentication)).append("\n");
     if (vpri != null) sb.append("    vpri: ").append(SENSITIVE_FIELD_PATTERN.matcher("vpri").matches() ? "[REDACTED]" : toIndentedString(vpri)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class RiskProducts {
     if (portfolioRiskControls != null) sb.append("    portfolioRiskControls: ").append(toIndentedString(portfolioRiskControls)).append("\n");
     if (enhancedAuthentication != null) sb.append("    enhancedAuthentication: ").append(toIndentedString(enhancedAuthentication)).append("\n");
     if (vpri != null) sb.append("    vpri: ").append(toIndentedString(vpri)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

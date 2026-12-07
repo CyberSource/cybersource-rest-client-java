@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsCaptureMandate
  */
 
-public class Ucv1sessionsCaptureMandate {
+public class Ucv1sessionsCaptureMandate extends ModelExtensions {
   @SerializedName("billingType")
   private String billingType = null;
 
@@ -269,12 +270,15 @@ public class Ucv1sessionsCaptureMandate {
         Objects.equals(this.showConfirmationStep, ucv1sessionsCaptureMandate.showConfirmationStep) &&
         Objects.equals(this.requestSaveCredentials, ucv1sessionsCaptureMandate.requestSaveCredentials) &&
         Objects.equals(this.comboCard, ucv1sessionsCaptureMandate.comboCard) &&
-        Objects.equals(this.CPF, ucv1sessionsCaptureMandate.CPF);
+        Objects.equals(this.CPF, ucv1sessionsCaptureMandate.CPF) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billingType, requestEmail, requestPhone, requestShipping, shipToCountries, showAcceptedNetworkIcons, showConfirmationStep, requestSaveCredentials, comboCard, CPF);
+    int hashCode = Objects.hash(billingType, requestEmail, requestPhone, requestShipping, shipToCountries, showAcceptedNetworkIcons, showConfirmationStep, requestSaveCredentials, comboCard, CPF);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -311,6 +315,7 @@ public class Ucv1sessionsCaptureMandate {
     if (requestSaveCredentials != null) sb.append("    requestSaveCredentials: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestSaveCredentials").matches() ? "[REDACTED]" : toIndentedString(requestSaveCredentials)).append("\n");
     if (comboCard != null) sb.append("    comboCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("comboCard").matches() ? "[REDACTED]" : toIndentedString(comboCard)).append("\n");
     if (CPF != null) sb.append("    CPF: ").append(SENSITIVE_FIELD_PATTERN.matcher("CPF").matches() ? "[REDACTED]" : toIndentedString(CPF)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -339,6 +344,7 @@ public class Ucv1sessionsCaptureMandate {
     if (requestSaveCredentials != null) sb.append("    requestSaveCredentials: ").append(toIndentedString(requestSaveCredentials)).append("\n");
     if (comboCard != null) sb.append("    comboCard: ").append(toIndentedString(comboCard)).append("\n");
     if (CPF != null) sb.append("    CPF: ").append(toIndentedString(CPF)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

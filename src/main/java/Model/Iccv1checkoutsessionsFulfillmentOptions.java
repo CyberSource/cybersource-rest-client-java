@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single fulfillment option (e.g. Standard Shipping, Express) within a group.
  */
 @ApiModel(description = "A single fulfillment option (e.g. Standard Shipping, Express) within a group.")
 
-public class Iccv1checkoutsessionsFulfillmentOptions {
+public class Iccv1checkoutsessionsFulfillmentOptions extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -116,12 +117,15 @@ public class Iccv1checkoutsessionsFulfillmentOptions {
     Iccv1checkoutsessionsFulfillmentOptions iccv1checkoutsessionsFulfillmentOptions = (Iccv1checkoutsessionsFulfillmentOptions) o;
     return Objects.equals(this.id, iccv1checkoutsessionsFulfillmentOptions.id) &&
         Objects.equals(this.title, iccv1checkoutsessionsFulfillmentOptions.title) &&
-        Objects.equals(this.totals, iccv1checkoutsessionsFulfillmentOptions.totals);
+        Objects.equals(this.totals, iccv1checkoutsessionsFulfillmentOptions.totals) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, title, totals);
+    int hashCode = Objects.hash(id, title, totals);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -151,6 +155,7 @@ public class Iccv1checkoutsessionsFulfillmentOptions {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (title != null) sb.append("    title: ").append(SENSITIVE_FIELD_PATTERN.matcher("title").matches() ? "[REDACTED]" : toIndentedString(title)).append("\n");
     if (totals != null) sb.append("    totals: ").append(SENSITIVE_FIELD_PATTERN.matcher("totals").matches() ? "[REDACTED]" : toIndentedString(totals)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -172,6 +177,7 @@ public class Iccv1checkoutsessionsFulfillmentOptions {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (title != null) sb.append("    title: ").append(toIndentedString(title)).append("\n");
     if (totals != null) sb.append("    totals: ").append(toIndentedString(totals)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

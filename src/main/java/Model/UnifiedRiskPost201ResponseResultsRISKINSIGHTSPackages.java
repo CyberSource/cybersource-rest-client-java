@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Collection of risk assessment packages returned by VPRI, each representing a distinct analytical perspective on the transaction.
  */
 @ApiModel(description = "Collection of risk assessment packages returned by VPRI, each representing a distinct analytical perspective on the transaction.")
 
-public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackages {
+public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackages extends ModelExtensions {
   @SerializedName("transactionInsights")
   private UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights transactionInsights = null;
 
@@ -62,12 +63,15 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackages {
       return false;
     }
     UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackages unifiedRiskPost201ResponseResultsRISKINSIGHTSPackages = (UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackages) o;
-    return Objects.equals(this.transactionInsights, unifiedRiskPost201ResponseResultsRISKINSIGHTSPackages.transactionInsights);
+    return Objects.equals(this.transactionInsights, unifiedRiskPost201ResponseResultsRISKINSIGHTSPackages.transactionInsights) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionInsights);
+    int hashCode = Objects.hash(transactionInsights);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -95,6 +99,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackages {
     sb.append("class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackages {\n");
     
     if (transactionInsights != null) sb.append("    transactionInsights: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionInsights").matches() ? "[REDACTED]" : toIndentedString(transactionInsights)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -114,6 +119,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackages {
     sb.append("class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackages {\n");
     
     if (transactionInsights != null) sb.append("    transactionInsights: ").append(toIndentedString(transactionInsights)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

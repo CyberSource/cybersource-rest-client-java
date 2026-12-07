@@ -25,13 +25,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Details for marking the transaction.
  */
 @ApiModel(description = "Details for marking the transaction.")
 
-public class Riskv1decisionsidmarkingRiskInformationMarkingDetails {
+public class Riskv1decisionsidmarkingRiskInformationMarkingDetails extends ModelExtensions {
   @SerializedName("notes")
   private String notes = null;
 
@@ -137,12 +138,15 @@ public class Riskv1decisionsidmarkingRiskInformationMarkingDetails {
     return Objects.equals(this.notes, riskv1decisionsidmarkingRiskInformationMarkingDetails.notes) &&
         Objects.equals(this.reason, riskv1decisionsidmarkingRiskInformationMarkingDetails.reason) &&
         Objects.equals(this.fieldsIncluded, riskv1decisionsidmarkingRiskInformationMarkingDetails.fieldsIncluded) &&
-        Objects.equals(this.action, riskv1decisionsidmarkingRiskInformationMarkingDetails.action);
+        Objects.equals(this.action, riskv1decisionsidmarkingRiskInformationMarkingDetails.action) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(notes, reason, fieldsIncluded, action);
+    int hashCode = Objects.hash(notes, reason, fieldsIncluded, action);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -173,6 +177,7 @@ public class Riskv1decisionsidmarkingRiskInformationMarkingDetails {
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (fieldsIncluded != null) sb.append("    fieldsIncluded: ").append(SENSITIVE_FIELD_PATTERN.matcher("fieldsIncluded").matches() ? "[REDACTED]" : toIndentedString(fieldsIncluded)).append("\n");
     if (action != null) sb.append("    action: ").append(SENSITIVE_FIELD_PATTERN.matcher("action").matches() ? "[REDACTED]" : toIndentedString(action)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -195,6 +200,7 @@ public class Riskv1decisionsidmarkingRiskInformationMarkingDetails {
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (fieldsIncluded != null) sb.append("    fieldsIncluded: ").append(toIndentedString(fieldsIncluded)).append("\n");
     if (action != null) sb.append("    action: ").append(toIndentedString(action)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

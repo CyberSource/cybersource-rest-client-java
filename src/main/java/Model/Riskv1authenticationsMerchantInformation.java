@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsMerchantInformation
  */
 
-public class Riskv1authenticationsMerchantInformation {
+public class Riskv1authenticationsMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private Riskv1decisionsMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -83,12 +84,15 @@ public class Riskv1authenticationsMerchantInformation {
     }
     Riskv1authenticationsMerchantInformation riskv1authenticationsMerchantInformation = (Riskv1authenticationsMerchantInformation) o;
     return Objects.equals(this.merchantDescriptor, riskv1authenticationsMerchantInformation.merchantDescriptor) &&
-        Objects.equals(this.merchantName, riskv1authenticationsMerchantInformation.merchantName);
+        Objects.equals(this.merchantName, riskv1authenticationsMerchantInformation.merchantName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor, merchantName);
+    int hashCode = Objects.hash(merchantDescriptor, merchantName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Riskv1authenticationsMerchantInformation {
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantName").matches() ? "[REDACTED]" : toIndentedString(merchantName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Riskv1authenticationsMerchantInformation {
     
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(toIndentedString(merchantName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

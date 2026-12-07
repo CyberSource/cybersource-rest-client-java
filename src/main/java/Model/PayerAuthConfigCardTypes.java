@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PayerAuthConfigCardTypes
  */
 
-public class PayerAuthConfigCardTypes {
+public class PayerAuthConfigCardTypes extends ModelExtensions {
   @SerializedName("verifiedByVisa")
   private PayerAuthConfigCardTypesVerifiedByVisa verifiedByVisa = null;
 
@@ -217,12 +218,15 @@ public class PayerAuthConfigCardTypes {
         Objects.equals(this.dinersClubInternationalProtectBuy, payerAuthConfigCardTypes.dinersClubInternationalProtectBuy) &&
         Objects.equals(this.ELO, payerAuthConfigCardTypes.ELO) &&
         Objects.equals(this.UPI, payerAuthConfigCardTypes.UPI) &&
-        Objects.equals(this.CB, payerAuthConfigCardTypes.CB);
+        Objects.equals(this.CB, payerAuthConfigCardTypes.CB) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(verifiedByVisa, masterCardSecureCode, amexSafeKey, jCBJSecure, dinersClubInternationalProtectBuy, ELO, UPI, CB);
+    int hashCode = Objects.hash(verifiedByVisa, masterCardSecureCode, amexSafeKey, jCBJSecure, dinersClubInternationalProtectBuy, ELO, UPI, CB);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -257,6 +261,7 @@ public class PayerAuthConfigCardTypes {
     if (ELO != null) sb.append("    ELO: ").append(SENSITIVE_FIELD_PATTERN.matcher("ELO").matches() ? "[REDACTED]" : toIndentedString(ELO)).append("\n");
     if (UPI != null) sb.append("    UPI: ").append(SENSITIVE_FIELD_PATTERN.matcher("UPI").matches() ? "[REDACTED]" : toIndentedString(UPI)).append("\n");
     if (CB != null) sb.append("    CB: ").append(SENSITIVE_FIELD_PATTERN.matcher("CB").matches() ? "[REDACTED]" : toIndentedString(CB)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -283,6 +288,7 @@ public class PayerAuthConfigCardTypes {
     if (ELO != null) sb.append("    ELO: ").append(toIndentedString(ELO)).append("\n");
     if (UPI != null) sb.append("    UPI: ").append(toIndentedString(UPI)).append("\n");
     if (CB != null) sb.append("    CB: ").append(toIndentedString(CB)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsAgreementInformation
  */
 
-public class Ptsv2paymentsAgreementInformation {
+public class Ptsv2paymentsAgreementInformation extends ModelExtensions {
   @SerializedName("agreementId")
   private String agreementId = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsAgreementInformation {
     }
     Ptsv2paymentsAgreementInformation ptsv2paymentsAgreementInformation = (Ptsv2paymentsAgreementInformation) o;
     return Objects.equals(this.agreementId, ptsv2paymentsAgreementInformation.agreementId) &&
-        Objects.equals(this.id, ptsv2paymentsAgreementInformation.id);
+        Objects.equals(this.id, ptsv2paymentsAgreementInformation.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(agreementId, id);
+    int hashCode = Objects.hash(agreementId, id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsAgreementInformation {
     
     if (agreementId != null) sb.append("    agreementId: ").append(SENSITIVE_FIELD_PATTERN.matcher("agreementId").matches() ? "[REDACTED]" : toIndentedString(agreementId)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsAgreementInformation {
     
     if (agreementId != null) sb.append("    agreementId: ").append(toIndentedString(agreementId)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

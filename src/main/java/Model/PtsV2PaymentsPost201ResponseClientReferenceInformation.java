@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseClientReferenceInformation
  */
 
-public class PtsV2PaymentsPost201ResponseClientReferenceInformation {
+public class PtsV2PaymentsPost201ResponseClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsPost201ResponseClientReferenceInformation {
     PtsV2PaymentsPost201ResponseClientReferenceInformation ptsV2PaymentsPost201ResponseClientReferenceInformation = (PtsV2PaymentsPost201ResponseClientReferenceInformation) o;
     return Objects.equals(this.code, ptsV2PaymentsPost201ResponseClientReferenceInformation.code) &&
         Objects.equals(this.submitLocalDateTime, ptsV2PaymentsPost201ResponseClientReferenceInformation.submitLocalDateTime) &&
-        Objects.equals(this.ownerMerchantId, ptsV2PaymentsPost201ResponseClientReferenceInformation.ownerMerchantId);
+        Objects.equals(this.ownerMerchantId, ptsV2PaymentsPost201ResponseClientReferenceInformation.ownerMerchantId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, submitLocalDateTime, ownerMerchantId);
+    int hashCode = Objects.hash(code, submitLocalDateTime, ownerMerchantId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsPost201ResponseClientReferenceInformation {
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (submitLocalDateTime != null) sb.append("    submitLocalDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitLocalDateTime").matches() ? "[REDACTED]" : toIndentedString(submitLocalDateTime)).append("\n");
     if (ownerMerchantId != null) sb.append("    ownerMerchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("ownerMerchantId").matches() ? "[REDACTED]" : toIndentedString(ownerMerchantId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsPost201ResponseClientReferenceInformation {
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (submitLocalDateTime != null) sb.append("    submitLocalDateTime: ").append(toIndentedString(submitLocalDateTime)).append("\n");
     if (ownerMerchantId != null) sb.append("    ownerMerchantId: ").append(toIndentedString(ownerMerchantId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

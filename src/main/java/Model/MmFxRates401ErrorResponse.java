@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * MmFxRates401ErrorResponse
  */
 
-public class MmFxRates401ErrorResponse {
+public class MmFxRates401ErrorResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -126,12 +127,15 @@ public class MmFxRates401ErrorResponse {
     return Objects.equals(this.id, mmFxRates401ErrorResponse.id) &&
         Objects.equals(this.submitTimeStampUtc, mmFxRates401ErrorResponse.submitTimeStampUtc) &&
         Objects.equals(this.reason, mmFxRates401ErrorResponse.reason) &&
-        Objects.equals(this.message, mmFxRates401ErrorResponse.message);
+        Objects.equals(this.message, mmFxRates401ErrorResponse.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submitTimeStampUtc, reason, message);
+    int hashCode = Objects.hash(id, submitTimeStampUtc, reason, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class MmFxRates401ErrorResponse {
     if (submitTimeStampUtc != null) sb.append("    submitTimeStampUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeStampUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeStampUtc)).append("\n");
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class MmFxRates401ErrorResponse {
     if (submitTimeStampUtc != null) sb.append("    submitTimeStampUtc: ").append(toIndentedString(submitTimeStampUtc)).append("\n");
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

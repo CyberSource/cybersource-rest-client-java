@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsReversalsPost201ResponseAuthorizationInformation
  */
 
-public class PtsV2PaymentsReversalsPost201ResponseAuthorizationInformation {
+public class PtsV2PaymentsReversalsPost201ResponseAuthorizationInformation extends ModelExtensions {
   @SerializedName("approvalCode")
   private String approvalCode = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsReversalsPost201ResponseAuthorizationInformation {
     PtsV2PaymentsReversalsPost201ResponseAuthorizationInformation ptsV2PaymentsReversalsPost201ResponseAuthorizationInformation = (PtsV2PaymentsReversalsPost201ResponseAuthorizationInformation) o;
     return Objects.equals(this.approvalCode, ptsV2PaymentsReversalsPost201ResponseAuthorizationInformation.approvalCode) &&
         Objects.equals(this.reasonCode, ptsV2PaymentsReversalsPost201ResponseAuthorizationInformation.reasonCode) &&
-        Objects.equals(this.reversalSubmitted, ptsV2PaymentsReversalsPost201ResponseAuthorizationInformation.reversalSubmitted);
+        Objects.equals(this.reversalSubmitted, ptsV2PaymentsReversalsPost201ResponseAuthorizationInformation.reversalSubmitted) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(approvalCode, reasonCode, reversalSubmitted);
+    int hashCode = Objects.hash(approvalCode, reasonCode, reversalSubmitted);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsReversalsPost201ResponseAuthorizationInformation {
     if (approvalCode != null) sb.append("    approvalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("approvalCode").matches() ? "[REDACTED]" : toIndentedString(approvalCode)).append("\n");
     if (reasonCode != null) sb.append("    reasonCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("reasonCode").matches() ? "[REDACTED]" : toIndentedString(reasonCode)).append("\n");
     if (reversalSubmitted != null) sb.append("    reversalSubmitted: ").append(SENSITIVE_FIELD_PATTERN.matcher("reversalSubmitted").matches() ? "[REDACTED]" : toIndentedString(reversalSubmitted)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsReversalsPost201ResponseAuthorizationInformation {
     if (approvalCode != null) sb.append("    approvalCode: ").append(toIndentedString(approvalCode)).append("\n");
     if (reasonCode != null) sb.append("    reasonCode: ").append(toIndentedString(reasonCode)).append("\n");
     if (reversalSubmitted != null) sb.append("    reversalSubmitted: ").append(toIndentedString(reversalSubmitted)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationMerchantApplicationProducts
  */
 
-public class UnderwritingConfigurationMerchantApplicationProducts {
+public class UnderwritingConfigurationMerchantApplicationProducts extends ModelExtensions {
   @SerializedName("productShortName")
   private String productShortName = null;
 
@@ -95,12 +96,15 @@ public class UnderwritingConfigurationMerchantApplicationProducts {
     UnderwritingConfigurationMerchantApplicationProducts underwritingConfigurationMerchantApplicationProducts = (UnderwritingConfigurationMerchantApplicationProducts) o;
     return Objects.equals(this.productShortName, underwritingConfigurationMerchantApplicationProducts.productShortName) &&
         Objects.equals(this.preferredAcquirer, underwritingConfigurationMerchantApplicationProducts.preferredAcquirer) &&
-        Objects.equals(this.status, underwritingConfigurationMerchantApplicationProducts.status);
+        Objects.equals(this.status, underwritingConfigurationMerchantApplicationProducts.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productShortName, preferredAcquirer, status);
+    int hashCode = Objects.hash(productShortName, preferredAcquirer, status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -130,6 +134,7 @@ public class UnderwritingConfigurationMerchantApplicationProducts {
     if (productShortName != null) sb.append("    productShortName: ").append(SENSITIVE_FIELD_PATTERN.matcher("productShortName").matches() ? "[REDACTED]" : toIndentedString(productShortName)).append("\n");
     if (preferredAcquirer != null) sb.append("    preferredAcquirer: ").append(SENSITIVE_FIELD_PATTERN.matcher("preferredAcquirer").matches() ? "[REDACTED]" : toIndentedString(preferredAcquirer)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -151,6 +156,7 @@ public class UnderwritingConfigurationMerchantApplicationProducts {
     if (productShortName != null) sb.append("    productShortName: ").append(toIndentedString(productShortName)).append("\n");
     if (preferredAcquirer != null) sb.append("    preferredAcquirer: ").append(toIndentedString(preferredAcquirer)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

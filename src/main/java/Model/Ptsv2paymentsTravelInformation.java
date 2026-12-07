@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformation
  */
 
-public class Ptsv2paymentsTravelInformation {
+public class Ptsv2paymentsTravelInformation extends ModelExtensions {
   @SerializedName("duration")
   private String duration = null;
 
@@ -175,12 +176,15 @@ public class Ptsv2paymentsTravelInformation {
         Objects.equals(this.autoRental, ptsv2paymentsTravelInformation.autoRental) &&
         Objects.equals(this.lodging, ptsv2paymentsTravelInformation.lodging) &&
         Objects.equals(this.transit, ptsv2paymentsTravelInformation.transit) &&
-        Objects.equals(this.vehicleData, ptsv2paymentsTravelInformation.vehicleData);
+        Objects.equals(this.vehicleData, ptsv2paymentsTravelInformation.vehicleData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(duration, agency, autoRental, lodging, transit, vehicleData);
+    int hashCode = Objects.hash(duration, agency, autoRental, lodging, transit, vehicleData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -213,6 +217,7 @@ public class Ptsv2paymentsTravelInformation {
     if (lodging != null) sb.append("    lodging: ").append(SENSITIVE_FIELD_PATTERN.matcher("lodging").matches() ? "[REDACTED]" : toIndentedString(lodging)).append("\n");
     if (transit != null) sb.append("    transit: ").append(SENSITIVE_FIELD_PATTERN.matcher("transit").matches() ? "[REDACTED]" : toIndentedString(transit)).append("\n");
     if (vehicleData != null) sb.append("    vehicleData: ").append(SENSITIVE_FIELD_PATTERN.matcher("vehicleData").matches() ? "[REDACTED]" : toIndentedString(vehicleData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -237,6 +242,7 @@ public class Ptsv2paymentsTravelInformation {
     if (lodging != null) sb.append("    lodging: ").append(toIndentedString(lodging)).append("\n");
     if (transit != null) sb.append("    transit: ").append(toIndentedString(transit)).append("\n");
     if (vehicleData != null) sb.append("    vehicleData: ").append(toIndentedString(vehicleData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -33,12 +33,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentInformation
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentInformation {
+public class PtsV2PaymentsPost201ResponsePaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private PtsV2PaymentsPost201ResponsePaymentAccountInformationCard card = null;
 
@@ -378,12 +379,15 @@ public class PtsV2PaymentsPost201ResponsePaymentInformation {
         Objects.equals(this.accountType, ptsV2PaymentsPost201ResponsePaymentInformation.accountType) &&
         Objects.equals(this.issuer, ptsV2PaymentsPost201ResponsePaymentInformation.issuer) &&
         Objects.equals(this.binCountry, ptsV2PaymentsPost201ResponsePaymentInformation.binCountry) &&
-        Objects.equals(this.eWallet, ptsV2PaymentsPost201ResponsePaymentInformation.eWallet);
+        Objects.equals(this.eWallet, ptsV2PaymentsPost201ResponsePaymentInformation.eWallet) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, tokenizedCard, tokenizedPaymentMethod, accountFeatures, bank, customer, paymentInstrument, instrumentIdentifier, shippingAddress, scheme, bin, accountType, issuer, binCountry, eWallet);
+    int hashCode = Objects.hash(card, tokenizedCard, tokenizedPaymentMethod, accountFeatures, bank, customer, paymentInstrument, instrumentIdentifier, shippingAddress, scheme, bin, accountType, issuer, binCountry, eWallet);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -425,6 +429,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformation {
     if (issuer != null) sb.append("    issuer: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuer").matches() ? "[REDACTED]" : toIndentedString(issuer)).append("\n");
     if (binCountry != null) sb.append("    binCountry: ").append(SENSITIVE_FIELD_PATTERN.matcher("binCountry").matches() ? "[REDACTED]" : toIndentedString(binCountry)).append("\n");
     if (eWallet != null) sb.append("    eWallet: ").append(SENSITIVE_FIELD_PATTERN.matcher("eWallet").matches() ? "[REDACTED]" : toIndentedString(eWallet)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -458,6 +463,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformation {
     if (issuer != null) sb.append("    issuer: ").append(toIndentedString(issuer)).append("\n");
     if (binCountry != null) sb.append("    binCountry: ").append(toIndentedString(binCountry)).append("\n");
     if (eWallet != null) sb.append("    eWallet: ").append(toIndentedString(eWallet)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

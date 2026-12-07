@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Names of one or more rules that were processed, and the decisions made by the rules.
  */
 @ApiModel(description = "Names of one or more rules that were processed, and the decisions made by the rules.")
 
-public class TssV2TransactionsGet200ResponseRiskInformationRules {
+public class TssV2TransactionsGet200ResponseRiskInformationRules extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -83,12 +84,15 @@ public class TssV2TransactionsGet200ResponseRiskInformationRules {
     }
     TssV2TransactionsGet200ResponseRiskInformationRules tssV2TransactionsGet200ResponseRiskInformationRules = (TssV2TransactionsGet200ResponseRiskInformationRules) o;
     return Objects.equals(this.name, tssV2TransactionsGet200ResponseRiskInformationRules.name) &&
-        Objects.equals(this.decision, tssV2TransactionsGet200ResponseRiskInformationRules.decision);
+        Objects.equals(this.decision, tssV2TransactionsGet200ResponseRiskInformationRules.decision) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, decision);
+    int hashCode = Objects.hash(name, decision);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class TssV2TransactionsGet200ResponseRiskInformationRules {
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (decision != null) sb.append("    decision: ").append(SENSITIVE_FIELD_PATTERN.matcher("decision").matches() ? "[REDACTED]" : toIndentedString(decision)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class TssV2TransactionsGet200ResponseRiskInformationRules {
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (decision != null) sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -15,6 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import Model.Iccv1credentialsforinstructionAgent;
 import Model.Iccv1instructionsinstructionIdcredentialsTransactionData;
 import Model.Iccv1tokensPaymentInformation;
 import com.google.gson.TypeAdapter;
@@ -27,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticRetrievePaymentCredentialsRequest
  */
 
-public class AgenticRetrievePaymentCredentialsRequest {
+public class AgenticRetrievePaymentCredentialsRequest extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
@@ -42,16 +44,19 @@ public class AgenticRetrievePaymentCredentialsRequest {
   @SerializedName("transactionData")
   private List<Iccv1instructionsinstructionIdcredentialsTransactionData> transactionData = new ArrayList<Iccv1instructionsinstructionIdcredentialsTransactionData>();
 
+  @SerializedName("agent")
+  private Iccv1credentialsforinstructionAgent agent = null;
+
   public AgenticRetrievePaymentCredentialsRequest clientCorrelationId(String clientCorrelationId) {
     this.clientCorrelationId = clientCorrelationId;
     return this;
   }
 
    /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @return clientCorrelationId
   **/
-  @ApiModelProperty(required = true, value = "Client Correlation Id used during the tokenization or during FIDO assertion.")
+  @ApiModelProperty(required = true, value = "(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.")
   public String getClientCorrelationId() {
     return clientCorrelationId;
   }
@@ -89,16 +94,34 @@ public class AgenticRetrievePaymentCredentialsRequest {
   }
 
    /**
-   * List of transaction data.
+   * (Required) List of transaction data.   For purchase intents created with Credentials for instruction, exactly one entry is accepted; sending more than one is rejected with HTTP 400. 
    * @return transactionData
   **/
-  @ApiModelProperty(required = true, value = "List of transaction data.")
+  @ApiModelProperty(required = true, value = "(Required) List of transaction data.   For purchase intents created with Credentials for instruction, exactly one entry is accepted; sending more than one is rejected with HTTP 400. ")
   public List<Iccv1instructionsinstructionIdcredentialsTransactionData> getTransactionData() {
     return transactionData;
   }
 
   public void setTransactionData(List<Iccv1instructionsinstructionIdcredentialsTransactionData> transactionData) {
     this.transactionData = transactionData;
+  }
+
+  public AgenticRetrievePaymentCredentialsRequest agent(Iccv1credentialsforinstructionAgent agent) {
+    this.agent = agent;
+    return this;
+  }
+
+   /**
+   * Get agent
+   * @return agent
+  **/
+  @ApiModelProperty(value = "")
+  public Iccv1credentialsforinstructionAgent getAgent() {
+    return agent;
+  }
+
+  public void setAgent(Iccv1credentialsforinstructionAgent agent) {
+    this.agent = agent;
   }
 
 
@@ -113,12 +136,16 @@ public class AgenticRetrievePaymentCredentialsRequest {
     AgenticRetrievePaymentCredentialsRequest agenticRetrievePaymentCredentialsRequest = (AgenticRetrievePaymentCredentialsRequest) o;
     return Objects.equals(this.clientCorrelationId, agenticRetrievePaymentCredentialsRequest.clientCorrelationId) &&
         Objects.equals(this.paymentInformation, agenticRetrievePaymentCredentialsRequest.paymentInformation) &&
-        Objects.equals(this.transactionData, agenticRetrievePaymentCredentialsRequest.transactionData);
+        Objects.equals(this.transactionData, agenticRetrievePaymentCredentialsRequest.transactionData) &&
+        Objects.equals(this.agent, agenticRetrievePaymentCredentialsRequest.agent) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, paymentInformation, transactionData);
+    int hashCode = Objects.hash(clientCorrelationId, paymentInformation, transactionData, agent);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -148,6 +175,8 @@ public class AgenticRetrievePaymentCredentialsRequest {
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientCorrelationId").matches() ? "[REDACTED]" : toIndentedString(clientCorrelationId)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (transactionData != null) sb.append("    transactionData: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionData").matches() ? "[REDACTED]" : toIndentedString(transactionData)).append("\n");
+    if (agent != null) sb.append("    agent: ").append(SENSITIVE_FIELD_PATTERN.matcher("agent").matches() ? "[REDACTED]" : toIndentedString(agent)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -169,6 +198,8 @@ public class AgenticRetrievePaymentCredentialsRequest {
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(toIndentedString(clientCorrelationId)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (transactionData != null) sb.append("    transactionData: ").append(toIndentedString(transactionData)).append("\n");
+    if (agent != null) sb.append("    agent: ").append(toIndentedString(agent)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

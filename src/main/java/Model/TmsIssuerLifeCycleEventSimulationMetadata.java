@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsIssuerLifeCycleEventSimulationMetadata
  */
 
-public class TmsIssuerLifeCycleEventSimulationMetadata {
+public class TmsIssuerLifeCycleEventSimulationMetadata extends ModelExtensions {
   @SerializedName("cardArt")
   private TmsIssuerLifeCycleEventSimulationMetadataCardArt cardArt = null;
 
@@ -61,12 +62,15 @@ public class TmsIssuerLifeCycleEventSimulationMetadata {
       return false;
     }
     TmsIssuerLifeCycleEventSimulationMetadata tmsIssuerLifeCycleEventSimulationMetadata = (TmsIssuerLifeCycleEventSimulationMetadata) o;
-    return Objects.equals(this.cardArt, tmsIssuerLifeCycleEventSimulationMetadata.cardArt);
+    return Objects.equals(this.cardArt, tmsIssuerLifeCycleEventSimulationMetadata.cardArt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardArt);
+    int hashCode = Objects.hash(cardArt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TmsIssuerLifeCycleEventSimulationMetadata {
     sb.append("class TmsIssuerLifeCycleEventSimulationMetadata {\n");
     
     if (cardArt != null) sb.append("    cardArt: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardArt").matches() ? "[REDACTED]" : toIndentedString(cardArt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TmsIssuerLifeCycleEventSimulationMetadata {
     sb.append("class TmsIssuerLifeCycleEventSimulationMetadata {\n");
     
     if (cardArt != null) sb.append("    cardArt: ").append(toIndentedString(cardArt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

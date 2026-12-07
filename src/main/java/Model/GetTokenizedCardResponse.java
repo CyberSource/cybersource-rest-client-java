@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetTokenizedCardResponse
  */
 
-public class GetTokenizedCardResponse {
+public class GetTokenizedCardResponse extends ModelExtensions {
   @SerializedName("_links")
   private GetTokenizedCardResponseLinks links = null;
 
@@ -84,12 +85,15 @@ public class GetTokenizedCardResponse {
     }
     GetTokenizedCardResponse getTokenizedCardResponse = (GetTokenizedCardResponse) o;
     return Objects.equals(this.links, getTokenizedCardResponse.links) &&
-        Objects.equals(this.tokenizedCard, getTokenizedCardResponse.tokenizedCard);
+        Objects.equals(this.tokenizedCard, getTokenizedCardResponse.tokenizedCard) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, tokenizedCard);
+    int hashCode = Objects.hash(links, tokenizedCard);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class GetTokenizedCardResponse {
     
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCard").matches() ? "[REDACTED]" : toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class GetTokenizedCardResponse {
     
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

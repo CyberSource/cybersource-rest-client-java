@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * FraudMarkingActionRequest
  */
 
-public class FraudMarkingActionRequest {
+public class FraudMarkingActionRequest extends ModelExtensions {
   @SerializedName("riskInformation")
   private Riskv1decisionsidmarkingRiskInformation riskInformation = null;
 
@@ -84,12 +85,15 @@ public class FraudMarkingActionRequest {
     }
     FraudMarkingActionRequest fraudMarkingActionRequest = (FraudMarkingActionRequest) o;
     return Objects.equals(this.riskInformation, fraudMarkingActionRequest.riskInformation) &&
-        Objects.equals(this.clientReferenceInformation, fraudMarkingActionRequest.clientReferenceInformation);
+        Objects.equals(this.clientReferenceInformation, fraudMarkingActionRequest.clientReferenceInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(riskInformation, clientReferenceInformation);
+    int hashCode = Objects.hash(riskInformation, clientReferenceInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class FraudMarkingActionRequest {
     
     if (riskInformation != null) sb.append("    riskInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("riskInformation").matches() ? "[REDACTED]" : toIndentedString(riskInformation)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class FraudMarkingActionRequest {
     
     if (riskInformation != null) sb.append("    riskInformation: ").append(toIndentedString(riskInformation)).append("\n");
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

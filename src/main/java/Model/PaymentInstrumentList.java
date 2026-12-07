@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentInstrumentList
  */
 
-public class PaymentInstrumentList {
+public class PaymentInstrumentList extends ModelExtensions {
   @SerializedName("_links")
   private InstrumentIdentifierPaymentInstrumentListLinks links = null;
 
@@ -136,12 +137,15 @@ public class PaymentInstrumentList {
         Objects.equals(this.limit, paymentInstrumentList.limit) &&
         Objects.equals(this.count, paymentInstrumentList.count) &&
         Objects.equals(this.total, paymentInstrumentList.total) &&
-        Objects.equals(this.embedded, paymentInstrumentList.embedded);
+        Objects.equals(this.embedded, paymentInstrumentList.embedded) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, offset, limit, count, total, embedded);
+    int hashCode = Objects.hash(links, offset, limit, count, total, embedded);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -174,6 +178,7 @@ public class PaymentInstrumentList {
     if (count != null) sb.append("    count: ").append(SENSITIVE_FIELD_PATTERN.matcher("count").matches() ? "[REDACTED]" : toIndentedString(count)).append("\n");
     if (total != null) sb.append("    total: ").append(SENSITIVE_FIELD_PATTERN.matcher("total").matches() ? "[REDACTED]" : toIndentedString(total)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(SENSITIVE_FIELD_PATTERN.matcher("embedded").matches() ? "[REDACTED]" : toIndentedString(embedded)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -198,6 +203,7 @@ public class PaymentInstrumentList {
     if (count != null) sb.append("    count: ").append(toIndentedString(count)).append("\n");
     if (total != null) sb.append("    total: ").append(toIndentedString(total)).append("\n");
     if (embedded != null) sb.append("    embedded: ").append(toIndentedString(embedded)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

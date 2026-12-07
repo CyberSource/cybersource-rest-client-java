@@ -28,13 +28,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Fields to update on the session. All fields are optional — only included fields are changed. Omitting &#x60;items&#x60; leaves the current cart intact. 
  */
 @ApiModel(description = "Fields to update on the session. All fields are optional — only included fields are changed. Omitting `items` leaves the current cart intact. ")
 
-public class AcpUpdateCheckoutSessionRequest {
+public class AcpUpdateCheckoutSessionRequest extends ModelExtensions {
   @SerializedName("items")
   private List<Iccv1checkoutSessionsItems> items = null;
 
@@ -140,12 +141,15 @@ public class AcpUpdateCheckoutSessionRequest {
     return Objects.equals(this.items, acpUpdateCheckoutSessionRequest.items) &&
         Objects.equals(this.buyer, acpUpdateCheckoutSessionRequest.buyer) &&
         Objects.equals(this.fulfillmentAddress, acpUpdateCheckoutSessionRequest.fulfillmentAddress) &&
-        Objects.equals(this.fulfillmentOptionId, acpUpdateCheckoutSessionRequest.fulfillmentOptionId);
+        Objects.equals(this.fulfillmentOptionId, acpUpdateCheckoutSessionRequest.fulfillmentOptionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(items, buyer, fulfillmentAddress, fulfillmentOptionId);
+    int hashCode = Objects.hash(items, buyer, fulfillmentAddress, fulfillmentOptionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -176,6 +180,7 @@ public class AcpUpdateCheckoutSessionRequest {
     if (buyer != null) sb.append("    buyer: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyer").matches() ? "[REDACTED]" : toIndentedString(buyer)).append("\n");
     if (fulfillmentAddress != null) sb.append("    fulfillmentAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("fulfillmentAddress").matches() ? "[REDACTED]" : toIndentedString(fulfillmentAddress)).append("\n");
     if (fulfillmentOptionId != null) sb.append("    fulfillmentOptionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("fulfillmentOptionId").matches() ? "[REDACTED]" : toIndentedString(fulfillmentOptionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -198,6 +203,7 @@ public class AcpUpdateCheckoutSessionRequest {
     if (buyer != null) sb.append("    buyer: ").append(toIndentedString(buyer)).append("\n");
     if (fulfillmentAddress != null) sb.append("    fulfillmentAddress: ").append(toIndentedString(fulfillmentAddress)).append("\n");
     if (fulfillmentOptionId != null) sb.append("    fulfillmentOptionId: ").append(toIndentedString(fulfillmentOptionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

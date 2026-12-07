@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreateOrderPost201ResponseBuyerInformation
  */
 
-public class PtsV2CreateOrderPost201ResponseBuyerInformation {
+public class PtsV2CreateOrderPost201ResponseBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
 
@@ -60,12 +61,15 @@ public class PtsV2CreateOrderPost201ResponseBuyerInformation {
       return false;
     }
     PtsV2CreateOrderPost201ResponseBuyerInformation ptsV2CreateOrderPost201ResponseBuyerInformation = (PtsV2CreateOrderPost201ResponseBuyerInformation) o;
-    return Objects.equals(this.merchantCustomerId, ptsV2CreateOrderPost201ResponseBuyerInformation.merchantCustomerId);
+    return Objects.equals(this.merchantCustomerId, ptsV2CreateOrderPost201ResponseBuyerInformation.merchantCustomerId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId);
+    int hashCode = Objects.hash(merchantCustomerId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2CreateOrderPost201ResponseBuyerInformation {
     sb.append("class PtsV2CreateOrderPost201ResponseBuyerInformation {\n");
     
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCustomerId").matches() ? "[REDACTED]" : toIndentedString(merchantCustomerId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2CreateOrderPost201ResponseBuyerInformation {
     sb.append("class PtsV2CreateOrderPost201ResponseBuyerInformation {\n");
     
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(toIndentedString(merchantCustomerId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

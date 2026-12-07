@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataProcessingInformationAuthorizationOptions
  */
 
-public class Ucv1sessionsDataProcessingInformationAuthorizationOptions {
+public class Ucv1sessionsDataProcessingInformationAuthorizationOptions extends ModelExtensions {
   @SerializedName("aftIndicator")
   private Boolean aftIndicator = null;
 
@@ -149,12 +150,15 @@ public class Ucv1sessionsDataProcessingInformationAuthorizationOptions {
         Objects.equals(this.authIndicator, ucv1sessionsDataProcessingInformationAuthorizationOptions.authIndicator) &&
         Objects.equals(this.ignoreCvResult, ucv1sessionsDataProcessingInformationAuthorizationOptions.ignoreCvResult) &&
         Objects.equals(this.ignoreAvsResult, ucv1sessionsDataProcessingInformationAuthorizationOptions.ignoreAvsResult) &&
-        Objects.equals(this.initiator, ucv1sessionsDataProcessingInformationAuthorizationOptions.initiator);
+        Objects.equals(this.initiator, ucv1sessionsDataProcessingInformationAuthorizationOptions.initiator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aftIndicator, authIndicator, ignoreCvResult, ignoreAvsResult, initiator);
+    int hashCode = Objects.hash(aftIndicator, authIndicator, ignoreCvResult, ignoreAvsResult, initiator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Ucv1sessionsDataProcessingInformationAuthorizationOptions {
     if (ignoreCvResult != null) sb.append("    ignoreCvResult: ").append(SENSITIVE_FIELD_PATTERN.matcher("ignoreCvResult").matches() ? "[REDACTED]" : toIndentedString(ignoreCvResult)).append("\n");
     if (ignoreAvsResult != null) sb.append("    ignoreAvsResult: ").append(SENSITIVE_FIELD_PATTERN.matcher("ignoreAvsResult").matches() ? "[REDACTED]" : toIndentedString(ignoreAvsResult)).append("\n");
     if (initiator != null) sb.append("    initiator: ").append(SENSITIVE_FIELD_PATTERN.matcher("initiator").matches() ? "[REDACTED]" : toIndentedString(initiator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Ucv1sessionsDataProcessingInformationAuthorizationOptions {
     if (ignoreCvResult != null) sb.append("    ignoreCvResult: ").append(toIndentedString(ignoreCvResult)).append("\n");
     if (ignoreAvsResult != null) sb.append("    ignoreAvsResult: ").append(toIndentedString(ignoreAvsResult)).append("\n");
     if (initiator != null) sb.append("    initiator: ").append(toIndentedString(initiator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

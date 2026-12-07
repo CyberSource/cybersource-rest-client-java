@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataProcessingInformationRecurringOptions
  */
 
-public class Ucv1sessionsDataProcessingInformationRecurringOptions {
+public class Ucv1sessionsDataProcessingInformationRecurringOptions extends ModelExtensions {
   @SerializedName("firstRecurringPayment")
   private Boolean firstRecurringPayment = false;
 
@@ -60,12 +61,15 @@ public class Ucv1sessionsDataProcessingInformationRecurringOptions {
       return false;
     }
     Ucv1sessionsDataProcessingInformationRecurringOptions ucv1sessionsDataProcessingInformationRecurringOptions = (Ucv1sessionsDataProcessingInformationRecurringOptions) o;
-    return Objects.equals(this.firstRecurringPayment, ucv1sessionsDataProcessingInformationRecurringOptions.firstRecurringPayment);
+    return Objects.equals(this.firstRecurringPayment, ucv1sessionsDataProcessingInformationRecurringOptions.firstRecurringPayment) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstRecurringPayment);
+    int hashCode = Objects.hash(firstRecurringPayment);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ucv1sessionsDataProcessingInformationRecurringOptions {
     sb.append("class Ucv1sessionsDataProcessingInformationRecurringOptions {\n");
     
     if (firstRecurringPayment != null) sb.append("    firstRecurringPayment: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstRecurringPayment").matches() ? "[REDACTED]" : toIndentedString(firstRecurringPayment)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ucv1sessionsDataProcessingInformationRecurringOptions {
     sb.append("class Ucv1sessionsDataProcessingInformationRecurringOptions {\n");
     
     if (firstRecurringPayment != null) sb.append("    firstRecurringPayment: ").append(toIndentedString(firstRecurringPayment)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

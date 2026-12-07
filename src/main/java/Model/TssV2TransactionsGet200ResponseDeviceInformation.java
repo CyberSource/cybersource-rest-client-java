@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseDeviceInformation
  */
 
-public class TssV2TransactionsGet200ResponseDeviceInformation {
+public class TssV2TransactionsGet200ResponseDeviceInformation extends ModelExtensions {
   @SerializedName("ipAddress")
   private String ipAddress = null;
 
@@ -104,12 +105,15 @@ public class TssV2TransactionsGet200ResponseDeviceInformation {
     TssV2TransactionsGet200ResponseDeviceInformation tssV2TransactionsGet200ResponseDeviceInformation = (TssV2TransactionsGet200ResponseDeviceInformation) o;
     return Objects.equals(this.ipAddress, tssV2TransactionsGet200ResponseDeviceInformation.ipAddress) &&
         Objects.equals(this.hostName, tssV2TransactionsGet200ResponseDeviceInformation.hostName) &&
-        Objects.equals(this.cookiesAccepted, tssV2TransactionsGet200ResponseDeviceInformation.cookiesAccepted);
+        Objects.equals(this.cookiesAccepted, tssV2TransactionsGet200ResponseDeviceInformation.cookiesAccepted) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipAddress, hostName, cookiesAccepted);
+    int hashCode = Objects.hash(ipAddress, hostName, cookiesAccepted);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TssV2TransactionsGet200ResponseDeviceInformation {
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
     if (hostName != null) sb.append("    hostName: ").append(SENSITIVE_FIELD_PATTERN.matcher("hostName").matches() ? "[REDACTED]" : toIndentedString(hostName)).append("\n");
     if (cookiesAccepted != null) sb.append("    cookiesAccepted: ").append(SENSITIVE_FIELD_PATTERN.matcher("cookiesAccepted").matches() ? "[REDACTED]" : toIndentedString(cookiesAccepted)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TssV2TransactionsGet200ResponseDeviceInformation {
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     if (hostName != null) sb.append("    hostName: ").append(toIndentedString(hostName)).append("\n");
     if (cookiesAccepted != null) sb.append("    cookiesAccepted: ").append(toIndentedString(cookiesAccepted)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

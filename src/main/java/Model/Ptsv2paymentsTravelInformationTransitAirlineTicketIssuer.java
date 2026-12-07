@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationTransitAirlineTicketIssuer
  */
 
-public class Ptsv2paymentsTravelInformationTransitAirlineTicketIssuer {
+public class Ptsv2paymentsTravelInformationTransitAirlineTicketIssuer extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -192,12 +193,15 @@ public class Ptsv2paymentsTravelInformationTransitAirlineTicketIssuer {
         Objects.equals(this.locality, ptsv2paymentsTravelInformationTransitAirlineTicketIssuer.locality) &&
         Objects.equals(this.administrativeArea, ptsv2paymentsTravelInformationTransitAirlineTicketIssuer.administrativeArea) &&
         Objects.equals(this.postalCode, ptsv2paymentsTravelInformationTransitAirlineTicketIssuer.postalCode) &&
-        Objects.equals(this.country, ptsv2paymentsTravelInformationTransitAirlineTicketIssuer.country);
+        Objects.equals(this.country, ptsv2paymentsTravelInformationTransitAirlineTicketIssuer.country) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, name, address, locality, administrativeArea, postalCode, country);
+    int hashCode = Objects.hash(code, name, address, locality, administrativeArea, postalCode, country);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class Ptsv2paymentsTravelInformationTransitAirlineTicketIssuer {
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("administrativeArea").matches() ? "[REDACTED]" : toIndentedString(administrativeArea)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class Ptsv2paymentsTravelInformationTransitAirlineTicketIssuer {
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(toIndentedString(administrativeArea)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

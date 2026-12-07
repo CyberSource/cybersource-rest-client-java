@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogin
  */
 
-public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogin {
+public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogin extends ModelExtensions {
   @SerializedName("date")
   private String date = null;
 
@@ -149,12 +150,15 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogi
         Objects.equals(this.deviceId, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogin.deviceId) &&
         Objects.equals(this.deviceType, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogin.deviceType) &&
         Objects.equals(this.ipAddress, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogin.ipAddress) &&
-        Objects.equals(this.type, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogin.type);
+        Objects.equals(this.type, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogin.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(date, deviceId, deviceType, ipAddress, type);
+    int hashCode = Objects.hash(date, deviceId, deviceType, ipAddress, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogi
     if (deviceType != null) sb.append("    deviceType: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceType").matches() ? "[REDACTED]" : toIndentedString(deviceType)).append("\n");
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccountPreviousLogi
     if (deviceType != null) sb.append("    deviceType: ").append(toIndentedString(deviceType)).append("\n");
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -29,12 +29,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusResponse
  */
 
-public class RefreshPaymentStatusResponse {
+public class RefreshPaymentStatusResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -286,12 +287,15 @@ public class RefreshPaymentStatusResponse {
         Objects.equals(this.orderInformation, refreshPaymentStatusResponse.orderInformation) &&
         Objects.equals(this.clientReferenceInformation, refreshPaymentStatusResponse.clientReferenceInformation) &&
         Objects.equals(this.issuerInformation, refreshPaymentStatusResponse.issuerInformation) &&
-        Objects.equals(this.errorInformation, refreshPaymentStatusResponse.errorInformation);
+        Objects.equals(this.errorInformation, refreshPaymentStatusResponse.errorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, submitTimeUtc, updateTimeUtc, processorInformation, reconciliationId, paymentInformation, orderInformation, clientReferenceInformation, issuerInformation, errorInformation);
+    int hashCode = Objects.hash(id, status, submitTimeUtc, updateTimeUtc, processorInformation, reconciliationId, paymentInformation, orderInformation, clientReferenceInformation, issuerInformation, errorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -329,6 +333,7 @@ public class RefreshPaymentStatusResponse {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuerInformation").matches() ? "[REDACTED]" : toIndentedString(issuerInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -358,6 +363,7 @@ public class RefreshPaymentStatusResponse {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(toIndentedString(issuerInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

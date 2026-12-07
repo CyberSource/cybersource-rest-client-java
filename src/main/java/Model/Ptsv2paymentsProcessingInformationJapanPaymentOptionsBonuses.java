@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses
  */
 
-public class Ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses {
+public class Ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses extends ModelExtensions {
   @SerializedName("month")
   private String month = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses {
     }
     Ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses = (Ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses) o;
     return Objects.equals(this.month, ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses.month) &&
-        Objects.equals(this.amount, ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses.amount);
+        Objects.equals(this.amount, ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses.amount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(month, amount);
+    int hashCode = Objects.hash(month, amount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses {
     
     if (month != null) sb.append("    month: ").append(SENSITIVE_FIELD_PATTERN.matcher("month").matches() ? "[REDACTED]" : toIndentedString(month)).append("\n");
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsProcessingInformationJapanPaymentOptionsBonuses {
     
     if (month != null) sb.append("    month: ").append(toIndentedString(month)).append("\n");
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

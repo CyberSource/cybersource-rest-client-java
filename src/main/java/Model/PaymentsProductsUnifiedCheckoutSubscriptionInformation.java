@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsUnifiedCheckoutSubscriptionInformation
  */
 
-public class PaymentsProductsUnifiedCheckoutSubscriptionInformation {
+public class PaymentsProductsUnifiedCheckoutSubscriptionInformation extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -127,12 +128,15 @@ public class PaymentsProductsUnifiedCheckoutSubscriptionInformation {
     return Objects.equals(this.enabled, paymentsProductsUnifiedCheckoutSubscriptionInformation.enabled) &&
         Objects.equals(this.enablementStatus, paymentsProductsUnifiedCheckoutSubscriptionInformation.enablementStatus) &&
         Objects.equals(this.selfServiceability, paymentsProductsUnifiedCheckoutSubscriptionInformation.selfServiceability) &&
-        Objects.equals(this.features, paymentsProductsUnifiedCheckoutSubscriptionInformation.features);
+        Objects.equals(this.features, paymentsProductsUnifiedCheckoutSubscriptionInformation.features) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, enablementStatus, selfServiceability, features);
+    int hashCode = Objects.hash(enabled, enablementStatus, selfServiceability, features);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class PaymentsProductsUnifiedCheckoutSubscriptionInformation {
     if (enablementStatus != null) sb.append("    enablementStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("enablementStatus").matches() ? "[REDACTED]" : toIndentedString(enablementStatus)).append("\n");
     if (selfServiceability != null) sb.append("    selfServiceability: ").append(SENSITIVE_FIELD_PATTERN.matcher("selfServiceability").matches() ? "[REDACTED]" : toIndentedString(selfServiceability)).append("\n");
     if (features != null) sb.append("    features: ").append(SENSITIVE_FIELD_PATTERN.matcher("features").matches() ? "[REDACTED]" : toIndentedString(features)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class PaymentsProductsUnifiedCheckoutSubscriptionInformation {
     if (enablementStatus != null) sb.append("    enablementStatus: ").append(toIndentedString(enablementStatus)).append("\n");
     if (selfServiceability != null) sb.append("    selfServiceability: ").append(toIndentedString(selfServiceability)).append("\n");
     if (features != null) sb.append("    features: ").append(toIndentedString(features)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

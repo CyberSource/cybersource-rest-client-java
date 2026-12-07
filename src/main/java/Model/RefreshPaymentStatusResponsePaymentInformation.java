@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusResponsePaymentInformation
  */
 
-public class RefreshPaymentStatusResponsePaymentInformation {
+public class RefreshPaymentStatusResponsePaymentInformation extends ModelExtensions {
   @SerializedName("paymentType")
   private RefreshPaymentStatusResponsePaymentInformationPaymentType paymentType = null;
 
@@ -130,12 +131,15 @@ public class RefreshPaymentStatusResponsePaymentInformation {
     return Objects.equals(this.paymentType, refreshPaymentStatusResponsePaymentInformation.paymentType) &&
         Objects.equals(this.eWallet, refreshPaymentStatusResponsePaymentInformation.eWallet) &&
         Objects.equals(this.customer, refreshPaymentStatusResponsePaymentInformation.customer) &&
-        Objects.equals(this.bank, refreshPaymentStatusResponsePaymentInformation.bank);
+        Objects.equals(this.bank, refreshPaymentStatusResponsePaymentInformation.bank) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentType, eWallet, customer, bank);
+    int hashCode = Objects.hash(paymentType, eWallet, customer, bank);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class RefreshPaymentStatusResponsePaymentInformation {
     if (eWallet != null) sb.append("    eWallet: ").append(SENSITIVE_FIELD_PATTERN.matcher("eWallet").matches() ? "[REDACTED]" : toIndentedString(eWallet)).append("\n");
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
     if (bank != null) sb.append("    bank: ").append(SENSITIVE_FIELD_PATTERN.matcher("bank").matches() ? "[REDACTED]" : toIndentedString(bank)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class RefreshPaymentStatusResponsePaymentInformation {
     if (eWallet != null) sb.append("    eWallet: ").append(toIndentedString(eWallet)).append("\n");
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
     if (bank != null) sb.append("    bank: ").append(toIndentedString(bank)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

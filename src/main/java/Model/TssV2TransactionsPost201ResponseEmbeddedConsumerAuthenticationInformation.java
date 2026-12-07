@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation {
+public class TssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("xid")
   private String xid = null;
 
@@ -104,12 +105,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInfor
     TssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation tssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation = (TssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation) o;
     return Objects.equals(this.xid, tssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation.xid) &&
         Objects.equals(this.transactionId, tssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation.transactionId) &&
-        Objects.equals(this.eciRaw, tssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation.eciRaw);
+        Objects.equals(this.eciRaw, tssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInformation.eciRaw) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(xid, transactionId, eciRaw);
+    int hashCode = Objects.hash(xid, transactionId, eciRaw);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInfor
     if (xid != null) sb.append("    xid: ").append(SENSITIVE_FIELD_PATTERN.matcher("xid").matches() ? "[REDACTED]" : toIndentedString(xid)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
     if (eciRaw != null) sb.append("    eciRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("eciRaw").matches() ? "[REDACTED]" : toIndentedString(eciRaw)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedConsumerAuthenticationInfor
     if (xid != null) sb.append("    xid: ").append(toIndentedString(xid)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
     if (eciRaw != null) sb.append("    eciRaw: ").append(toIndentedString(eciRaw)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

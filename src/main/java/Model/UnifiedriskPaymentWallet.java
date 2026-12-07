@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentWallet
  */
 
-public class UnifiedriskPaymentWallet {
+public class UnifiedriskPaymentWallet extends ModelExtensions {
   @SerializedName("providerId")
   private String providerId = null;
 
@@ -82,12 +83,15 @@ public class UnifiedriskPaymentWallet {
     }
     UnifiedriskPaymentWallet unifiedriskPaymentWallet = (UnifiedriskPaymentWallet) o;
     return Objects.equals(this.providerId, unifiedriskPaymentWallet.providerId) &&
-        Objects.equals(this.providerName, unifiedriskPaymentWallet.providerName);
+        Objects.equals(this.providerName, unifiedriskPaymentWallet.providerName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(providerId, providerName);
+    int hashCode = Objects.hash(providerId, providerName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class UnifiedriskPaymentWallet {
     
     if (providerId != null) sb.append("    providerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("providerId").matches() ? "[REDACTED]" : toIndentedString(providerId)).append("\n");
     if (providerName != null) sb.append("    providerName: ").append(SENSITIVE_FIELD_PATTERN.matcher("providerName").matches() ? "[REDACTED]" : toIndentedString(providerName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class UnifiedriskPaymentWallet {
     
     if (providerId != null) sb.append("    providerId: ").append(toIndentedString(providerId)).append("\n");
     if (providerName != null) sb.append("    providerName: ").append(toIndentedString(providerName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

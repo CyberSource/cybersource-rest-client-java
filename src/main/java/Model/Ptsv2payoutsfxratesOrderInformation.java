@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsfxratesOrderInformation
  */
 
-public class Ptsv2payoutsfxratesOrderInformation {
+public class Ptsv2payoutsfxratesOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Ptsv2payoutsfxratesOrderInformationAmountDetails amountDetails = null;
 
@@ -61,12 +62,15 @@ public class Ptsv2payoutsfxratesOrderInformation {
       return false;
     }
     Ptsv2payoutsfxratesOrderInformation ptsv2payoutsfxratesOrderInformation = (Ptsv2payoutsfxratesOrderInformation) o;
-    return Objects.equals(this.amountDetails, ptsv2payoutsfxratesOrderInformation.amountDetails);
+    return Objects.equals(this.amountDetails, ptsv2payoutsfxratesOrderInformation.amountDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails);
+    int hashCode = Objects.hash(amountDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv2payoutsfxratesOrderInformation {
     sb.append("class Ptsv2payoutsfxratesOrderInformation {\n");
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv2payoutsfxratesOrderInformation {
     sb.append("class Ptsv2payoutsfxratesOrderInformation {\n");
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

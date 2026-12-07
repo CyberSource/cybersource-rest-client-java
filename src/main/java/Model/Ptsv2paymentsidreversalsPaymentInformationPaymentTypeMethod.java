@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod
  */
 
-public class Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod {
+public class Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod {
       return false;
     }
     Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod = (Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod) o;
-    return Objects.equals(this.name, ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod.name);
+    return Objects.equals(this.name, ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name);
+    int hashCode = Objects.hash(name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod {
     sb.append("class Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod {\n");
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod {
     sb.append("class Ptsv2paymentsidreversalsPaymentInformationPaymentTypeMethod {\n");
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

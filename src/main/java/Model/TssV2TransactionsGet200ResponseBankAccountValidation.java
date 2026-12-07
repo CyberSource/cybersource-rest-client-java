@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseBankAccountValidation
  */
 
-public class TssV2TransactionsGet200ResponseBankAccountValidation {
+public class TssV2TransactionsGet200ResponseBankAccountValidation extends ModelExtensions {
   @SerializedName("rawValidationCode")
   private Integer rawValidationCode = null;
 
@@ -104,12 +105,15 @@ public class TssV2TransactionsGet200ResponseBankAccountValidation {
     TssV2TransactionsGet200ResponseBankAccountValidation tssV2TransactionsGet200ResponseBankAccountValidation = (TssV2TransactionsGet200ResponseBankAccountValidation) o;
     return Objects.equals(this.rawValidationCode, tssV2TransactionsGet200ResponseBankAccountValidation.rawValidationCode) &&
         Objects.equals(this.resultCode, tssV2TransactionsGet200ResponseBankAccountValidation.resultCode) &&
-        Objects.equals(this.resultMessage, tssV2TransactionsGet200ResponseBankAccountValidation.resultMessage);
+        Objects.equals(this.resultMessage, tssV2TransactionsGet200ResponseBankAccountValidation.resultMessage) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(rawValidationCode, resultCode, resultMessage);
+    int hashCode = Objects.hash(rawValidationCode, resultCode, resultMessage);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TssV2TransactionsGet200ResponseBankAccountValidation {
     if (rawValidationCode != null) sb.append("    rawValidationCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("rawValidationCode").matches() ? "[REDACTED]" : toIndentedString(rawValidationCode)).append("\n");
     if (resultCode != null) sb.append("    resultCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("resultCode").matches() ? "[REDACTED]" : toIndentedString(resultCode)).append("\n");
     if (resultMessage != null) sb.append("    resultMessage: ").append(SENSITIVE_FIELD_PATTERN.matcher("resultMessage").matches() ? "[REDACTED]" : toIndentedString(resultMessage)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TssV2TransactionsGet200ResponseBankAccountValidation {
     if (rawValidationCode != null) sb.append("    rawValidationCode: ").append(toIndentedString(rawValidationCode)).append("\n");
     if (resultCode != null) sb.append("    resultCode: ").append(toIndentedString(resultCode)).append("\n");
     if (resultMessage != null) sb.append("    resultMessage: ").append(toIndentedString(resultMessage)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

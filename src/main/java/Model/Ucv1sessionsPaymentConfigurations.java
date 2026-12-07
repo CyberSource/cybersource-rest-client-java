@@ -27,13 +27,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Allows per-transaction payment type configuration overrides. 
  */
 @ApiModel(description = "Allows per-transaction payment type configuration overrides. ")
 
-public class Ucv1sessionsPaymentConfigurations {
+public class Ucv1sessionsPaymentConfigurations extends ModelExtensions {
   @SerializedName("GOOGLEPAY")
   private Ucv1sessionsPaymentConfigurationsGOOGLEPAY GOOGLEPAY = null;
 
@@ -131,12 +132,15 @@ public class Ucv1sessionsPaymentConfigurations {
     return Objects.equals(this.GOOGLEPAY, ucv1sessionsPaymentConfigurations.GOOGLEPAY) &&
         Objects.equals(this.CLICKTOPAY, ucv1sessionsPaymentConfigurations.CLICKTOPAY) &&
         Objects.equals(this.PAYPAL, ucv1sessionsPaymentConfigurations.PAYPAL) &&
-        Objects.equals(this.TMS_TOKEN, ucv1sessionsPaymentConfigurations.TMS_TOKEN);
+        Objects.equals(this.TMS_TOKEN, ucv1sessionsPaymentConfigurations.TMS_TOKEN) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(GOOGLEPAY, CLICKTOPAY, PAYPAL, TMS_TOKEN);
+    int hashCode = Objects.hash(GOOGLEPAY, CLICKTOPAY, PAYPAL, TMS_TOKEN);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -167,6 +171,7 @@ public class Ucv1sessionsPaymentConfigurations {
     if (CLICKTOPAY != null) sb.append("    CLICKTOPAY: ").append(SENSITIVE_FIELD_PATTERN.matcher("CLICKTOPAY").matches() ? "[REDACTED]" : toIndentedString(CLICKTOPAY)).append("\n");
     if (PAYPAL != null) sb.append("    PAYPAL: ").append(SENSITIVE_FIELD_PATTERN.matcher("PAYPAL").matches() ? "[REDACTED]" : toIndentedString(PAYPAL)).append("\n");
     if (TMS_TOKEN != null) sb.append("    TMS_TOKEN: ").append(SENSITIVE_FIELD_PATTERN.matcher("TMS_TOKEN").matches() ? "[REDACTED]" : toIndentedString(TMS_TOKEN)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -189,6 +194,7 @@ public class Ucv1sessionsPaymentConfigurations {
     if (CLICKTOPAY != null) sb.append("    CLICKTOPAY: ").append(toIndentedString(CLICKTOPAY)).append("\n");
     if (PAYPAL != null) sb.append("    PAYPAL: ").append(toIndentedString(PAYPAL)).append("\n");
     if (TMS_TOKEN != null) sb.append("    TMS_TOKEN: ").append(toIndentedString(TMS_TOKEN)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

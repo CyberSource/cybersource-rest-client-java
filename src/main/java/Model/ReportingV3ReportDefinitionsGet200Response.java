@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3ReportDefinitionsGet200Response
  */
 
-public class ReportingV3ReportDefinitionsGet200Response {
+public class ReportingV3ReportDefinitionsGet200Response extends ModelExtensions {
   @SerializedName("reportDefinitions")
   private List<ReportingV3ReportDefinitionsGet200ResponseReportDefinitions> reportDefinitions = null;
 
@@ -71,12 +72,15 @@ public class ReportingV3ReportDefinitionsGet200Response {
       return false;
     }
     ReportingV3ReportDefinitionsGet200Response reportingV3ReportDefinitionsGet200Response = (ReportingV3ReportDefinitionsGet200Response) o;
-    return Objects.equals(this.reportDefinitions, reportingV3ReportDefinitionsGet200Response.reportDefinitions);
+    return Objects.equals(this.reportDefinitions, reportingV3ReportDefinitionsGet200Response.reportDefinitions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reportDefinitions);
+    int hashCode = Objects.hash(reportDefinitions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class ReportingV3ReportDefinitionsGet200Response {
     sb.append("class ReportingV3ReportDefinitionsGet200Response {\n");
     
     if (reportDefinitions != null) sb.append("    reportDefinitions: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportDefinitions").matches() ? "[REDACTED]" : toIndentedString(reportDefinitions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class ReportingV3ReportDefinitionsGet200Response {
     sb.append("class ReportingV3ReportDefinitionsGet200Response {\n");
     
     if (reportDefinitions != null) sb.append("    reportDefinitions: ").append(toIndentedString(reportDefinitions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

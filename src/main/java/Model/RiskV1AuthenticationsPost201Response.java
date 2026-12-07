@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RiskV1AuthenticationsPost201Response
  */
 
-public class RiskV1AuthenticationsPost201Response {
+public class RiskV1AuthenticationsPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -241,12 +242,15 @@ public class RiskV1AuthenticationsPost201Response {
         Objects.equals(this.clientReferenceInformation, riskV1AuthenticationsPost201Response.clientReferenceInformation) &&
         Objects.equals(this.orderInformation, riskV1AuthenticationsPost201Response.orderInformation) &&
         Objects.equals(this.consumerAuthenticationInformation, riskV1AuthenticationsPost201Response.consumerAuthenticationInformation) &&
-        Objects.equals(this.errorInformation, riskV1AuthenticationsPost201Response.errorInformation);
+        Objects.equals(this.errorInformation, riskV1AuthenticationsPost201Response.errorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, message, clientReferenceInformation, orderInformation, consumerAuthenticationInformation, errorInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, message, clientReferenceInformation, orderInformation, consumerAuthenticationInformation, errorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -282,6 +286,7 @@ public class RiskV1AuthenticationsPost201Response {
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (consumerAuthenticationInformation != null) sb.append("    consumerAuthenticationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumerAuthenticationInformation").matches() ? "[REDACTED]" : toIndentedString(consumerAuthenticationInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -309,6 +314,7 @@ public class RiskV1AuthenticationsPost201Response {
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (consumerAuthenticationInformation != null) sb.append("    consumerAuthenticationInformation: ").append(toIndentedString(consumerAuthenticationInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

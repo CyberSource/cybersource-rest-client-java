@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Container for security deposit or holdback amount details, including currency and value representations
  */
 @ApiModel(description = "Container for security deposit or holdback amount details, including currency and value representations")
 
-public class UnifiedriskAcquirerMerchantAccountSecurityAmount {
+public class UnifiedriskAcquirerMerchantAccountSecurityAmount extends ModelExtensions {
   @SerializedName("baseCurrency")
   private String baseCurrency = null;
 
@@ -171,12 +172,15 @@ public class UnifiedriskAcquirerMerchantAccountSecurityAmount {
         Objects.equals(this.currency, unifiedriskAcquirerMerchantAccountSecurityAmount.currency) &&
         Objects.equals(this.merchantCurrency, unifiedriskAcquirerMerchantAccountSecurityAmount.merchantCurrency) &&
         Objects.equals(this.merchantValue, unifiedriskAcquirerMerchantAccountSecurityAmount.merchantValue) &&
-        Objects.equals(this.value, unifiedriskAcquirerMerchantAccountSecurityAmount.value);
+        Objects.equals(this.value, unifiedriskAcquirerMerchantAccountSecurityAmount.value) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseCurrency, baseValue, currency, merchantCurrency, merchantValue, value);
+    int hashCode = Objects.hash(baseCurrency, baseValue, currency, merchantCurrency, merchantValue, value);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class UnifiedriskAcquirerMerchantAccountSecurityAmount {
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCurrency").matches() ? "[REDACTED]" : toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantValue").matches() ? "[REDACTED]" : toIndentedString(merchantValue)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class UnifiedriskAcquirerMerchantAccountSecurityAmount {
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(toIndentedString(merchantValue)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

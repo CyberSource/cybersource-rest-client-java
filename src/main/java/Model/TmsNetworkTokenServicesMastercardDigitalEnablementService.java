@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsNetworkTokenServicesMastercardDigitalEnablementService
  */
 
-public class TmsNetworkTokenServicesMastercardDigitalEnablementService {
+public class TmsNetworkTokenServicesMastercardDigitalEnablementService extends ModelExtensions {
   @SerializedName("enableService")
   private Boolean enableService = null;
 
@@ -104,12 +105,15 @@ public class TmsNetworkTokenServicesMastercardDigitalEnablementService {
     TmsNetworkTokenServicesMastercardDigitalEnablementService tmsNetworkTokenServicesMastercardDigitalEnablementService = (TmsNetworkTokenServicesMastercardDigitalEnablementService) o;
     return Objects.equals(this.enableService, tmsNetworkTokenServicesMastercardDigitalEnablementService.enableService) &&
         Objects.equals(this.enableTransactionalTokens, tmsNetworkTokenServicesMastercardDigitalEnablementService.enableTransactionalTokens) &&
-        Objects.equals(this.tokenRequestorId, tmsNetworkTokenServicesMastercardDigitalEnablementService.tokenRequestorId);
+        Objects.equals(this.tokenRequestorId, tmsNetworkTokenServicesMastercardDigitalEnablementService.tokenRequestorId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enableService, enableTransactionalTokens, tokenRequestorId);
+    int hashCode = Objects.hash(enableService, enableTransactionalTokens, tokenRequestorId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class TmsNetworkTokenServicesMastercardDigitalEnablementService {
     if (enableService != null) sb.append("    enableService: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableService").matches() ? "[REDACTED]" : toIndentedString(enableService)).append("\n");
     if (enableTransactionalTokens != null) sb.append("    enableTransactionalTokens: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableTransactionalTokens").matches() ? "[REDACTED]" : toIndentedString(enableTransactionalTokens)).append("\n");
     if (tokenRequestorId != null) sb.append("    tokenRequestorId: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenRequestorId").matches() ? "[REDACTED]" : toIndentedString(tokenRequestorId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class TmsNetworkTokenServicesMastercardDigitalEnablementService {
     if (enableService != null) sb.append("    enableService: ").append(toIndentedString(enableService)).append("\n");
     if (enableTransactionalTokens != null) sb.append("    enableTransactionalTokens: ").append(toIndentedString(enableTransactionalTokens)).append("\n");
     if (tokenRequestorId != null) sb.append("    tokenRequestorId: ").append(toIndentedString(tokenRequestorId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePointOfSaleInformationEmv
  */
 
-public class PtsV2PaymentsPost201ResponsePointOfSaleInformationEmv {
+public class PtsV2PaymentsPost201ResponsePointOfSaleInformationEmv extends ModelExtensions {
   @SerializedName("tags")
   private String tags = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsPost201ResponsePointOfSaleInformationEmv {
     PtsV2PaymentsPost201ResponsePointOfSaleInformationEmv ptsV2PaymentsPost201ResponsePointOfSaleInformationEmv = (PtsV2PaymentsPost201ResponsePointOfSaleInformationEmv) o;
     return Objects.equals(this.tags, ptsV2PaymentsPost201ResponsePointOfSaleInformationEmv.tags) &&
         Objects.equals(this.chipValidationType, ptsV2PaymentsPost201ResponsePointOfSaleInformationEmv.chipValidationType) &&
-        Objects.equals(this.chipValidationResult, ptsV2PaymentsPost201ResponsePointOfSaleInformationEmv.chipValidationResult);
+        Objects.equals(this.chipValidationResult, ptsV2PaymentsPost201ResponsePointOfSaleInformationEmv.chipValidationResult) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tags, chipValidationType, chipValidationResult);
+    int hashCode = Objects.hash(tags, chipValidationType, chipValidationResult);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsPost201ResponsePointOfSaleInformationEmv {
     if (tags != null) sb.append("    tags: ").append(SENSITIVE_FIELD_PATTERN.matcher("tags").matches() ? "[REDACTED]" : toIndentedString(tags)).append("\n");
     if (chipValidationType != null) sb.append("    chipValidationType: ").append(SENSITIVE_FIELD_PATTERN.matcher("chipValidationType").matches() ? "[REDACTED]" : toIndentedString(chipValidationType)).append("\n");
     if (chipValidationResult != null) sb.append("    chipValidationResult: ").append(SENSITIVE_FIELD_PATTERN.matcher("chipValidationResult").matches() ? "[REDACTED]" : toIndentedString(chipValidationResult)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsPost201ResponsePointOfSaleInformationEmv {
     if (tags != null) sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     if (chipValidationType != null) sb.append("    chipValidationType: ").append(toIndentedString(chipValidationType)).append("\n");
     if (chipValidationResult != null) sb.append("    chipValidationResult: ").append(toIndentedString(chipValidationResult)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

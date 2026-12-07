@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * This information is sent to the issuer as part of network token enrollment and is not stored under the Instrument Identifier. 
  */
 @ApiModel(description = "This information is sent to the issuer as part of network token enrollment and is not stored under the Instrument Identifier. ")
 
-public class TmsEmbeddedInstrumentIdentifierBillTo {
+public class TmsEmbeddedInstrumentIdentifierBillTo extends ModelExtensions {
   @SerializedName("address1")
   private String address1 = null;
 
@@ -193,12 +194,15 @@ public class TmsEmbeddedInstrumentIdentifierBillTo {
         Objects.equals(this.administrativeArea, tmsEmbeddedInstrumentIdentifierBillTo.administrativeArea) &&
         Objects.equals(this.postalCode, tmsEmbeddedInstrumentIdentifierBillTo.postalCode) &&
         Objects.equals(this.country, tmsEmbeddedInstrumentIdentifierBillTo.country) &&
-        Objects.equals(this.email, tmsEmbeddedInstrumentIdentifierBillTo.email);
+        Objects.equals(this.email, tmsEmbeddedInstrumentIdentifierBillTo.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address1, address2, locality, administrativeArea, postalCode, country, email);
+    int hashCode = Objects.hash(address1, address2, locality, administrativeArea, postalCode, country, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class TmsEmbeddedInstrumentIdentifierBillTo {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class TmsEmbeddedInstrumentIdentifierBillTo {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

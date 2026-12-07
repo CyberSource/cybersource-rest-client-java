@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation
  */
 
-public class PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation {
+public class PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation extends ModelExtensions {
   @SerializedName("terminalId")
   private String terminalId = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation {
     }
     PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation ptsV2PaymentsCapturesPost201ResponsePointOfSaleInformation = (PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation) o;
     return Objects.equals(this.terminalId, ptsV2PaymentsCapturesPost201ResponsePointOfSaleInformation.terminalId) &&
-        Objects.equals(this.encryptedKeyId, ptsV2PaymentsCapturesPost201ResponsePointOfSaleInformation.encryptedKeyId);
+        Objects.equals(this.encryptedKeyId, ptsV2PaymentsCapturesPost201ResponsePointOfSaleInformation.encryptedKeyId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(terminalId, encryptedKeyId);
+    int hashCode = Objects.hash(terminalId, encryptedKeyId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation {
     
     if (terminalId != null) sb.append("    terminalId: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalId").matches() ? "[REDACTED]" : toIndentedString(terminalId)).append("\n");
     if (encryptedKeyId != null) sb.append("    encryptedKeyId: ").append(SENSITIVE_FIELD_PATTERN.matcher("encryptedKeyId").matches() ? "[REDACTED]" : toIndentedString(encryptedKeyId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation {
     
     if (terminalId != null) sb.append("    terminalId: ").append(toIndentedString(terminalId)).append("\n");
     if (encryptedKeyId != null) sb.append("    encryptedKeyId: ").append(toIndentedString(encryptedKeyId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

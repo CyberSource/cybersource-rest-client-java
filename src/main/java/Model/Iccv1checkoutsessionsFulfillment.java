@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Optional. Fulfillment method and delivery destination for this session.
  */
 @ApiModel(description = "Optional. Fulfillment method and delivery destination for this session.")
 
-public class Iccv1checkoutsessionsFulfillment {
+public class Iccv1checkoutsessionsFulfillment extends ModelExtensions {
   @SerializedName("methods")
   private List<Iccv1checkoutsessionsFulfillmentMethods> methods = null;
 
@@ -72,12 +73,15 @@ public class Iccv1checkoutsessionsFulfillment {
       return false;
     }
     Iccv1checkoutsessionsFulfillment iccv1checkoutsessionsFulfillment = (Iccv1checkoutsessionsFulfillment) o;
-    return Objects.equals(this.methods, iccv1checkoutsessionsFulfillment.methods);
+    return Objects.equals(this.methods, iccv1checkoutsessionsFulfillment.methods) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(methods);
+    int hashCode = Objects.hash(methods);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -105,6 +109,7 @@ public class Iccv1checkoutsessionsFulfillment {
     sb.append("class Iccv1checkoutsessionsFulfillment {\n");
     
     if (methods != null) sb.append("    methods: ").append(SENSITIVE_FIELD_PATTERN.matcher("methods").matches() ? "[REDACTED]" : toIndentedString(methods)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -124,6 +129,7 @@ public class Iccv1checkoutsessionsFulfillment {
     sb.append("class Iccv1checkoutsessionsFulfillment {\n");
     
     if (methods != null) sb.append("    methods: ").append(toIndentedString(methods)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Rbsv1subscriptionsidOrderInformationAmountDetails
  */
 
-public class Rbsv1subscriptionsidOrderInformationAmountDetails {
+public class Rbsv1subscriptionsidOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("billingAmount")
   private String billingAmount = null;
 
@@ -105,12 +106,15 @@ public class Rbsv1subscriptionsidOrderInformationAmountDetails {
     Rbsv1subscriptionsidOrderInformationAmountDetails rbsv1subscriptionsidOrderInformationAmountDetails = (Rbsv1subscriptionsidOrderInformationAmountDetails) o;
     return Objects.equals(this.billingAmount, rbsv1subscriptionsidOrderInformationAmountDetails.billingAmount) &&
         Objects.equals(this.setupFee, rbsv1subscriptionsidOrderInformationAmountDetails.setupFee) &&
-        Objects.equals(this.surcharge, rbsv1subscriptionsidOrderInformationAmountDetails.surcharge);
+        Objects.equals(this.surcharge, rbsv1subscriptionsidOrderInformationAmountDetails.surcharge) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billingAmount, setupFee, surcharge);
+    int hashCode = Objects.hash(billingAmount, setupFee, surcharge);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Rbsv1subscriptionsidOrderInformationAmountDetails {
     if (billingAmount != null) sb.append("    billingAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingAmount").matches() ? "[REDACTED]" : toIndentedString(billingAmount)).append("\n");
     if (setupFee != null) sb.append("    setupFee: ").append(SENSITIVE_FIELD_PATTERN.matcher("setupFee").matches() ? "[REDACTED]" : toIndentedString(setupFee)).append("\n");
     if (surcharge != null) sb.append("    surcharge: ").append(SENSITIVE_FIELD_PATTERN.matcher("surcharge").matches() ? "[REDACTED]" : toIndentedString(surcharge)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Rbsv1subscriptionsidOrderInformationAmountDetails {
     if (billingAmount != null) sb.append("    billingAmount: ").append(toIndentedString(billingAmount)).append("\n");
     if (setupFee != null) sb.append("    setupFee: ").append(toIndentedString(setupFee)).append("\n");
     if (surcharge != null) sb.append("    surcharge: ").append(toIndentedString(surcharge)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

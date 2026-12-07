@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains link specific detail.
  */
 @ApiModel(description = "Contains link specific detail.")
 
-public class Iplv2paymentlinksPurchaseInformation {
+public class Iplv2paymentlinksPurchaseInformation extends ModelExtensions {
   @SerializedName("purchaseNumber")
   private String purchaseNumber = null;
 
@@ -150,12 +151,15 @@ public class Iplv2paymentlinksPurchaseInformation {
         Objects.equals(this.transactionReferenceNumber, iplv2paymentlinksPurchaseInformation.transactionReferenceNumber) &&
         Objects.equals(this.expirationDate, iplv2paymentlinksPurchaseInformation.expirationDate) &&
         Objects.equals(this.expirationAmount, iplv2paymentlinksPurchaseInformation.expirationAmount) &&
-        Objects.equals(this.expirationQuantity, iplv2paymentlinksPurchaseInformation.expirationQuantity);
+        Objects.equals(this.expirationQuantity, iplv2paymentlinksPurchaseInformation.expirationQuantity) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(purchaseNumber, transactionReferenceNumber, expirationDate, expirationAmount, expirationQuantity);
+    int hashCode = Objects.hash(purchaseNumber, transactionReferenceNumber, expirationDate, expirationAmount, expirationQuantity);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class Iplv2paymentlinksPurchaseInformation {
     if (expirationDate != null) sb.append("    expirationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationDate").matches() ? "[REDACTED]" : toIndentedString(expirationDate)).append("\n");
     if (expirationAmount != null) sb.append("    expirationAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationAmount").matches() ? "[REDACTED]" : toIndentedString(expirationAmount)).append("\n");
     if (expirationQuantity != null) sb.append("    expirationQuantity: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationQuantity").matches() ? "[REDACTED]" : toIndentedString(expirationQuantity)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class Iplv2paymentlinksPurchaseInformation {
     if (expirationDate != null) sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
     if (expirationAmount != null) sb.append("    expirationAmount: ").append(toIndentedString(expirationAmount)).append("\n");
     if (expirationQuantity != null) sb.append("    expirationQuantity: ").append(toIndentedString(expirationQuantity)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

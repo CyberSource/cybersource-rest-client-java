@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Identifies a risk profile.
  */
 @ApiModel(description = "Identifies a risk profile.")
 
-public class Ptsv2paymentsRiskInformationProfile {
+public class Ptsv2paymentsRiskInformationProfile extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -61,12 +62,15 @@ public class Ptsv2paymentsRiskInformationProfile {
       return false;
     }
     Ptsv2paymentsRiskInformationProfile ptsv2paymentsRiskInformationProfile = (Ptsv2paymentsRiskInformationProfile) o;
-    return Objects.equals(this.name, ptsv2paymentsRiskInformationProfile.name);
+    return Objects.equals(this.name, ptsv2paymentsRiskInformationProfile.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name);
+    int hashCode = Objects.hash(name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv2paymentsRiskInformationProfile {
     sb.append("class Ptsv2paymentsRiskInformationProfile {\n");
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv2paymentsRiskInformationProfile {
     sb.append("class Ptsv2paymentsRiskInformationProfile {\n");
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

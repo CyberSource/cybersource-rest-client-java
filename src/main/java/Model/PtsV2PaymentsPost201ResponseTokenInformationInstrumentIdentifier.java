@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier
  */
 
-public class PtsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier {
+public class PtsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier {
     }
     PtsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier ptsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier = (PtsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier) o;
     return Objects.equals(this.id, ptsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier.id) &&
-        Objects.equals(this.state, ptsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier.state);
+        Objects.equals(this.state, ptsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier.state) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, state);
+    int hashCode = Objects.hash(id, state);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier {
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (state != null) sb.append("    state: ").append(SENSITIVE_FIELD_PATTERN.matcher("state").matches() ? "[REDACTED]" : toIndentedString(state)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsPost201ResponseTokenInformationInstrumentIdentifier {
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (state != null) sb.append("    state: ").append(toIndentedString(state)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

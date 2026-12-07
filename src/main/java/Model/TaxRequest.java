@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TaxRequest
  */
 
-public class TaxRequest {
+public class TaxRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Vasv2taxClientReferenceInformation clientReferenceInformation = null;
 
@@ -153,12 +154,15 @@ public class TaxRequest {
         Objects.equals(this.taxInformation, taxRequest.taxInformation) &&
         Objects.equals(this.orderInformation, taxRequest.orderInformation) &&
         Objects.equals(this.merchantInformation, taxRequest.merchantInformation) &&
-        Objects.equals(this.buyerInformation, taxRequest.buyerInformation);
+        Objects.equals(this.buyerInformation, taxRequest.buyerInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, taxInformation, orderInformation, merchantInformation, buyerInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, taxInformation, orderInformation, merchantInformation, buyerInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class TaxRequest {
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerInformation").matches() ? "[REDACTED]" : toIndentedString(buyerInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class TaxRequest {
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(toIndentedString(buyerInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

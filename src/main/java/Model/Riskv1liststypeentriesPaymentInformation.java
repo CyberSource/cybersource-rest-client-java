@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains the payment data for updating in List Management.
  */
 @ApiModel(description = "Contains the payment data for updating in List Management.")
 
-public class Riskv1liststypeentriesPaymentInformation {
+public class Riskv1liststypeentriesPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Riskv1liststypeentriesPaymentInformationCard card = null;
 
@@ -85,12 +86,15 @@ public class Riskv1liststypeentriesPaymentInformation {
     }
     Riskv1liststypeentriesPaymentInformation riskv1liststypeentriesPaymentInformation = (Riskv1liststypeentriesPaymentInformation) o;
     return Objects.equals(this.card, riskv1liststypeentriesPaymentInformation.card) &&
-        Objects.equals(this.bank, riskv1liststypeentriesPaymentInformation.bank);
+        Objects.equals(this.bank, riskv1liststypeentriesPaymentInformation.bank) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, bank);
+    int hashCode = Objects.hash(card, bank);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -119,6 +123,7 @@ public class Riskv1liststypeentriesPaymentInformation {
     
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
     if (bank != null) sb.append("    bank: ").append(SENSITIVE_FIELD_PATTERN.matcher("bank").matches() ? "[REDACTED]" : toIndentedString(bank)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -139,6 +144,7 @@ public class Riskv1liststypeentriesPaymentInformation {
     
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
     if (bank != null) sb.append("    bank: ").append(toIndentedString(bank)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

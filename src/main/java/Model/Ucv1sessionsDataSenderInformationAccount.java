@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataSenderInformationAccount
  */
 
-public class Ucv1sessionsDataSenderInformationAccount {
+public class Ucv1sessionsDataSenderInformationAccount extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -82,12 +83,15 @@ public class Ucv1sessionsDataSenderInformationAccount {
     }
     Ucv1sessionsDataSenderInformationAccount ucv1sessionsDataSenderInformationAccount = (Ucv1sessionsDataSenderInformationAccount) o;
     return Objects.equals(this.number, ucv1sessionsDataSenderInformationAccount.number) &&
-        Objects.equals(this.fundsSource, ucv1sessionsDataSenderInformationAccount.fundsSource);
+        Objects.equals(this.fundsSource, ucv1sessionsDataSenderInformationAccount.fundsSource) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, fundsSource);
+    int hashCode = Objects.hash(number, fundsSource);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ucv1sessionsDataSenderInformationAccount {
     
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
     if (fundsSource != null) sb.append("    fundsSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("fundsSource").matches() ? "[REDACTED]" : toIndentedString(fundsSource)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ucv1sessionsDataSenderInformationAccount {
     
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
     if (fundsSource != null) sb.append("    fundsSource: ").append(toIndentedString(fundsSource)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

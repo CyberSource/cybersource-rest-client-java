@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseMerchantInformation
  */
 
-public class PtsV2PaymentsPost201ResponseMerchantInformation {
+public class PtsV2PaymentsPost201ResponseMerchantInformation extends ModelExtensions {
   @SerializedName("merchantName")
   private String merchantName = null;
 
@@ -127,12 +128,15 @@ public class PtsV2PaymentsPost201ResponseMerchantInformation {
     return Objects.equals(this.merchantName, ptsV2PaymentsPost201ResponseMerchantInformation.merchantName) &&
         Objects.equals(this.merchantDescriptor, ptsV2PaymentsPost201ResponseMerchantInformation.merchantDescriptor) &&
         Objects.equals(this.categoryCode, ptsV2PaymentsPost201ResponseMerchantInformation.categoryCode) &&
-        Objects.equals(this.returnUrl, ptsV2PaymentsPost201ResponseMerchantInformation.returnUrl);
+        Objects.equals(this.returnUrl, ptsV2PaymentsPost201ResponseMerchantInformation.returnUrl) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantName, merchantDescriptor, categoryCode, returnUrl);
+    int hashCode = Objects.hash(merchantName, merchantDescriptor, categoryCode, returnUrl);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class PtsV2PaymentsPost201ResponseMerchantInformation {
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
     if (categoryCode != null) sb.append("    categoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("categoryCode").matches() ? "[REDACTED]" : toIndentedString(categoryCode)).append("\n");
     if (returnUrl != null) sb.append("    returnUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("returnUrl").matches() ? "[REDACTED]" : toIndentedString(returnUrl)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class PtsV2PaymentsPost201ResponseMerchantInformation {
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
     if (categoryCode != null) sb.append("    categoryCode: ").append(toIndentedString(categoryCode)).append("\n");
     if (returnUrl != null) sb.append("    returnUrl: ").append(toIndentedString(returnUrl)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

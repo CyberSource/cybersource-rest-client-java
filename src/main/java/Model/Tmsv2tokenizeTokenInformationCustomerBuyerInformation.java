@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizeTokenInformationCustomerBuyerInformation
  */
 
-public class Tmsv2tokenizeTokenInformationCustomerBuyerInformation {
+public class Tmsv2tokenizeTokenInformationCustomerBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerID")
   private String merchantCustomerID = null;
 
@@ -82,12 +83,15 @@ public class Tmsv2tokenizeTokenInformationCustomerBuyerInformation {
     }
     Tmsv2tokenizeTokenInformationCustomerBuyerInformation tmsv2tokenizeTokenInformationCustomerBuyerInformation = (Tmsv2tokenizeTokenInformationCustomerBuyerInformation) o;
     return Objects.equals(this.merchantCustomerID, tmsv2tokenizeTokenInformationCustomerBuyerInformation.merchantCustomerID) &&
-        Objects.equals(this.email, tmsv2tokenizeTokenInformationCustomerBuyerInformation.email);
+        Objects.equals(this.email, tmsv2tokenizeTokenInformationCustomerBuyerInformation.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerID, email);
+    int hashCode = Objects.hash(merchantCustomerID, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Tmsv2tokenizeTokenInformationCustomerBuyerInformation {
     
     if (merchantCustomerID != null) sb.append("    merchantCustomerID: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCustomerID").matches() ? "[REDACTED]" : toIndentedString(merchantCustomerID)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Tmsv2tokenizeTokenInformationCustomerBuyerInformation {
     
     if (merchantCustomerID != null) sb.append("    merchantCustomerID: ").append(toIndentedString(merchantCustomerID)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

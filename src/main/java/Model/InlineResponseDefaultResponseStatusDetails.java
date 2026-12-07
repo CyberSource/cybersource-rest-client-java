@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponseDefaultResponseStatusDetails
  */
 
-public class InlineResponseDefaultResponseStatusDetails {
+public class InlineResponseDefaultResponseStatusDetails extends ModelExtensions {
   @SerializedName("location")
   private String location = null;
 
@@ -82,12 +83,15 @@ public class InlineResponseDefaultResponseStatusDetails {
     }
     InlineResponseDefaultResponseStatusDetails inlineResponseDefaultResponseStatusDetails = (InlineResponseDefaultResponseStatusDetails) o;
     return Objects.equals(this.location, inlineResponseDefaultResponseStatusDetails.location) &&
-        Objects.equals(this.message, inlineResponseDefaultResponseStatusDetails.message);
+        Objects.equals(this.message, inlineResponseDefaultResponseStatusDetails.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(location, message);
+    int hashCode = Objects.hash(location, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class InlineResponseDefaultResponseStatusDetails {
     
     if (location != null) sb.append("    location: ").append(SENSITIVE_FIELD_PATTERN.matcher("location").matches() ? "[REDACTED]" : toIndentedString(location)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class InlineResponseDefaultResponseStatusDetails {
     
     if (location != null) sb.append("    location: ").append(toIndentedString(location)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

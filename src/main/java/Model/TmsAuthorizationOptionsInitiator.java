@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsAuthorizationOptionsInitiator
  */
 
-public class TmsAuthorizationOptionsInitiator {
+public class TmsAuthorizationOptionsInitiator extends ModelExtensions {
   @SerializedName("merchantInitiatedTransaction")
   private TmsAuthorizationOptionsInitiatorMerchantInitiatedTransaction merchantInitiatedTransaction = null;
 
@@ -61,12 +62,15 @@ public class TmsAuthorizationOptionsInitiator {
       return false;
     }
     TmsAuthorizationOptionsInitiator tmsAuthorizationOptionsInitiator = (TmsAuthorizationOptionsInitiator) o;
-    return Objects.equals(this.merchantInitiatedTransaction, tmsAuthorizationOptionsInitiator.merchantInitiatedTransaction);
+    return Objects.equals(this.merchantInitiatedTransaction, tmsAuthorizationOptionsInitiator.merchantInitiatedTransaction) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantInitiatedTransaction);
+    int hashCode = Objects.hash(merchantInitiatedTransaction);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TmsAuthorizationOptionsInitiator {
     sb.append("class TmsAuthorizationOptionsInitiator {\n");
     
     if (merchantInitiatedTransaction != null) sb.append("    merchantInitiatedTransaction: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInitiatedTransaction").matches() ? "[REDACTED]" : toIndentedString(merchantInitiatedTransaction)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TmsAuthorizationOptionsInitiator {
     sb.append("class TmsAuthorizationOptionsInitiator {\n");
     
     if (merchantInitiatedTransaction != null) sb.append("    merchantInitiatedTransaction: ").append(toIndentedString(merchantInitiatedTransaction)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

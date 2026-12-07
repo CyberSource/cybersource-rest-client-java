@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostTokenizeRequest
  */
 
-public class PostTokenizeRequest {
+public class PostTokenizeRequest extends ModelExtensions {
   @SerializedName("processingInformation")
   private Tmsv2tokenizeProcessingInformation processingInformation = null;
 
@@ -84,12 +85,15 @@ public class PostTokenizeRequest {
     }
     PostTokenizeRequest postTokenizeRequest = (PostTokenizeRequest) o;
     return Objects.equals(this.processingInformation, postTokenizeRequest.processingInformation) &&
-        Objects.equals(this.tokenInformation, postTokenizeRequest.tokenInformation);
+        Objects.equals(this.tokenInformation, postTokenizeRequest.tokenInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processingInformation, tokenInformation);
+    int hashCode = Objects.hash(processingInformation, tokenInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PostTokenizeRequest {
     
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenInformation").matches() ? "[REDACTED]" : toIndentedString(tokenInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PostTokenizeRequest {
     
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(toIndentedString(tokenInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

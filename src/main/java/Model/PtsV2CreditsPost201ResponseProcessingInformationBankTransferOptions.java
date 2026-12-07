@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions
  */
 
-public class PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions {
+public class PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions extends ModelExtensions {
   @SerializedName("settlementMethod")
   private String settlementMethod = null;
 
@@ -60,12 +61,15 @@ public class PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions
       return false;
     }
     PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions ptsV2CreditsPost201ResponseProcessingInformationBankTransferOptions = (PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions) o;
-    return Objects.equals(this.settlementMethod, ptsV2CreditsPost201ResponseProcessingInformationBankTransferOptions.settlementMethod);
+    return Objects.equals(this.settlementMethod, ptsV2CreditsPost201ResponseProcessingInformationBankTransferOptions.settlementMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(settlementMethod);
+    int hashCode = Objects.hash(settlementMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions
     sb.append("class PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions {\n");
     
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementMethod").matches() ? "[REDACTED]" : toIndentedString(settlementMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions
     sb.append("class PtsV2CreditsPost201ResponseProcessingInformationBankTransferOptions {\n");
     
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(toIndentedString(settlementMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

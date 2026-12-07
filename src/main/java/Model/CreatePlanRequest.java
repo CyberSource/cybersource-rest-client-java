@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreatePlanRequest
  */
 
-public class CreatePlanRequest {
+public class CreatePlanRequest extends ModelExtensions {
   @SerializedName("planInformation")
   private Rbsv1plansPlanInformation planInformation = null;
 
@@ -84,12 +85,15 @@ public class CreatePlanRequest {
     }
     CreatePlanRequest createPlanRequest = (CreatePlanRequest) o;
     return Objects.equals(this.planInformation, createPlanRequest.planInformation) &&
-        Objects.equals(this.orderInformation, createPlanRequest.orderInformation);
+        Objects.equals(this.orderInformation, createPlanRequest.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(planInformation, orderInformation);
+    int hashCode = Objects.hash(planInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class CreatePlanRequest {
     
     if (planInformation != null) sb.append("    planInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("planInformation").matches() ? "[REDACTED]" : toIndentedString(planInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class CreatePlanRequest {
     
     if (planInformation != null) sb.append("    planInformation: ").append(toIndentedString(planInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

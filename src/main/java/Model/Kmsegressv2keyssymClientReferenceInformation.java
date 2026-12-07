@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Object for client references.
  */
 @ApiModel(description = "Object for client references.")
 
-public class Kmsegressv2keyssymClientReferenceInformation {
+public class Kmsegressv2keyssymClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -61,12 +62,15 @@ public class Kmsegressv2keyssymClientReferenceInformation {
       return false;
     }
     Kmsegressv2keyssymClientReferenceInformation kmsegressv2keyssymClientReferenceInformation = (Kmsegressv2keyssymClientReferenceInformation) o;
-    return Objects.equals(this.code, kmsegressv2keyssymClientReferenceInformation.code);
+    return Objects.equals(this.code, kmsegressv2keyssymClientReferenceInformation.code) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code);
+    int hashCode = Objects.hash(code);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Kmsegressv2keyssymClientReferenceInformation {
     sb.append("class Kmsegressv2keyssymClientReferenceInformation {\n");
     
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Kmsegressv2keyssymClientReferenceInformation {
     sb.append("class Kmsegressv2keyssymClientReferenceInformation {\n");
     
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

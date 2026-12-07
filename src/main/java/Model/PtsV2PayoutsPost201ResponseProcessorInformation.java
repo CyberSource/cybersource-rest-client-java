@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PayoutsPost201ResponseProcessorInformation
  */
 
-public class PtsV2PayoutsPost201ResponseProcessorInformation {
+public class PtsV2PayoutsPost201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("approvalCode")
   private String approvalCode = null;
 
@@ -263,12 +264,15 @@ public class PtsV2PayoutsPost201ResponseProcessorInformation {
         Objects.equals(this.avs, ptsV2PayoutsPost201ResponseProcessorInformation.avs) &&
         Objects.equals(this.customer, ptsV2PayoutsPost201ResponseProcessorInformation.customer) &&
         Objects.equals(this.electronicVerificationResults, ptsV2PayoutsPost201ResponseProcessorInformation.electronicVerificationResults) &&
-        Objects.equals(this.cardVerification, ptsV2PayoutsPost201ResponseProcessorInformation.cardVerification);
+        Objects.equals(this.cardVerification, ptsV2PayoutsPost201ResponseProcessorInformation.cardVerification) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(approvalCode, responseCode, transactionId, systemTraceAuditNumber, responseCodeSource, merchantAdvice, avs, customer, electronicVerificationResults, cardVerification);
+    int hashCode = Objects.hash(approvalCode, responseCode, transactionId, systemTraceAuditNumber, responseCodeSource, merchantAdvice, avs, customer, electronicVerificationResults, cardVerification);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -305,6 +309,7 @@ public class PtsV2PayoutsPost201ResponseProcessorInformation {
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
     if (electronicVerificationResults != null) sb.append("    electronicVerificationResults: ").append(SENSITIVE_FIELD_PATTERN.matcher("electronicVerificationResults").matches() ? "[REDACTED]" : toIndentedString(electronicVerificationResults)).append("\n");
     if (cardVerification != null) sb.append("    cardVerification: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardVerification").matches() ? "[REDACTED]" : toIndentedString(cardVerification)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -333,6 +338,7 @@ public class PtsV2PayoutsPost201ResponseProcessorInformation {
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
     if (electronicVerificationResults != null) sb.append("    electronicVerificationResults: ").append(toIndentedString(electronicVerificationResults)).append("\n");
     if (cardVerification != null) sb.append("    cardVerification: ").append(toIndentedString(cardVerification)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

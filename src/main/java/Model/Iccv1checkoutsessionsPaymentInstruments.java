@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single payment instrument used to complete a UCP checkout.
  */
 @ApiModel(description = "A single payment instrument used to complete a UCP checkout.")
 
-public class Iccv1checkoutsessionsPaymentInstruments {
+public class Iccv1checkoutsessionsPaymentInstruments extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -261,12 +262,15 @@ public class Iccv1checkoutsessionsPaymentInstruments {
         Objects.equals(this.token, iccv1checkoutsessionsPaymentInstruments.token) &&
         Objects.equals(this.credential, iccv1checkoutsessionsPaymentInstruments.credential) &&
         Objects.equals(this.billingAddress, iccv1checkoutsessionsPaymentInstruments.billingAddress) &&
-        Objects.equals(this.selected, iccv1checkoutsessionsPaymentInstruments.selected);
+        Objects.equals(this.selected, iccv1checkoutsessionsPaymentInstruments.selected) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, handlerId, handlerName, brand, lastDigits, token, credential, billingAddress, selected);
+    int hashCode = Objects.hash(id, type, handlerId, handlerName, brand, lastDigits, token, credential, billingAddress, selected);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -303,6 +307,7 @@ public class Iccv1checkoutsessionsPaymentInstruments {
     if (credential != null) sb.append("    credential: ").append(SENSITIVE_FIELD_PATTERN.matcher("credential").matches() ? "[REDACTED]" : toIndentedString(credential)).append("\n");
     if (billingAddress != null) sb.append("    billingAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingAddress").matches() ? "[REDACTED]" : toIndentedString(billingAddress)).append("\n");
     if (selected != null) sb.append("    selected: ").append(SENSITIVE_FIELD_PATTERN.matcher("selected").matches() ? "[REDACTED]" : toIndentedString(selected)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -331,6 +336,7 @@ public class Iccv1checkoutsessionsPaymentInstruments {
     if (credential != null) sb.append("    credential: ").append(toIndentedString(credential)).append("\n");
     if (billingAddress != null) sb.append("    billingAddress: ").append(toIndentedString(billingAddress)).append("\n");
     if (selected != null) sb.append("    selected: ").append(toIndentedString(selected)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

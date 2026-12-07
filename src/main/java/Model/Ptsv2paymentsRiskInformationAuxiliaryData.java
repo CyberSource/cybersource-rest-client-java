@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains auxiliary key-value pairs.
  */
 @ApiModel(description = "Contains auxiliary key-value pairs.")
 
-public class Ptsv2paymentsRiskInformationAuxiliaryData {
+public class Ptsv2paymentsRiskInformationAuxiliaryData extends ModelExtensions {
   @SerializedName("key")
   private String key = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2paymentsRiskInformationAuxiliaryData {
     }
     Ptsv2paymentsRiskInformationAuxiliaryData ptsv2paymentsRiskInformationAuxiliaryData = (Ptsv2paymentsRiskInformationAuxiliaryData) o;
     return Objects.equals(this.key, ptsv2paymentsRiskInformationAuxiliaryData.key) &&
-        Objects.equals(this.value, ptsv2paymentsRiskInformationAuxiliaryData.value);
+        Objects.equals(this.value, ptsv2paymentsRiskInformationAuxiliaryData.value) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, value);
+    int hashCode = Objects.hash(key, value);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2paymentsRiskInformationAuxiliaryData {
     
     if (key != null) sb.append("    key: ").append(SENSITIVE_FIELD_PATTERN.matcher("key").matches() ? "[REDACTED]" : toIndentedString(key)).append("\n");
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2paymentsRiskInformationAuxiliaryData {
     
     if (key != null) sb.append("    key: ").append(toIndentedString(key)).append("\n");
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

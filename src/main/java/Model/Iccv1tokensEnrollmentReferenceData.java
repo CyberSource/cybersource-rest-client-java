@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Enrollment Reference Data. Links the enrollment to an existing token reference.
+ * (Required) Enrollment Reference Data. Links the enrollment to an existing token reference.
  */
-@ApiModel(description = "Enrollment Reference Data. Links the enrollment to an existing token reference.")
+@ApiModel(description = "(Required) Enrollment Reference Data. Links the enrollment to an existing token reference.")
 
-public class Iccv1tokensEnrollmentReferenceData {
+public class Iccv1tokensEnrollmentReferenceData extends ModelExtensions {
   @SerializedName("enrollmentReferenceType")
   private String enrollmentReferenceType = null;
 
@@ -42,10 +43,10 @@ public class Iccv1tokensEnrollmentReferenceData {
   }
 
    /**
-   * Type of Enrollment Reference Data.
+   * (Required) Type of Enrollment Reference Data.
    * @return enrollmentReferenceType
   **/
-  @ApiModelProperty(required = true, value = "Type of Enrollment Reference Data.")
+  @ApiModelProperty(required = true, value = "(Required) Type of Enrollment Reference Data.")
   public String getEnrollmentReferenceType() {
     return enrollmentReferenceType;
   }
@@ -60,10 +61,10 @@ public class Iccv1tokensEnrollmentReferenceData {
   }
 
    /**
-   * Provider of Enrollment Reference Data.
+   * (Optional) Provider of Enrollment Reference Data.
    * @return enrollmentReferenceProvider
   **/
-  @ApiModelProperty(value = "Provider of Enrollment Reference Data.")
+  @ApiModelProperty(value = "(Optional) Provider of Enrollment Reference Data.")
   public String getEnrollmentReferenceProvider() {
     return enrollmentReferenceProvider;
   }
@@ -83,12 +84,15 @@ public class Iccv1tokensEnrollmentReferenceData {
     }
     Iccv1tokensEnrollmentReferenceData iccv1tokensEnrollmentReferenceData = (Iccv1tokensEnrollmentReferenceData) o;
     return Objects.equals(this.enrollmentReferenceType, iccv1tokensEnrollmentReferenceData.enrollmentReferenceType) &&
-        Objects.equals(this.enrollmentReferenceProvider, iccv1tokensEnrollmentReferenceData.enrollmentReferenceProvider);
+        Objects.equals(this.enrollmentReferenceProvider, iccv1tokensEnrollmentReferenceData.enrollmentReferenceProvider) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enrollmentReferenceType, enrollmentReferenceProvider);
+    int hashCode = Objects.hash(enrollmentReferenceType, enrollmentReferenceProvider);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Iccv1tokensEnrollmentReferenceData {
     
     if (enrollmentReferenceType != null) sb.append("    enrollmentReferenceType: ").append(SENSITIVE_FIELD_PATTERN.matcher("enrollmentReferenceType").matches() ? "[REDACTED]" : toIndentedString(enrollmentReferenceType)).append("\n");
     if (enrollmentReferenceProvider != null) sb.append("    enrollmentReferenceProvider: ").append(SENSITIVE_FIELD_PATTERN.matcher("enrollmentReferenceProvider").matches() ? "[REDACTED]" : toIndentedString(enrollmentReferenceProvider)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Iccv1tokensEnrollmentReferenceData {
     
     if (enrollmentReferenceType != null) sb.append("    enrollmentReferenceType: ").append(toIndentedString(enrollmentReferenceType)).append("\n");
     if (enrollmentReferenceProvider != null) sb.append("    enrollmentReferenceProvider: ").append(toIndentedString(enrollmentReferenceProvider)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

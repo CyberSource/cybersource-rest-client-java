@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsRiskInformationBuyerHistory
  */
 
-public class Riskv1decisionsRiskInformationBuyerHistory {
+public class Riskv1decisionsRiskInformationBuyerHistory extends ModelExtensions {
   @SerializedName("customerAccount")
   private RiskInformationBuyerHistoryCustomerAccount customerAccount = null;
 
@@ -238,12 +239,15 @@ public class Riskv1decisionsRiskInformationBuyerHistory {
         Objects.equals(this.paymentAccountHistory, riskv1decisionsRiskInformationBuyerHistory.paymentAccountHistory) &&
         Objects.equals(this.paymentAccountDate, riskv1decisionsRiskInformationBuyerHistory.paymentAccountDate) &&
         Objects.equals(this.transactionCountDay, riskv1decisionsRiskInformationBuyerHistory.transactionCountDay) &&
-        Objects.equals(this.transactionCountYear, riskv1decisionsRiskInformationBuyerHistory.transactionCountYear);
+        Objects.equals(this.transactionCountYear, riskv1decisionsRiskInformationBuyerHistory.transactionCountYear) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerAccount, accountHistory, accountPurchases, addCardAttempts, priorSuspiciousActivity, paymentAccountHistory, paymentAccountDate, transactionCountDay, transactionCountYear);
+    int hashCode = Objects.hash(customerAccount, accountHistory, accountPurchases, addCardAttempts, priorSuspiciousActivity, paymentAccountHistory, paymentAccountDate, transactionCountDay, transactionCountYear);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -279,6 +283,7 @@ public class Riskv1decisionsRiskInformationBuyerHistory {
     if (paymentAccountDate != null) sb.append("    paymentAccountDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountDate").matches() ? "[REDACTED]" : toIndentedString(paymentAccountDate)).append("\n");
     if (transactionCountDay != null) sb.append("    transactionCountDay: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionCountDay").matches() ? "[REDACTED]" : toIndentedString(transactionCountDay)).append("\n");
     if (transactionCountYear != null) sb.append("    transactionCountYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionCountYear").matches() ? "[REDACTED]" : toIndentedString(transactionCountYear)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -306,6 +311,7 @@ public class Riskv1decisionsRiskInformationBuyerHistory {
     if (paymentAccountDate != null) sb.append("    paymentAccountDate: ").append(toIndentedString(paymentAccountDate)).append("\n");
     if (transactionCountDay != null) sb.append("    transactionCountDay: ").append(toIndentedString(transactionCountDay)).append("\n");
     if (transactionCountYear != null) sb.append("    transactionCountYear: ").append(toIndentedString(transactionCountYear)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

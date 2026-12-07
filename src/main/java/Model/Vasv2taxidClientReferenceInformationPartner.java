@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxidClientReferenceInformationPartner
  */
 
-public class Vasv2taxidClientReferenceInformationPartner {
+public class Vasv2taxidClientReferenceInformationPartner extends ModelExtensions {
   @SerializedName("solutionId")
   private String solutionId = null;
 
@@ -82,12 +83,15 @@ public class Vasv2taxidClientReferenceInformationPartner {
     }
     Vasv2taxidClientReferenceInformationPartner vasv2taxidClientReferenceInformationPartner = (Vasv2taxidClientReferenceInformationPartner) o;
     return Objects.equals(this.solutionId, vasv2taxidClientReferenceInformationPartner.solutionId) &&
-        Objects.equals(this.developerId, vasv2taxidClientReferenceInformationPartner.developerId);
+        Objects.equals(this.developerId, vasv2taxidClientReferenceInformationPartner.developerId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(solutionId, developerId);
+    int hashCode = Objects.hash(solutionId, developerId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Vasv2taxidClientReferenceInformationPartner {
     
     if (solutionId != null) sb.append("    solutionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("solutionId").matches() ? "[REDACTED]" : toIndentedString(solutionId)).append("\n");
     if (developerId != null) sb.append("    developerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("developerId").matches() ? "[REDACTED]" : toIndentedString(developerId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Vasv2taxidClientReferenceInformationPartner {
     
     if (solutionId != null) sb.append("    solutionId: ").append(toIndentedString(solutionId)).append("\n");
     if (developerId != null) sb.append("    developerId: ").append(toIndentedString(developerId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

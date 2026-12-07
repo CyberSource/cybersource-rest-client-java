@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Buyer identity information associated with this session.
  */
 @ApiModel(description = "Buyer identity information associated with this session.")
 
-public class UcpCheckoutSessionResponseBuyer {
+public class UcpCheckoutSessionResponseBuyer extends ModelExtensions {
   @SerializedName("full_name")
   private String fullName = null;
 
@@ -83,12 +84,15 @@ public class UcpCheckoutSessionResponseBuyer {
     }
     UcpCheckoutSessionResponseBuyer ucpCheckoutSessionResponseBuyer = (UcpCheckoutSessionResponseBuyer) o;
     return Objects.equals(this.fullName, ucpCheckoutSessionResponseBuyer.fullName) &&
-        Objects.equals(this.email, ucpCheckoutSessionResponseBuyer.email);
+        Objects.equals(this.email, ucpCheckoutSessionResponseBuyer.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fullName, email);
+    int hashCode = Objects.hash(fullName, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class UcpCheckoutSessionResponseBuyer {
     
     if (fullName != null) sb.append("    fullName: ").append(SENSITIVE_FIELD_PATTERN.matcher("fullName").matches() ? "[REDACTED]" : toIndentedString(fullName)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class UcpCheckoutSessionResponseBuyer {
     
     if (fullName != null) sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

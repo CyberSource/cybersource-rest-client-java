@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationTransit
  */
 
-public class Ptsv2paymentsTravelInformationTransit {
+public class Ptsv2paymentsTravelInformationTransit extends ModelExtensions {
   @SerializedName("airline")
   private Ptsv2paymentsTravelInformationTransitAirline airline = null;
 
@@ -61,12 +62,15 @@ public class Ptsv2paymentsTravelInformationTransit {
       return false;
     }
     Ptsv2paymentsTravelInformationTransit ptsv2paymentsTravelInformationTransit = (Ptsv2paymentsTravelInformationTransit) o;
-    return Objects.equals(this.airline, ptsv2paymentsTravelInformationTransit.airline);
+    return Objects.equals(this.airline, ptsv2paymentsTravelInformationTransit.airline) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(airline);
+    int hashCode = Objects.hash(airline);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv2paymentsTravelInformationTransit {
     sb.append("class Ptsv2paymentsTravelInformationTransit {\n");
     
     if (airline != null) sb.append("    airline: ").append(SENSITIVE_FIELD_PATTERN.matcher("airline").matches() ? "[REDACTED]" : toIndentedString(airline)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv2paymentsTravelInformationTransit {
     sb.append("class Ptsv2paymentsTravelInformationTransit {\n");
     
     if (airline != null) sb.append("    airline: ").append(toIndentedString(airline)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

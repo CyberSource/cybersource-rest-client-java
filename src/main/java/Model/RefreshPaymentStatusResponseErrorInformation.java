@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusResponseErrorInformation
  */
 
-public class RefreshPaymentStatusResponseErrorInformation {
+public class RefreshPaymentStatusResponseErrorInformation extends ModelExtensions {
   @SerializedName("reason")
   private String reason = null;
 
@@ -115,12 +116,15 @@ public class RefreshPaymentStatusResponseErrorInformation {
     RefreshPaymentStatusResponseErrorInformation refreshPaymentStatusResponseErrorInformation = (RefreshPaymentStatusResponseErrorInformation) o;
     return Objects.equals(this.reason, refreshPaymentStatusResponseErrorInformation.reason) &&
         Objects.equals(this.message, refreshPaymentStatusResponseErrorInformation.message) &&
-        Objects.equals(this.details, refreshPaymentStatusResponseErrorInformation.details);
+        Objects.equals(this.details, refreshPaymentStatusResponseErrorInformation.details) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason, message, details);
+    int hashCode = Objects.hash(reason, message, details);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -150,6 +154,7 @@ public class RefreshPaymentStatusResponseErrorInformation {
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -171,6 +176,7 @@ public class RefreshPaymentStatusResponseErrorInformation {
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

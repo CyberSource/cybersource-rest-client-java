@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RefreshPaymentStatusResponseProcessorInformation
  */
 
-public class RefreshPaymentStatusResponseProcessorInformation {
+public class RefreshPaymentStatusResponseProcessorInformation extends ModelExtensions {
   @SerializedName("transactionId")
   private String transactionId = null;
 
@@ -238,12 +239,15 @@ public class RefreshPaymentStatusResponseProcessorInformation {
         Objects.equals(this.responseCode, refreshPaymentStatusResponseProcessorInformation.responseCode) &&
         Objects.equals(this.sellerProtection, refreshPaymentStatusResponseProcessorInformation.sellerProtection) &&
         Objects.equals(this.paymentUrl, refreshPaymentStatusResponseProcessorInformation.paymentUrl) &&
-        Objects.equals(this.avs, refreshPaymentStatusResponseProcessorInformation.avs);
+        Objects.equals(this.avs, refreshPaymentStatusResponseProcessorInformation.avs) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, tradeNumber, rawResponse, rawResponseLocal, responseDetails, responseCode, sellerProtection, paymentUrl, avs);
+    int hashCode = Objects.hash(transactionId, tradeNumber, rawResponse, rawResponseLocal, responseDetails, responseCode, sellerProtection, paymentUrl, avs);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -279,6 +283,7 @@ public class RefreshPaymentStatusResponseProcessorInformation {
     if (sellerProtection != null) sb.append("    sellerProtection: ").append(SENSITIVE_FIELD_PATTERN.matcher("sellerProtection").matches() ? "[REDACTED]" : toIndentedString(sellerProtection)).append("\n");
     if (paymentUrl != null) sb.append("    paymentUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentUrl").matches() ? "[REDACTED]" : toIndentedString(paymentUrl)).append("\n");
     if (avs != null) sb.append("    avs: ").append(SENSITIVE_FIELD_PATTERN.matcher("avs").matches() ? "[REDACTED]" : toIndentedString(avs)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -306,6 +311,7 @@ public class RefreshPaymentStatusResponseProcessorInformation {
     if (sellerProtection != null) sb.append("    sellerProtection: ").append(toIndentedString(sellerProtection)).append("\n");
     if (paymentUrl != null) sb.append("    paymentUrl: ").append(toIndentedString(paymentUrl)).append("\n");
     if (avs != null) sb.append("    avs: ").append(toIndentedString(avs)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

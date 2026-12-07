@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskBrowser
  */
 
-public class UnifiedriskBrowser {
+public class UnifiedriskBrowser extends ModelExtensions {
   @SerializedName("cookiesAccepted")
   private String cookiesAccepted = null;
 
@@ -412,12 +413,15 @@ public class UnifiedriskBrowser {
         Objects.equals(this.userAgentBrowserValue, unifiedriskBrowser.userAgentBrowserValue) &&
         Objects.equals(this.userId, unifiedriskBrowser.userId) &&
         Objects.equals(this.httpAcceptLanguage, unifiedriskBrowser.httpAcceptLanguage) &&
-        Objects.equals(this.httpBrowserTimeZone, unifiedriskBrowser.httpBrowserTimeZone);
+        Objects.equals(this.httpBrowserTimeZone, unifiedriskBrowser.httpBrowserTimeZone) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cookiesAccepted, fingerprintSessionId, httpBrowserEmail, userAgent, httpAcceptBrowserValue, httpAcceptContent, httpBrowserLanguage, httpBrowserJavaEnabled, httpBrowserJavaScriptEnabled, httpBrowserColorDepth, httpBrowserScreenHeight, httpBrowserScreenWidth, httpBrowserTimeDifference, userAgentBrowserValue, userId, httpAcceptLanguage, httpBrowserTimeZone);
+    int hashCode = Objects.hash(cookiesAccepted, fingerprintSessionId, httpBrowserEmail, userAgent, httpAcceptBrowserValue, httpAcceptContent, httpBrowserLanguage, httpBrowserJavaEnabled, httpBrowserJavaScriptEnabled, httpBrowserColorDepth, httpBrowserScreenHeight, httpBrowserScreenWidth, httpBrowserTimeDifference, userAgentBrowserValue, userId, httpAcceptLanguage, httpBrowserTimeZone);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -461,6 +465,7 @@ public class UnifiedriskBrowser {
     if (userId != null) sb.append("    userId: ").append(SENSITIVE_FIELD_PATTERN.matcher("userId").matches() ? "[REDACTED]" : toIndentedString(userId)).append("\n");
     if (httpAcceptLanguage != null) sb.append("    httpAcceptLanguage: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpAcceptLanguage").matches() ? "[REDACTED]" : toIndentedString(httpAcceptLanguage)).append("\n");
     if (httpBrowserTimeZone != null) sb.append("    httpBrowserTimeZone: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpBrowserTimeZone").matches() ? "[REDACTED]" : toIndentedString(httpBrowserTimeZone)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -496,6 +501,7 @@ public class UnifiedriskBrowser {
     if (userId != null) sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     if (httpAcceptLanguage != null) sb.append("    httpAcceptLanguage: ").append(toIndentedString(httpAcceptLanguage)).append("\n");
     if (httpBrowserTimeZone != null) sb.append("    httpBrowserTimeZone: ").append(toIndentedString(httpBrowserTimeZone)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

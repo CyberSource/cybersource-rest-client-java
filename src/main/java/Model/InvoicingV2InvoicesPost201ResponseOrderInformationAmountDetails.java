@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains all of the amount-related fields.
  */
 @ApiModel(description = "Contains all of the amount-related fields.")
 
-public class InvoicingV2InvoicesPost201ResponseOrderInformationAmountDetails {
+public class InvoicingV2InvoicesPost201ResponseOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -239,12 +240,15 @@ public class InvoicingV2InvoicesPost201ResponseOrderInformationAmountDetails {
         Objects.equals(this.subAmount, invoicingV2InvoicesPost201ResponseOrderInformationAmountDetails.subAmount) &&
         Objects.equals(this.minimumPartialAmount, invoicingV2InvoicesPost201ResponseOrderInformationAmountDetails.minimumPartialAmount) &&
         Objects.equals(this.taxDetails, invoicingV2InvoicesPost201ResponseOrderInformationAmountDetails.taxDetails) &&
-        Objects.equals(this.freight, invoicingV2InvoicesPost201ResponseOrderInformationAmountDetails.freight);
+        Objects.equals(this.freight, invoicingV2InvoicesPost201ResponseOrderInformationAmountDetails.freight) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, balanceAmount, discountAmount, discountPercent, subAmount, minimumPartialAmount, taxDetails, freight);
+    int hashCode = Objects.hash(totalAmount, currency, balanceAmount, discountAmount, discountPercent, subAmount, minimumPartialAmount, taxDetails, freight);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -280,6 +284,7 @@ public class InvoicingV2InvoicesPost201ResponseOrderInformationAmountDetails {
     if (minimumPartialAmount != null) sb.append("    minimumPartialAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("minimumPartialAmount").matches() ? "[REDACTED]" : toIndentedString(minimumPartialAmount)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxDetails").matches() ? "[REDACTED]" : toIndentedString(taxDetails)).append("\n");
     if (freight != null) sb.append("    freight: ").append(SENSITIVE_FIELD_PATTERN.matcher("freight").matches() ? "[REDACTED]" : toIndentedString(freight)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -307,6 +312,7 @@ public class InvoicingV2InvoicesPost201ResponseOrderInformationAmountDetails {
     if (minimumPartialAmount != null) sb.append("    minimumPartialAmount: ").append(toIndentedString(minimumPartialAmount)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(toIndentedString(taxDetails)).append("\n");
     if (freight != null) sb.append("    freight: ").append(toIndentedString(freight)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

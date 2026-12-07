@@ -25,13 +25,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A single field-level validation error item.
  */
 @ApiModel(description = "A single field-level validation error item.")
 
-public class MerchantRegistrationValidationErrorResponse422Detail {
+public class MerchantRegistrationValidationErrorResponse422Detail extends ModelExtensions {
   @SerializedName("loc")
   private List<String> loc = null;
 
@@ -115,12 +116,15 @@ public class MerchantRegistrationValidationErrorResponse422Detail {
     MerchantRegistrationValidationErrorResponse422Detail merchantRegistrationValidationErrorResponse422Detail = (MerchantRegistrationValidationErrorResponse422Detail) o;
     return Objects.equals(this.loc, merchantRegistrationValidationErrorResponse422Detail.loc) &&
         Objects.equals(this.msg, merchantRegistrationValidationErrorResponse422Detail.msg) &&
-        Objects.equals(this.type, merchantRegistrationValidationErrorResponse422Detail.type);
+        Objects.equals(this.type, merchantRegistrationValidationErrorResponse422Detail.type) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(loc, msg, type);
+    int hashCode = Objects.hash(loc, msg, type);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -150,6 +154,7 @@ public class MerchantRegistrationValidationErrorResponse422Detail {
     if (loc != null) sb.append("    loc: ").append(SENSITIVE_FIELD_PATTERN.matcher("loc").matches() ? "[REDACTED]" : toIndentedString(loc)).append("\n");
     if (msg != null) sb.append("    msg: ").append(SENSITIVE_FIELD_PATTERN.matcher("msg").matches() ? "[REDACTED]" : toIndentedString(msg)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -171,6 +176,7 @@ public class MerchantRegistrationValidationErrorResponse422Detail {
     if (loc != null) sb.append("    loc: ").append(toIndentedString(loc)).append("\n");
     if (msg != null) sb.append("    msg: ").append(toIndentedString(msg)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

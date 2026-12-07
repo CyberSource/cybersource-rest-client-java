@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsWatchlistScreeningInformationWeights
  */
 
-public class Ptsv2paymentsWatchlistScreeningInformationWeights {
+public class Ptsv2paymentsWatchlistScreeningInformationWeights extends ModelExtensions {
   @SerializedName("address")
   private String address = null;
 
@@ -104,12 +105,15 @@ public class Ptsv2paymentsWatchlistScreeningInformationWeights {
     Ptsv2paymentsWatchlistScreeningInformationWeights ptsv2paymentsWatchlistScreeningInformationWeights = (Ptsv2paymentsWatchlistScreeningInformationWeights) o;
     return Objects.equals(this.address, ptsv2paymentsWatchlistScreeningInformationWeights.address) &&
         Objects.equals(this.company, ptsv2paymentsWatchlistScreeningInformationWeights.company) &&
-        Objects.equals(this.name, ptsv2paymentsWatchlistScreeningInformationWeights.name);
+        Objects.equals(this.name, ptsv2paymentsWatchlistScreeningInformationWeights.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address, company, name);
+    int hashCode = Objects.hash(address, company, name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Ptsv2paymentsWatchlistScreeningInformationWeights {
     if (address != null) sb.append("    address: ").append(SENSITIVE_FIELD_PATTERN.matcher("address").matches() ? "[REDACTED]" : toIndentedString(address)).append("\n");
     if (company != null) sb.append("    company: ").append(SENSITIVE_FIELD_PATTERN.matcher("company").matches() ? "[REDACTED]" : toIndentedString(company)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Ptsv2paymentsWatchlistScreeningInformationWeights {
     if (address != null) sb.append("    address: ").append(toIndentedString(address)).append("\n");
     if (company != null) sb.append("    company: ").append(toIndentedString(company)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

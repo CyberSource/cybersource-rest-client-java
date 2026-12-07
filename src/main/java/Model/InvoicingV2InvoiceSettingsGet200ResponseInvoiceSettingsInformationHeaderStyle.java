@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationHeaderStyle
  */
 
-public class InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationHeaderStyle {
+public class InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationHeaderStyle extends ModelExtensions {
   @SerializedName("fontColor")
   private String fontColor = null;
 
@@ -82,12 +83,15 @@ public class InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationH
     }
     InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationHeaderStyle invoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationHeaderStyle = (InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationHeaderStyle) o;
     return Objects.equals(this.fontColor, invoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationHeaderStyle.fontColor) &&
-        Objects.equals(this.backgroundColor, invoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationHeaderStyle.backgroundColor);
+        Objects.equals(this.backgroundColor, invoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationHeaderStyle.backgroundColor) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fontColor, backgroundColor);
+    int hashCode = Objects.hash(fontColor, backgroundColor);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationH
     
     if (fontColor != null) sb.append("    fontColor: ").append(SENSITIVE_FIELD_PATTERN.matcher("fontColor").matches() ? "[REDACTED]" : toIndentedString(fontColor)).append("\n");
     if (backgroundColor != null) sb.append("    backgroundColor: ").append(SENSITIVE_FIELD_PATTERN.matcher("backgroundColor").matches() ? "[REDACTED]" : toIndentedString(backgroundColor)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationH
     
     if (fontColor != null) sb.append("    fontColor: ").append(toIndentedString(fontColor)).append("\n");
     if (backgroundColor != null) sb.append("    backgroundColor: ").append(toIndentedString(backgroundColor)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

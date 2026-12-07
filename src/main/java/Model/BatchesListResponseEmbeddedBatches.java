@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BatchesListResponseEmbeddedBatches
  */
 
-public class BatchesListResponseEmbeddedBatches {
+public class BatchesListResponseEmbeddedBatches extends ModelExtensions {
   @SerializedName("_links")
   private BatchesListResponseEmbeddedLinks links = null;
 
@@ -270,12 +271,15 @@ public class BatchesListResponseEmbeddedBatches {
         Objects.equals(this.merchantReference, batchesListResponseEmbeddedBatches.merchantReference) &&
         Objects.equals(this.batchCaEndpoints, batchesListResponseEmbeddedBatches.batchCaEndpoints) &&
         Objects.equals(this.status, batchesListResponseEmbeddedBatches.status) &&
-        Objects.equals(this.totals, batchesListResponseEmbeddedBatches.totals);
+        Objects.equals(this.totals, batchesListResponseEmbeddedBatches.totals) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, batchId, batchCreatedDate, batchModifiedDate, batchSource, tokenSource, merchantReference, batchCaEndpoints, status, totals);
+    int hashCode = Objects.hash(links, batchId, batchCreatedDate, batchModifiedDate, batchSource, tokenSource, merchantReference, batchCaEndpoints, status, totals);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -312,6 +316,7 @@ public class BatchesListResponseEmbeddedBatches {
     if (batchCaEndpoints != null) sb.append("    batchCaEndpoints: ").append(SENSITIVE_FIELD_PATTERN.matcher("batchCaEndpoints").matches() ? "[REDACTED]" : toIndentedString(batchCaEndpoints)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (totals != null) sb.append("    totals: ").append(SENSITIVE_FIELD_PATTERN.matcher("totals").matches() ? "[REDACTED]" : toIndentedString(totals)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -340,6 +345,7 @@ public class BatchesListResponseEmbeddedBatches {
     if (batchCaEndpoints != null) sb.append("    batchCaEndpoints: ").append(toIndentedString(batchCaEndpoints)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (totals != null) sb.append("    totals: ").append(toIndentedString(totals)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

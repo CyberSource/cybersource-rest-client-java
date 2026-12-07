@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsMerchantInformationServiceFeeDescriptor
  */
 
-public class Ptsv2paymentsMerchantInformationServiceFeeDescriptor {
+public class Ptsv2paymentsMerchantInformationServiceFeeDescriptor extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -104,12 +105,15 @@ public class Ptsv2paymentsMerchantInformationServiceFeeDescriptor {
     Ptsv2paymentsMerchantInformationServiceFeeDescriptor ptsv2paymentsMerchantInformationServiceFeeDescriptor = (Ptsv2paymentsMerchantInformationServiceFeeDescriptor) o;
     return Objects.equals(this.name, ptsv2paymentsMerchantInformationServiceFeeDescriptor.name) &&
         Objects.equals(this.contact, ptsv2paymentsMerchantInformationServiceFeeDescriptor.contact) &&
-        Objects.equals(this.state, ptsv2paymentsMerchantInformationServiceFeeDescriptor.state);
+        Objects.equals(this.state, ptsv2paymentsMerchantInformationServiceFeeDescriptor.state) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, contact, state);
+    int hashCode = Objects.hash(name, contact, state);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Ptsv2paymentsMerchantInformationServiceFeeDescriptor {
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (contact != null) sb.append("    contact: ").append(SENSITIVE_FIELD_PATTERN.matcher("contact").matches() ? "[REDACTED]" : toIndentedString(contact)).append("\n");
     if (state != null) sb.append("    state: ").append(SENSITIVE_FIELD_PATTERN.matcher("state").matches() ? "[REDACTED]" : toIndentedString(state)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Ptsv2paymentsMerchantInformationServiceFeeDescriptor {
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (contact != null) sb.append("    contact: ").append(toIndentedString(contact)).append("\n");
     if (state != null) sb.append("    state: ").append(toIndentedString(state)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -13,8 +13,8 @@
 
 package Api;
 
+import Model.ErrorInfov1;
 import Model.GenerateUnifiedCheckoutV1CaptureContextRequest;
-import Model.InlineResponse4004;
 import org.junit.Test;
 import org.junit.Ignore;
 

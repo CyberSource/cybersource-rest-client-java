@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesUserInterfaceColor
  */
 
-public class Ptsv2paymentreferencesUserInterfaceColor {
+public class Ptsv2paymentreferencesUserInterfaceColor extends ModelExtensions {
   @SerializedName("border")
   private String border = null;
 
@@ -236,12 +237,15 @@ public class Ptsv2paymentreferencesUserInterfaceColor {
         Objects.equals(this.checkboxCheckMark, ptsv2paymentreferencesUserInterfaceColor.checkboxCheckMark) &&
         Objects.equals(this.header, ptsv2paymentreferencesUserInterfaceColor.header) &&
         Objects.equals(this.link, ptsv2paymentreferencesUserInterfaceColor.link) &&
-        Objects.equals(this.text, ptsv2paymentreferencesUserInterfaceColor.text);
+        Objects.equals(this.text, ptsv2paymentreferencesUserInterfaceColor.text) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(border, borderSelected, button, buttonText, checkbox, checkboxCheckMark, header, link, text);
+    int hashCode = Objects.hash(border, borderSelected, button, buttonText, checkbox, checkboxCheckMark, header, link, text);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -277,6 +281,7 @@ public class Ptsv2paymentreferencesUserInterfaceColor {
     if (header != null) sb.append("    header: ").append(SENSITIVE_FIELD_PATTERN.matcher("header").matches() ? "[REDACTED]" : toIndentedString(header)).append("\n");
     if (link != null) sb.append("    link: ").append(SENSITIVE_FIELD_PATTERN.matcher("link").matches() ? "[REDACTED]" : toIndentedString(link)).append("\n");
     if (text != null) sb.append("    text: ").append(SENSITIVE_FIELD_PATTERN.matcher("text").matches() ? "[REDACTED]" : toIndentedString(text)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -304,6 +309,7 @@ public class Ptsv2paymentreferencesUserInterfaceColor {
     if (header != null) sb.append("    header: ").append(toIndentedString(header)).append("\n");
     if (link != null) sb.append("    link: ").append(toIndentedString(link)).append("\n");
     if (text != null) sb.append("    text: ").append(toIndentedString(text)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

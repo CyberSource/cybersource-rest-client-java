@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UpdatePayments
  */
 
-public class UpdatePayments {
+public class UpdatePayments extends ModelExtensions {
   @SerializedName("billingCyclesToSkip")
   private List<Integer> billingCyclesToSkip = null;
 
@@ -70,12 +71,15 @@ public class UpdatePayments {
       return false;
     }
     UpdatePayments updatePayments = (UpdatePayments) o;
-    return Objects.equals(this.billingCyclesToSkip, updatePayments.billingCyclesToSkip);
+    return Objects.equals(this.billingCyclesToSkip, updatePayments.billingCyclesToSkip) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billingCyclesToSkip);
+    int hashCode = Objects.hash(billingCyclesToSkip);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -103,6 +107,7 @@ public class UpdatePayments {
     sb.append("class UpdatePayments {\n");
     
     if (billingCyclesToSkip != null) sb.append("    billingCyclesToSkip: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingCyclesToSkip").matches() ? "[REDACTED]" : toIndentedString(billingCyclesToSkip)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -122,6 +127,7 @@ public class UpdatePayments {
     sb.append("class UpdatePayments {\n");
     
     if (billingCyclesToSkip != null) sb.append("    billingCyclesToSkip: ").append(toIndentedString(billingCyclesToSkip)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

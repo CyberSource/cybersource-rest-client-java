@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsSenderInformation
  */
 
-public class Ptsv2paymentsSenderInformation {
+public class Ptsv2paymentsSenderInformation extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -326,12 +327,15 @@ public class Ptsv2paymentsSenderInformation {
         Objects.equals(this.account, ptsv2paymentsSenderInformation.account) &&
         Objects.equals(this.postalCode, ptsv2paymentsSenderInformation.postalCode) &&
         Objects.equals(this.taxIdNumber, ptsv2paymentsSenderInformation.taxIdNumber) &&
-        Objects.equals(this.email, ptsv2paymentsSenderInformation.email);
+        Objects.equals(this.email, ptsv2paymentsSenderInformation.email) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, middleName, lastName, address1, locality, administrativeArea, countryCode, aliasName, referenceNumber, account, postalCode, taxIdNumber, email);
+    int hashCode = Objects.hash(firstName, middleName, lastName, address1, locality, administrativeArea, countryCode, aliasName, referenceNumber, account, postalCode, taxIdNumber, email);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -371,6 +375,7 @@ public class Ptsv2paymentsSenderInformation {
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (taxIdNumber != null) sb.append("    taxIdNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxIdNumber").matches() ? "[REDACTED]" : toIndentedString(taxIdNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -402,6 +407,7 @@ public class Ptsv2paymentsSenderInformation {
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (taxIdNumber != null) sb.append("    taxIdNumber: ").append(toIndentedString(taxIdNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

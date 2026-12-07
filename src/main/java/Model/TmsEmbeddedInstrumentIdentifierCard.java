@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The expirationMonth, expirationYear and securityCode is sent to the issuer as part of network token enrollment and is not stored under the Instrument Identifier. 
  */
 @ApiModel(description = "The expirationMonth, expirationYear and securityCode is sent to the issuer as part of network token enrollment and is not stored under the Instrument Identifier. ")
 
-public class TmsEmbeddedInstrumentIdentifierCard {
+public class TmsEmbeddedInstrumentIdentifierCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -127,12 +128,15 @@ public class TmsEmbeddedInstrumentIdentifierCard {
     return Objects.equals(this.number, tmsEmbeddedInstrumentIdentifierCard.number) &&
         Objects.equals(this.expirationMonth, tmsEmbeddedInstrumentIdentifierCard.expirationMonth) &&
         Objects.equals(this.expirationYear, tmsEmbeddedInstrumentIdentifierCard.expirationYear) &&
-        Objects.equals(this.securityCode, tmsEmbeddedInstrumentIdentifierCard.securityCode);
+        Objects.equals(this.securityCode, tmsEmbeddedInstrumentIdentifierCard.securityCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, expirationMonth, expirationYear, securityCode);
+    int hashCode = Objects.hash(number, expirationMonth, expirationYear, securityCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class TmsEmbeddedInstrumentIdentifierCard {
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationMonth").matches() ? "[REDACTED]" : toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class TmsEmbeddedInstrumentIdentifierCard {
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

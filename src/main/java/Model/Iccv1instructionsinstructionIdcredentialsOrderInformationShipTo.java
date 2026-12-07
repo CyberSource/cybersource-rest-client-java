@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Shipping information.
  */
 @ApiModel(description = "Shipping information.")
 
-public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
+public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo extends ModelExtensions {
   @SerializedName("addressId")
   private String addressId = null;
 
@@ -111,10 +112,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient&#39;s name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. 
+   * (Optional) Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient&#39;s name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. 
    * @return district
   **/
-  @ApiModelProperty(value = "Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient's name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. ")
+  @ApiModelProperty(value = "(Optional) Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient's name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. ")
   public String getDistrict() {
     return district;
   }
@@ -147,10 +148,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Address line 2.
+   * (Optional) Address line 2.
    * @return address2
   **/
-  @ApiModelProperty(value = "Address line 2.")
+  @ApiModelProperty(value = "(Optional) Address line 2.")
   public String getAddress2() {
     return address2;
   }
@@ -165,10 +166,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Address line 3.
+   * (Optional) Address line 3.
    * @return address3
   **/
-  @ApiModelProperty(value = "Address line 3.")
+  @ApiModelProperty(value = "(Optional) Address line 3.")
   public String getAddress3() {
     return address3;
   }
@@ -219,10 +220,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Address country code ISO 3166-1 alpha-2 country code.
+   * (Required) Address country code ISO 3166-1 alpha-2 country code.
    * @return country
   **/
-  @ApiModelProperty(required = true, value = "Address country code ISO 3166-1 alpha-2 country code.")
+  @ApiModelProperty(required = true, value = "(Required) Address country code ISO 3166-1 alpha-2 country code.")
   public String getCountry() {
     return country;
   }
@@ -237,10 +238,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code 
+   * (Conditional) Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code 
    * @return postalCode
   **/
-  @ApiModelProperty(value = "Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code ")
+  @ApiModelProperty(value = "(Conditional) Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code ")
   public String getPostalCode() {
     return postalCode;
   }
@@ -255,10 +256,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Date and time the address was created. UTC time in Unix epoch format.
+   * (Optional) Date and time the address was created. UTC time in Unix epoch format.
    * @return createTime
   **/
-  @ApiModelProperty(value = "Date and time the address was created. UTC time in Unix epoch format.")
+  @ApiModelProperty(value = "(Optional) Date and time the address was created. UTC time in Unix epoch format.")
   public String getCreateTime() {
     return createTime;
   }
@@ -273,10 +274,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Date and time the address was last used. UTC time in Unix epoch format.
+   * (Optional) Date and time the address was last used. UTC time in Unix epoch format.
    * @return lastUsedTime
   **/
-  @ApiModelProperty(value = "Date and time the address was last used. UTC time in Unix epoch format.")
+  @ApiModelProperty(value = "(Optional) Date and time the address was last used. UTC time in Unix epoch format.")
   public String getLastUsedTime() {
     return lastUsedTime;
   }
@@ -291,10 +292,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * First name of the recipient.
+   * (Optional) First name of the recipient.
    * @return firstName
   **/
-  @ApiModelProperty(value = "First name of the recipient.")
+  @ApiModelProperty(value = "(Optional) First name of the recipient.")
   public String getFirstName() {
     return firstName;
   }
@@ -309,10 +310,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Middle name of the recipient.
+   * (Optional) Middle name of the recipient.
    * @return middleName
   **/
-  @ApiModelProperty(value = "Middle name of the recipient.")
+  @ApiModelProperty(value = "(Optional) Middle name of the recipient.")
   public String getMiddleName() {
     return middleName;
   }
@@ -327,10 +328,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Last name of the recipient.
+   * (Optional) Last name of the recipient.
    * @return lastName
   **/
-  @ApiModelProperty(value = "Last name of the recipient.")
+  @ApiModelProperty(value = "(Optional) Last name of the recipient.")
   public String getLastName() {
     return lastName;
   }
@@ -345,10 +346,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Consumer-provided email address.
+   * (Optional) Consumer-provided email address.
    * @return email
   **/
-  @ApiModelProperty(value = "Consumer-provided email address.")
+  @ApiModelProperty(value = "(Optional) Consumer-provided email address.")
   public String getEmail() {
     return email;
   }
@@ -363,10 +364,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Phone number country code as defined by the International Telecommunication Union.
+   * (Required) Phone number country code as defined by the International Telecommunication Union.
    * @return countryCallingCode
   **/
-  @ApiModelProperty(required = true, value = "Phone number country code as defined by the International Telecommunication Union.")
+  @ApiModelProperty(required = true, value = "(Required) Phone number country code as defined by the International Telecommunication Union.")
   public String getCountryCallingCode() {
     return countryCallingCode;
   }
@@ -381,10 +382,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Phone number without country code.
+   * (Required) Phone number without country code.
    * @return phoneNumber
   **/
-  @ApiModelProperty(required = true, value = "Phone number without country code.")
+  @ApiModelProperty(required = true, value = "(Required) Phone number without country code.")
   public String getPhoneNumber() {
     return phoneNumber;
   }
@@ -399,10 +400,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Indicates that the phone number provided is not capable of receiving text messages.
+   * (Optional) Indicates that the phone number provided is not capable of receiving text messages.
    * @return numberIsVoiceOnly
   **/
-  @ApiModelProperty(value = "Indicates that the phone number provided is not capable of receiving text messages.")
+  @ApiModelProperty(value = "(Optional) Indicates that the phone number provided is not capable of receiving text messages.")
   public Boolean NumberIsVoiceOnly() {
     return numberIsVoiceOnly;
   }
@@ -417,10 +418,10 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
   }
 
    /**
-   * Consumer-provided delivery instructions.
+   * (Optional) Consumer-provided delivery instructions.
    * @return instructions
   **/
-  @ApiModelProperty(value = "Consumer-provided delivery instructions.")
+  @ApiModelProperty(value = "(Optional) Consumer-provided delivery instructions.")
   public String getInstructions() {
     return instructions;
   }
@@ -457,12 +458,15 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
         Objects.equals(this.countryCallingCode, iccv1instructionsinstructionIdcredentialsOrderInformationShipTo.countryCallingCode) &&
         Objects.equals(this.phoneNumber, iccv1instructionsinstructionIdcredentialsOrderInformationShipTo.phoneNumber) &&
         Objects.equals(this.numberIsVoiceOnly, iccv1instructionsinstructionIdcredentialsOrderInformationShipTo.numberIsVoiceOnly) &&
-        Objects.equals(this.instructions, iccv1instructionsinstructionIdcredentialsOrderInformationShipTo.instructions);
+        Objects.equals(this.instructions, iccv1instructionsinstructionIdcredentialsOrderInformationShipTo.instructions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressId, district, address1, address2, address3, locality, administrativeArea, country, postalCode, createTime, lastUsedTime, firstName, middleName, lastName, email, countryCallingCode, phoneNumber, numberIsVoiceOnly, instructions);
+    int hashCode = Objects.hash(addressId, district, address1, address2, address3, locality, administrativeArea, country, postalCode, createTime, lastUsedTime, firstName, middleName, lastName, email, countryCallingCode, phoneNumber, numberIsVoiceOnly, instructions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -508,6 +512,7 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (numberIsVoiceOnly != null) sb.append("    numberIsVoiceOnly: ").append(SENSITIVE_FIELD_PATTERN.matcher("numberIsVoiceOnly").matches() ? "[REDACTED]" : toIndentedString(numberIsVoiceOnly)).append("\n");
     if (instructions != null) sb.append("    instructions: ").append(SENSITIVE_FIELD_PATTERN.matcher("instructions").matches() ? "[REDACTED]" : toIndentedString(instructions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -545,6 +550,7 @@ public class Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (numberIsVoiceOnly != null) sb.append("    numberIsVoiceOnly: ").append(toIndentedString(numberIsVoiceOnly)).append("\n");
     if (instructions != null) sb.append("    instructions: ").append(toIndentedString(instructions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ECheckConfig
  */
 
-public class ECheckConfig {
+public class ECheckConfig extends ModelExtensions {
   @SerializedName("common")
   private ECheckConfigCommon common = null;
 
@@ -107,12 +108,15 @@ public class ECheckConfig {
     ECheckConfig echeckConfig = (ECheckConfig) o;
     return Objects.equals(this.common, echeckConfig.common) &&
         Objects.equals(this.underwriting, echeckConfig.underwriting) &&
-        Objects.equals(this.features, echeckConfig.features);
+        Objects.equals(this.features, echeckConfig.features) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(common, underwriting, features);
+    int hashCode = Objects.hash(common, underwriting, features);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class ECheckConfig {
     if (common != null) sb.append("    common: ").append(SENSITIVE_FIELD_PATTERN.matcher("common").matches() ? "[REDACTED]" : toIndentedString(common)).append("\n");
     if (underwriting != null) sb.append("    underwriting: ").append(SENSITIVE_FIELD_PATTERN.matcher("underwriting").matches() ? "[REDACTED]" : toIndentedString(underwriting)).append("\n");
     if (features != null) sb.append("    features: ").append(SENSITIVE_FIELD_PATTERN.matcher("features").matches() ? "[REDACTED]" : toIndentedString(features)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class ECheckConfig {
     if (common != null) sb.append("    common: ").append(toIndentedString(common)).append("\n");
     if (underwriting != null) sb.append("    underwriting: ").append(toIndentedString(underwriting)).append("\n");
     if (features != null) sb.append("    features: ").append(toIndentedString(features)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

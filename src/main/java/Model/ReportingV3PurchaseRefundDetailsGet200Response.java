@@ -31,13 +31,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PurchaseAndRefundDetails
  */
 @ApiModel(description = "PurchaseAndRefundDetails")
 
-public class ReportingV3PurchaseRefundDetailsGet200Response {
+public class ReportingV3PurchaseRefundDetailsGet200Response extends ModelExtensions {
   @SerializedName("offset")
   private Integer offset = null;
 
@@ -293,12 +294,15 @@ public class ReportingV3PurchaseRefundDetailsGet200Response {
         Objects.equals(this.authorizations, reportingV3PurchaseRefundDetailsGet200Response.authorizations) &&
         Objects.equals(this.feeAndFundingDetails, reportingV3PurchaseRefundDetailsGet200Response.feeAndFundingDetails) &&
         Objects.equals(this.others, reportingV3PurchaseRefundDetailsGet200Response.others) &&
-        Objects.equals(this.settlementStatuses, reportingV3PurchaseRefundDetailsGet200Response.settlementStatuses);
+        Objects.equals(this.settlementStatuses, reportingV3PurchaseRefundDetailsGet200Response.settlementStatuses) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(offset, limit, pageResults, requestDetails, settlements, authorizations, feeAndFundingDetails, others, settlementStatuses);
+    int hashCode = Objects.hash(offset, limit, pageResults, requestDetails, settlements, authorizations, feeAndFundingDetails, others, settlementStatuses);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -334,6 +338,7 @@ public class ReportingV3PurchaseRefundDetailsGet200Response {
     if (feeAndFundingDetails != null) sb.append("    feeAndFundingDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("feeAndFundingDetails").matches() ? "[REDACTED]" : toIndentedString(feeAndFundingDetails)).append("\n");
     if (others != null) sb.append("    others: ").append(SENSITIVE_FIELD_PATTERN.matcher("others").matches() ? "[REDACTED]" : toIndentedString(others)).append("\n");
     if (settlementStatuses != null) sb.append("    settlementStatuses: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementStatuses").matches() ? "[REDACTED]" : toIndentedString(settlementStatuses)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -361,6 +366,7 @@ public class ReportingV3PurchaseRefundDetailsGet200Response {
     if (feeAndFundingDetails != null) sb.append("    feeAndFundingDetails: ").append(toIndentedString(feeAndFundingDetails)).append("\n");
     if (others != null) sb.append("    others: ").append(toIndentedString(others)).append("\n");
     if (settlementStatuses != null) sb.append("    settlementStatuses: ").append(toIndentedString(settlementStatuses)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

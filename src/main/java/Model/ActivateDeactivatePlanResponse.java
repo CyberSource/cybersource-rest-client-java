@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ActivateDeactivatePlanResponse
  */
 
-public class ActivateDeactivatePlanResponse {
+public class ActivateDeactivatePlanResponse extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2IncrementalAuthorizationPatch201ResponseLinks links = null;
 
@@ -150,12 +151,15 @@ public class ActivateDeactivatePlanResponse {
         Objects.equals(this.id, activateDeactivatePlanResponse.id) &&
         Objects.equals(this.submitTimeUtc, activateDeactivatePlanResponse.submitTimeUtc) &&
         Objects.equals(this.status, activateDeactivatePlanResponse.status) &&
-        Objects.equals(this.planInformation, activateDeactivatePlanResponse.planInformation);
+        Objects.equals(this.planInformation, activateDeactivatePlanResponse.planInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, planInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, planInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class ActivateDeactivatePlanResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (planInformation != null) sb.append("    planInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("planInformation").matches() ? "[REDACTED]" : toIndentedString(planInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class ActivateDeactivatePlanResponse {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (planInformation != null) sb.append("    planInformation: ").append(toIndentedString(planInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

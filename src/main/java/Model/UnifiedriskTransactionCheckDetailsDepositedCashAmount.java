@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The amount of physical cash deposited alongside the check, used for mixed-deposit fraud detection and cash structuring analysis
  */
 @ApiModel(description = "The amount of physical cash deposited alongside the check, used for mixed-deposit fraud detection and cash structuring analysis")
 
-public class UnifiedriskTransactionCheckDetailsDepositedCashAmount {
+public class UnifiedriskTransactionCheckDetailsDepositedCashAmount extends ModelExtensions {
   @SerializedName("baseCurrency")
   private String baseCurrency = null;
 
@@ -171,12 +172,15 @@ public class UnifiedriskTransactionCheckDetailsDepositedCashAmount {
         Objects.equals(this.currency, unifiedriskTransactionCheckDetailsDepositedCashAmount.currency) &&
         Objects.equals(this.value, unifiedriskTransactionCheckDetailsDepositedCashAmount.value) &&
         Objects.equals(this.merchantCurrency, unifiedriskTransactionCheckDetailsDepositedCashAmount.merchantCurrency) &&
-        Objects.equals(this.merchantValue, unifiedriskTransactionCheckDetailsDepositedCashAmount.merchantValue);
+        Objects.equals(this.merchantValue, unifiedriskTransactionCheckDetailsDepositedCashAmount.merchantValue) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseCurrency, baseValue, currency, value, merchantCurrency, merchantValue);
+    int hashCode = Objects.hash(baseCurrency, baseValue, currency, value, merchantCurrency, merchantValue);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class UnifiedriskTransactionCheckDetailsDepositedCashAmount {
     if (value != null) sb.append("    value: ").append(SENSITIVE_FIELD_PATTERN.matcher("value").matches() ? "[REDACTED]" : toIndentedString(value)).append("\n");
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCurrency").matches() ? "[REDACTED]" : toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantValue").matches() ? "[REDACTED]" : toIndentedString(merchantValue)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class UnifiedriskTransactionCheckDetailsDepositedCashAmount {
     if (value != null) sb.append("    value: ").append(toIndentedString(value)).append("\n");
     if (merchantCurrency != null) sb.append("    merchantCurrency: ").append(toIndentedString(merchantCurrency)).append("\n");
     if (merchantValue != null) sb.append("    merchantValue: ").append(toIndentedString(merchantValue)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePayoutOptions
  */
 
-public class TssV2TransactionsGet200ResponsePayoutOptions {
+public class TssV2TransactionsGet200ResponsePayoutOptions extends ModelExtensions {
   @SerializedName("payoutInquiry")
   private String payoutInquiry = null;
 
@@ -60,12 +61,15 @@ public class TssV2TransactionsGet200ResponsePayoutOptions {
       return false;
     }
     TssV2TransactionsGet200ResponsePayoutOptions tssV2TransactionsGet200ResponsePayoutOptions = (TssV2TransactionsGet200ResponsePayoutOptions) o;
-    return Objects.equals(this.payoutInquiry, tssV2TransactionsGet200ResponsePayoutOptions.payoutInquiry);
+    return Objects.equals(this.payoutInquiry, tssV2TransactionsGet200ResponsePayoutOptions.payoutInquiry) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(payoutInquiry);
+    int hashCode = Objects.hash(payoutInquiry);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TssV2TransactionsGet200ResponsePayoutOptions {
     sb.append("class TssV2TransactionsGet200ResponsePayoutOptions {\n");
     
     if (payoutInquiry != null) sb.append("    payoutInquiry: ").append(SENSITIVE_FIELD_PATTERN.matcher("payoutInquiry").matches() ? "[REDACTED]" : toIndentedString(payoutInquiry)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TssV2TransactionsGet200ResponsePayoutOptions {
     sb.append("class TssV2TransactionsGet200ResponsePayoutOptions {\n");
     
     if (payoutInquiry != null) sb.append("    payoutInquiry: ").append(toIndentedString(payoutInquiry)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

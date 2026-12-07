@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesAgreementInformation
  */
 
-public class Ptsv2paymentreferencesAgreementInformation {
+public class Ptsv2paymentreferencesAgreementInformation extends ModelExtensions {
   @SerializedName("indicator")
   private String indicator = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentreferencesAgreementInformation {
     }
     Ptsv2paymentreferencesAgreementInformation ptsv2paymentreferencesAgreementInformation = (Ptsv2paymentreferencesAgreementInformation) o;
     return Objects.equals(this.indicator, ptsv2paymentreferencesAgreementInformation.indicator) &&
-        Objects.equals(this.description, ptsv2paymentreferencesAgreementInformation.description);
+        Objects.equals(this.description, ptsv2paymentreferencesAgreementInformation.description) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(indicator, description);
+    int hashCode = Objects.hash(indicator, description);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentreferencesAgreementInformation {
     
     if (indicator != null) sb.append("    indicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("indicator").matches() ? "[REDACTED]" : toIndentedString(indicator)).append("\n");
     if (description != null) sb.append("    description: ").append(SENSITIVE_FIELD_PATTERN.matcher("description").matches() ? "[REDACTED]" : toIndentedString(description)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentreferencesAgreementInformation {
     
     if (indicator != null) sb.append("    indicator: ").append(toIndentedString(indicator)).append("\n");
     if (description != null) sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

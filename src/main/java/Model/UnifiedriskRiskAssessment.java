@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Risk scoring configuration, buyer history, transaction counts, and third-party risk indicators
  */
 @ApiModel(description = "Risk scoring configuration, buyer history, transaction counts, and third-party risk indicators")
 
-public class UnifiedriskRiskAssessment {
+public class UnifiedriskRiskAssessment extends ModelExtensions {
   @SerializedName("thirdPartyIndicators")
   private String thirdPartyIndicators = null;
 
@@ -306,12 +307,15 @@ public class UnifiedriskRiskAssessment {
         Objects.equals(this.merchantScore, unifiedriskRiskAssessment.merchantScore) &&
         Objects.equals(this.merchantFraudRate, unifiedriskRiskAssessment.merchantFraudRate) &&
         Objects.equals(this.trustlistStatus, unifiedriskRiskAssessment.trustlistStatus) &&
-        Objects.equals(this.trustlistSource, unifiedriskRiskAssessment.trustlistSource);
+        Objects.equals(this.trustlistSource, unifiedriskRiskAssessment.trustlistSource) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(thirdPartyIndicators, thirdPartyScore, thirdPartyScores, buyerHistory, auxiliaryData, vital4, isConfirmedRisk, reportedBy, merchantScore, merchantFraudRate, trustlistStatus, trustlistSource);
+    int hashCode = Objects.hash(thirdPartyIndicators, thirdPartyScore, thirdPartyScores, buyerHistory, auxiliaryData, vital4, isConfirmedRisk, reportedBy, merchantScore, merchantFraudRate, trustlistStatus, trustlistSource);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -350,6 +354,7 @@ public class UnifiedriskRiskAssessment {
     if (merchantFraudRate != null) sb.append("    merchantFraudRate: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantFraudRate").matches() ? "[REDACTED]" : toIndentedString(merchantFraudRate)).append("\n");
     if (trustlistStatus != null) sb.append("    trustlistStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("trustlistStatus").matches() ? "[REDACTED]" : toIndentedString(trustlistStatus)).append("\n");
     if (trustlistSource != null) sb.append("    trustlistSource: ").append(SENSITIVE_FIELD_PATTERN.matcher("trustlistSource").matches() ? "[REDACTED]" : toIndentedString(trustlistSource)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -380,6 +385,7 @@ public class UnifiedriskRiskAssessment {
     if (merchantFraudRate != null) sb.append("    merchantFraudRate: ").append(toIndentedString(merchantFraudRate)).append("\n");
     if (trustlistStatus != null) sb.append("    trustlistStatus: ").append(toIndentedString(trustlistStatus)).append("\n");
     if (trustlistSource != null) sb.append("    trustlistSource: ").append(toIndentedString(trustlistSource)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

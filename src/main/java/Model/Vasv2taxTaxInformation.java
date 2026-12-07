@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxTaxInformation
  */
 
-public class Vasv2taxTaxInformation {
+public class Vasv2taxTaxInformation extends ModelExtensions {
   @SerializedName("reportingDate")
   private String reportingDate = null;
 
@@ -210,12 +211,15 @@ public class Vasv2taxTaxInformation {
         Objects.equals(this.noNexus, vasv2taxTaxInformation.noNexus) &&
         Objects.equals(this.showTaxPerLineItem, vasv2taxTaxInformation.showTaxPerLineItem) &&
         Objects.equals(this.commitIndicator, vasv2taxTaxInformation.commitIndicator) &&
-        Objects.equals(this.refundIndicator, vasv2taxTaxInformation.refundIndicator);
+        Objects.equals(this.refundIndicator, vasv2taxTaxInformation.refundIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reportingDate, dateOverrideReason, nexus, noNexus, showTaxPerLineItem, commitIndicator, refundIndicator);
+    int hashCode = Objects.hash(reportingDate, dateOverrideReason, nexus, noNexus, showTaxPerLineItem, commitIndicator, refundIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -249,6 +253,7 @@ public class Vasv2taxTaxInformation {
     if (showTaxPerLineItem != null) sb.append("    showTaxPerLineItem: ").append(SENSITIVE_FIELD_PATTERN.matcher("showTaxPerLineItem").matches() ? "[REDACTED]" : toIndentedString(showTaxPerLineItem)).append("\n");
     if (commitIndicator != null) sb.append("    commitIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("commitIndicator").matches() ? "[REDACTED]" : toIndentedString(commitIndicator)).append("\n");
     if (refundIndicator != null) sb.append("    refundIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("refundIndicator").matches() ? "[REDACTED]" : toIndentedString(refundIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -274,6 +279,7 @@ public class Vasv2taxTaxInformation {
     if (showTaxPerLineItem != null) sb.append("    showTaxPerLineItem: ").append(toIndentedString(showTaxPerLineItem)).append("\n");
     if (commitIndicator != null) sb.append("    commitIndicator: ").append(toIndentedString(commitIndicator)).append("\n");
     if (refundIndicator != null) sb.append("    refundIndicator: ").append(toIndentedString(refundIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

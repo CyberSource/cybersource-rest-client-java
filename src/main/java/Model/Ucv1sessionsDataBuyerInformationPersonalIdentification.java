@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataBuyerInformationPersonalIdentification
  */
 
-public class Ucv1sessionsDataBuyerInformationPersonalIdentification {
+public class Ucv1sessionsDataBuyerInformationPersonalIdentification extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -104,12 +105,15 @@ public class Ucv1sessionsDataBuyerInformationPersonalIdentification {
     Ucv1sessionsDataBuyerInformationPersonalIdentification ucv1sessionsDataBuyerInformationPersonalIdentification = (Ucv1sessionsDataBuyerInformationPersonalIdentification) o;
     return Objects.equals(this.type, ucv1sessionsDataBuyerInformationPersonalIdentification.type) &&
         Objects.equals(this.id, ucv1sessionsDataBuyerInformationPersonalIdentification.id) &&
-        Objects.equals(this.issuedBy, ucv1sessionsDataBuyerInformationPersonalIdentification.issuedBy);
+        Objects.equals(this.issuedBy, ucv1sessionsDataBuyerInformationPersonalIdentification.issuedBy) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, id, issuedBy);
+    int hashCode = Objects.hash(type, id, issuedBy);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Ucv1sessionsDataBuyerInformationPersonalIdentification {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (issuedBy != null) sb.append("    issuedBy: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuedBy").matches() ? "[REDACTED]" : toIndentedString(issuedBy)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Ucv1sessionsDataBuyerInformationPersonalIdentification {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (issuedBy != null) sb.append("    issuedBy: ").append(toIndentedString(issuedBy)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Amount Detail data. Breaks down the total transaction amount into components.
  */
 @ApiModel(description = "Amount Detail data. Breaks down the total transaction amount into components.")
 
-public class IccAmountDetail {
+public class IccAmountDetail extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -54,10 +55,10 @@ public class IccAmountDetail {
   }
 
    /**
-   * The final amount that the customer needs to pay or paid.
+   * (Required) The final amount that the customer needs to pay or paid.
    * @return totalAmount
   **/
-  @ApiModelProperty(required = true, value = "The final amount that the customer needs to pay or paid.")
+  @ApiModelProperty(required = true, value = "(Required) The final amount that the customer needs to pay or paid.")
   public String getTotalAmount() {
     return totalAmount;
   }
@@ -90,10 +91,10 @@ public class IccAmountDetail {
   }
 
    /**
-   * The total transaction amount before any taxes or discounts are applied.
+   * (Optional) The total transaction amount before any taxes or discounts are applied.
    * @return subTotalAmount
   **/
-  @ApiModelProperty(value = "The total transaction amount before any taxes or discounts are applied.")
+  @ApiModelProperty(value = "(Optional) The total transaction amount before any taxes or discounts are applied.")
   public String getSubTotalAmount() {
     return subTotalAmount;
   }
@@ -108,10 +109,10 @@ public class IccAmountDetail {
   }
 
    /**
-   * The total discount amount applied to the transaction.
+   * (Optional) The total discount amount applied to the transaction.
    * @return discountAmount
   **/
-  @ApiModelProperty(value = "The total discount amount applied to the transaction.")
+  @ApiModelProperty(value = "(Optional) The total discount amount applied to the transaction.")
   public String getDiscountAmount() {
     return discountAmount;
   }
@@ -126,10 +127,10 @@ public class IccAmountDetail {
   }
 
    /**
-   * The total shipping and handling cost(amount) applied to the transaction.
+   * (Optional) The total shipping and handling cost(amount) applied to the transaction.
    * @return shippingAmount
   **/
-  @ApiModelProperty(value = "The total shipping and handling cost(amount) applied to the transaction.")
+  @ApiModelProperty(value = "(Optional) The total shipping and handling cost(amount) applied to the transaction.")
   public String getShippingAmount() {
     return shippingAmount;
   }
@@ -144,10 +145,10 @@ public class IccAmountDetail {
   }
 
    /**
-   * The total shipping and handling cost(amount) applied to the transaction.
+   * (Optional) The total shipping and handling cost(amount) applied to the transaction.
    * @return handlingAmount
   **/
-  @ApiModelProperty(value = "The total shipping and handling cost(amount) applied to the transaction.")
+  @ApiModelProperty(value = "(Optional) The total shipping and handling cost(amount) applied to the transaction.")
   public String getHandlingAmount() {
     return handlingAmount;
   }
@@ -171,12 +172,15 @@ public class IccAmountDetail {
         Objects.equals(this.subTotalAmount, iccAmountDetail.subTotalAmount) &&
         Objects.equals(this.discountAmount, iccAmountDetail.discountAmount) &&
         Objects.equals(this.shippingAmount, iccAmountDetail.shippingAmount) &&
-        Objects.equals(this.handlingAmount, iccAmountDetail.handlingAmount);
+        Objects.equals(this.handlingAmount, iccAmountDetail.handlingAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, subTotalAmount, discountAmount, shippingAmount, handlingAmount);
+    int hashCode = Objects.hash(totalAmount, currency, subTotalAmount, discountAmount, shippingAmount, handlingAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class IccAmountDetail {
     if (discountAmount != null) sb.append("    discountAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("discountAmount").matches() ? "[REDACTED]" : toIndentedString(discountAmount)).append("\n");
     if (shippingAmount != null) sb.append("    shippingAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingAmount").matches() ? "[REDACTED]" : toIndentedString(shippingAmount)).append("\n");
     if (handlingAmount != null) sb.append("    handlingAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("handlingAmount").matches() ? "[REDACTED]" : toIndentedString(handlingAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class IccAmountDetail {
     if (discountAmount != null) sb.append("    discountAmount: ").append(toIndentedString(discountAmount)).append("\n");
     if (shippingAmount != null) sb.append("    shippingAmount: ").append(toIndentedString(shippingAmount)).append("\n");
     if (handlingAmount != null) sb.append("    handlingAmount: ").append(toIndentedString(handlingAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

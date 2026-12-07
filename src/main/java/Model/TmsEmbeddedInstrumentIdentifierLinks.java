@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsEmbeddedInstrumentIdentifierLinks
  */
 
-public class TmsEmbeddedInstrumentIdentifierLinks {
+public class TmsEmbeddedInstrumentIdentifierLinks extends ModelExtensions {
   @SerializedName("self")
   private TmsEmbeddedInstrumentIdentifierLinksSelf self = null;
 
@@ -107,12 +108,15 @@ public class TmsEmbeddedInstrumentIdentifierLinks {
     TmsEmbeddedInstrumentIdentifierLinks tmsEmbeddedInstrumentIdentifierLinks = (TmsEmbeddedInstrumentIdentifierLinks) o;
     return Objects.equals(this.self, tmsEmbeddedInstrumentIdentifierLinks.self) &&
         Objects.equals(this.paymentInstruments, tmsEmbeddedInstrumentIdentifierLinks.paymentInstruments) &&
-        Objects.equals(this.tokenizedCards, tmsEmbeddedInstrumentIdentifierLinks.tokenizedCards);
+        Objects.equals(this.tokenizedCards, tmsEmbeddedInstrumentIdentifierLinks.tokenizedCards) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, paymentInstruments, tokenizedCards);
+    int hashCode = Objects.hash(self, paymentInstruments, tokenizedCards);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class TmsEmbeddedInstrumentIdentifierLinks {
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstruments").matches() ? "[REDACTED]" : toIndentedString(paymentInstruments)).append("\n");
     if (tokenizedCards != null) sb.append("    tokenizedCards: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCards").matches() ? "[REDACTED]" : toIndentedString(tokenizedCards)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class TmsEmbeddedInstrumentIdentifierLinks {
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(toIndentedString(paymentInstruments)).append("\n");
     if (tokenizedCards != null) sb.append("    tokenizedCards: ").append(toIndentedString(tokenizedCards)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

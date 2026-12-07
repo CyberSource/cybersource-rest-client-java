@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsDeviceInformation
  */
 
-public class Riskv1authenticationsDeviceInformation {
+public class Riskv1authenticationsDeviceInformation extends ModelExtensions {
   @SerializedName("ipAddress")
   private String ipAddress = null;
 
@@ -313,12 +314,15 @@ public class Riskv1authenticationsDeviceInformation {
         Objects.equals(this.httpBrowserScreenHeight, riskv1authenticationsDeviceInformation.httpBrowserScreenHeight) &&
         Objects.equals(this.httpBrowserScreenWidth, riskv1authenticationsDeviceInformation.httpBrowserScreenWidth) &&
         Objects.equals(this.httpBrowserTimeDifference, riskv1authenticationsDeviceInformation.httpBrowserTimeDifference) &&
-        Objects.equals(this.userAgentBrowserValue, riskv1authenticationsDeviceInformation.userAgentBrowserValue);
+        Objects.equals(this.userAgentBrowserValue, riskv1authenticationsDeviceInformation.userAgentBrowserValue) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipAddress, rawData, httpAcceptBrowserValue, httpAcceptContent, httpBrowserLanguage, httpBrowserJavaEnabled, httpBrowserJavaScriptEnabled, httpBrowserColorDepth, httpBrowserScreenHeight, httpBrowserScreenWidth, httpBrowserTimeDifference, userAgentBrowserValue);
+    int hashCode = Objects.hash(ipAddress, rawData, httpAcceptBrowserValue, httpAcceptContent, httpBrowserLanguage, httpBrowserJavaEnabled, httpBrowserJavaScriptEnabled, httpBrowserColorDepth, httpBrowserScreenHeight, httpBrowserScreenWidth, httpBrowserTimeDifference, userAgentBrowserValue);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -357,6 +361,7 @@ public class Riskv1authenticationsDeviceInformation {
     if (httpBrowserScreenWidth != null) sb.append("    httpBrowserScreenWidth: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpBrowserScreenWidth").matches() ? "[REDACTED]" : toIndentedString(httpBrowserScreenWidth)).append("\n");
     if (httpBrowserTimeDifference != null) sb.append("    httpBrowserTimeDifference: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpBrowserTimeDifference").matches() ? "[REDACTED]" : toIndentedString(httpBrowserTimeDifference)).append("\n");
     if (userAgentBrowserValue != null) sb.append("    userAgentBrowserValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("userAgentBrowserValue").matches() ? "[REDACTED]" : toIndentedString(userAgentBrowserValue)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -387,6 +392,7 @@ public class Riskv1authenticationsDeviceInformation {
     if (httpBrowserScreenWidth != null) sb.append("    httpBrowserScreenWidth: ").append(toIndentedString(httpBrowserScreenWidth)).append("\n");
     if (httpBrowserTimeDifference != null) sb.append("    httpBrowserTimeDifference: ").append(toIndentedString(httpBrowserTimeDifference)).append("\n");
     if (userAgentBrowserValue != null) sb.append("    userAgentBrowserValue: ").append(toIndentedString(userAgentBrowserValue)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

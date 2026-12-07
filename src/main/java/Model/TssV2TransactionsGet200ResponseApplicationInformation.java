@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseApplicationInformation
  */
 
-public class TssV2TransactionsGet200ResponseApplicationInformation {
+public class TssV2TransactionsGet200ResponseApplicationInformation extends ModelExtensions {
   @SerializedName("status")
   private String status = null;
 
@@ -159,12 +160,15 @@ public class TssV2TransactionsGet200ResponseApplicationInformation {
         Objects.equals(this.reasonCode, tssV2TransactionsGet200ResponseApplicationInformation.reasonCode) &&
         Objects.equals(this.rCode, tssV2TransactionsGet200ResponseApplicationInformation.rCode) &&
         Objects.equals(this.rFlag, tssV2TransactionsGet200ResponseApplicationInformation.rFlag) &&
-        Objects.equals(this.applications, tssV2TransactionsGet200ResponseApplicationInformation.applications);
+        Objects.equals(this.applications, tssV2TransactionsGet200ResponseApplicationInformation.applications) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, reasonCode, rCode, rFlag, applications);
+    int hashCode = Objects.hash(status, reasonCode, rCode, rFlag, applications);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -196,6 +200,7 @@ public class TssV2TransactionsGet200ResponseApplicationInformation {
     if (rCode != null) sb.append("    rCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("rCode").matches() ? "[REDACTED]" : toIndentedString(rCode)).append("\n");
     if (rFlag != null) sb.append("    rFlag: ").append(SENSITIVE_FIELD_PATTERN.matcher("rFlag").matches() ? "[REDACTED]" : toIndentedString(rFlag)).append("\n");
     if (applications != null) sb.append("    applications: ").append(SENSITIVE_FIELD_PATTERN.matcher("applications").matches() ? "[REDACTED]" : toIndentedString(applications)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -219,6 +224,7 @@ public class TssV2TransactionsGet200ResponseApplicationInformation {
     if (rCode != null) sb.append("    rCode: ").append(toIndentedString(rCode)).append("\n");
     if (rFlag != null) sb.append("    rFlag: ").append(toIndentedString(rFlag)).append("\n");
     if (applications != null) sb.append("    applications: ").append(toIndentedString(applications)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

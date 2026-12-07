@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Container for ACH/BACS batch payment metadata including file control fields, batch counts, and integrity checksums
  */
 @ApiModel(description = "Container for ACH/BACS batch payment metadata including file control fields, batch counts, and integrity checksums")
 
-public class UnifiedriskPaymentBatch {
+public class UnifiedriskPaymentBatch extends ModelExtensions {
   @SerializedName("batchNumber")
   private String batchNumber = null;
 
@@ -326,12 +327,15 @@ public class UnifiedriskPaymentBatch {
         Objects.equals(this.totalBatchEntries, unifiedriskPaymentBatch.totalBatchEntries) &&
         Objects.equals(this.totalEntryCountInFile, unifiedriskPaymentBatch.totalEntryCountInFile) &&
         Objects.equals(this.totalEntryHash, unifiedriskPaymentBatch.totalEntryHash) &&
-        Objects.equals(this.totalTransitCountInFile, unifiedriskPaymentBatch.totalTransitCountInFile);
+        Objects.equals(this.totalTransitCountInFile, unifiedriskPaymentBatch.totalTransitCountInFile) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(batchNumber, categoryPurposeDescription, endOfBatchIndicator, endOfFileIndicator, entryDetailRecNum, fileIdModifier, numberOfAddendaRecords, serviceClassCode, totalBatchCountInFile, totalBatchEntries, totalEntryCountInFile, totalEntryHash, totalTransitCountInFile);
+    int hashCode = Objects.hash(batchNumber, categoryPurposeDescription, endOfBatchIndicator, endOfFileIndicator, entryDetailRecNum, fileIdModifier, numberOfAddendaRecords, serviceClassCode, totalBatchCountInFile, totalBatchEntries, totalEntryCountInFile, totalEntryHash, totalTransitCountInFile);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -371,6 +375,7 @@ public class UnifiedriskPaymentBatch {
     if (totalEntryCountInFile != null) sb.append("    totalEntryCountInFile: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalEntryCountInFile").matches() ? "[REDACTED]" : toIndentedString(totalEntryCountInFile)).append("\n");
     if (totalEntryHash != null) sb.append("    totalEntryHash: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalEntryHash").matches() ? "[REDACTED]" : toIndentedString(totalEntryHash)).append("\n");
     if (totalTransitCountInFile != null) sb.append("    totalTransitCountInFile: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalTransitCountInFile").matches() ? "[REDACTED]" : toIndentedString(totalTransitCountInFile)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -402,6 +407,7 @@ public class UnifiedriskPaymentBatch {
     if (totalEntryCountInFile != null) sb.append("    totalEntryCountInFile: ").append(toIndentedString(totalEntryCountInFile)).append("\n");
     if (totalEntryHash != null) sb.append("    totalEntryHash: ").append(toIndentedString(totalEntryHash)).append("\n");
     if (totalTransitCountInFile != null) sb.append("    totalTransitCountInFile: ").append(toIndentedString(totalTransitCountInFile)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateFxRatesResponse
  */
 
-public class CreateFxRatesResponse {
+public class CreateFxRatesResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -196,12 +197,15 @@ public class CreateFxRatesResponse {
         Objects.equals(this.orderInformation, createFxRatesResponse.orderInformation) &&
         Objects.equals(this.errorInformation, createFxRatesResponse.errorInformation) &&
         Objects.equals(this.processorInformation, createFxRatesResponse.processorInformation) &&
-        Objects.equals(this.processingInformation, createFxRatesResponse.processingInformation);
+        Objects.equals(this.processingInformation, createFxRatesResponse.processingInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, submitTimeStampUtc, orderInformation, errorInformation, processorInformation, processingInformation);
+    int hashCode = Objects.hash(id, status, submitTimeStampUtc, orderInformation, errorInformation, processorInformation, processingInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -235,6 +239,7 @@ public class CreateFxRatesResponse {
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -260,6 +265,7 @@ public class CreateFxRatesResponse {
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

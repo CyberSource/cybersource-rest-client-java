@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PullFundsReversal201ResponseProcessorInformation
  */
 
-public class PullFundsReversal201ResponseProcessorInformation {
+public class PullFundsReversal201ResponseProcessorInformation extends ModelExtensions {
   @SerializedName("systemTraceAuditNumber")
   private String systemTraceAuditNumber = null;
 
@@ -126,12 +127,15 @@ public class PullFundsReversal201ResponseProcessorInformation {
     return Objects.equals(this.systemTraceAuditNumber, pullFundsReversal201ResponseProcessorInformation.systemTraceAuditNumber) &&
         Objects.equals(this.approvalCode, pullFundsReversal201ResponseProcessorInformation.approvalCode) &&
         Objects.equals(this.responseCode, pullFundsReversal201ResponseProcessorInformation.responseCode) &&
-        Objects.equals(this.transactionId, pullFundsReversal201ResponseProcessorInformation.transactionId);
+        Objects.equals(this.transactionId, pullFundsReversal201ResponseProcessorInformation.transactionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(systemTraceAuditNumber, approvalCode, responseCode, transactionId);
+    int hashCode = Objects.hash(systemTraceAuditNumber, approvalCode, responseCode, transactionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class PullFundsReversal201ResponseProcessorInformation {
     if (approvalCode != null) sb.append("    approvalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("approvalCode").matches() ? "[REDACTED]" : toIndentedString(approvalCode)).append("\n");
     if (responseCode != null) sb.append("    responseCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseCode").matches() ? "[REDACTED]" : toIndentedString(responseCode)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class PullFundsReversal201ResponseProcessorInformation {
     if (approvalCode != null) sb.append("    approvalCode: ").append(toIndentedString(approvalCode)).append("\n");
     if (responseCode != null) sb.append("    responseCode: ").append(toIndentedString(responseCode)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

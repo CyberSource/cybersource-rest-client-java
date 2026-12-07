@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation
  */
 
-public class Ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation {
+public class Ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation extends ModelExtensions {
   @SerializedName("ticketNumber")
   private String ticketNumber = null;
 
@@ -159,12 +160,15 @@ public class Ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation {
         Objects.equals(this.passengerName, ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation.passengerName) &&
         Objects.equals(this.connectedTicketNumber, ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation.connectedTicketNumber) &&
         Objects.equals(this.creditReasonIndicator, ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation.creditReasonIndicator) &&
-        Objects.equals(this.service, ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation.service);
+        Objects.equals(this.service, ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation.service) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ticketNumber, passengerName, connectedTicketNumber, creditReasonIndicator, service);
+    int hashCode = Objects.hash(ticketNumber, passengerName, connectedTicketNumber, creditReasonIndicator, service);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -196,6 +200,7 @@ public class Ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation {
     if (connectedTicketNumber != null) sb.append("    connectedTicketNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("connectedTicketNumber").matches() ? "[REDACTED]" : toIndentedString(connectedTicketNumber)).append("\n");
     if (creditReasonIndicator != null) sb.append("    creditReasonIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("creditReasonIndicator").matches() ? "[REDACTED]" : toIndentedString(creditReasonIndicator)).append("\n");
     if (service != null) sb.append("    service: ").append(SENSITIVE_FIELD_PATTERN.matcher("service").matches() ? "[REDACTED]" : toIndentedString(service)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -219,6 +224,7 @@ public class Ptsv2paymentsTravelInformationTransitAirlineAncillaryInformation {
     if (connectedTicketNumber != null) sb.append("    connectedTicketNumber: ").append(toIndentedString(connectedTicketNumber)).append("\n");
     if (creditReasonIndicator != null) sb.append("    creditReasonIndicator: ").append(toIndentedString(creditReasonIndicator)).append("\n");
     if (service != null) sb.append("    service: ").append(toIndentedString(service)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

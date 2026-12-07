@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Rbsv1subscriptionsProcessingInformation
  */
 
-public class Rbsv1subscriptionsProcessingInformation {
+public class Rbsv1subscriptionsProcessingInformation extends ModelExtensions {
   @SerializedName("commerceIndicator")
   private String commerceIndicator = null;
 
@@ -83,12 +84,15 @@ public class Rbsv1subscriptionsProcessingInformation {
     }
     Rbsv1subscriptionsProcessingInformation rbsv1subscriptionsProcessingInformation = (Rbsv1subscriptionsProcessingInformation) o;
     return Objects.equals(this.commerceIndicator, rbsv1subscriptionsProcessingInformation.commerceIndicator) &&
-        Objects.equals(this.authorizationOptions, rbsv1subscriptionsProcessingInformation.authorizationOptions);
+        Objects.equals(this.authorizationOptions, rbsv1subscriptionsProcessingInformation.authorizationOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(commerceIndicator, authorizationOptions);
+    int hashCode = Objects.hash(commerceIndicator, authorizationOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Rbsv1subscriptionsProcessingInformation {
     
     if (commerceIndicator != null) sb.append("    commerceIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("commerceIndicator").matches() ? "[REDACTED]" : toIndentedString(commerceIndicator)).append("\n");
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("authorizationOptions").matches() ? "[REDACTED]" : toIndentedString(authorizationOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Rbsv1subscriptionsProcessingInformation {
     
     if (commerceIndicator != null) sb.append("    commerceIndicator: ").append(toIndentedString(commerceIndicator)).append("\n");
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(toIndentedString(authorizationOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

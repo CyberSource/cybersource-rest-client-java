@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsPaymentInformation
  */
 
-public class Ptsv2payoutsPaymentInformation {
+public class Ptsv2payoutsPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Ptsv2payoutsPaymentInformationCard card = null;
 
@@ -153,12 +154,15 @@ public class Ptsv2payoutsPaymentInformation {
         Objects.equals(this.customer, ptsv2payoutsPaymentInformation.customer) &&
         Objects.equals(this.paymentInstrument, ptsv2payoutsPaymentInformation.paymentInstrument) &&
         Objects.equals(this.instrumentIdentifier, ptsv2payoutsPaymentInformation.instrumentIdentifier) &&
-        Objects.equals(this.tokenizedCard, ptsv2payoutsPaymentInformation.tokenizedCard);
+        Objects.equals(this.tokenizedCard, ptsv2payoutsPaymentInformation.tokenizedCard) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card, customer, paymentInstrument, instrumentIdentifier, tokenizedCard);
+    int hashCode = Objects.hash(card, customer, paymentInstrument, instrumentIdentifier, tokenizedCard);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class Ptsv2payoutsPaymentInformation {
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrument").matches() ? "[REDACTED]" : toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCard").matches() ? "[REDACTED]" : toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class Ptsv2payoutsPaymentInformation {
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

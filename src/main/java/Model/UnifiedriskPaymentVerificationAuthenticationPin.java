@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentVerificationAuthenticationPin
  */
 
-public class UnifiedriskPaymentVerificationAuthenticationPin {
+public class UnifiedriskPaymentVerificationAuthenticationPin extends ModelExtensions {
   @SerializedName("online")
   private String online = null;
 
@@ -82,12 +83,15 @@ public class UnifiedriskPaymentVerificationAuthenticationPin {
     }
     UnifiedriskPaymentVerificationAuthenticationPin unifiedriskPaymentVerificationAuthenticationPin = (UnifiedriskPaymentVerificationAuthenticationPin) o;
     return Objects.equals(this.online, unifiedriskPaymentVerificationAuthenticationPin.online) &&
-        Objects.equals(this.offline, unifiedriskPaymentVerificationAuthenticationPin.offline);
+        Objects.equals(this.offline, unifiedriskPaymentVerificationAuthenticationPin.offline) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(online, offline);
+    int hashCode = Objects.hash(online, offline);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class UnifiedriskPaymentVerificationAuthenticationPin {
     
     if (online != null) sb.append("    online: ").append(SENSITIVE_FIELD_PATTERN.matcher("online").matches() ? "[REDACTED]" : toIndentedString(online)).append("\n");
     if (offline != null) sb.append("    offline: ").append(SENSITIVE_FIELD_PATTERN.matcher("offline").matches() ? "[REDACTED]" : toIndentedString(offline)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class UnifiedriskPaymentVerificationAuthenticationPin {
     
     if (online != null) sb.append("    online: ").append(toIndentedString(online)).append("\n");
     if (offline != null) sb.append("    offline: ").append(toIndentedString(offline)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

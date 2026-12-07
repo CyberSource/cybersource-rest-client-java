@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Optional configuration object for if your API or server requires oAuth for an incoming webhook.
  */
 @ApiModel(description = "Optional configuration object for if your API or server requires oAuth for an incoming webhook.")
 
-public class Notificationsubscriptionsv2webhooksSecurityPolicyConfig {
+public class Notificationsubscriptionsv2webhooksSecurityPolicyConfig extends ModelExtensions {
   @SerializedName("oAuthURL")
   private String oAuthURL = null;
 
@@ -106,12 +107,15 @@ public class Notificationsubscriptionsv2webhooksSecurityPolicyConfig {
     Notificationsubscriptionsv2webhooksSecurityPolicyConfig notificationsubscriptionsv2webhooksSecurityPolicyConfig = (Notificationsubscriptionsv2webhooksSecurityPolicyConfig) o;
     return Objects.equals(this.oAuthURL, notificationsubscriptionsv2webhooksSecurityPolicyConfig.oAuthURL) &&
         Objects.equals(this.oAuthTokenType, notificationsubscriptionsv2webhooksSecurityPolicyConfig.oAuthTokenType) &&
-        Objects.equals(this.additionalConfig, notificationsubscriptionsv2webhooksSecurityPolicyConfig.additionalConfig);
+        Objects.equals(this.additionalConfig, notificationsubscriptionsv2webhooksSecurityPolicyConfig.additionalConfig) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(oAuthURL, oAuthTokenType, additionalConfig);
+    int hashCode = Objects.hash(oAuthURL, oAuthTokenType, additionalConfig);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -141,6 +145,7 @@ public class Notificationsubscriptionsv2webhooksSecurityPolicyConfig {
     if (oAuthURL != null) sb.append("    oAuthURL: ").append(SENSITIVE_FIELD_PATTERN.matcher("oAuthURL").matches() ? "[REDACTED]" : toIndentedString(oAuthURL)).append("\n");
     if (oAuthTokenType != null) sb.append("    oAuthTokenType: ").append(SENSITIVE_FIELD_PATTERN.matcher("oAuthTokenType").matches() ? "[REDACTED]" : toIndentedString(oAuthTokenType)).append("\n");
     if (additionalConfig != null) sb.append("    additionalConfig: ").append(SENSITIVE_FIELD_PATTERN.matcher("additionalConfig").matches() ? "[REDACTED]" : toIndentedString(additionalConfig)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -162,6 +167,7 @@ public class Notificationsubscriptionsv2webhooksSecurityPolicyConfig {
     if (oAuthURL != null) sb.append("    oAuthURL: ").append(toIndentedString(oAuthURL)).append("\n");
     if (oAuthTokenType != null) sb.append("    oAuthTokenType: ").append(toIndentedString(oAuthTokenType)).append("\n");
     if (additionalConfig != null) sb.append("    additionalConfig: ").append(toIndentedString(additionalConfig)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

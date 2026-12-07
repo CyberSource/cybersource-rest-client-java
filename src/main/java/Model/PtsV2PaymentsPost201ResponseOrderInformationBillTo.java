@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseOrderInformationBillTo
  */
 
-public class PtsV2PaymentsPost201ResponseOrderInformationBillTo {
+public class PtsV2PaymentsPost201ResponseOrderInformationBillTo extends ModelExtensions {
   @SerializedName("firstName")
   private String firstName = null;
 
@@ -324,12 +325,15 @@ public class PtsV2PaymentsPost201ResponseOrderInformationBillTo {
         Objects.equals(this.alternatePhoneNumberVerificationStatus, ptsV2PaymentsPost201ResponseOrderInformationBillTo.alternatePhoneNumberVerificationStatus) &&
         Objects.equals(this.alternateEmailVerificationStatus, ptsV2PaymentsPost201ResponseOrderInformationBillTo.alternateEmailVerificationStatus) &&
         Objects.equals(this.phoneNumber, ptsV2PaymentsPost201ResponseOrderInformationBillTo.phoneNumber) &&
-        Objects.equals(this.nameSuffix, ptsV2PaymentsPost201ResponseOrderInformationBillTo.nameSuffix);
+        Objects.equals(this.nameSuffix, ptsV2PaymentsPost201ResponseOrderInformationBillTo.nameSuffix) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, lastName, address1, address2, locality, postalCode, administrativeArea, country, email, alternatePhoneNumberVerificationStatus, alternateEmailVerificationStatus, phoneNumber, nameSuffix);
+    int hashCode = Objects.hash(firstName, lastName, address1, address2, locality, postalCode, administrativeArea, country, email, alternatePhoneNumberVerificationStatus, alternateEmailVerificationStatus, phoneNumber, nameSuffix);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -369,6 +373,7 @@ public class PtsV2PaymentsPost201ResponseOrderInformationBillTo {
     if (alternateEmailVerificationStatus != null) sb.append("    alternateEmailVerificationStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("alternateEmailVerificationStatus").matches() ? "[REDACTED]" : toIndentedString(alternateEmailVerificationStatus)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (nameSuffix != null) sb.append("    nameSuffix: ").append(SENSITIVE_FIELD_PATTERN.matcher("nameSuffix").matches() ? "[REDACTED]" : toIndentedString(nameSuffix)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -400,6 +405,7 @@ public class PtsV2PaymentsPost201ResponseOrderInformationBillTo {
     if (alternateEmailVerificationStatus != null) sb.append("    alternateEmailVerificationStatus: ").append(toIndentedString(alternateEmailVerificationStatus)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (nameSuffix != null) sb.append("    nameSuffix: ").append(toIndentedString(nameSuffix)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

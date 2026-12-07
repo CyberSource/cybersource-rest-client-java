@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion
  */
 
-public class Ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion {
+public class Ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion extends ModelExtensions {
   @SerializedName("indicator")
   private String indicator = null;
 
@@ -104,12 +105,15 @@ public class Ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion {
     Ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion = (Ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion) o;
     return Objects.equals(this.indicator, ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion.indicator) &&
         Objects.equals(this.reconciliationId, ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion.reconciliationId) &&
-        Objects.equals(this.id, ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion.id);
+        Objects.equals(this.id, ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(indicator, reconciliationId, id);
+    int hashCode = Objects.hash(indicator, reconciliationId, id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion {
     if (indicator != null) sb.append("    indicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("indicator").matches() ? "[REDACTED]" : toIndentedString(indicator)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationId").matches() ? "[REDACTED]" : toIndentedString(reconciliationId)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Ptsv2paymentsOrderInformationAmountDetailsCurrencyConversion {
     if (indicator != null) sb.append("    indicator: ").append(toIndentedString(indicator)).append("\n");
     if (reconciliationId != null) sb.append("    reconciliationId: ").append(toIndentedString(reconciliationId)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

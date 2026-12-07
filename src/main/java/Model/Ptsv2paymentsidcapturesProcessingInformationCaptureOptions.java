@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesProcessingInformationCaptureOptions
  */
 
-public class Ptsv2paymentsidcapturesProcessingInformationCaptureOptions {
+public class Ptsv2paymentsidcapturesProcessingInformationCaptureOptions extends ModelExtensions {
   @SerializedName("captureSequenceNumber")
   private Integer captureSequenceNumber = null;
 
@@ -152,12 +153,15 @@ public class Ptsv2paymentsidcapturesProcessingInformationCaptureOptions {
         Objects.equals(this.totalCaptureCount, ptsv2paymentsidcapturesProcessingInformationCaptureOptions.totalCaptureCount) &&
         Objects.equals(this.isFinal, ptsv2paymentsidcapturesProcessingInformationCaptureOptions.isFinal) &&
         Objects.equals(this.notes, ptsv2paymentsidcapturesProcessingInformationCaptureOptions.notes) &&
-        Objects.equals(this.reconciliationIdAlternate, ptsv2paymentsidcapturesProcessingInformationCaptureOptions.reconciliationIdAlternate);
+        Objects.equals(this.reconciliationIdAlternate, ptsv2paymentsidcapturesProcessingInformationCaptureOptions.reconciliationIdAlternate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(captureSequenceNumber, totalCaptureCount, isFinal, notes, reconciliationIdAlternate);
+    int hashCode = Objects.hash(captureSequenceNumber, totalCaptureCount, isFinal, notes, reconciliationIdAlternate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -189,6 +193,7 @@ public class Ptsv2paymentsidcapturesProcessingInformationCaptureOptions {
     if (isFinal != null) sb.append("    isFinal: ").append(SENSITIVE_FIELD_PATTERN.matcher("isFinal").matches() ? "[REDACTED]" : toIndentedString(isFinal)).append("\n");
     if (notes != null) sb.append("    notes: ").append(SENSITIVE_FIELD_PATTERN.matcher("notes").matches() ? "[REDACTED]" : toIndentedString(notes)).append("\n");
     if (reconciliationIdAlternate != null) sb.append("    reconciliationIdAlternate: ").append(SENSITIVE_FIELD_PATTERN.matcher("reconciliationIdAlternate").matches() ? "[REDACTED]" : toIndentedString(reconciliationIdAlternate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -212,6 +217,7 @@ public class Ptsv2paymentsidcapturesProcessingInformationCaptureOptions {
     if (isFinal != null) sb.append("    isFinal: ").append(toIndentedString(isFinal)).append("\n");
     if (notes != null) sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
     if (reconciliationIdAlternate != null) sb.append("    reconciliationIdAlternate: ").append(toIndentedString(reconciliationIdAlternate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -28,12 +28,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateAdhocReportRequest
  */
 
-public class CreateAdhocReportRequest {
+public class CreateAdhocReportRequest extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -293,12 +294,15 @@ public class CreateAdhocReportRequest {
         Objects.equals(this.reportEndTime, createAdhocReportRequest.reportEndTime) &&
         Objects.equals(this.reportFilters, createAdhocReportRequest.reportFilters) &&
         Objects.equals(this.reportPreferences, createAdhocReportRequest.reportPreferences) &&
-        Objects.equals(this.groupName, createAdhocReportRequest.groupName);
+        Objects.equals(this.groupName, createAdhocReportRequest.groupName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId, reportDefinitionName, reportFields, reportMimeType, reportName, timezone, reportStartTime, reportEndTime, reportFilters, reportPreferences, groupName);
+    int hashCode = Objects.hash(organizationId, reportDefinitionName, reportFields, reportMimeType, reportName, timezone, reportStartTime, reportEndTime, reportFilters, reportPreferences, groupName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -336,6 +340,7 @@ public class CreateAdhocReportRequest {
     if (reportFilters != null) sb.append("    reportFilters: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportFilters").matches() ? "[REDACTED]" : toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportPreferences").matches() ? "[REDACTED]" : toIndentedString(reportPreferences)).append("\n");
     if (groupName != null) sb.append("    groupName: ").append(SENSITIVE_FIELD_PATTERN.matcher("groupName").matches() ? "[REDACTED]" : toIndentedString(groupName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -365,6 +370,7 @@ public class CreateAdhocReportRequest {
     if (reportFilters != null) sb.append("    reportFilters: ").append(toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(toIndentedString(reportPreferences)).append("\n");
     if (groupName != null) sb.append("    groupName: ").append(toIndentedString(groupName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

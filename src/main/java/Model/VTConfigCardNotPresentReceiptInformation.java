@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VTConfigCardNotPresentReceiptInformation
  */
 
-public class VTConfigCardNotPresentReceiptInformation {
+public class VTConfigCardNotPresentReceiptInformation extends ModelExtensions {
   @SerializedName("header")
   private VTConfigCardNotPresentReceiptInformationHeader header = null;
 
@@ -107,12 +108,15 @@ public class VTConfigCardNotPresentReceiptInformation {
     VTConfigCardNotPresentReceiptInformation vtConfigCardNotPresentReceiptInformation = (VTConfigCardNotPresentReceiptInformation) o;
     return Objects.equals(this.header, vtConfigCardNotPresentReceiptInformation.header) &&
         Objects.equals(this.orderInformation, vtConfigCardNotPresentReceiptInformation.orderInformation) &&
-        Objects.equals(this.emailReceipt, vtConfigCardNotPresentReceiptInformation.emailReceipt);
+        Objects.equals(this.emailReceipt, vtConfigCardNotPresentReceiptInformation.emailReceipt) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(header, orderInformation, emailReceipt);
+    int hashCode = Objects.hash(header, orderInformation, emailReceipt);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class VTConfigCardNotPresentReceiptInformation {
     if (header != null) sb.append("    header: ").append(SENSITIVE_FIELD_PATTERN.matcher("header").matches() ? "[REDACTED]" : toIndentedString(header)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (emailReceipt != null) sb.append("    emailReceipt: ").append(SENSITIVE_FIELD_PATTERN.matcher("emailReceipt").matches() ? "[REDACTED]" : toIndentedString(emailReceipt)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class VTConfigCardNotPresentReceiptInformation {
     if (header != null) sb.append("    header: ").append(toIndentedString(header)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (emailReceipt != null) sb.append("    emailReceipt: ").append(toIndentedString(emailReceipt)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

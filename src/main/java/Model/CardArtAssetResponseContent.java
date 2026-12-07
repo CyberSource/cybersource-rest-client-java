@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardArtAssetResponseContent
  */
 
-public class CardArtAssetResponseContent {
+public class CardArtAssetResponseContent extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -126,12 +127,15 @@ public class CardArtAssetResponseContent {
     return Objects.equals(this.type, cardArtAssetResponseContent.type) &&
         Objects.equals(this.data, cardArtAssetResponseContent.data) &&
         Objects.equals(this.width, cardArtAssetResponseContent.width) &&
-        Objects.equals(this.height, cardArtAssetResponseContent.height);
+        Objects.equals(this.height, cardArtAssetResponseContent.height) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, data, width, height);
+    int hashCode = Objects.hash(type, data, width, height);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class CardArtAssetResponseContent {
     if (data != null) sb.append("    data: ").append(SENSITIVE_FIELD_PATTERN.matcher("data").matches() ? "[REDACTED]" : toIndentedString(data)).append("\n");
     if (width != null) sb.append("    width: ").append(SENSITIVE_FIELD_PATTERN.matcher("width").matches() ? "[REDACTED]" : toIndentedString(width)).append("\n");
     if (height != null) sb.append("    height: ").append(SENSITIVE_FIELD_PATTERN.matcher("height").matches() ? "[REDACTED]" : toIndentedString(height)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class CardArtAssetResponseContent {
     if (data != null) sb.append("    data: ").append(toIndentedString(data)).append("\n");
     if (width != null) sb.append("    width: ").append(toIndentedString(width)).append("\n");
     if (height != null) sb.append("    height: ").append(toIndentedString(height)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

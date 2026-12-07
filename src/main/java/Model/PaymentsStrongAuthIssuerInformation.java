@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsStrongAuthIssuerInformation
  */
 
-public class PaymentsStrongAuthIssuerInformation {
+public class PaymentsStrongAuthIssuerInformation extends ModelExtensions {
   @SerializedName("riskAnalysisExemptionResult")
   private String riskAnalysisExemptionResult = null;
 
@@ -170,12 +171,15 @@ public class PaymentsStrongAuthIssuerInformation {
         Objects.equals(this.lowValueExemptionResult, paymentsStrongAuthIssuerInformation.lowValueExemptionResult) &&
         Objects.equals(this.secureCorporatePaymentResult, paymentsStrongAuthIssuerInformation.secureCorporatePaymentResult) &&
         Objects.equals(this.transactionRiskAnalysisExemptionResult, paymentsStrongAuthIssuerInformation.transactionRiskAnalysisExemptionResult) &&
-        Objects.equals(this.delegatedAuthenticationResult, paymentsStrongAuthIssuerInformation.delegatedAuthenticationResult);
+        Objects.equals(this.delegatedAuthenticationResult, paymentsStrongAuthIssuerInformation.delegatedAuthenticationResult) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(riskAnalysisExemptionResult, trustedMerchantExemptionResult, lowValueExemptionResult, secureCorporatePaymentResult, transactionRiskAnalysisExemptionResult, delegatedAuthenticationResult);
+    int hashCode = Objects.hash(riskAnalysisExemptionResult, trustedMerchantExemptionResult, lowValueExemptionResult, secureCorporatePaymentResult, transactionRiskAnalysisExemptionResult, delegatedAuthenticationResult);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class PaymentsStrongAuthIssuerInformation {
     if (secureCorporatePaymentResult != null) sb.append("    secureCorporatePaymentResult: ").append(SENSITIVE_FIELD_PATTERN.matcher("secureCorporatePaymentResult").matches() ? "[REDACTED]" : toIndentedString(secureCorporatePaymentResult)).append("\n");
     if (transactionRiskAnalysisExemptionResult != null) sb.append("    transactionRiskAnalysisExemptionResult: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionRiskAnalysisExemptionResult").matches() ? "[REDACTED]" : toIndentedString(transactionRiskAnalysisExemptionResult)).append("\n");
     if (delegatedAuthenticationResult != null) sb.append("    delegatedAuthenticationResult: ").append(SENSITIVE_FIELD_PATTERN.matcher("delegatedAuthenticationResult").matches() ? "[REDACTED]" : toIndentedString(delegatedAuthenticationResult)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class PaymentsStrongAuthIssuerInformation {
     if (secureCorporatePaymentResult != null) sb.append("    secureCorporatePaymentResult: ").append(toIndentedString(secureCorporatePaymentResult)).append("\n");
     if (transactionRiskAnalysisExemptionResult != null) sb.append("    transactionRiskAnalysisExemptionResult: ").append(toIndentedString(transactionRiskAnalysisExemptionResult)).append("\n");
     if (delegatedAuthenticationResult != null) sb.append("    delegatedAuthenticationResult: ").append(toIndentedString(delegatedAuthenticationResult)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

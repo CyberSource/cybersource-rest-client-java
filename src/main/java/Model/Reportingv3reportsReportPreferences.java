@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Report Preferences
  */
 @ApiModel(description = "Report Preferences")
 
-public class Reportingv3reportsReportPreferences {
+public class Reportingv3reportsReportPreferences extends ModelExtensions {
   @SerializedName("signedAmounts")
   private Boolean signedAmounts = null;
 
@@ -83,12 +84,15 @@ public class Reportingv3reportsReportPreferences {
     }
     Reportingv3reportsReportPreferences reportingv3reportsReportPreferences = (Reportingv3reportsReportPreferences) o;
     return Objects.equals(this.signedAmounts, reportingv3reportsReportPreferences.signedAmounts) &&
-        Objects.equals(this.fieldNameConvention, reportingv3reportsReportPreferences.fieldNameConvention);
+        Objects.equals(this.fieldNameConvention, reportingv3reportsReportPreferences.fieldNameConvention) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(signedAmounts, fieldNameConvention);
+    int hashCode = Objects.hash(signedAmounts, fieldNameConvention);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Reportingv3reportsReportPreferences {
     
     if (signedAmounts != null) sb.append("    signedAmounts: ").append(SENSITIVE_FIELD_PATTERN.matcher("signedAmounts").matches() ? "[REDACTED]" : toIndentedString(signedAmounts)).append("\n");
     if (fieldNameConvention != null) sb.append("    fieldNameConvention: ").append(SENSITIVE_FIELD_PATTERN.matcher("fieldNameConvention").matches() ? "[REDACTED]" : toIndentedString(fieldNameConvention)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Reportingv3reportsReportPreferences {
     
     if (signedAmounts != null) sb.append("    signedAmounts: ").append(toIndentedString(signedAmounts)).append("\n");
     if (fieldNameConvention != null) sb.append("    fieldNameConvention: ").append(toIndentedString(fieldNameConvention)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

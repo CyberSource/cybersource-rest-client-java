@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * The images to be used as background on Klarna&#39;s payment page (the image best matching the resolution will be used). This is a pass-through field. Check Klarna&#39;s documentation for more information about the correct format. This value can also be set in the merchant configuration. 
  */
 @ApiModel(description = "The images to be used as background on Klarna's payment page (the image best matching the resolution will be used). This is a pass-through field. Check Klarna's documentation for more information about the correct format. This value can also be set in the merchant configuration. ")
 
-public class Ptsv2paymentsHostedPaymentInformationUserAgent {
+public class Ptsv2paymentsHostedPaymentInformationUserAgent extends ModelExtensions {
   @SerializedName("url")
   private String url = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2paymentsHostedPaymentInformationUserAgent {
     }
     Ptsv2paymentsHostedPaymentInformationUserAgent ptsv2paymentsHostedPaymentInformationUserAgent = (Ptsv2paymentsHostedPaymentInformationUserAgent) o;
     return Objects.equals(this.url, ptsv2paymentsHostedPaymentInformationUserAgent.url) &&
-        Objects.equals(this.width, ptsv2paymentsHostedPaymentInformationUserAgent.width);
+        Objects.equals(this.width, ptsv2paymentsHostedPaymentInformationUserAgent.width) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(url, width);
+    int hashCode = Objects.hash(url, width);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2paymentsHostedPaymentInformationUserAgent {
     
     if (url != null) sb.append("    url: ").append(SENSITIVE_FIELD_PATTERN.matcher("url").matches() ? "[REDACTED]" : toIndentedString(url)).append("\n");
     if (width != null) sb.append("    width: ").append(SENSITIVE_FIELD_PATTERN.matcher("width").matches() ? "[REDACTED]" : toIndentedString(width)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2paymentsHostedPaymentInformationUserAgent {
     
     if (url != null) sb.append("    url: ").append(toIndentedString(url)).append("\n");
     if (width != null) sb.append("    width: ").append(toIndentedString(width)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

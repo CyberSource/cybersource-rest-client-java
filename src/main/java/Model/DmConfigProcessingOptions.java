@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfigProcessingOptions
  */
 
-public class DmConfigProcessingOptions {
+public class DmConfigProcessingOptions extends ModelExtensions {
   @SerializedName("stepUpAuthEnabled")
   private Boolean stepUpAuthEnabled = null;
 
@@ -60,12 +61,15 @@ public class DmConfigProcessingOptions {
       return false;
     }
     DmConfigProcessingOptions dmConfigProcessingOptions = (DmConfigProcessingOptions) o;
-    return Objects.equals(this.stepUpAuthEnabled, dmConfigProcessingOptions.stepUpAuthEnabled);
+    return Objects.equals(this.stepUpAuthEnabled, dmConfigProcessingOptions.stepUpAuthEnabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(stepUpAuthEnabled);
+    int hashCode = Objects.hash(stepUpAuthEnabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class DmConfigProcessingOptions {
     sb.append("class DmConfigProcessingOptions {\n");
     
     if (stepUpAuthEnabled != null) sb.append("    stepUpAuthEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("stepUpAuthEnabled").matches() ? "[REDACTED]" : toIndentedString(stepUpAuthEnabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class DmConfigProcessingOptions {
     sb.append("class DmConfigProcessingOptions {\n");
     
     if (stepUpAuthEnabled != null) sb.append("    stepUpAuthEnabled: ").append(toIndentedString(stepUpAuthEnabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

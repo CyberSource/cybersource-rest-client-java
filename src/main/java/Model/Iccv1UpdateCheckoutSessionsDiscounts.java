@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Discount codes to apply. Replaces any previously applied codes.
  */
 @ApiModel(description = "Discount codes to apply. Replaces any previously applied codes.")
 
-public class Iccv1UpdateCheckoutSessionsDiscounts {
+public class Iccv1UpdateCheckoutSessionsDiscounts extends ModelExtensions {
   @SerializedName("codes")
   private List<String> codes = null;
 
@@ -102,12 +103,15 @@ public class Iccv1UpdateCheckoutSessionsDiscounts {
     }
     Iccv1UpdateCheckoutSessionsDiscounts iccv1UpdateCheckoutSessionsDiscounts = (Iccv1UpdateCheckoutSessionsDiscounts) o;
     return Objects.equals(this.codes, iccv1UpdateCheckoutSessionsDiscounts.codes) &&
-        Objects.equals(this.applied, iccv1UpdateCheckoutSessionsDiscounts.applied);
+        Objects.equals(this.applied, iccv1UpdateCheckoutSessionsDiscounts.applied) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(codes, applied);
+    int hashCode = Objects.hash(codes, applied);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -136,6 +140,7 @@ public class Iccv1UpdateCheckoutSessionsDiscounts {
     
     if (codes != null) sb.append("    codes: ").append(SENSITIVE_FIELD_PATTERN.matcher("codes").matches() ? "[REDACTED]" : toIndentedString(codes)).append("\n");
     if (applied != null) sb.append("    applied: ").append(SENSITIVE_FIELD_PATTERN.matcher("applied").matches() ? "[REDACTED]" : toIndentedString(applied)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -156,6 +161,7 @@ public class Iccv1UpdateCheckoutSessionsDiscounts {
     
     if (codes != null) sb.append("    codes: ").append(toIndentedString(codes)).append("\n");
     if (applied != null) sb.append("    applied: ").append(toIndentedString(applied)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

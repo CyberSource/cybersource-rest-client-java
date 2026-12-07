@@ -18,6 +18,7 @@ import java.util.Arrays;
 import Model.Iccv1tokensPaymentInformationCustomer;
 import Model.Iccv1tokensPaymentInformationInstrumentIdentifier;
 import Model.Iccv1tokensPaymentInformationPaymentInstrument;
+import Model.Iccv1tokensPaymentInformationTokenizedCard;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -26,13 +27,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, or instrumentIdentifier must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.
+ * Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.
  */
-@ApiModel(description = "Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, or instrumentIdentifier must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.")
+@ApiModel(description = "Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.")
 
-public class Iccv1tokensPaymentInformation {
+public class Iccv1tokensPaymentInformation extends ModelExtensions {
   @SerializedName("customer")
   private Iccv1tokensPaymentInformationCustomer customer = null;
 
@@ -41,6 +43,9 @@ public class Iccv1tokensPaymentInformation {
 
   @SerializedName("instrumentIdentifier")
   private Iccv1tokensPaymentInformationInstrumentIdentifier instrumentIdentifier = null;
+
+  @SerializedName("tokenizedCard")
+  private Iccv1tokensPaymentInformationTokenizedCard tokenizedCard = null;
 
   public Iccv1tokensPaymentInformation customer(Iccv1tokensPaymentInformationCustomer customer) {
     this.customer = customer;
@@ -87,13 +92,31 @@ public class Iccv1tokensPaymentInformation {
    * Get instrumentIdentifier
    * @return instrumentIdentifier
   **/
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(value = "")
   public Iccv1tokensPaymentInformationInstrumentIdentifier getInstrumentIdentifier() {
     return instrumentIdentifier;
   }
 
   public void setInstrumentIdentifier(Iccv1tokensPaymentInformationInstrumentIdentifier instrumentIdentifier) {
     this.instrumentIdentifier = instrumentIdentifier;
+  }
+
+  public Iccv1tokensPaymentInformation tokenizedCard(Iccv1tokensPaymentInformationTokenizedCard tokenizedCard) {
+    this.tokenizedCard = tokenizedCard;
+    return this;
+  }
+
+   /**
+   * Get tokenizedCard
+   * @return tokenizedCard
+  **/
+  @ApiModelProperty(value = "")
+  public Iccv1tokensPaymentInformationTokenizedCard getTokenizedCard() {
+    return tokenizedCard;
+  }
+
+  public void setTokenizedCard(Iccv1tokensPaymentInformationTokenizedCard tokenizedCard) {
+    this.tokenizedCard = tokenizedCard;
   }
 
 
@@ -108,12 +131,16 @@ public class Iccv1tokensPaymentInformation {
     Iccv1tokensPaymentInformation iccv1tokensPaymentInformation = (Iccv1tokensPaymentInformation) o;
     return Objects.equals(this.customer, iccv1tokensPaymentInformation.customer) &&
         Objects.equals(this.paymentInstrument, iccv1tokensPaymentInformation.paymentInstrument) &&
-        Objects.equals(this.instrumentIdentifier, iccv1tokensPaymentInformation.instrumentIdentifier);
+        Objects.equals(this.instrumentIdentifier, iccv1tokensPaymentInformation.instrumentIdentifier) &&
+        Objects.equals(this.tokenizedCard, iccv1tokensPaymentInformation.tokenizedCard) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customer, paymentInstrument, instrumentIdentifier);
+    int hashCode = Objects.hash(customer, paymentInstrument, instrumentIdentifier, tokenizedCard);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -143,6 +170,8 @@ public class Iccv1tokensPaymentInformation {
     if (customer != null) sb.append("    customer: ").append(SENSITIVE_FIELD_PATTERN.matcher("customer").matches() ? "[REDACTED]" : toIndentedString(customer)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstrument").matches() ? "[REDACTED]" : toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
+    if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCard").matches() ? "[REDACTED]" : toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -164,6 +193,8 @@ public class Iccv1tokensPaymentInformation {
     if (customer != null) sb.append("    customer: ").append(toIndentedString(customer)).append("\n");
     if (paymentInstrument != null) sb.append("    paymentInstrument: ").append(toIndentedString(paymentInstrument)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
+    if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

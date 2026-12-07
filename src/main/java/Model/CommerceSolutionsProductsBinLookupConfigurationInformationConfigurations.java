@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CommerceSolutionsProductsBinLookupConfigurationInformationConfigurations
  */
 
-public class CommerceSolutionsProductsBinLookupConfigurationInformationConfigurations {
+public class CommerceSolutionsProductsBinLookupConfigurationInformationConfigurations extends ModelExtensions {
   @SerializedName("isPayoutOptionsEnabled")
   private Boolean isPayoutOptionsEnabled = null;
 
@@ -82,12 +83,15 @@ public class CommerceSolutionsProductsBinLookupConfigurationInformationConfigura
     }
     CommerceSolutionsProductsBinLookupConfigurationInformationConfigurations commerceSolutionsProductsBinLookupConfigurationInformationConfigurations = (CommerceSolutionsProductsBinLookupConfigurationInformationConfigurations) o;
     return Objects.equals(this.isPayoutOptionsEnabled, commerceSolutionsProductsBinLookupConfigurationInformationConfigurations.isPayoutOptionsEnabled) &&
-        Objects.equals(this.isAccountPrefixEnabled, commerceSolutionsProductsBinLookupConfigurationInformationConfigurations.isAccountPrefixEnabled);
+        Objects.equals(this.isAccountPrefixEnabled, commerceSolutionsProductsBinLookupConfigurationInformationConfigurations.isAccountPrefixEnabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(isPayoutOptionsEnabled, isAccountPrefixEnabled);
+    int hashCode = Objects.hash(isPayoutOptionsEnabled, isAccountPrefixEnabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class CommerceSolutionsProductsBinLookupConfigurationInformationConfigura
     
     if (isPayoutOptionsEnabled != null) sb.append("    isPayoutOptionsEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("isPayoutOptionsEnabled").matches() ? "[REDACTED]" : toIndentedString(isPayoutOptionsEnabled)).append("\n");
     if (isAccountPrefixEnabled != null) sb.append("    isAccountPrefixEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("isAccountPrefixEnabled").matches() ? "[REDACTED]" : toIndentedString(isAccountPrefixEnabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class CommerceSolutionsProductsBinLookupConfigurationInformationConfigura
     
     if (isPayoutOptionsEnabled != null) sb.append("    isPayoutOptionsEnabled: ").append(toIndentedString(isPayoutOptionsEnabled)).append("\n");
     if (isAccountPrefixEnabled != null) sb.append("    isAccountPrefixEnabled: ").append(toIndentedString(isAccountPrefixEnabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

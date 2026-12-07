@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFunds201ResponsePaymentInformationTokenizedCard
  */
 
-public class PushFunds201ResponsePaymentInformationTokenizedCard {
+public class PushFunds201ResponsePaymentInformationTokenizedCard extends ModelExtensions {
   @SerializedName("assuranceMethod")
   private String assuranceMethod = null;
 
@@ -60,12 +61,15 @@ public class PushFunds201ResponsePaymentInformationTokenizedCard {
       return false;
     }
     PushFunds201ResponsePaymentInformationTokenizedCard pushFunds201ResponsePaymentInformationTokenizedCard = (PushFunds201ResponsePaymentInformationTokenizedCard) o;
-    return Objects.equals(this.assuranceMethod, pushFunds201ResponsePaymentInformationTokenizedCard.assuranceMethod);
+    return Objects.equals(this.assuranceMethod, pushFunds201ResponsePaymentInformationTokenizedCard.assuranceMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(assuranceMethod);
+    int hashCode = Objects.hash(assuranceMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PushFunds201ResponsePaymentInformationTokenizedCard {
     sb.append("class PushFunds201ResponsePaymentInformationTokenizedCard {\n");
     
     if (assuranceMethod != null) sb.append("    assuranceMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("assuranceMethod").matches() ? "[REDACTED]" : toIndentedString(assuranceMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PushFunds201ResponsePaymentInformationTokenizedCard {
     sb.append("class PushFunds201ResponsePaymentInformationTokenizedCard {\n");
     
     if (assuranceMethod != null) sb.append("    assuranceMethod: ").append(toIndentedString(assuranceMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

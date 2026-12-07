@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsOrderInformationBillTo
  */
 
-public class Riskv1decisionsOrderInformationBillTo {
+public class Riskv1decisionsOrderInformationBillTo extends ModelExtensions {
   @SerializedName("address1")
   private String address1 = null;
 
@@ -258,12 +259,15 @@ public class Riskv1decisionsOrderInformationBillTo {
         Objects.equals(this.lastName, riskv1decisionsOrderInformationBillTo.lastName) &&
         Objects.equals(this.phoneNumber, riskv1decisionsOrderInformationBillTo.phoneNumber) &&
         Objects.equals(this.email, riskv1decisionsOrderInformationBillTo.email) &&
-        Objects.equals(this.postalCode, riskv1decisionsOrderInformationBillTo.postalCode);
+        Objects.equals(this.postalCode, riskv1decisionsOrderInformationBillTo.postalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address1, address2, administrativeArea, country, locality, firstName, lastName, phoneNumber, email, postalCode);
+    int hashCode = Objects.hash(address1, address2, administrativeArea, country, locality, firstName, lastName, phoneNumber, email, postalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -300,6 +304,7 @@ public class Riskv1decisionsOrderInformationBillTo {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -328,6 +333,7 @@ public class Riskv1decisionsOrderInformationBillTo {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

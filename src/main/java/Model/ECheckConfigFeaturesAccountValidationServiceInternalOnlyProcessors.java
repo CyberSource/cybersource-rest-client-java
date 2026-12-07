@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Name of the payment processor. Example - \&quot;wellsfargoach\&quot;
  */
 @ApiModel(description = "Name of the payment processor. Example - \"wellsfargoach\"")
 
-public class ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors {
+public class ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors extends ModelExtensions {
   @SerializedName("avsVersion")
   private String avsVersion = "2";
 
@@ -61,12 +62,15 @@ public class ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors 
       return false;
     }
     ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors echeckConfigFeaturesAccountValidationServiceInternalOnlyProcessors = (ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors) o;
-    return Objects.equals(this.avsVersion, echeckConfigFeaturesAccountValidationServiceInternalOnlyProcessors.avsVersion);
+    return Objects.equals(this.avsVersion, echeckConfigFeaturesAccountValidationServiceInternalOnlyProcessors.avsVersion) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(avsVersion);
+    int hashCode = Objects.hash(avsVersion);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors 
     sb.append("class ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors {\n");
     
     if (avsVersion != null) sb.append("    avsVersion: ").append(SENSITIVE_FIELD_PATTERN.matcher("avsVersion").matches() ? "[REDACTED]" : toIndentedString(avsVersion)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors 
     sb.append("class ECheckConfigFeaturesAccountValidationServiceInternalOnlyProcessors {\n");
     
     if (avsVersion != null) sb.append("    avsVersion: ").append(toIndentedString(avsVersion)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

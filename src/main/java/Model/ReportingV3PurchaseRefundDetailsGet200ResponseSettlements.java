@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3PurchaseRefundDetailsGet200ResponseSettlements
  */
 
-public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlements {
+public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlements extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -325,12 +326,15 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlements {
         Objects.equals(this.cybersourceBatchTime, reportingV3PurchaseRefundDetailsGet200ResponseSettlements.cybersourceBatchTime) &&
         Objects.equals(this.cybersourceBatchId, reportingV3PurchaseRefundDetailsGet200ResponseSettlements.cybersourceBatchId) &&
         Objects.equals(this.cardType, reportingV3PurchaseRefundDetailsGet200ResponseSettlements.cardType) &&
-        Objects.equals(this.debitNetwork, reportingV3PurchaseRefundDetailsGet200ResponseSettlements.debitNetwork);
+        Objects.equals(this.debitNetwork, reportingV3PurchaseRefundDetailsGet200ResponseSettlements.debitNetwork) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, transactionType, submissionTime, amount, currencyCode, paymentMethod, walletType, paymentType, accountSuffix, cybersourceBatchTime, cybersourceBatchId, cardType, debitNetwork);
+    int hashCode = Objects.hash(requestId, transactionType, submissionTime, amount, currencyCode, paymentMethod, walletType, paymentType, accountSuffix, cybersourceBatchTime, cybersourceBatchId, cardType, debitNetwork);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -370,6 +374,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlements {
     if (cybersourceBatchId != null) sb.append("    cybersourceBatchId: ").append(SENSITIVE_FIELD_PATTERN.matcher("cybersourceBatchId").matches() ? "[REDACTED]" : toIndentedString(cybersourceBatchId)).append("\n");
     if (cardType != null) sb.append("    cardType: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardType").matches() ? "[REDACTED]" : toIndentedString(cardType)).append("\n");
     if (debitNetwork != null) sb.append("    debitNetwork: ").append(SENSITIVE_FIELD_PATTERN.matcher("debitNetwork").matches() ? "[REDACTED]" : toIndentedString(debitNetwork)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -401,6 +406,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlements {
     if (cybersourceBatchId != null) sb.append("    cybersourceBatchId: ").append(toIndentedString(cybersourceBatchId)).append("\n");
     if (cardType != null) sb.append("    cardType: ").append(toIndentedString(cardType)).append("\n");
     if (debitNetwork != null) sb.append("    debitNetwork: ").append(toIndentedString(debitNetwork)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

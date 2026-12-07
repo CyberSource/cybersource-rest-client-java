@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ProductFeedRequest
  */
 
-public class ProductFeedRequest {
+public class ProductFeedRequest extends ModelExtensions {
   @SerializedName("products")
   private List<Iccv1productsfeedProducts> products = new ArrayList<Iccv1productsfeedProducts>();
 
@@ -134,12 +135,15 @@ public class ProductFeedRequest {
     return Objects.equals(this.products, productFeedRequest.products) &&
         Objects.equals(this.merchantId, productFeedRequest.merchantId) &&
         Objects.equals(this.feedVersion, productFeedRequest.feedVersion) &&
-        Objects.equals(this.timestamp, productFeedRequest.timestamp);
+        Objects.equals(this.timestamp, productFeedRequest.timestamp) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(products, merchantId, feedVersion, timestamp);
+    int hashCode = Objects.hash(products, merchantId, feedVersion, timestamp);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -170,6 +174,7 @@ public class ProductFeedRequest {
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (feedVersion != null) sb.append("    feedVersion: ").append(SENSITIVE_FIELD_PATTERN.matcher("feedVersion").matches() ? "[REDACTED]" : toIndentedString(feedVersion)).append("\n");
     if (timestamp != null) sb.append("    timestamp: ").append(SENSITIVE_FIELD_PATTERN.matcher("timestamp").matches() ? "[REDACTED]" : toIndentedString(timestamp)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -192,6 +197,7 @@ public class ProductFeedRequest {
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (feedVersion != null) sb.append("    feedVersion: ").append(toIndentedString(feedVersion)).append("\n");
     if (timestamp != null) sb.append("    timestamp: ").append(toIndentedString(timestamp)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

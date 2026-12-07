@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Rbsv1subscriptionsPlanInformation
  */
 
-public class Rbsv1subscriptionsPlanInformation {
+public class Rbsv1subscriptionsPlanInformation extends ModelExtensions {
   @SerializedName("billingPeriod")
   private GetAllPlansResponsePlanInformationBillingPeriod billingPeriod = null;
 
@@ -84,12 +85,15 @@ public class Rbsv1subscriptionsPlanInformation {
     }
     Rbsv1subscriptionsPlanInformation rbsv1subscriptionsPlanInformation = (Rbsv1subscriptionsPlanInformation) o;
     return Objects.equals(this.billingPeriod, rbsv1subscriptionsPlanInformation.billingPeriod) &&
-        Objects.equals(this.billingCycles, rbsv1subscriptionsPlanInformation.billingCycles);
+        Objects.equals(this.billingCycles, rbsv1subscriptionsPlanInformation.billingCycles) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billingPeriod, billingCycles);
+    int hashCode = Objects.hash(billingPeriod, billingCycles);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class Rbsv1subscriptionsPlanInformation {
     
     if (billingPeriod != null) sb.append("    billingPeriod: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingPeriod").matches() ? "[REDACTED]" : toIndentedString(billingPeriod)).append("\n");
     if (billingCycles != null) sb.append("    billingCycles: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingCycles").matches() ? "[REDACTED]" : toIndentedString(billingCycles)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class Rbsv1subscriptionsPlanInformation {
     
     if (billingPeriod != null) sb.append("    billingPeriod: ").append(toIndentedString(billingPeriod)).append("\n");
     if (billingCycles != null) sb.append("    billingCycles: ").append(toIndentedString(billingCycles)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

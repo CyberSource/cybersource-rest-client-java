@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsetupsProcessingInformation
  */
 
-public class Riskv1authenticationsetupsProcessingInformation {
+public class Riskv1authenticationsetupsProcessingInformation extends ModelExtensions {
   @SerializedName("paymentSolution")
   private String paymentSolution = null;
 
@@ -82,12 +83,15 @@ public class Riskv1authenticationsetupsProcessingInformation {
     }
     Riskv1authenticationsetupsProcessingInformation riskv1authenticationsetupsProcessingInformation = (Riskv1authenticationsetupsProcessingInformation) o;
     return Objects.equals(this.paymentSolution, riskv1authenticationsetupsProcessingInformation.paymentSolution) &&
-        Objects.equals(this.visaCheckoutId, riskv1authenticationsetupsProcessingInformation.visaCheckoutId);
+        Objects.equals(this.visaCheckoutId, riskv1authenticationsetupsProcessingInformation.visaCheckoutId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentSolution, visaCheckoutId);
+    int hashCode = Objects.hash(paymentSolution, visaCheckoutId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Riskv1authenticationsetupsProcessingInformation {
     
     if (paymentSolution != null) sb.append("    paymentSolution: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentSolution").matches() ? "[REDACTED]" : toIndentedString(paymentSolution)).append("\n");
     if (visaCheckoutId != null) sb.append("    visaCheckoutId: ").append(SENSITIVE_FIELD_PATTERN.matcher("visaCheckoutId").matches() ? "[REDACTED]" : toIndentedString(visaCheckoutId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Riskv1authenticationsetupsProcessingInformation {
     
     if (paymentSolution != null) sb.append("    paymentSolution: ").append(toIndentedString(paymentSolution)).append("\n");
     if (visaCheckoutId != null) sb.append("    visaCheckoutId: ").append(toIndentedString(visaCheckoutId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

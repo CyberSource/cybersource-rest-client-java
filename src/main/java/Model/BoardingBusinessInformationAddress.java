@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingBusinessInformationAddress
  */
 
-public class BoardingBusinessInformationAddress {
+public class BoardingBusinessInformationAddress extends ModelExtensions {
   @SerializedName("country")
   private String country = null;
 
@@ -170,12 +171,15 @@ public class BoardingBusinessInformationAddress {
         Objects.equals(this.address2, boardingBusinessInformationAddress.address2) &&
         Objects.equals(this.locality, boardingBusinessInformationAddress.locality) &&
         Objects.equals(this.administrativeArea, boardingBusinessInformationAddress.administrativeArea) &&
-        Objects.equals(this.postalCode, boardingBusinessInformationAddress.postalCode);
+        Objects.equals(this.postalCode, boardingBusinessInformationAddress.postalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(country, address1, address2, locality, administrativeArea, postalCode);
+    int hashCode = Objects.hash(country, address1, address2, locality, administrativeArea, postalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class BoardingBusinessInformationAddress {
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(SENSITIVE_FIELD_PATTERN.matcher("administrativeArea").matches() ? "[REDACTED]" : toIndentedString(administrativeArea)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class BoardingBusinessInformationAddress {
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
     if (administrativeArea != null) sb.append("    administrativeArea: ").append(toIndentedString(administrativeArea)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

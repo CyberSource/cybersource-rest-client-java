@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsBundledConsumerAuthenticationInformation
  */
 
-public class Riskv1decisionsBundledConsumerAuthenticationInformation {
+public class Riskv1decisionsBundledConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("strongAuthentication")
   private Riskv1decisionsConsumerAuthenticationInformationStrongAuthentication strongAuthentication = null;
 
@@ -941,12 +942,15 @@ public class Riskv1decisionsBundledConsumerAuthenticationInformation {
         Objects.equals(this.transactionMode, riskv1decisionsBundledConsumerAuthenticationInformation.transactionMode) &&
         Objects.equals(this.whiteListStatus, riskv1decisionsBundledConsumerAuthenticationInformation.whiteListStatus) &&
         Objects.equals(this.scoreRequest, riskv1decisionsBundledConsumerAuthenticationInformation.scoreRequest) &&
-        Objects.equals(this.eciRaw, riskv1decisionsBundledConsumerAuthenticationInformation.eciRaw);
+        Objects.equals(this.eciRaw, riskv1decisionsBundledConsumerAuthenticationInformation.eciRaw) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(strongAuthentication, acsWindowSize, alternateAuthenticationData, alternateAuthenticationDate, alternateAuthenticationMethod, authenticationDate, authenticationTransactionId, transactionFlowIndicator, challengeCode, challengeStatus, customerCardAlias, decoupledAuthenticationIndicator, decoupledAuthenticationMaxTime, defaultCard, deviceChannel, installmentTotalCount, merchantFraudRate, marketingOptIn, marketingSource, mcc, merchantScore, messageCategory, npaCode, overridePaymentMethod, overrideCountryCode, priorAuthenticationData, priorAuthenticationMethod, priorAuthenticationReferenceId, priorAuthenticationTime, productCode, returnUrl, requestorId, requestorInitiatedAuthenticationIndicator, requestorName, referenceId, sdkMaxTimeout, secureCorporatePaymentIndicator, transactionMode, whiteListStatus, scoreRequest, eciRaw);
+    int hashCode = Objects.hash(strongAuthentication, acsWindowSize, alternateAuthenticationData, alternateAuthenticationDate, alternateAuthenticationMethod, authenticationDate, authenticationTransactionId, transactionFlowIndicator, challengeCode, challengeStatus, customerCardAlias, decoupledAuthenticationIndicator, decoupledAuthenticationMaxTime, defaultCard, deviceChannel, installmentTotalCount, merchantFraudRate, marketingOptIn, marketingSource, mcc, merchantScore, messageCategory, npaCode, overridePaymentMethod, overrideCountryCode, priorAuthenticationData, priorAuthenticationMethod, priorAuthenticationReferenceId, priorAuthenticationTime, productCode, returnUrl, requestorId, requestorInitiatedAuthenticationIndicator, requestorName, referenceId, sdkMaxTimeout, secureCorporatePaymentIndicator, transactionMode, whiteListStatus, scoreRequest, eciRaw);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1014,6 +1018,7 @@ public class Riskv1decisionsBundledConsumerAuthenticationInformation {
     if (whiteListStatus != null) sb.append("    whiteListStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("whiteListStatus").matches() ? "[REDACTED]" : toIndentedString(whiteListStatus)).append("\n");
     if (scoreRequest != null) sb.append("    scoreRequest: ").append(SENSITIVE_FIELD_PATTERN.matcher("scoreRequest").matches() ? "[REDACTED]" : toIndentedString(scoreRequest)).append("\n");
     if (eciRaw != null) sb.append("    eciRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("eciRaw").matches() ? "[REDACTED]" : toIndentedString(eciRaw)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1073,6 +1078,7 @@ public class Riskv1decisionsBundledConsumerAuthenticationInformation {
     if (whiteListStatus != null) sb.append("    whiteListStatus: ").append(toIndentedString(whiteListStatus)).append("\n");
     if (scoreRequest != null) sb.append("    scoreRequest: ").append(toIndentedString(scoreRequest)).append("\n");
     if (eciRaw != null) sb.append("    eciRaw: ").append(toIndentedString(eciRaw)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

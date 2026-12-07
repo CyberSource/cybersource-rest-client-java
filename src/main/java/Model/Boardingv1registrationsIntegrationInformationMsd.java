@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsIntegrationInformationMsd
  */
 
-public class Boardingv1registrationsIntegrationInformationMsd {
+public class Boardingv1registrationsIntegrationInformationMsd extends ModelExtensions {
   @SerializedName("customerId")
   private String customerId = null;
 
@@ -60,12 +61,15 @@ public class Boardingv1registrationsIntegrationInformationMsd {
       return false;
     }
     Boardingv1registrationsIntegrationInformationMsd boardingv1registrationsIntegrationInformationMsd = (Boardingv1registrationsIntegrationInformationMsd) o;
-    return Objects.equals(this.customerId, boardingv1registrationsIntegrationInformationMsd.customerId);
+    return Objects.equals(this.customerId, boardingv1registrationsIntegrationInformationMsd.customerId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerId);
+    int hashCode = Objects.hash(customerId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Boardingv1registrationsIntegrationInformationMsd {
     sb.append("class Boardingv1registrationsIntegrationInformationMsd {\n");
     
     if (customerId != null) sb.append("    customerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerId").matches() ? "[REDACTED]" : toIndentedString(customerId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Boardingv1registrationsIntegrationInformationMsd {
     sb.append("class Boardingv1registrationsIntegrationInformationMsd {\n");
     
     if (customerId != null) sb.append("    customerId: ").append(toIndentedString(customerId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

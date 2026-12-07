@@ -28,12 +28,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ValidateExportComplianceRequest
  */
 
-public class ValidateExportComplianceRequest {
+public class ValidateExportComplianceRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private RiskV1DecisionsPost201ResponseClientReferenceInformation clientReferenceInformation = null;
 
@@ -153,12 +154,15 @@ public class ValidateExportComplianceRequest {
         Objects.equals(this.orderInformation, validateExportComplianceRequest.orderInformation) &&
         Objects.equals(this.buyerInformation, validateExportComplianceRequest.buyerInformation) &&
         Objects.equals(this.deviceInformation, validateExportComplianceRequest.deviceInformation) &&
-        Objects.equals(this.exportComplianceInformation, validateExportComplianceRequest.exportComplianceInformation);
+        Objects.equals(this.exportComplianceInformation, validateExportComplianceRequest.exportComplianceInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, orderInformation, buyerInformation, deviceInformation, exportComplianceInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, orderInformation, buyerInformation, deviceInformation, exportComplianceInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -190,6 +194,7 @@ public class ValidateExportComplianceRequest {
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerInformation").matches() ? "[REDACTED]" : toIndentedString(buyerInformation)).append("\n");
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceInformation").matches() ? "[REDACTED]" : toIndentedString(deviceInformation)).append("\n");
     if (exportComplianceInformation != null) sb.append("    exportComplianceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("exportComplianceInformation").matches() ? "[REDACTED]" : toIndentedString(exportComplianceInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -213,6 +218,7 @@ public class ValidateExportComplianceRequest {
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(toIndentedString(buyerInformation)).append("\n");
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(toIndentedString(deviceInformation)).append("\n");
     if (exportComplianceInformation != null) sb.append("    exportComplianceInformation: ").append(toIndentedString(exportComplianceInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

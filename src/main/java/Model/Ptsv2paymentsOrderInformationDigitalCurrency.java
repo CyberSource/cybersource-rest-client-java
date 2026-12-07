@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Digital currency information for the order.
  */
 @ApiModel(description = "Digital currency information for the order.")
 
-public class Ptsv2paymentsOrderInformationDigitalCurrency {
+public class Ptsv2paymentsOrderInformationDigitalCurrency extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -105,12 +106,15 @@ public class Ptsv2paymentsOrderInformationDigitalCurrency {
     Ptsv2paymentsOrderInformationDigitalCurrency ptsv2paymentsOrderInformationDigitalCurrency = (Ptsv2paymentsOrderInformationDigitalCurrency) o;
     return Objects.equals(this.type, ptsv2paymentsOrderInformationDigitalCurrency.type) &&
         Objects.equals(this.rampProviderCountry, ptsv2paymentsOrderInformationDigitalCurrency.rampProviderCountry) &&
-        Objects.equals(this.conversionAffiliate, ptsv2paymentsOrderInformationDigitalCurrency.conversionAffiliate);
+        Objects.equals(this.conversionAffiliate, ptsv2paymentsOrderInformationDigitalCurrency.conversionAffiliate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, rampProviderCountry, conversionAffiliate);
+    int hashCode = Objects.hash(type, rampProviderCountry, conversionAffiliate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Ptsv2paymentsOrderInformationDigitalCurrency {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (rampProviderCountry != null) sb.append("    rampProviderCountry: ").append(SENSITIVE_FIELD_PATTERN.matcher("rampProviderCountry").matches() ? "[REDACTED]" : toIndentedString(rampProviderCountry)).append("\n");
     if (conversionAffiliate != null) sb.append("    conversionAffiliate: ").append(SENSITIVE_FIELD_PATTERN.matcher("conversionAffiliate").matches() ? "[REDACTED]" : toIndentedString(conversionAffiliate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Ptsv2paymentsOrderInformationDigitalCurrency {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (rampProviderCountry != null) sb.append("    rampProviderCountry: ").append(toIndentedString(rampProviderCountry)).append("\n");
     if (conversionAffiliate != null) sb.append("    conversionAffiliate: ").append(toIndentedString(conversionAffiliate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -15,7 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import Model.TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication;
+import Model.ConsumerAuthenticationInformationStrongAuthentication;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseConsumerAuthenticationInformation
  */
 
-public class TssV2TransactionsGet200ResponseConsumerAuthenticationInformation {
+public class TssV2TransactionsGet200ResponseConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("eciRaw")
   private String eciRaw = null;
 
@@ -43,7 +44,7 @@ public class TssV2TransactionsGet200ResponseConsumerAuthenticationInformation {
   private String transactionId = null;
 
   @SerializedName("strongAuthentication")
-  private TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication strongAuthentication = null;
+  private ConsumerAuthenticationInformationStrongAuthentication strongAuthentication = null;
 
   public TssV2TransactionsGet200ResponseConsumerAuthenticationInformation eciRaw(String eciRaw) {
     this.eciRaw = eciRaw;
@@ -117,7 +118,7 @@ public class TssV2TransactionsGet200ResponseConsumerAuthenticationInformation {
     this.transactionId = transactionId;
   }
 
-  public TssV2TransactionsGet200ResponseConsumerAuthenticationInformation strongAuthentication(TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication strongAuthentication) {
+  public TssV2TransactionsGet200ResponseConsumerAuthenticationInformation strongAuthentication(ConsumerAuthenticationInformationStrongAuthentication strongAuthentication) {
     this.strongAuthentication = strongAuthentication;
     return this;
   }
@@ -127,11 +128,11 @@ public class TssV2TransactionsGet200ResponseConsumerAuthenticationInformation {
    * @return strongAuthentication
   **/
   @ApiModelProperty(value = "")
-  public TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication getStrongAuthentication() {
+  public ConsumerAuthenticationInformationStrongAuthentication getStrongAuthentication() {
     return strongAuthentication;
   }
 
-  public void setStrongAuthentication(TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication strongAuthentication) {
+  public void setStrongAuthentication(ConsumerAuthenticationInformationStrongAuthentication strongAuthentication) {
     this.strongAuthentication = strongAuthentication;
   }
 
@@ -149,12 +150,15 @@ public class TssV2TransactionsGet200ResponseConsumerAuthenticationInformation {
         Objects.equals(this.cavv, tssV2TransactionsGet200ResponseConsumerAuthenticationInformation.cavv) &&
         Objects.equals(this.xid, tssV2TransactionsGet200ResponseConsumerAuthenticationInformation.xid) &&
         Objects.equals(this.transactionId, tssV2TransactionsGet200ResponseConsumerAuthenticationInformation.transactionId) &&
-        Objects.equals(this.strongAuthentication, tssV2TransactionsGet200ResponseConsumerAuthenticationInformation.strongAuthentication);
+        Objects.equals(this.strongAuthentication, tssV2TransactionsGet200ResponseConsumerAuthenticationInformation.strongAuthentication) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(eciRaw, cavv, xid, transactionId, strongAuthentication);
+    int hashCode = Objects.hash(eciRaw, cavv, xid, transactionId, strongAuthentication);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class TssV2TransactionsGet200ResponseConsumerAuthenticationInformation {
     if (xid != null) sb.append("    xid: ").append(SENSITIVE_FIELD_PATTERN.matcher("xid").matches() ? "[REDACTED]" : toIndentedString(xid)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
     if (strongAuthentication != null) sb.append("    strongAuthentication: ").append(SENSITIVE_FIELD_PATTERN.matcher("strongAuthentication").matches() ? "[REDACTED]" : toIndentedString(strongAuthentication)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class TssV2TransactionsGet200ResponseConsumerAuthenticationInformation {
     if (xid != null) sb.append("    xid: ").append(toIndentedString(xid)).append("\n");
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
     if (strongAuthentication != null) sb.append("    strongAuthentication: ").append(toIndentedString(strongAuthentication)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

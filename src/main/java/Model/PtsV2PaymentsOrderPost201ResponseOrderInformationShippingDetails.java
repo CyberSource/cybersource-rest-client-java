@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails
  */
 
-public class PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails {
+public class PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails extends ModelExtensions {
   @SerializedName("shippingMethod")
   private String shippingMethod = null;
 
@@ -60,12 +61,15 @@ public class PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails {
       return false;
     }
     PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails ptsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails = (PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails) o;
-    return Objects.equals(this.shippingMethod, ptsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails.shippingMethod);
+    return Objects.equals(this.shippingMethod, ptsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails.shippingMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(shippingMethod);
+    int hashCode = Objects.hash(shippingMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails {
     sb.append("class PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails {\n");
     
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingMethod").matches() ? "[REDACTED]" : toIndentedString(shippingMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails {
     sb.append("class PtsV2PaymentsOrderPost201ResponseOrderInformationShippingDetails {\n");
     
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(toIndentedString(shippingMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

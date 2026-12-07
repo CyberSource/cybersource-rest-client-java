@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VasV2PaymentsPost201ResponseOrderInformationJurisdiction
  */
 
-public class VasV2PaymentsPost201ResponseOrderInformationJurisdiction {
+public class VasV2PaymentsPost201ResponseOrderInformationJurisdiction extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -236,12 +237,15 @@ public class VasV2PaymentsPost201ResponseOrderInformationJurisdiction {
         Objects.equals(this.code, vasV2PaymentsPost201ResponseOrderInformationJurisdiction.code) &&
         Objects.equals(this.rate, vasV2PaymentsPost201ResponseOrderInformationJurisdiction.rate) &&
         Objects.equals(this.region, vasV2PaymentsPost201ResponseOrderInformationJurisdiction.region) &&
-        Objects.equals(this.country, vasV2PaymentsPost201ResponseOrderInformationJurisdiction.country);
+        Objects.equals(this.country, vasV2PaymentsPost201ResponseOrderInformationJurisdiction.country) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, taxName, taxAmount, taxable, name, code, rate, region, country);
+    int hashCode = Objects.hash(type, taxName, taxAmount, taxable, name, code, rate, region, country);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -277,6 +281,7 @@ public class VasV2PaymentsPost201ResponseOrderInformationJurisdiction {
     if (rate != null) sb.append("    rate: ").append(SENSITIVE_FIELD_PATTERN.matcher("rate").matches() ? "[REDACTED]" : toIndentedString(rate)).append("\n");
     if (region != null) sb.append("    region: ").append(SENSITIVE_FIELD_PATTERN.matcher("region").matches() ? "[REDACTED]" : toIndentedString(region)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -304,6 +309,7 @@ public class VasV2PaymentsPost201ResponseOrderInformationJurisdiction {
     if (rate != null) sb.append("    rate: ").append(toIndentedString(rate)).append("\n");
     if (region != null) sb.append("    region: ").append(toIndentedString(region)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

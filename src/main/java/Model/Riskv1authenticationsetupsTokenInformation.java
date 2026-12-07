@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsetupsTokenInformation
  */
 
-public class Riskv1authenticationsetupsTokenInformation {
+public class Riskv1authenticationsetupsTokenInformation extends ModelExtensions {
   @SerializedName("transientToken")
   private String transientToken = null;
 
@@ -82,12 +83,15 @@ public class Riskv1authenticationsetupsTokenInformation {
     }
     Riskv1authenticationsetupsTokenInformation riskv1authenticationsetupsTokenInformation = (Riskv1authenticationsetupsTokenInformation) o;
     return Objects.equals(this.transientToken, riskv1authenticationsetupsTokenInformation.transientToken) &&
-        Objects.equals(this.jti, riskv1authenticationsetupsTokenInformation.jti);
+        Objects.equals(this.jti, riskv1authenticationsetupsTokenInformation.jti) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transientToken, jti);
+    int hashCode = Objects.hash(transientToken, jti);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Riskv1authenticationsetupsTokenInformation {
     
     if (transientToken != null) sb.append("    transientToken: ").append(SENSITIVE_FIELD_PATTERN.matcher("transientToken").matches() ? "[REDACTED]" : toIndentedString(transientToken)).append("\n");
     if (jti != null) sb.append("    jti: ").append(SENSITIVE_FIELD_PATTERN.matcher("jti").matches() ? "[REDACTED]" : toIndentedString(jti)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Riskv1authenticationsetupsTokenInformation {
     
     if (transientToken != null) sb.append("    transientToken: ").append(toIndentedString(transientToken)).append("\n");
     if (jti != null) sb.append("    jti: ").append(toIndentedString(jti)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

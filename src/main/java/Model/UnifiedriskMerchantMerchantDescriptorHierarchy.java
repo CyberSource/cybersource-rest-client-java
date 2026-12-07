@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Merchant hierarchy defining chain and group relationships for aggregated risk analysis and settlement processing
  */
 @ApiModel(description = "Merchant hierarchy defining chain and group relationships for aggregated risk analysis and settlement processing")
 
-public class UnifiedriskMerchantMerchantDescriptorHierarchy {
+public class UnifiedriskMerchantMerchantDescriptorHierarchy extends ModelExtensions {
   @SerializedName("chainId")
   private String chainId = null;
 
@@ -127,12 +128,15 @@ public class UnifiedriskMerchantMerchantDescriptorHierarchy {
     return Objects.equals(this.chainId, unifiedriskMerchantMerchantDescriptorHierarchy.chainId) &&
         Objects.equals(this.chainName, unifiedriskMerchantMerchantDescriptorHierarchy.chainName) &&
         Objects.equals(this.groupId, unifiedriskMerchantMerchantDescriptorHierarchy.groupId) &&
-        Objects.equals(this.groupName, unifiedriskMerchantMerchantDescriptorHierarchy.groupName);
+        Objects.equals(this.groupName, unifiedriskMerchantMerchantDescriptorHierarchy.groupName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(chainId, chainName, groupId, groupName);
+    int hashCode = Objects.hash(chainId, chainName, groupId, groupName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class UnifiedriskMerchantMerchantDescriptorHierarchy {
     if (chainName != null) sb.append("    chainName: ").append(SENSITIVE_FIELD_PATTERN.matcher("chainName").matches() ? "[REDACTED]" : toIndentedString(chainName)).append("\n");
     if (groupId != null) sb.append("    groupId: ").append(SENSITIVE_FIELD_PATTERN.matcher("groupId").matches() ? "[REDACTED]" : toIndentedString(groupId)).append("\n");
     if (groupName != null) sb.append("    groupName: ").append(SENSITIVE_FIELD_PATTERN.matcher("groupName").matches() ? "[REDACTED]" : toIndentedString(groupName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class UnifiedriskMerchantMerchantDescriptorHierarchy {
     if (chainName != null) sb.append("    chainName: ").append(toIndentedString(chainName)).append("\n");
     if (groupId != null) sb.append("    groupId: ").append(toIndentedString(groupId)).append("\n");
     if (groupName != null) sb.append("    groupName: ").append(toIndentedString(groupName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

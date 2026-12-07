@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Binv1binlookupClientReferenceInformation
  */
 
-public class Binv1binlookupClientReferenceInformation {
+public class Binv1binlookupClientReferenceInformation extends ModelExtensions {
   @SerializedName("partner")
   private Riskv1decisionsClientReferenceInformationPartner partner = null;
 
@@ -127,12 +128,15 @@ public class Binv1binlookupClientReferenceInformation {
     return Objects.equals(this.partner, binv1binlookupClientReferenceInformation.partner) &&
         Objects.equals(this.applicationName, binv1binlookupClientReferenceInformation.applicationName) &&
         Objects.equals(this.applicationVersion, binv1binlookupClientReferenceInformation.applicationVersion) &&
-        Objects.equals(this.applicationUser, binv1binlookupClientReferenceInformation.applicationUser);
+        Objects.equals(this.applicationUser, binv1binlookupClientReferenceInformation.applicationUser) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(partner, applicationName, applicationVersion, applicationUser);
+    int hashCode = Objects.hash(partner, applicationName, applicationVersion, applicationUser);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Binv1binlookupClientReferenceInformation {
     if (applicationName != null) sb.append("    applicationName: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationName").matches() ? "[REDACTED]" : toIndentedString(applicationName)).append("\n");
     if (applicationVersion != null) sb.append("    applicationVersion: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationVersion").matches() ? "[REDACTED]" : toIndentedString(applicationVersion)).append("\n");
     if (applicationUser != null) sb.append("    applicationUser: ").append(SENSITIVE_FIELD_PATTERN.matcher("applicationUser").matches() ? "[REDACTED]" : toIndentedString(applicationUser)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Binv1binlookupClientReferenceInformation {
     if (applicationName != null) sb.append("    applicationName: ").append(toIndentedString(applicationName)).append("\n");
     if (applicationVersion != null) sb.append("    applicationVersion: ").append(toIndentedString(applicationVersion)).append("\n");
     if (applicationUser != null) sb.append("    applicationUser: ").append(toIndentedString(applicationUser)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

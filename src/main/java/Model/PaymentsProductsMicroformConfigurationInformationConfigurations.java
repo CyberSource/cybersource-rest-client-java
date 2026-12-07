@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsMicroformConfigurationInformationConfigurations
  */
 
-public class PaymentsProductsMicroformConfigurationInformationConfigurations {
+public class PaymentsProductsMicroformConfigurationInformationConfigurations extends ModelExtensions {
   @SerializedName("features")
   private MicroformConfigFeatures features = null;
 
@@ -61,12 +62,15 @@ public class PaymentsProductsMicroformConfigurationInformationConfigurations {
       return false;
     }
     PaymentsProductsMicroformConfigurationInformationConfigurations paymentsProductsMicroformConfigurationInformationConfigurations = (PaymentsProductsMicroformConfigurationInformationConfigurations) o;
-    return Objects.equals(this.features, paymentsProductsMicroformConfigurationInformationConfigurations.features);
+    return Objects.equals(this.features, paymentsProductsMicroformConfigurationInformationConfigurations.features) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(features);
+    int hashCode = Objects.hash(features);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PaymentsProductsMicroformConfigurationInformationConfigurations {
     sb.append("class PaymentsProductsMicroformConfigurationInformationConfigurations {\n");
     
     if (features != null) sb.append("    features: ").append(SENSITIVE_FIELD_PATTERN.matcher("features").matches() ? "[REDACTED]" : toIndentedString(features)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PaymentsProductsMicroformConfigurationInformationConfigurations {
     sb.append("class PaymentsProductsMicroformConfigurationInformationConfigurations {\n");
     
     if (features != null) sb.append("    features: ").append(toIndentedString(features)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

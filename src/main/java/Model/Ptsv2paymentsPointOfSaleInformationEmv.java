@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPointOfSaleInformationEmv
  */
 
-public class Ptsv2paymentsPointOfSaleInformationEmv {
+public class Ptsv2paymentsPointOfSaleInformationEmv extends ModelExtensions {
   @SerializedName("tags")
   private String tags = null;
 
@@ -170,12 +171,15 @@ public class Ptsv2paymentsPointOfSaleInformationEmv {
         Objects.equals(this.cardSequenceNumber, ptsv2paymentsPointOfSaleInformationEmv.cardSequenceNumber) &&
         Objects.equals(this.fallback, ptsv2paymentsPointOfSaleInformationEmv.fallback) &&
         Objects.equals(this.fallbackCondition, ptsv2paymentsPointOfSaleInformationEmv.fallbackCondition) &&
-        Objects.equals(this.isRepeat, ptsv2paymentsPointOfSaleInformationEmv.isRepeat);
+        Objects.equals(this.isRepeat, ptsv2paymentsPointOfSaleInformationEmv.isRepeat) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tags, cardholderVerificationMethodUsed, cardSequenceNumber, fallback, fallbackCondition, isRepeat);
+    int hashCode = Objects.hash(tags, cardholderVerificationMethodUsed, cardSequenceNumber, fallback, fallbackCondition, isRepeat);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class Ptsv2paymentsPointOfSaleInformationEmv {
     if (fallback != null) sb.append("    fallback: ").append(SENSITIVE_FIELD_PATTERN.matcher("fallback").matches() ? "[REDACTED]" : toIndentedString(fallback)).append("\n");
     if (fallbackCondition != null) sb.append("    fallbackCondition: ").append(SENSITIVE_FIELD_PATTERN.matcher("fallbackCondition").matches() ? "[REDACTED]" : toIndentedString(fallbackCondition)).append("\n");
     if (isRepeat != null) sb.append("    isRepeat: ").append(SENSITIVE_FIELD_PATTERN.matcher("isRepeat").matches() ? "[REDACTED]" : toIndentedString(isRepeat)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class Ptsv2paymentsPointOfSaleInformationEmv {
     if (fallback != null) sb.append("    fallback: ").append(toIndentedString(fallback)).append("\n");
     if (fallbackCondition != null) sb.append("    fallbackCondition: ").append(toIndentedString(fallbackCondition)).append("\n");
     if (isRepeat != null) sb.append("    isRepeat: ").append(toIndentedString(isRepeat)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

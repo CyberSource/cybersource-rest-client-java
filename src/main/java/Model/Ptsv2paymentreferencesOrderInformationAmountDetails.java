@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesOrderInformationAmountDetails
  */
 
-public class Ptsv2paymentreferencesOrderInformationAmountDetails {
+public class Ptsv2paymentreferencesOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -346,12 +347,15 @@ public class Ptsv2paymentreferencesOrderInformationAmountDetails {
         Objects.equals(this.handlingAmount, ptsv2paymentreferencesOrderInformationAmountDetails.handlingAmount) &&
         Objects.equals(this.shippingAmount, ptsv2paymentreferencesOrderInformationAmountDetails.shippingAmount) &&
         Objects.equals(this.shippingDiscountAmount, ptsv2paymentreferencesOrderInformationAmountDetails.shippingDiscountAmount) &&
-        Objects.equals(this.insuranceAmount, ptsv2paymentreferencesOrderInformationAmountDetails.insuranceAmount);
+        Objects.equals(this.insuranceAmount, ptsv2paymentreferencesOrderInformationAmountDetails.insuranceAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, discountAmount, taxAmount, dutyAmount, exchangeRate, exchangeRateTimeStamp, settlementCurrency, invoiceAmount, giftwrapAmount, handlingAmount, shippingAmount, shippingDiscountAmount, insuranceAmount);
+    int hashCode = Objects.hash(totalAmount, currency, discountAmount, taxAmount, dutyAmount, exchangeRate, exchangeRateTimeStamp, settlementCurrency, invoiceAmount, giftwrapAmount, handlingAmount, shippingAmount, shippingDiscountAmount, insuranceAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -392,6 +396,7 @@ public class Ptsv2paymentreferencesOrderInformationAmountDetails {
     if (shippingAmount != null) sb.append("    shippingAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingAmount").matches() ? "[REDACTED]" : toIndentedString(shippingAmount)).append("\n");
     if (shippingDiscountAmount != null) sb.append("    shippingDiscountAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingDiscountAmount").matches() ? "[REDACTED]" : toIndentedString(shippingDiscountAmount)).append("\n");
     if (insuranceAmount != null) sb.append("    insuranceAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("insuranceAmount").matches() ? "[REDACTED]" : toIndentedString(insuranceAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -424,6 +429,7 @@ public class Ptsv2paymentreferencesOrderInformationAmountDetails {
     if (shippingAmount != null) sb.append("    shippingAmount: ").append(toIndentedString(shippingAmount)).append("\n");
     if (shippingDiscountAmount != null) sb.append("    shippingDiscountAmount: ").append(toIndentedString(shippingDiscountAmount)).append("\n");
     if (insuranceAmount != null) sb.append("    insuranceAmount: ").append(toIndentedString(insuranceAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

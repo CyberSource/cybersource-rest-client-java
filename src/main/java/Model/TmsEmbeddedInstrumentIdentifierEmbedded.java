@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsEmbeddedInstrumentIdentifierEmbedded
  */
 
-public class TmsEmbeddedInstrumentIdentifierEmbedded {
+public class TmsEmbeddedInstrumentIdentifierEmbedded extends ModelExtensions {
   @SerializedName("binLookup")
   private TmsBinLookup binLookup = null;
 
@@ -61,12 +62,15 @@ public class TmsEmbeddedInstrumentIdentifierEmbedded {
       return false;
     }
     TmsEmbeddedInstrumentIdentifierEmbedded tmsEmbeddedInstrumentIdentifierEmbedded = (TmsEmbeddedInstrumentIdentifierEmbedded) o;
-    return Objects.equals(this.binLookup, tmsEmbeddedInstrumentIdentifierEmbedded.binLookup);
+    return Objects.equals(this.binLookup, tmsEmbeddedInstrumentIdentifierEmbedded.binLookup) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(binLookup);
+    int hashCode = Objects.hash(binLookup);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TmsEmbeddedInstrumentIdentifierEmbedded {
     sb.append("class TmsEmbeddedInstrumentIdentifierEmbedded {\n");
     
     if (binLookup != null) sb.append("    binLookup: ").append(SENSITIVE_FIELD_PATTERN.matcher("binLookup").matches() ? "[REDACTED]" : toIndentedString(binLookup)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TmsEmbeddedInstrumentIdentifierEmbedded {
     sb.append("class TmsEmbeddedInstrumentIdentifierEmbedded {\n");
     
     if (binLookup != null) sb.append("    binLookup: ").append(toIndentedString(binLookup)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

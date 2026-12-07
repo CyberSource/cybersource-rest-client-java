@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Flags indicating what authentication, binding, and trusted-beneficiary enrollment capabilities the issuer supports. Supported only for VTS Tokens. 
  */
 @ApiModel(description = "Flags indicating what authentication, binding, and trusted-beneficiary enrollment capabilities the issuer supports. Supported only for VTS Tokens. ")
 
-public class Tmsv2TokenizedCardMetadataIssuerCapabilities {
+public class Tmsv2TokenizedCardMetadataIssuerCapabilities extends ModelExtensions {
   @SerializedName("deviceBindingSupported")
   private Boolean deviceBindingSupported = null;
 
@@ -130,12 +131,15 @@ public class Tmsv2TokenizedCardMetadataIssuerCapabilities {
         Objects.equals(this.delegatedAuthenticationSupported, tmsv2TokenizedCardMetadataIssuerCapabilities.delegatedAuthenticationSupported) &&
         Objects.equals(this.oboDeviceBindingSupported, tmsv2TokenizedCardMetadataIssuerCapabilities.oboDeviceBindingSupported) &&
         Objects.equals(this.tokenLcmNotificationsSupported, tmsv2TokenizedCardMetadataIssuerCapabilities.tokenLcmNotificationsSupported) &&
-        Objects.equals(this.fpanLcmNotificationsSupported, tmsv2TokenizedCardMetadataIssuerCapabilities.fpanLcmNotificationsSupported);
+        Objects.equals(this.fpanLcmNotificationsSupported, tmsv2TokenizedCardMetadataIssuerCapabilities.fpanLcmNotificationsSupported) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(deviceBindingSupported, cardholderVerificationSupported, trustedBeneficiaryEnrollmentSupported, delegatedAuthenticationSupported, oboDeviceBindingSupported, tokenLcmNotificationsSupported, fpanLcmNotificationsSupported);
+    int hashCode = Objects.hash(deviceBindingSupported, cardholderVerificationSupported, trustedBeneficiaryEnrollmentSupported, delegatedAuthenticationSupported, oboDeviceBindingSupported, tokenLcmNotificationsSupported, fpanLcmNotificationsSupported);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -169,6 +173,7 @@ public class Tmsv2TokenizedCardMetadataIssuerCapabilities {
     if (oboDeviceBindingSupported != null) sb.append("    oboDeviceBindingSupported: ").append(SENSITIVE_FIELD_PATTERN.matcher("oboDeviceBindingSupported").matches() ? "[REDACTED]" : toIndentedString(oboDeviceBindingSupported)).append("\n");
     if (tokenLcmNotificationsSupported != null) sb.append("    tokenLcmNotificationsSupported: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenLcmNotificationsSupported").matches() ? "[REDACTED]" : toIndentedString(tokenLcmNotificationsSupported)).append("\n");
     if (fpanLcmNotificationsSupported != null) sb.append("    fpanLcmNotificationsSupported: ").append(SENSITIVE_FIELD_PATTERN.matcher("fpanLcmNotificationsSupported").matches() ? "[REDACTED]" : toIndentedString(fpanLcmNotificationsSupported)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -194,6 +199,7 @@ public class Tmsv2TokenizedCardMetadataIssuerCapabilities {
     if (oboDeviceBindingSupported != null) sb.append("    oboDeviceBindingSupported: ").append(toIndentedString(oboDeviceBindingSupported)).append("\n");
     if (tokenLcmNotificationsSupported != null) sb.append("    tokenLcmNotificationsSupported: ").append(toIndentedString(tokenLcmNotificationsSupported)).append("\n");
     if (fpanLcmNotificationsSupported != null) sb.append("    fpanLcmNotificationsSupported: ").append(toIndentedString(fpanLcmNotificationsSupported)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

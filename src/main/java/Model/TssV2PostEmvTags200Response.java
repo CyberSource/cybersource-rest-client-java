@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2PostEmvTags200Response
  */
 
-public class TssV2PostEmvTags200Response {
+public class TssV2PostEmvTags200Response extends ModelExtensions {
   @SerializedName("parsedEMVTagsList")
   private List<TssV2PostEmvTags200ResponseParsedEMVTagsList> parsedEMVTagsList = null;
 
@@ -71,12 +72,15 @@ public class TssV2PostEmvTags200Response {
       return false;
     }
     TssV2PostEmvTags200Response tssV2PostEmvTags200Response = (TssV2PostEmvTags200Response) o;
-    return Objects.equals(this.parsedEMVTagsList, tssV2PostEmvTags200Response.parsedEMVTagsList);
+    return Objects.equals(this.parsedEMVTagsList, tssV2PostEmvTags200Response.parsedEMVTagsList) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(parsedEMVTagsList);
+    int hashCode = Objects.hash(parsedEMVTagsList);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -104,6 +108,7 @@ public class TssV2PostEmvTags200Response {
     sb.append("class TssV2PostEmvTags200Response {\n");
     
     if (parsedEMVTagsList != null) sb.append("    parsedEMVTagsList: ").append(SENSITIVE_FIELD_PATTERN.matcher("parsedEMVTagsList").matches() ? "[REDACTED]" : toIndentedString(parsedEMVTagsList)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +128,7 @@ public class TssV2PostEmvTags200Response {
     sb.append("class TssV2PostEmvTags200Response {\n");
     
     if (parsedEMVTagsList != null) sb.append("    parsedEMVTagsList: ").append(toIndentedString(parsedEMVTagsList)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

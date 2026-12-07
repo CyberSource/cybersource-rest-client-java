@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponseProcessorInformationCardVerification
  */
 
-public class CreateQueryApiResponseProcessorInformationCardVerification {
+public class CreateQueryApiResponseProcessorInformationCardVerification extends ModelExtensions {
   @SerializedName("resultCode")
   private String resultCode = null;
 
@@ -60,12 +61,15 @@ public class CreateQueryApiResponseProcessorInformationCardVerification {
       return false;
     }
     CreateQueryApiResponseProcessorInformationCardVerification createQueryApiResponseProcessorInformationCardVerification = (CreateQueryApiResponseProcessorInformationCardVerification) o;
-    return Objects.equals(this.resultCode, createQueryApiResponseProcessorInformationCardVerification.resultCode);
+    return Objects.equals(this.resultCode, createQueryApiResponseProcessorInformationCardVerification.resultCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(resultCode);
+    int hashCode = Objects.hash(resultCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class CreateQueryApiResponseProcessorInformationCardVerification {
     sb.append("class CreateQueryApiResponseProcessorInformationCardVerification {\n");
     
     if (resultCode != null) sb.append("    resultCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("resultCode").matches() ? "[REDACTED]" : toIndentedString(resultCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class CreateQueryApiResponseProcessorInformationCardVerification {
     sb.append("class CreateQueryApiResponseProcessorInformationCardVerification {\n");
     
     if (resultCode != null) sb.append("    resultCode: ").append(toIndentedString(resultCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

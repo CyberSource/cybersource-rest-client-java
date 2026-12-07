@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Updated fulfillment method or delivery destination.
  */
 @ApiModel(description = "Updated fulfillment method or delivery destination.")
 
-public class Iccv1UpdateCheckoutSessionsFulfillment {
+public class Iccv1UpdateCheckoutSessionsFulfillment extends ModelExtensions {
   @SerializedName("methods")
   private List<Iccv1checkoutsessionsFulfillmentMethods> methods = null;
 
@@ -72,12 +73,15 @@ public class Iccv1UpdateCheckoutSessionsFulfillment {
       return false;
     }
     Iccv1UpdateCheckoutSessionsFulfillment iccv1UpdateCheckoutSessionsFulfillment = (Iccv1UpdateCheckoutSessionsFulfillment) o;
-    return Objects.equals(this.methods, iccv1UpdateCheckoutSessionsFulfillment.methods);
+    return Objects.equals(this.methods, iccv1UpdateCheckoutSessionsFulfillment.methods) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(methods);
+    int hashCode = Objects.hash(methods);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -105,6 +109,7 @@ public class Iccv1UpdateCheckoutSessionsFulfillment {
     sb.append("class Iccv1UpdateCheckoutSessionsFulfillment {\n");
     
     if (methods != null) sb.append("    methods: ").append(SENSITIVE_FIELD_PATTERN.matcher("methods").matches() ? "[REDACTED]" : toIndentedString(methods)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -124,6 +129,7 @@ public class Iccv1UpdateCheckoutSessionsFulfillment {
     sb.append("class Iccv1UpdateCheckoutSessionsFulfillment {\n");
     
     if (methods != null) sb.append("    methods: ").append(toIndentedString(methods)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

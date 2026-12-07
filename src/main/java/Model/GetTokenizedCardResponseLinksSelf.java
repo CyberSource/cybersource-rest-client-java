@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetTokenizedCardResponseLinksSelf
  */
 
-public class GetTokenizedCardResponseLinksSelf {
+public class GetTokenizedCardResponseLinksSelf extends ModelExtensions {
   @SerializedName("href")
   private String href = null;
 
@@ -60,12 +61,15 @@ public class GetTokenizedCardResponseLinksSelf {
       return false;
     }
     GetTokenizedCardResponseLinksSelf getTokenizedCardResponseLinksSelf = (GetTokenizedCardResponseLinksSelf) o;
-    return Objects.equals(this.href, getTokenizedCardResponseLinksSelf.href);
+    return Objects.equals(this.href, getTokenizedCardResponseLinksSelf.href) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(href);
+    int hashCode = Objects.hash(href);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class GetTokenizedCardResponseLinksSelf {
     sb.append("class GetTokenizedCardResponseLinksSelf {\n");
     
     if (href != null) sb.append("    href: ").append(SENSITIVE_FIELD_PATTERN.matcher("href").matches() ? "[REDACTED]" : toIndentedString(href)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class GetTokenizedCardResponseLinksSelf {
     sb.append("class GetTokenizedCardResponseLinksSelf {\n");
     
     if (href != null) sb.append("    href: ").append(toIndentedString(href)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

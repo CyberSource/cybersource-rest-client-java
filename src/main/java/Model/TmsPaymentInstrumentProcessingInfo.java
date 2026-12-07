@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsPaymentInstrumentProcessingInfo
  */
 
-public class TmsPaymentInstrumentProcessingInfo {
+public class TmsPaymentInstrumentProcessingInfo extends ModelExtensions {
   @SerializedName("billPaymentProgramEnabled")
   private Boolean billPaymentProgramEnabled = null;
 
@@ -83,12 +84,15 @@ public class TmsPaymentInstrumentProcessingInfo {
     }
     TmsPaymentInstrumentProcessingInfo tmsPaymentInstrumentProcessingInfo = (TmsPaymentInstrumentProcessingInfo) o;
     return Objects.equals(this.billPaymentProgramEnabled, tmsPaymentInstrumentProcessingInfo.billPaymentProgramEnabled) &&
-        Objects.equals(this.bankTransferOptions, tmsPaymentInstrumentProcessingInfo.bankTransferOptions);
+        Objects.equals(this.bankTransferOptions, tmsPaymentInstrumentProcessingInfo.bankTransferOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billPaymentProgramEnabled, bankTransferOptions);
+    int hashCode = Objects.hash(billPaymentProgramEnabled, bankTransferOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class TmsPaymentInstrumentProcessingInfo {
     
     if (billPaymentProgramEnabled != null) sb.append("    billPaymentProgramEnabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("billPaymentProgramEnabled").matches() ? "[REDACTED]" : toIndentedString(billPaymentProgramEnabled)).append("\n");
     if (bankTransferOptions != null) sb.append("    bankTransferOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("bankTransferOptions").matches() ? "[REDACTED]" : toIndentedString(bankTransferOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class TmsPaymentInstrumentProcessingInfo {
     
     if (billPaymentProgramEnabled != null) sb.append("    billPaymentProgramEnabled: ").append(toIndentedString(billPaymentProgramEnabled)).append("\n");
     if (bankTransferOptions != null) sb.append("    bankTransferOptions: ").append(toIndentedString(bankTransferOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

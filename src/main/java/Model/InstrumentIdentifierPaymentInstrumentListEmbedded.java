@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Payment Instrument Resources. 
  */
 @ApiModel(description = "Payment Instrument Resources. ")
 
-public class InstrumentIdentifierPaymentInstrumentListEmbedded {
+public class InstrumentIdentifierPaymentInstrumentListEmbedded extends ModelExtensions {
   @SerializedName("paymentInstruments")
   private List<EmbeddedPaymentInstrument> paymentInstruments = null;
 
@@ -55,12 +56,15 @@ public class InstrumentIdentifierPaymentInstrumentListEmbedded {
       return false;
     }
     InstrumentIdentifierPaymentInstrumentListEmbedded instrumentIdentifierPaymentInstrumentListEmbedded = (InstrumentIdentifierPaymentInstrumentListEmbedded) o;
-    return Objects.equals(this.paymentInstruments, instrumentIdentifierPaymentInstrumentListEmbedded.paymentInstruments);
+    return Objects.equals(this.paymentInstruments, instrumentIdentifierPaymentInstrumentListEmbedded.paymentInstruments) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentInstruments);
+    int hashCode = Objects.hash(paymentInstruments);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -88,6 +92,7 @@ public class InstrumentIdentifierPaymentInstrumentListEmbedded {
     sb.append("class InstrumentIdentifierPaymentInstrumentListEmbedded {\n");
     
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstruments").matches() ? "[REDACTED]" : toIndentedString(paymentInstruments)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -107,6 +112,7 @@ public class InstrumentIdentifierPaymentInstrumentListEmbedded {
     sb.append("class InstrumentIdentifierPaymentInstrumentListEmbedded {\n");
     
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(toIndentedString(paymentInstruments)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

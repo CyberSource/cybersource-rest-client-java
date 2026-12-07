@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Response object for listing all encryption keys associated with a merchant.
  */
 @ApiModel(description = "Response object for listing all encryption keys associated with a merchant.")
 
-public class ListMerchantKeysResponse200 {
+public class ListMerchantKeysResponse200 extends ModelExtensions {
   @SerializedName("merchantId")
   private String merchantId = null;
 
@@ -157,12 +158,15 @@ public class ListMerchantKeysResponse200 {
         Objects.equals(this.merchantName, listMerchantKeysResponse200.merchantName) &&
         Objects.equals(this.merchantUrl, listMerchantKeysResponse200.merchantUrl) &&
         Objects.equals(this.keys, listMerchantKeysResponse200.keys) &&
-        Objects.equals(this.totalKeys, listMerchantKeysResponse200.totalKeys);
+        Objects.equals(this.totalKeys, listMerchantKeysResponse200.totalKeys) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantId, merchantName, merchantUrl, keys, totalKeys);
+    int hashCode = Objects.hash(merchantId, merchantName, merchantUrl, keys, totalKeys);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -194,6 +198,7 @@ public class ListMerchantKeysResponse200 {
     if (merchantUrl != null) sb.append("    merchantUrl: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantUrl").matches() ? "[REDACTED]" : toIndentedString(merchantUrl)).append("\n");
     if (keys != null) sb.append("    keys: ").append(SENSITIVE_FIELD_PATTERN.matcher("keys").matches() ? "[REDACTED]" : toIndentedString(keys)).append("\n");
     if (totalKeys != null) sb.append("    totalKeys: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalKeys").matches() ? "[REDACTED]" : toIndentedString(totalKeys)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -217,6 +222,7 @@ public class ListMerchantKeysResponse200 {
     if (merchantUrl != null) sb.append("    merchantUrl: ").append(toIndentedString(merchantUrl)).append("\n");
     if (keys != null) sb.append("    keys: ").append(toIndentedString(keys)).append("\n");
     if (totalKeys != null) sb.append("    totalKeys: ").append(toIndentedString(totalKeys)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

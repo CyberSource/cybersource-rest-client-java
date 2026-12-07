@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRouting
  */
 
-public class TssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRouting {
+public class TssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRouting extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -126,12 +127,15 @@ public class TssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRo
     return Objects.equals(this.name, tssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRouting.name) &&
         Objects.equals(this.responseCode, tssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRouting.responseCode) &&
         Objects.equals(this.reasonCode, tssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRouting.reasonCode) &&
-        Objects.equals(this.sequence, tssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRouting.sequence);
+        Objects.equals(this.sequence, tssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRouting.sequence) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, responseCode, reasonCode, sequence);
+    int hashCode = Objects.hash(name, responseCode, reasonCode, sequence);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class TssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRo
     if (responseCode != null) sb.append("    responseCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseCode").matches() ? "[REDACTED]" : toIndentedString(responseCode)).append("\n");
     if (reasonCode != null) sb.append("    reasonCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("reasonCode").matches() ? "[REDACTED]" : toIndentedString(reasonCode)).append("\n");
     if (sequence != null) sb.append("    sequence: ").append(SENSITIVE_FIELD_PATTERN.matcher("sequence").matches() ? "[REDACTED]" : toIndentedString(sequence)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class TssV2TransactionsGet200ResponseProcessorInformationMultiProcessorRo
     if (responseCode != null) sb.append("    responseCode: ").append(toIndentedString(responseCode)).append("\n");
     if (reasonCode != null) sb.append("    reasonCode: ").append(toIndentedString(reasonCode)).append("\n");
     if (sequence != null) sb.append("    sequence: ").append(toIndentedString(sequence)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

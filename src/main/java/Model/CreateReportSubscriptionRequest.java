@@ -28,12 +28,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateReportSubscriptionRequest
  */
 
-public class CreateReportSubscriptionRequest {
+public class CreateReportSubscriptionRequest extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -344,12 +345,15 @@ public class CreateReportSubscriptionRequest {
         Objects.equals(this.startDay, createReportSubscriptionRequest.startDay) &&
         Objects.equals(this.reportFilters, createReportSubscriptionRequest.reportFilters) &&
         Objects.equals(this.reportPreferences, createReportSubscriptionRequest.reportPreferences) &&
-        Objects.equals(this.groupName, createReportSubscriptionRequest.groupName);
+        Objects.equals(this.groupName, createReportSubscriptionRequest.groupName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId, reportDefinitionName, reportFields, reportMimeType, reportFrequency, reportInterval, reportName, timezone, startTime, startDay, reportFilters, reportPreferences, groupName);
+    int hashCode = Objects.hash(organizationId, reportDefinitionName, reportFields, reportMimeType, reportFrequency, reportInterval, reportName, timezone, startTime, startDay, reportFilters, reportPreferences, groupName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -389,6 +393,7 @@ public class CreateReportSubscriptionRequest {
     if (reportFilters != null) sb.append("    reportFilters: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportFilters").matches() ? "[REDACTED]" : toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(SENSITIVE_FIELD_PATTERN.matcher("reportPreferences").matches() ? "[REDACTED]" : toIndentedString(reportPreferences)).append("\n");
     if (groupName != null) sb.append("    groupName: ").append(SENSITIVE_FIELD_PATTERN.matcher("groupName").matches() ? "[REDACTED]" : toIndentedString(groupName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -420,6 +425,7 @@ public class CreateReportSubscriptionRequest {
     if (reportFilters != null) sb.append("    reportFilters: ").append(toIndentedString(reportFilters)).append("\n");
     if (reportPreferences != null) sb.append("    reportPreferences: ").append(toIndentedString(reportPreferences)).append("\n");
     if (groupName != null) sb.append("    groupName: ").append(toIndentedString(groupName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

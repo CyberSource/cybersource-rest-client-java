@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsfxratesProcessingInformation
  */
 
-public class Ptsv2payoutsfxratesProcessingInformation {
+public class Ptsv2payoutsfxratesProcessingInformation extends ModelExtensions {
   @SerializedName("transactionType")
   private String transactionType = null;
 
@@ -127,12 +128,15 @@ public class Ptsv2payoutsfxratesProcessingInformation {
     return Objects.equals(this.transactionType, ptsv2payoutsfxratesProcessingInformation.transactionType) &&
         Objects.equals(this.clearingSystem, ptsv2payoutsfxratesProcessingInformation.clearingSystem) &&
         Objects.equals(this.transactionTypeIndicator, ptsv2payoutsfxratesProcessingInformation.transactionTypeIndicator) &&
-        Objects.equals(this.routing, ptsv2payoutsfxratesProcessingInformation.routing);
+        Objects.equals(this.routing, ptsv2payoutsfxratesProcessingInformation.routing) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionType, clearingSystem, transactionTypeIndicator, routing);
+    int hashCode = Objects.hash(transactionType, clearingSystem, transactionTypeIndicator, routing);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Ptsv2payoutsfxratesProcessingInformation {
     if (clearingSystem != null) sb.append("    clearingSystem: ").append(SENSITIVE_FIELD_PATTERN.matcher("clearingSystem").matches() ? "[REDACTED]" : toIndentedString(clearingSystem)).append("\n");
     if (transactionTypeIndicator != null) sb.append("    transactionTypeIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionTypeIndicator").matches() ? "[REDACTED]" : toIndentedString(transactionTypeIndicator)).append("\n");
     if (routing != null) sb.append("    routing: ").append(SENSITIVE_FIELD_PATTERN.matcher("routing").matches() ? "[REDACTED]" : toIndentedString(routing)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Ptsv2payoutsfxratesProcessingInformation {
     if (clearingSystem != null) sb.append("    clearingSystem: ").append(toIndentedString(clearingSystem)).append("\n");
     if (transactionTypeIndicator != null) sb.append("    transactionTypeIndicator: ").append(toIndentedString(transactionTypeIndicator)).append("\n");
     if (routing != null) sb.append("    routing: ").append(toIndentedString(routing)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

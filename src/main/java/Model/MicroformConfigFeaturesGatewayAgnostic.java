@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * MicroformConfigFeaturesGatewayAgnostic
  */
 
-public class MicroformConfigFeaturesGatewayAgnostic {
+public class MicroformConfigFeaturesGatewayAgnostic extends ModelExtensions {
   @SerializedName("merchantLevelEncryption")
   private Boolean merchantLevelEncryption = null;
 
@@ -60,12 +61,15 @@ public class MicroformConfigFeaturesGatewayAgnostic {
       return false;
     }
     MicroformConfigFeaturesGatewayAgnostic microformConfigFeaturesGatewayAgnostic = (MicroformConfigFeaturesGatewayAgnostic) o;
-    return Objects.equals(this.merchantLevelEncryption, microformConfigFeaturesGatewayAgnostic.merchantLevelEncryption);
+    return Objects.equals(this.merchantLevelEncryption, microformConfigFeaturesGatewayAgnostic.merchantLevelEncryption) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantLevelEncryption);
+    int hashCode = Objects.hash(merchantLevelEncryption);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class MicroformConfigFeaturesGatewayAgnostic {
     sb.append("class MicroformConfigFeaturesGatewayAgnostic {\n");
     
     if (merchantLevelEncryption != null) sb.append("    merchantLevelEncryption: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantLevelEncryption").matches() ? "[REDACTED]" : toIndentedString(merchantLevelEncryption)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class MicroformConfigFeaturesGatewayAgnostic {
     sb.append("class MicroformConfigFeaturesGatewayAgnostic {\n");
     
     if (merchantLevelEncryption != null) sb.append("    merchantLevelEncryption: ").append(toIndentedString(merchantLevelEncryption)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

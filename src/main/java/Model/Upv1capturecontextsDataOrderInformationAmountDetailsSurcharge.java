@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge
  */
 
-public class Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge {
+public class Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge extends ModelExtensions {
   @SerializedName("amount")
   private String amount = null;
 
@@ -60,12 +61,15 @@ public class Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge {
       return false;
     }
     Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge upv1capturecontextsDataOrderInformationAmountDetailsSurcharge = (Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge) o;
-    return Objects.equals(this.amount, upv1capturecontextsDataOrderInformationAmountDetailsSurcharge.amount);
+    return Objects.equals(this.amount, upv1capturecontextsDataOrderInformationAmountDetailsSurcharge.amount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount);
+    int hashCode = Objects.hash(amount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge {
     sb.append("class Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge {\n");
     
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge {
     sb.append("class Upv1capturecontextsDataOrderInformationAmountDetailsSurcharge {\n");
     
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

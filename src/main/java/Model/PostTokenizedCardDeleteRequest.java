@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostTokenizedCardDeleteRequest
  */
 
-public class PostTokenizedCardDeleteRequest {
+public class PostTokenizedCardDeleteRequest extends ModelExtensions {
   @SerializedName("reason")
   private Tmsv2tokenizedcardstokenizedCardIddeleteReason reason = null;
 
@@ -61,12 +62,15 @@ public class PostTokenizedCardDeleteRequest {
       return false;
     }
     PostTokenizedCardDeleteRequest postTokenizedCardDeleteRequest = (PostTokenizedCardDeleteRequest) o;
-    return Objects.equals(this.reason, postTokenizedCardDeleteRequest.reason);
+    return Objects.equals(this.reason, postTokenizedCardDeleteRequest.reason) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason);
+    int hashCode = Objects.hash(reason);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PostTokenizedCardDeleteRequest {
     sb.append("class PostTokenizedCardDeleteRequest {\n");
     
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PostTokenizedCardDeleteRequest {
     sb.append("class PostTokenizedCardDeleteRequest {\n");
     
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

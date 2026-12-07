@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2creditsProcessingInformationPurchaseOptions
  */
 
-public class Ptsv2creditsProcessingInformationPurchaseOptions {
+public class Ptsv2creditsProcessingInformationPurchaseOptions extends ModelExtensions {
   @SerializedName("isElectronicBenefitsTransfer")
   private Boolean isElectronicBenefitsTransfer = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2creditsProcessingInformationPurchaseOptions {
       return false;
     }
     Ptsv2creditsProcessingInformationPurchaseOptions ptsv2creditsProcessingInformationPurchaseOptions = (Ptsv2creditsProcessingInformationPurchaseOptions) o;
-    return Objects.equals(this.isElectronicBenefitsTransfer, ptsv2creditsProcessingInformationPurchaseOptions.isElectronicBenefitsTransfer);
+    return Objects.equals(this.isElectronicBenefitsTransfer, ptsv2creditsProcessingInformationPurchaseOptions.isElectronicBenefitsTransfer) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(isElectronicBenefitsTransfer);
+    int hashCode = Objects.hash(isElectronicBenefitsTransfer);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2creditsProcessingInformationPurchaseOptions {
     sb.append("class Ptsv2creditsProcessingInformationPurchaseOptions {\n");
     
     if (isElectronicBenefitsTransfer != null) sb.append("    isElectronicBenefitsTransfer: ").append(SENSITIVE_FIELD_PATTERN.matcher("isElectronicBenefitsTransfer").matches() ? "[REDACTED]" : toIndentedString(isElectronicBenefitsTransfer)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2creditsProcessingInformationPurchaseOptions {
     sb.append("class Ptsv2creditsProcessingInformationPurchaseOptions {\n");
     
     if (isElectronicBenefitsTransfer != null) sb.append("    isElectronicBenefitsTransfer: ").append(toIndentedString(isElectronicBenefitsTransfer)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

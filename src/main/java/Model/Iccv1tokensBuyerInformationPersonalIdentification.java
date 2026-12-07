@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Iccv1tokensBuyerInformationPersonalIdentification
  */
 
-public class Iccv1tokensBuyerInformationPersonalIdentification {
+public class Iccv1tokensBuyerInformationPersonalIdentification extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -44,10 +45,10 @@ public class Iccv1tokensBuyerInformationPersonalIdentification {
   }
 
    /**
-   * The type of the identification
+   * (Optional) The type of the identification
    * @return type
   **/
-  @ApiModelProperty(value = "The type of the identification")
+  @ApiModelProperty(value = "(Optional) The type of the identification")
   public String getType() {
     return type;
   }
@@ -62,10 +63,10 @@ public class Iccv1tokensBuyerInformationPersonalIdentification {
   }
 
    /**
-   * The value of the identification type
+   * (Optional) The value of the identification type
    * @return id
   **/
-  @ApiModelProperty(value = "The value of the identification type")
+  @ApiModelProperty(value = "(Optional) The value of the identification type")
   public String getId() {
     return id;
   }
@@ -80,10 +81,10 @@ public class Iccv1tokensBuyerInformationPersonalIdentification {
   }
 
    /**
-   * The government agency that issued the driver&#39;s license or passport.  If &#x60;**type** &#x3D; DRIVER_LICENSE&#x60;, this is the State or province where the customer&#39;s driver&#39;s license was issued.  If &#x60;**type** &#x3D; PASSPORT&#x60;, this is the Issuing country for the cardholder&#39;s passport. 
+   * (Optional) The government agency that issued the driver&#39;s license or passport.  If &#x60;**type** &#x3D; DRIVER_LICENSE&#x60;, this is the State or province where the customer&#39;s driver&#39;s license was issued.  If &#x60;**type** &#x3D; PASSPORT&#x60;, this is the Issuing country for the cardholder&#39;s passport. 
    * @return issuedBy
   **/
-  @ApiModelProperty(value = "The government agency that issued the driver's license or passport.  If `**type** = DRIVER_LICENSE`, this is the State or province where the customer's driver's license was issued.  If `**type** = PASSPORT`, this is the Issuing country for the cardholder's passport. ")
+  @ApiModelProperty(value = "(Optional) The government agency that issued the driver's license or passport.  If `**type** = DRIVER_LICENSE`, this is the State or province where the customer's driver's license was issued.  If `**type** = PASSPORT`, this is the Issuing country for the cardholder's passport. ")
   public String getIssuedBy() {
     return issuedBy;
   }
@@ -104,12 +105,15 @@ public class Iccv1tokensBuyerInformationPersonalIdentification {
     Iccv1tokensBuyerInformationPersonalIdentification iccv1tokensBuyerInformationPersonalIdentification = (Iccv1tokensBuyerInformationPersonalIdentification) o;
     return Objects.equals(this.type, iccv1tokensBuyerInformationPersonalIdentification.type) &&
         Objects.equals(this.id, iccv1tokensBuyerInformationPersonalIdentification.id) &&
-        Objects.equals(this.issuedBy, iccv1tokensBuyerInformationPersonalIdentification.issuedBy);
+        Objects.equals(this.issuedBy, iccv1tokensBuyerInformationPersonalIdentification.issuedBy) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, id, issuedBy);
+    int hashCode = Objects.hash(type, id, issuedBy);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Iccv1tokensBuyerInformationPersonalIdentification {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (issuedBy != null) sb.append("    issuedBy: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuedBy").matches() ? "[REDACTED]" : toIndentedString(issuedBy)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Iccv1tokensBuyerInformationPersonalIdentification {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (issuedBy != null) sb.append("    issuedBy: ").append(toIndentedString(issuedBy)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

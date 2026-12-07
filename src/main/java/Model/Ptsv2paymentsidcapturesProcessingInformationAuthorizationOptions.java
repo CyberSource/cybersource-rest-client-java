@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions
  */
 
-public class Ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions {
+public class Ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions extends ModelExtensions {
   @SerializedName("authType")
   private String authType = null;
 
@@ -104,12 +105,15 @@ public class Ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions {
     Ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions = (Ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions) o;
     return Objects.equals(this.authType, ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions.authType) &&
         Objects.equals(this.verbalAuthCode, ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions.verbalAuthCode) &&
-        Objects.equals(this.verbalAuthTransactionId, ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions.verbalAuthTransactionId);
+        Objects.equals(this.verbalAuthTransactionId, ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions.verbalAuthTransactionId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authType, verbalAuthCode, verbalAuthTransactionId);
+    int hashCode = Objects.hash(authType, verbalAuthCode, verbalAuthTransactionId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions {
     if (authType != null) sb.append("    authType: ").append(SENSITIVE_FIELD_PATTERN.matcher("authType").matches() ? "[REDACTED]" : toIndentedString(authType)).append("\n");
     if (verbalAuthCode != null) sb.append("    verbalAuthCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("verbalAuthCode").matches() ? "[REDACTED]" : toIndentedString(verbalAuthCode)).append("\n");
     if (verbalAuthTransactionId != null) sb.append("    verbalAuthTransactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("verbalAuthTransactionId").matches() ? "[REDACTED]" : toIndentedString(verbalAuthTransactionId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Ptsv2paymentsidcapturesProcessingInformationAuthorizationOptions {
     if (authType != null) sb.append("    authType: ").append(toIndentedString(authType)).append("\n");
     if (verbalAuthCode != null) sb.append("    verbalAuthCode: ").append(toIndentedString(verbalAuthCode)).append("\n");
     if (verbalAuthTransactionId != null) sb.append("    verbalAuthTransactionId: ").append(toIndentedString(verbalAuthTransactionId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

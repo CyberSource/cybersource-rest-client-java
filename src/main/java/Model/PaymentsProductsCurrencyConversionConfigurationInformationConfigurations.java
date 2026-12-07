@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsCurrencyConversionConfigurationInformationConfigurations
  */
 
-public class PaymentsProductsCurrencyConversionConfigurationInformationConfigurations {
+public class PaymentsProductsCurrencyConversionConfigurationInformationConfigurations extends ModelExtensions {
   @SerializedName("processors")
   private Map<String, PaymentsProductsCurrencyConversionConfigurationInformationConfigurationsProcessors> processors = null;
 
@@ -72,12 +73,15 @@ public class PaymentsProductsCurrencyConversionConfigurationInformationConfigura
       return false;
     }
     PaymentsProductsCurrencyConversionConfigurationInformationConfigurations paymentsProductsCurrencyConversionConfigurationInformationConfigurations = (PaymentsProductsCurrencyConversionConfigurationInformationConfigurations) o;
-    return Objects.equals(this.processors, paymentsProductsCurrencyConversionConfigurationInformationConfigurations.processors);
+    return Objects.equals(this.processors, paymentsProductsCurrencyConversionConfigurationInformationConfigurations.processors) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processors);
+    int hashCode = Objects.hash(processors);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -105,6 +109,7 @@ public class PaymentsProductsCurrencyConversionConfigurationInformationConfigura
     sb.append("class PaymentsProductsCurrencyConversionConfigurationInformationConfigurations {\n");
     
     if (processors != null) sb.append("    processors: ").append(SENSITIVE_FIELD_PATTERN.matcher("processors").matches() ? "[REDACTED]" : toIndentedString(processors)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -124,6 +129,7 @@ public class PaymentsProductsCurrencyConversionConfigurationInformationConfigura
     sb.append("class PaymentsProductsCurrencyConversionConfigurationInformationConfigurations {\n");
     
     if (processors != null) sb.append("    processors: ").append(toIndentedString(processors)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ProductCatalogProductItem
  */
 
-public class ProductCatalogProductItem {
+public class ProductCatalogProductItem extends ModelExtensions {
   @SerializedName("eventName")
   private String eventName = null;
 
@@ -148,12 +149,15 @@ public class ProductCatalogProductItem {
         Objects.equals(this.displayName, productCatalogProductItem.displayName) &&
         Objects.equals(this.frequency, productCatalogProductItem.frequency) &&
         Objects.equals(this.timeSensitivity, productCatalogProductItem.timeSensitivity) &&
-        Objects.equals(this.payloadEncryption, productCatalogProductItem.payloadEncryption);
+        Objects.equals(this.payloadEncryption, productCatalogProductItem.payloadEncryption) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(eventName, displayName, frequency, timeSensitivity, payloadEncryption);
+    int hashCode = Objects.hash(eventName, displayName, frequency, timeSensitivity, payloadEncryption);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class ProductCatalogProductItem {
     if (frequency != null) sb.append("    frequency: ").append(SENSITIVE_FIELD_PATTERN.matcher("frequency").matches() ? "[REDACTED]" : toIndentedString(frequency)).append("\n");
     if (timeSensitivity != null) sb.append("    timeSensitivity: ").append(SENSITIVE_FIELD_PATTERN.matcher("timeSensitivity").matches() ? "[REDACTED]" : toIndentedString(timeSensitivity)).append("\n");
     if (payloadEncryption != null) sb.append("    payloadEncryption: ").append(SENSITIVE_FIELD_PATTERN.matcher("payloadEncryption").matches() ? "[REDACTED]" : toIndentedString(payloadEncryption)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class ProductCatalogProductItem {
     if (frequency != null) sb.append("    frequency: ").append(toIndentedString(frequency)).append("\n");
     if (timeSensitivity != null) sb.append("    timeSensitivity: ").append(toIndentedString(timeSensitivity)).append("\n");
     if (payloadEncryption != null) sb.append("    payloadEncryption: ").append(toIndentedString(payloadEncryption)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

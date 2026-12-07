@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DefaultPaymentInstrumentBuyerInformationPersonalIdentification
  */
 
-public class DefaultPaymentInstrumentBuyerInformationPersonalIdentification {
+public class DefaultPaymentInstrumentBuyerInformationPersonalIdentification extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -105,12 +106,15 @@ public class DefaultPaymentInstrumentBuyerInformationPersonalIdentification {
     DefaultPaymentInstrumentBuyerInformationPersonalIdentification defaultPaymentInstrumentBuyerInformationPersonalIdentification = (DefaultPaymentInstrumentBuyerInformationPersonalIdentification) o;
     return Objects.equals(this.id, defaultPaymentInstrumentBuyerInformationPersonalIdentification.id) &&
         Objects.equals(this.type, defaultPaymentInstrumentBuyerInformationPersonalIdentification.type) &&
-        Objects.equals(this.issuedBy, defaultPaymentInstrumentBuyerInformationPersonalIdentification.issuedBy);
+        Objects.equals(this.issuedBy, defaultPaymentInstrumentBuyerInformationPersonalIdentification.issuedBy) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, issuedBy);
+    int hashCode = Objects.hash(id, type, issuedBy);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class DefaultPaymentInstrumentBuyerInformationPersonalIdentification {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (issuedBy != null) sb.append("    issuedBy: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuedBy").matches() ? "[REDACTED]" : toIndentedString(issuedBy)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class DefaultPaymentInstrumentBuyerInformationPersonalIdentification {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (issuedBy != null) sb.append("    issuedBy: ").append(toIndentedString(issuedBy)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

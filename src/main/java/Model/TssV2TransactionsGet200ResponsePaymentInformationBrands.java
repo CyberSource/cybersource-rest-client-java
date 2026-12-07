@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationBrands
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationBrands {
+public class TssV2TransactionsGet200ResponsePaymentInformationBrands extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -82,12 +83,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationBrands {
     }
     TssV2TransactionsGet200ResponsePaymentInformationBrands tssV2TransactionsGet200ResponsePaymentInformationBrands = (TssV2TransactionsGet200ResponsePaymentInformationBrands) o;
     return Objects.equals(this.type, tssV2TransactionsGet200ResponsePaymentInformationBrands.type) &&
-        Objects.equals(this.brandName, tssV2TransactionsGet200ResponsePaymentInformationBrands.brandName);
+        Objects.equals(this.brandName, tssV2TransactionsGet200ResponsePaymentInformationBrands.brandName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, brandName);
+    int hashCode = Objects.hash(type, brandName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationBrands {
     
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (brandName != null) sb.append("    brandName: ").append(SENSITIVE_FIELD_PATTERN.matcher("brandName").matches() ? "[REDACTED]" : toIndentedString(brandName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationBrands {
     
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (brandName != null) sb.append("    brandName: ").append(toIndentedString(brandName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

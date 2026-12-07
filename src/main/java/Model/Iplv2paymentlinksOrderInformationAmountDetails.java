@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains all of the amount-related fields.
  */
 @ApiModel(description = "Contains all of the amount-related fields.")
 
-public class Iplv2paymentlinksOrderInformationAmountDetails {
+public class Iplv2paymentlinksOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -127,12 +128,15 @@ public class Iplv2paymentlinksOrderInformationAmountDetails {
     return Objects.equals(this.totalAmount, iplv2paymentlinksOrderInformationAmountDetails.totalAmount) &&
         Objects.equals(this.currency, iplv2paymentlinksOrderInformationAmountDetails.currency) &&
         Objects.equals(this.maxAmount, iplv2paymentlinksOrderInformationAmountDetails.maxAmount) &&
-        Objects.equals(this.minAmount, iplv2paymentlinksOrderInformationAmountDetails.minAmount);
+        Objects.equals(this.minAmount, iplv2paymentlinksOrderInformationAmountDetails.minAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, maxAmount, minAmount);
+    int hashCode = Objects.hash(totalAmount, currency, maxAmount, minAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class Iplv2paymentlinksOrderInformationAmountDetails {
     if (currency != null) sb.append("    currency: ").append(SENSITIVE_FIELD_PATTERN.matcher("currency").matches() ? "[REDACTED]" : toIndentedString(currency)).append("\n");
     if (maxAmount != null) sb.append("    maxAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("maxAmount").matches() ? "[REDACTED]" : toIndentedString(maxAmount)).append("\n");
     if (minAmount != null) sb.append("    minAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("minAmount").matches() ? "[REDACTED]" : toIndentedString(minAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class Iplv2paymentlinksOrderInformationAmountDetails {
     if (currency != null) sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     if (maxAmount != null) sb.append("    maxAmount: ").append(toIndentedString(maxAmount)).append("\n");
     if (minAmount != null) sb.append("    minAmount: ").append(toIndentedString(minAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

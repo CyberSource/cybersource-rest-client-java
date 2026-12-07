@@ -30,13 +30,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Response object for a registered merchant, including its associated encryption keys.
  */
 @ApiModel(description = "Response object for a registered merchant, including its associated encryption keys.")
 
-public class MerchantRegistrationResponse201 {
+public class MerchantRegistrationResponse201 extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -422,12 +423,15 @@ public class MerchantRegistrationResponse201 {
         Objects.equals(this.isActive, merchantRegistrationResponse201.isActive) &&
         Objects.equals(this.createdAt, merchantRegistrationResponse201.createdAt) &&
         Objects.equals(this.updatedAt, merchantRegistrationResponse201.updatedAt) &&
-        Objects.equals(this.keys, merchantRegistrationResponse201.keys);
+        Objects.equals(this.keys, merchantRegistrationResponse201.keys) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, merchantName, merchantUrl, vmid, cryptogramType, paymentPayloadType, indicator, merchantMetadata, acceptanceRelationships, protocolInteractions, webIntegrations, apiIntegrations, isActive, createdAt, updatedAt, keys);
+    int hashCode = Objects.hash(id, merchantName, merchantUrl, vmid, cryptogramType, paymentPayloadType, indicator, merchantMetadata, acceptanceRelationships, protocolInteractions, webIntegrations, apiIntegrations, isActive, createdAt, updatedAt, keys);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -470,6 +474,7 @@ public class MerchantRegistrationResponse201 {
     if (createdAt != null) sb.append("    createdAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("createdAt").matches() ? "[REDACTED]" : toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(SENSITIVE_FIELD_PATTERN.matcher("updatedAt").matches() ? "[REDACTED]" : toIndentedString(updatedAt)).append("\n");
     if (keys != null) sb.append("    keys: ").append(SENSITIVE_FIELD_PATTERN.matcher("keys").matches() ? "[REDACTED]" : toIndentedString(keys)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -504,6 +509,7 @@ public class MerchantRegistrationResponse201 {
     if (createdAt != null) sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     if (updatedAt != null) sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     if (keys != null) sb.append("    keys: ").append(toIndentedString(keys)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

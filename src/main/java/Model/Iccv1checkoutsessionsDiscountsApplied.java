@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A discount that has been successfully applied to the checkout session.
  */
 @ApiModel(description = "A discount that has been successfully applied to the checkout session.")
 
-public class Iccv1checkoutsessionsDiscountsApplied {
+public class Iccv1checkoutsessionsDiscountsApplied extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -160,12 +161,15 @@ public class Iccv1checkoutsessionsDiscountsApplied {
         Objects.equals(this.title, iccv1checkoutsessionsDiscountsApplied.title) &&
         Objects.equals(this.amount, iccv1checkoutsessionsDiscountsApplied.amount) &&
         Objects.equals(this.automatic, iccv1checkoutsessionsDiscountsApplied.automatic) &&
-        Objects.equals(this.allocations, iccv1checkoutsessionsDiscountsApplied.allocations);
+        Objects.equals(this.allocations, iccv1checkoutsessionsDiscountsApplied.allocations) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, title, amount, automatic, allocations);
+    int hashCode = Objects.hash(code, title, amount, automatic, allocations);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -197,6 +201,7 @@ public class Iccv1checkoutsessionsDiscountsApplied {
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
     if (automatic != null) sb.append("    automatic: ").append(SENSITIVE_FIELD_PATTERN.matcher("automatic").matches() ? "[REDACTED]" : toIndentedString(automatic)).append("\n");
     if (allocations != null) sb.append("    allocations: ").append(SENSITIVE_FIELD_PATTERN.matcher("allocations").matches() ? "[REDACTED]" : toIndentedString(allocations)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -220,6 +225,7 @@ public class Iccv1checkoutsessionsDiscountsApplied {
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     if (automatic != null) sb.append("    automatic: ").append(toIndentedString(automatic)).append("\n");
     if (allocations != null) sb.append("    allocations: ").append(toIndentedString(allocations)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Paze specific required configuration details under Unified Checkout
  */
 @ApiModel(description = "Paze specific required configuration details under Unified Checkout")
 
-public class UcConfigurationsFeaturesPaze {
+public class UcConfigurationsFeaturesPaze extends ModelExtensions {
   @SerializedName("financialInstitution")
   private String financialInstitution = null;
 
@@ -105,12 +106,15 @@ public class UcConfigurationsFeaturesPaze {
     UcConfigurationsFeaturesPaze ucConfigurationsFeaturesPaze = (UcConfigurationsFeaturesPaze) o;
     return Objects.equals(this.financialInstitution, ucConfigurationsFeaturesPaze.financialInstitution) &&
         Objects.equals(this.financialInstitutionContract, ucConfigurationsFeaturesPaze.financialInstitutionContract) &&
-        Objects.equals(this.pazeEnabledInProfile, ucConfigurationsFeaturesPaze.pazeEnabledInProfile);
+        Objects.equals(this.pazeEnabledInProfile, ucConfigurationsFeaturesPaze.pazeEnabledInProfile) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(financialInstitution, financialInstitutionContract, pazeEnabledInProfile);
+    int hashCode = Objects.hash(financialInstitution, financialInstitutionContract, pazeEnabledInProfile);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class UcConfigurationsFeaturesPaze {
     if (financialInstitution != null) sb.append("    financialInstitution: ").append(SENSITIVE_FIELD_PATTERN.matcher("financialInstitution").matches() ? "[REDACTED]" : toIndentedString(financialInstitution)).append("\n");
     if (financialInstitutionContract != null) sb.append("    financialInstitutionContract: ").append(SENSITIVE_FIELD_PATTERN.matcher("financialInstitutionContract").matches() ? "[REDACTED]" : toIndentedString(financialInstitutionContract)).append("\n");
     if (pazeEnabledInProfile != null) sb.append("    pazeEnabledInProfile: ").append(SENSITIVE_FIELD_PATTERN.matcher("pazeEnabledInProfile").matches() ? "[REDACTED]" : toIndentedString(pazeEnabledInProfile)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class UcConfigurationsFeaturesPaze {
     if (financialInstitution != null) sb.append("    financialInstitution: ").append(toIndentedString(financialInstitution)).append("\n");
     if (financialInstitutionContract != null) sb.append("    financialInstitutionContract: ").append(toIndentedString(financialInstitutionContract)).append("\n");
     if (pazeEnabledInProfile != null) sb.append("    pazeEnabledInProfile: ").append(toIndentedString(pazeEnabledInProfile)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

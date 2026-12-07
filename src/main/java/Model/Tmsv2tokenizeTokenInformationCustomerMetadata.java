@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2tokenizeTokenInformationCustomerMetadata
  */
 
-public class Tmsv2tokenizeTokenInformationCustomerMetadata {
+public class Tmsv2tokenizeTokenInformationCustomerMetadata extends ModelExtensions {
   @SerializedName("creator")
   private String creator = null;
 
@@ -51,12 +52,15 @@ public class Tmsv2tokenizeTokenInformationCustomerMetadata {
       return false;
     }
     Tmsv2tokenizeTokenInformationCustomerMetadata tmsv2tokenizeTokenInformationCustomerMetadata = (Tmsv2tokenizeTokenInformationCustomerMetadata) o;
-    return Objects.equals(this.creator, tmsv2tokenizeTokenInformationCustomerMetadata.creator);
+    return Objects.equals(this.creator, tmsv2tokenizeTokenInformationCustomerMetadata.creator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(creator);
+    int hashCode = Objects.hash(creator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -84,6 +88,7 @@ public class Tmsv2tokenizeTokenInformationCustomerMetadata {
     sb.append("class Tmsv2tokenizeTokenInformationCustomerMetadata {\n");
     
     if (creator != null) sb.append("    creator: ").append(SENSITIVE_FIELD_PATTERN.matcher("creator").matches() ? "[REDACTED]" : toIndentedString(creator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -103,6 +108,7 @@ public class Tmsv2tokenizeTokenInformationCustomerMetadata {
     sb.append("class Tmsv2tokenizeTokenInformationCustomerMetadata {\n");
     
     if (creator != null) sb.append("    creator: ").append(toIndentedString(creator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

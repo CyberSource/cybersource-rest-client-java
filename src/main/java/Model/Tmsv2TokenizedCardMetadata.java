@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2TokenizedCardMetadata
  */
 
-public class Tmsv2TokenizedCardMetadata {
+public class Tmsv2TokenizedCardMetadata extends ModelExtensions {
   @SerializedName("cardArt")
   private TmsCardArt cardArt = null;
 
@@ -97,12 +98,15 @@ public class Tmsv2TokenizedCardMetadata {
     Tmsv2TokenizedCardMetadata tmsv2TokenizedCardMetadata = (Tmsv2TokenizedCardMetadata) o;
     return Objects.equals(this.cardArt, tmsv2TokenizedCardMetadata.cardArt) &&
         Objects.equals(this.issuer, tmsv2TokenizedCardMetadata.issuer) &&
-        Objects.equals(this.creator, tmsv2TokenizedCardMetadata.creator);
+        Objects.equals(this.creator, tmsv2TokenizedCardMetadata.creator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardArt, issuer, creator);
+    int hashCode = Objects.hash(cardArt, issuer, creator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -132,6 +136,7 @@ public class Tmsv2TokenizedCardMetadata {
     if (cardArt != null) sb.append("    cardArt: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardArt").matches() ? "[REDACTED]" : toIndentedString(cardArt)).append("\n");
     if (issuer != null) sb.append("    issuer: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuer").matches() ? "[REDACTED]" : toIndentedString(issuer)).append("\n");
     if (creator != null) sb.append("    creator: ").append(SENSITIVE_FIELD_PATTERN.matcher("creator").matches() ? "[REDACTED]" : toIndentedString(creator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -153,6 +158,7 @@ public class Tmsv2TokenizedCardMetadata {
     if (cardArt != null) sb.append("    cardArt: ").append(toIndentedString(cardArt)).append("\n");
     if (issuer != null) sb.append("    issuer: ").append(toIndentedString(issuer)).append("\n");
     if (creator != null) sb.append("    creator: ").append(toIndentedString(creator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

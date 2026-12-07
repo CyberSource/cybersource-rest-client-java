@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Accountupdaterv1batchesIncludedTokens
  */
 
-public class Accountupdaterv1batchesIncludedTokens {
+public class Accountupdaterv1batchesIncludedTokens extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -104,12 +105,15 @@ public class Accountupdaterv1batchesIncludedTokens {
     Accountupdaterv1batchesIncludedTokens accountupdaterv1batchesIncludedTokens = (Accountupdaterv1batchesIncludedTokens) o;
     return Objects.equals(this.id, accountupdaterv1batchesIncludedTokens.id) &&
         Objects.equals(this.expirationMonth, accountupdaterv1batchesIncludedTokens.expirationMonth) &&
-        Objects.equals(this.expirationYear, accountupdaterv1batchesIncludedTokens.expirationYear);
+        Objects.equals(this.expirationYear, accountupdaterv1batchesIncludedTokens.expirationYear) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, expirationMonth, expirationYear);
+    int hashCode = Objects.hash(id, expirationMonth, expirationYear);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Accountupdaterv1batchesIncludedTokens {
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationMonth").matches() ? "[REDACTED]" : toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Accountupdaterv1batchesIncludedTokens {
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (expirationMonth != null) sb.append("    expirationMonth: ").append(toIndentedString(expirationMonth)).append("\n");
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesPaymentInformationCard
  */
 
-public class Ptsv2paymentreferencesPaymentInformationCard {
+public class Ptsv2paymentreferencesPaymentInformationCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -170,12 +171,15 @@ public class Ptsv2paymentreferencesPaymentInformationCard {
         Objects.equals(this.expirationYear, ptsv2paymentreferencesPaymentInformationCard.expirationYear) &&
         Objects.equals(this.type, ptsv2paymentreferencesPaymentInformationCard.type) &&
         Objects.equals(this.securityCode, ptsv2paymentreferencesPaymentInformationCard.securityCode) &&
-        Objects.equals(this.useAs, ptsv2paymentreferencesPaymentInformationCard.useAs);
+        Objects.equals(this.useAs, ptsv2paymentreferencesPaymentInformationCard.useAs) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, expirationMonth, expirationYear, type, securityCode, useAs);
+    int hashCode = Objects.hash(number, expirationMonth, expirationYear, type, securityCode, useAs);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class Ptsv2paymentreferencesPaymentInformationCard {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
     if (useAs != null) sb.append("    useAs: ").append(SENSITIVE_FIELD_PATTERN.matcher("useAs").matches() ? "[REDACTED]" : toIndentedString(useAs)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class Ptsv2paymentreferencesPaymentInformationCard {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
     if (useAs != null) sb.append("    useAs: ").append(toIndentedString(useAs)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

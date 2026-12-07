@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsOrderInformationShippingDetails
  */
 
-public class Ptsv2paymentsidrefundsOrderInformationShippingDetails {
+public class Ptsv2paymentsidrefundsOrderInformationShippingDetails extends ModelExtensions {
   @SerializedName("shipFromPostalCode")
   private String shipFromPostalCode = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsidrefundsOrderInformationShippingDetails {
       return false;
     }
     Ptsv2paymentsidrefundsOrderInformationShippingDetails ptsv2paymentsidrefundsOrderInformationShippingDetails = (Ptsv2paymentsidrefundsOrderInformationShippingDetails) o;
-    return Objects.equals(this.shipFromPostalCode, ptsv2paymentsidrefundsOrderInformationShippingDetails.shipFromPostalCode);
+    return Objects.equals(this.shipFromPostalCode, ptsv2paymentsidrefundsOrderInformationShippingDetails.shipFromPostalCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(shipFromPostalCode);
+    int hashCode = Objects.hash(shipFromPostalCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsidrefundsOrderInformationShippingDetails {
     sb.append("class Ptsv2paymentsidrefundsOrderInformationShippingDetails {\n");
     
     if (shipFromPostalCode != null) sb.append("    shipFromPostalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipFromPostalCode").matches() ? "[REDACTED]" : toIndentedString(shipFromPostalCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsidrefundsOrderInformationShippingDetails {
     sb.append("class Ptsv2paymentsidrefundsOrderInformationShippingDetails {\n");
     
     if (shipFromPostalCode != null) sb.append("    shipFromPostalCode: ").append(toIndentedString(shipFromPostalCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

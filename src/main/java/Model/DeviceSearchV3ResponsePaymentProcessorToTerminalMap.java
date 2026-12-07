@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Mapping between processor and Terminal.
  */
 @ApiModel(description = "Mapping between processor and Terminal.")
 
-public class DeviceSearchV3ResponsePaymentProcessorToTerminalMap {
+public class DeviceSearchV3ResponsePaymentProcessorToTerminalMap extends ModelExtensions {
   @SerializedName("processor")
   private String processor = null;
 
@@ -83,12 +84,15 @@ public class DeviceSearchV3ResponsePaymentProcessorToTerminalMap {
     }
     DeviceSearchV3ResponsePaymentProcessorToTerminalMap deviceSearchV3ResponsePaymentProcessorToTerminalMap = (DeviceSearchV3ResponsePaymentProcessorToTerminalMap) o;
     return Objects.equals(this.processor, deviceSearchV3ResponsePaymentProcessorToTerminalMap.processor) &&
-        Objects.equals(this.terminalId, deviceSearchV3ResponsePaymentProcessorToTerminalMap.terminalId);
+        Objects.equals(this.terminalId, deviceSearchV3ResponsePaymentProcessorToTerminalMap.terminalId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processor, terminalId);
+    int hashCode = Objects.hash(processor, terminalId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class DeviceSearchV3ResponsePaymentProcessorToTerminalMap {
     
     if (processor != null) sb.append("    processor: ").append(SENSITIVE_FIELD_PATTERN.matcher("processor").matches() ? "[REDACTED]" : toIndentedString(processor)).append("\n");
     if (terminalId != null) sb.append("    terminalId: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalId").matches() ? "[REDACTED]" : toIndentedString(terminalId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class DeviceSearchV3ResponsePaymentProcessorToTerminalMap {
     
     if (processor != null) sb.append("    processor: ").append(toIndentedString(processor)).append("\n");
     if (terminalId != null) sb.append("    terminalId: ").append(toIndentedString(terminalId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

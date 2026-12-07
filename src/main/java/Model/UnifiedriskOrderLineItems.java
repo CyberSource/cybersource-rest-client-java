@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskOrderLineItems
  */
 
-public class UnifiedriskOrderLineItems {
+public class UnifiedriskOrderLineItems extends ModelExtensions {
   @SerializedName("itemId")
   private String itemId = null;
 
@@ -193,12 +194,15 @@ public class UnifiedriskOrderLineItems {
         Objects.equals(this.price, unifiedriskOrderLineItems.price) &&
         Objects.equals(this.type, unifiedriskOrderLineItems.type) &&
         Objects.equals(this.sku, unifiedriskOrderLineItems.sku) &&
-        Objects.equals(this.currencyCode, unifiedriskOrderLineItems.currencyCode);
+        Objects.equals(this.currencyCode, unifiedriskOrderLineItems.currencyCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(itemId, name, quantity, price, type, sku, currencyCode);
+    int hashCode = Objects.hash(itemId, name, quantity, price, type, sku, currencyCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -232,6 +236,7 @@ public class UnifiedriskOrderLineItems {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (sku != null) sb.append("    sku: ").append(SENSITIVE_FIELD_PATTERN.matcher("sku").matches() ? "[REDACTED]" : toIndentedString(sku)).append("\n");
     if (currencyCode != null) sb.append("    currencyCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencyCode").matches() ? "[REDACTED]" : toIndentedString(currencyCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +262,7 @@ public class UnifiedriskOrderLineItems {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (sku != null) sb.append("    sku: ").append(toIndentedString(sku)).append("\n");
     if (currencyCode != null) sb.append("    currencyCode: ").append(toIndentedString(currencyCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

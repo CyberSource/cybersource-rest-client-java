@@ -29,12 +29,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponseTransactions
  */
 
-public class CreateQueryApiResponseTransactions {
+public class CreateQueryApiResponseTransactions extends ModelExtensions {
   @SerializedName("merchantInformation")
   private CreateQueryApiResponseMerchantInformation merchantInformation = null;
 
@@ -176,12 +177,15 @@ public class CreateQueryApiResponseTransactions {
         Objects.equals(this.paymentInformation, createQueryApiResponseTransactions.paymentInformation) &&
         Objects.equals(this.acquirerInformation, createQueryApiResponseTransactions.acquirerInformation) &&
         Objects.equals(this.processingInformation, createQueryApiResponseTransactions.processingInformation) &&
-        Objects.equals(this.processorInformation, createQueryApiResponseTransactions.processorInformation);
+        Objects.equals(this.processorInformation, createQueryApiResponseTransactions.processorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantInformation, orderInformation, paymentInformation, acquirerInformation, processingInformation, processorInformation);
+    int hashCode = Objects.hash(merchantInformation, orderInformation, paymentInformation, acquirerInformation, processingInformation, processorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -214,6 +218,7 @@ public class CreateQueryApiResponseTransactions {
     if (acquirerInformation != null) sb.append("    acquirerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerInformation").matches() ? "[REDACTED]" : toIndentedString(acquirerInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -238,6 +243,7 @@ public class CreateQueryApiResponseTransactions {
     if (acquirerInformation != null) sb.append("    acquirerInformation: ").append(toIndentedString(acquirerInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

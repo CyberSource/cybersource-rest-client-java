@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DeAssociationRequestBody
  */
 
-public class DeAssociationRequestBody {
+public class DeAssociationRequestBody extends ModelExtensions {
   @SerializedName("deviceId")
   private String deviceId = null;
 
@@ -60,12 +61,15 @@ public class DeAssociationRequestBody {
       return false;
     }
     DeAssociationRequestBody deAssociationRequestBody = (DeAssociationRequestBody) o;
-    return Objects.equals(this.deviceId, deAssociationRequestBody.deviceId);
+    return Objects.equals(this.deviceId, deAssociationRequestBody.deviceId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(deviceId);
+    int hashCode = Objects.hash(deviceId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class DeAssociationRequestBody {
     sb.append("class DeAssociationRequestBody {\n");
     
     if (deviceId != null) sb.append("    deviceId: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceId").matches() ? "[REDACTED]" : toIndentedString(deviceId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class DeAssociationRequestBody {
     sb.append("class DeAssociationRequestBody {\n");
     
     if (deviceId != null) sb.append("    deviceId: ").append(toIndentedString(deviceId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

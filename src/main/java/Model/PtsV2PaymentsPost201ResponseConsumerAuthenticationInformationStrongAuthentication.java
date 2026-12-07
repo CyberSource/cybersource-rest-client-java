@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrongAuthentication
  */
 
-public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrongAuthentication {
+public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrongAuthentication extends ModelExtensions {
   @SerializedName("issuerInformation")
   private PaymentsStrongAuthIssuerInformation issuerInformation = null;
 
@@ -83,12 +84,15 @@ public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrong
     }
     PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrongAuthentication ptsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrongAuthentication = (PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrongAuthentication) o;
     return Objects.equals(this.issuerInformation, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrongAuthentication.issuerInformation) &&
-        Objects.equals(this.outageExemptionIndicator, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrongAuthentication.outageExemptionIndicator);
+        Objects.equals(this.outageExemptionIndicator, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrongAuthentication.outageExemptionIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(issuerInformation, outageExemptionIndicator);
+    int hashCode = Objects.hash(issuerInformation, outageExemptionIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrong
     
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuerInformation").matches() ? "[REDACTED]" : toIndentedString(issuerInformation)).append("\n");
     if (outageExemptionIndicator != null) sb.append("    outageExemptionIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("outageExemptionIndicator").matches() ? "[REDACTED]" : toIndentedString(outageExemptionIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationStrong
     
     if (issuerInformation != null) sb.append("    issuerInformation: ").append(toIndentedString(issuerInformation)).append("\n");
     if (outageExemptionIndicator != null) sb.append("    outageExemptionIndicator: ").append(toIndentedString(outageExemptionIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

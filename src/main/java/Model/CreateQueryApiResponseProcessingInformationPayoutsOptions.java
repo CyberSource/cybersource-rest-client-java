@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponseProcessingInformationPayoutsOptions
  */
 
-public class CreateQueryApiResponseProcessingInformationPayoutsOptions {
+public class CreateQueryApiResponseProcessingInformationPayoutsOptions extends ModelExtensions {
   @SerializedName("acquirerMerchantId")
   private String acquirerMerchantId = null;
 
@@ -60,12 +61,15 @@ public class CreateQueryApiResponseProcessingInformationPayoutsOptions {
       return false;
     }
     CreateQueryApiResponseProcessingInformationPayoutsOptions createQueryApiResponseProcessingInformationPayoutsOptions = (CreateQueryApiResponseProcessingInformationPayoutsOptions) o;
-    return Objects.equals(this.acquirerMerchantId, createQueryApiResponseProcessingInformationPayoutsOptions.acquirerMerchantId);
+    return Objects.equals(this.acquirerMerchantId, createQueryApiResponseProcessingInformationPayoutsOptions.acquirerMerchantId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerMerchantId);
+    int hashCode = Objects.hash(acquirerMerchantId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class CreateQueryApiResponseProcessingInformationPayoutsOptions {
     sb.append("class CreateQueryApiResponseProcessingInformationPayoutsOptions {\n");
     
     if (acquirerMerchantId != null) sb.append("    acquirerMerchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerMerchantId").matches() ? "[REDACTED]" : toIndentedString(acquirerMerchantId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class CreateQueryApiResponseProcessingInformationPayoutsOptions {
     sb.append("class CreateQueryApiResponseProcessingInformationPayoutsOptions {\n");
     
     if (acquirerMerchantId != null) sb.append("    acquirerMerchantId: ").append(toIndentedString(acquirerMerchantId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

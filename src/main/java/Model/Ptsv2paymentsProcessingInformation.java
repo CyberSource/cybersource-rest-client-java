@@ -36,12 +36,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessingInformation
  */
 
-public class Ptsv2paymentsProcessingInformation {
+public class Ptsv2paymentsProcessingInformation extends ModelExtensions {
   @SerializedName("actionList")
   private List<String> actionList = null;
 
@@ -1190,12 +1191,15 @@ public class Ptsv2paymentsProcessingInformation {
         Objects.equals(this.programIndicators, ptsv2paymentsProcessingInformation.programIndicators) &&
         Objects.equals(this.inquiryType, ptsv2paymentsProcessingInformation.inquiryType) &&
         Objects.equals(this.preAuthStatus, ptsv2paymentsProcessingInformation.preAuthStatus) &&
-        Objects.equals(this.preAuthResponseCode, ptsv2paymentsProcessingInformation.preAuthResponseCode);
+        Objects.equals(this.preAuthResponseCode, ptsv2paymentsProcessingInformation.preAuthResponseCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(actionList, enableEscrowOption, actionTokenTypes, binSource, capture, processorId, businessApplicationId, commerceIndicator, commerceIndicatorLabel, paymentSolution, reconciliationId, linkId, purchaseLevel, transactionTimeout, intentsId, reportGroup, visaCheckoutId, industryDataType, authorizationOptions, cardVerification, captureOptions, recurringOptions, bankTransferOptions, purchaseOptions, electronicBenefitsTransfer, loanOptions, walletType, nationalNetDomesticData, merchantVerificationValue, japanPaymentOptions, mobileRemotePaymentType, extendedCreditTotalCount, networkRoutingOrder, payByPointsIndicator, timeout, isReturnAuthRecordEnabled, networkPartnerId, paymentType, enablerId, processingInstruction, transactionTypeIndicator, purposeOfPayment, languageCode, originalPaymentId, amexIndirectModelType, walletTransactionIntent, destinationType, programIndicators, inquiryType, preAuthStatus, preAuthResponseCode);
+    int hashCode = Objects.hash(actionList, enableEscrowOption, actionTokenTypes, binSource, capture, processorId, businessApplicationId, commerceIndicator, commerceIndicatorLabel, paymentSolution, reconciliationId, linkId, purchaseLevel, transactionTimeout, intentsId, reportGroup, visaCheckoutId, industryDataType, authorizationOptions, cardVerification, captureOptions, recurringOptions, bankTransferOptions, purchaseOptions, electronicBenefitsTransfer, loanOptions, walletType, nationalNetDomesticData, merchantVerificationValue, japanPaymentOptions, mobileRemotePaymentType, extendedCreditTotalCount, networkRoutingOrder, payByPointsIndicator, timeout, isReturnAuthRecordEnabled, networkPartnerId, paymentType, enablerId, processingInstruction, transactionTypeIndicator, purposeOfPayment, languageCode, originalPaymentId, amexIndirectModelType, walletTransactionIntent, destinationType, programIndicators, inquiryType, preAuthStatus, preAuthResponseCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1273,6 +1277,7 @@ public class Ptsv2paymentsProcessingInformation {
     if (inquiryType != null) sb.append("    inquiryType: ").append(SENSITIVE_FIELD_PATTERN.matcher("inquiryType").matches() ? "[REDACTED]" : toIndentedString(inquiryType)).append("\n");
     if (preAuthStatus != null) sb.append("    preAuthStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("preAuthStatus").matches() ? "[REDACTED]" : toIndentedString(preAuthStatus)).append("\n");
     if (preAuthResponseCode != null) sb.append("    preAuthResponseCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("preAuthResponseCode").matches() ? "[REDACTED]" : toIndentedString(preAuthResponseCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1342,6 +1347,7 @@ public class Ptsv2paymentsProcessingInformation {
     if (inquiryType != null) sb.append("    inquiryType: ").append(toIndentedString(inquiryType)).append("\n");
     if (preAuthStatus != null) sb.append("    preAuthStatus: ").append(toIndentedString(preAuthStatus)).append("\n");
     if (preAuthResponseCode != null) sb.append("    preAuthResponseCode: ").append(toIndentedString(preAuthResponseCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

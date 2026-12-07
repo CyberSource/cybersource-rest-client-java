@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3ChargebackDetailsGet200ResponseChargebackDetails
  */
 
-public class ReportingV3ChargebackDetailsGet200ResponseChargebackDetails {
+public class ReportingV3ChargebackDetailsGet200ResponseChargebackDetails extends ModelExtensions {
   @SerializedName("processorMerchantId")
   private String processorMerchantId = null;
 
@@ -545,12 +546,15 @@ public class ReportingV3ChargebackDetailsGet200ResponseChargebackDetails {
         Objects.equals(this.representmentCPTime, reportingV3ChargebackDetailsGet200ResponseChargebackDetails.representmentCPTime) &&
         Objects.equals(this.applications, reportingV3ChargebackDetailsGet200ResponseChargebackDetails.applications) &&
         Objects.equals(this.eventRequestedTime, reportingV3ChargebackDetailsGet200ResponseChargebackDetails.eventRequestedTime) &&
-        Objects.equals(this.preDisputeFlag, reportingV3ChargebackDetailsGet200ResponseChargebackDetails.preDisputeFlag);
+        Objects.equals(this.preDisputeFlag, reportingV3ChargebackDetailsGet200ResponseChargebackDetails.preDisputeFlag) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processorMerchantId, merchantName, transactionReferenceNumber, merchantReferenceNumber, natureOfDispute, alertType, amount, sign, action, cardType, originalSettlementTime, trackingNumber, currencyCode, requestId, responseDueTime, time, actionDescription, customerId, reasonCode, representmentCPTime, applications, eventRequestedTime, preDisputeFlag);
+    int hashCode = Objects.hash(processorMerchantId, merchantName, transactionReferenceNumber, merchantReferenceNumber, natureOfDispute, alertType, amount, sign, action, cardType, originalSettlementTime, trackingNumber, currencyCode, requestId, responseDueTime, time, actionDescription, customerId, reasonCode, representmentCPTime, applications, eventRequestedTime, preDisputeFlag);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -600,6 +604,7 @@ public class ReportingV3ChargebackDetailsGet200ResponseChargebackDetails {
     if (applications != null) sb.append("    applications: ").append(SENSITIVE_FIELD_PATTERN.matcher("applications").matches() ? "[REDACTED]" : toIndentedString(applications)).append("\n");
     if (eventRequestedTime != null) sb.append("    eventRequestedTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("eventRequestedTime").matches() ? "[REDACTED]" : toIndentedString(eventRequestedTime)).append("\n");
     if (preDisputeFlag != null) sb.append("    preDisputeFlag: ").append(SENSITIVE_FIELD_PATTERN.matcher("preDisputeFlag").matches() ? "[REDACTED]" : toIndentedString(preDisputeFlag)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -641,6 +646,7 @@ public class ReportingV3ChargebackDetailsGet200ResponseChargebackDetails {
     if (applications != null) sb.append("    applications: ").append(toIndentedString(applications)).append("\n");
     if (eventRequestedTime != null) sb.append("    eventRequestedTime: ").append(toIndentedString(eventRequestedTime)).append("\n");
     if (preDisputeFlag != null) sb.append("    preDisputeFlag: ").append(toIndentedString(preDisputeFlag)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

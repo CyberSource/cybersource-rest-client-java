@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3PaymentBatchSummariesGet200Response
  */
 
-public class ReportingV3PaymentBatchSummariesGet200Response {
+public class ReportingV3PaymentBatchSummariesGet200Response extends ModelExtensions {
   @SerializedName("startTime")
   private DateTime startTime = null;
 
@@ -116,12 +117,15 @@ public class ReportingV3PaymentBatchSummariesGet200Response {
     ReportingV3PaymentBatchSummariesGet200Response reportingV3PaymentBatchSummariesGet200Response = (ReportingV3PaymentBatchSummariesGet200Response) o;
     return Objects.equals(this.startTime, reportingV3PaymentBatchSummariesGet200Response.startTime) &&
         Objects.equals(this.endTime, reportingV3PaymentBatchSummariesGet200Response.endTime) &&
-        Objects.equals(this.paymentBatchSummaries, reportingV3PaymentBatchSummariesGet200Response.paymentBatchSummaries);
+        Objects.equals(this.paymentBatchSummaries, reportingV3PaymentBatchSummariesGet200Response.paymentBatchSummaries) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(startTime, endTime, paymentBatchSummaries);
+    int hashCode = Objects.hash(startTime, endTime, paymentBatchSummaries);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -151,6 +155,7 @@ public class ReportingV3PaymentBatchSummariesGet200Response {
     if (startTime != null) sb.append("    startTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("startTime").matches() ? "[REDACTED]" : toIndentedString(startTime)).append("\n");
     if (endTime != null) sb.append("    endTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("endTime").matches() ? "[REDACTED]" : toIndentedString(endTime)).append("\n");
     if (paymentBatchSummaries != null) sb.append("    paymentBatchSummaries: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentBatchSummaries").matches() ? "[REDACTED]" : toIndentedString(paymentBatchSummaries)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -172,6 +177,7 @@ public class ReportingV3PaymentBatchSummariesGet200Response {
     if (startTime != null) sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     if (endTime != null) sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
     if (paymentBatchSummaries != null) sb.append("    paymentBatchSummaries: ").append(toIndentedString(paymentBatchSummaries)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,13 +26,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Processor Information
  */
 @ApiModel(description = "Processor Information")
 
-public class Ptsv2paymentsProcessorInformation {
+public class Ptsv2paymentsProcessorInformation extends ModelExtensions {
   @SerializedName("preApprovalToken")
   private String preApprovalToken = null;
 
@@ -240,12 +241,15 @@ public class Ptsv2paymentsProcessorInformation {
         Objects.equals(this.supplementaryTransactionData, ptsv2paymentsProcessorInformation.supplementaryTransactionData) &&
         Objects.equals(this.responseSourceCode, ptsv2paymentsProcessorInformation.responseSourceCode) &&
         Objects.equals(this.cedpVerifiedIndicator, ptsv2paymentsProcessorInformation.cedpVerifiedIndicator) &&
-        Objects.equals(this.feeProgramIndicator, ptsv2paymentsProcessorInformation.feeProgramIndicator);
+        Objects.equals(this.feeProgramIndicator, ptsv2paymentsProcessorInformation.feeProgramIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(preApprovalToken, authorizationOptions, reversal, network, authApprovalToken, supplementaryTransactionData, responseSourceCode, cedpVerifiedIndicator, feeProgramIndicator);
+    int hashCode = Objects.hash(preApprovalToken, authorizationOptions, reversal, network, authApprovalToken, supplementaryTransactionData, responseSourceCode, cedpVerifiedIndicator, feeProgramIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -281,6 +285,7 @@ public class Ptsv2paymentsProcessorInformation {
     if (responseSourceCode != null) sb.append("    responseSourceCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("responseSourceCode").matches() ? "[REDACTED]" : toIndentedString(responseSourceCode)).append("\n");
     if (cedpVerifiedIndicator != null) sb.append("    cedpVerifiedIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("cedpVerifiedIndicator").matches() ? "[REDACTED]" : toIndentedString(cedpVerifiedIndicator)).append("\n");
     if (feeProgramIndicator != null) sb.append("    feeProgramIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("feeProgramIndicator").matches() ? "[REDACTED]" : toIndentedString(feeProgramIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -308,6 +313,7 @@ public class Ptsv2paymentsProcessorInformation {
     if (responseSourceCode != null) sb.append("    responseSourceCode: ").append(toIndentedString(responseSourceCode)).append("\n");
     if (cedpVerifiedIndicator != null) sb.append("    cedpVerifiedIndicator: ").append(toIndentedString(cedpVerifiedIndicator)).append("\n");
     if (feeProgramIndicator != null) sb.append("    feeProgramIndicator: ").append(toIndentedString(feeProgramIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

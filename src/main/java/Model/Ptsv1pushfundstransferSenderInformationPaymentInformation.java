@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferSenderInformationPaymentInformation
  */
 
-public class Ptsv1pushfundstransferSenderInformationPaymentInformation {
+public class Ptsv1pushfundstransferSenderInformationPaymentInformation extends ModelExtensions {
   @SerializedName("card")
   private Ptsv1pushfundstransferSenderInformationPaymentInformationCard card = null;
 
@@ -61,12 +62,15 @@ public class Ptsv1pushfundstransferSenderInformationPaymentInformation {
       return false;
     }
     Ptsv1pushfundstransferSenderInformationPaymentInformation ptsv1pushfundstransferSenderInformationPaymentInformation = (Ptsv1pushfundstransferSenderInformationPaymentInformation) o;
-    return Objects.equals(this.card, ptsv1pushfundstransferSenderInformationPaymentInformation.card);
+    return Objects.equals(this.card, ptsv1pushfundstransferSenderInformationPaymentInformation.card) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(card);
+    int hashCode = Objects.hash(card);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv1pushfundstransferSenderInformationPaymentInformation {
     sb.append("class Ptsv1pushfundstransferSenderInformationPaymentInformation {\n");
     
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv1pushfundstransferSenderInformationPaymentInformation {
     sb.append("class Ptsv1pushfundstransferSenderInformationPaymentInformation {\n");
     
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

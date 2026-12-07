@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseProcessorInformationElectronicVerificationResults
  */
 
-public class TssV2TransactionsGet200ResponseProcessorInformationElectronicVerificationResults {
+public class TssV2TransactionsGet200ResponseProcessorInformationElectronicVerificationResults extends ModelExtensions {
   @SerializedName("email")
   private String email = null;
 
@@ -258,12 +259,15 @@ public class TssV2TransactionsGet200ResponseProcessorInformationElectronicVerifi
         Objects.equals(this.street, tssV2TransactionsGet200ResponseProcessorInformationElectronicVerificationResults.street) &&
         Objects.equals(this.streetRaw, tssV2TransactionsGet200ResponseProcessorInformationElectronicVerificationResults.streetRaw) &&
         Objects.equals(this.postalCode, tssV2TransactionsGet200ResponseProcessorInformationElectronicVerificationResults.postalCode) &&
-        Objects.equals(this.postalCodeRaw, tssV2TransactionsGet200ResponseProcessorInformationElectronicVerificationResults.postalCodeRaw);
+        Objects.equals(this.postalCodeRaw, tssV2TransactionsGet200ResponseProcessorInformationElectronicVerificationResults.postalCodeRaw) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(email, emailRaw, name, nameRaw, phoneNumber, phoneNumberRaw, street, streetRaw, postalCode, postalCodeRaw);
+    int hashCode = Objects.hash(email, emailRaw, name, nameRaw, phoneNumber, phoneNumberRaw, street, streetRaw, postalCode, postalCodeRaw);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -300,6 +304,7 @@ public class TssV2TransactionsGet200ResponseProcessorInformationElectronicVerifi
     if (streetRaw != null) sb.append("    streetRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("streetRaw").matches() ? "[REDACTED]" : toIndentedString(streetRaw)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (postalCodeRaw != null) sb.append("    postalCodeRaw: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCodeRaw").matches() ? "[REDACTED]" : toIndentedString(postalCodeRaw)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -328,6 +333,7 @@ public class TssV2TransactionsGet200ResponseProcessorInformationElectronicVerifi
     if (streetRaw != null) sb.append("    streetRaw: ").append(toIndentedString(streetRaw)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (postalCodeRaw != null) sb.append("    postalCodeRaw: ").append(toIndentedString(postalCodeRaw)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

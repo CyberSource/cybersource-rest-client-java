@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationTransitAirline
  */
 
-public class Ptsv2paymentsTravelInformationTransitAirline {
+public class Ptsv2paymentsTravelInformationTransitAirline extends ModelExtensions {
   @SerializedName("isDomestic")
   private String isDomestic = null;
 
@@ -1041,12 +1042,15 @@ public class Ptsv2paymentsTravelInformationTransitAirline {
         Objects.equals(this.frequentFlyerNumber, ptsv2paymentsTravelInformationTransitAirline.frequentFlyerNumber) &&
         Objects.equals(this.thirdPartyStatus, ptsv2paymentsTravelInformationTransitAirline.thirdPartyStatus) &&
         Objects.equals(this.passengerType, ptsv2paymentsTravelInformationTransitAirline.passengerType) &&
-        Objects.equals(this.totalInsuranceAmount, ptsv2paymentsTravelInformationTransitAirline.totalInsuranceAmount);
+        Objects.equals(this.totalInsuranceAmount, ptsv2paymentsTravelInformationTransitAirline.totalInsuranceAmount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(isDomestic, bookingReferenceNumber, carrierName, ticketIssuer, ticketNumber, checkDigit, restrictedTicketIndicator, transactionType, extendedPaymentCode, passengerName, customerCode, documentType, documentNumber, documentNumberOfParts, invoiceNumber, invoiceDate, additionalCharges, totalFeeAmount, clearingSequence, clearingCount, totalClearingAmount, numberOfPassengers, reservationSystemCode, processIdentifier, ticketIssueDate, electronicTicketIndicator, originalTicketNumber, purchaseType, creditReasonIndicator, ticketChangeIndicator, planNumber, arrivalDate, restrictedTicketDesciption, exchangeTicketAmount, exchangeTicketFeeAmount, reservationType, boardingFeeAmount, legs, ancillaryInformation, flightType, insuranceAmount, frequentFlyerNumber, thirdPartyStatus, passengerType, totalInsuranceAmount);
+    int hashCode = Objects.hash(isDomestic, bookingReferenceNumber, carrierName, ticketIssuer, ticketNumber, checkDigit, restrictedTicketIndicator, transactionType, extendedPaymentCode, passengerName, customerCode, documentType, documentNumber, documentNumberOfParts, invoiceNumber, invoiceDate, additionalCharges, totalFeeAmount, clearingSequence, clearingCount, totalClearingAmount, numberOfPassengers, reservationSystemCode, processIdentifier, ticketIssueDate, electronicTicketIndicator, originalTicketNumber, purchaseType, creditReasonIndicator, ticketChangeIndicator, planNumber, arrivalDate, restrictedTicketDesciption, exchangeTicketAmount, exchangeTicketFeeAmount, reservationType, boardingFeeAmount, legs, ancillaryInformation, flightType, insuranceAmount, frequentFlyerNumber, thirdPartyStatus, passengerType, totalInsuranceAmount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1118,6 +1122,7 @@ public class Ptsv2paymentsTravelInformationTransitAirline {
     if (thirdPartyStatus != null) sb.append("    thirdPartyStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("thirdPartyStatus").matches() ? "[REDACTED]" : toIndentedString(thirdPartyStatus)).append("\n");
     if (passengerType != null) sb.append("    passengerType: ").append(SENSITIVE_FIELD_PATTERN.matcher("passengerType").matches() ? "[REDACTED]" : toIndentedString(passengerType)).append("\n");
     if (totalInsuranceAmount != null) sb.append("    totalInsuranceAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalInsuranceAmount").matches() ? "[REDACTED]" : toIndentedString(totalInsuranceAmount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1181,6 +1186,7 @@ public class Ptsv2paymentsTravelInformationTransitAirline {
     if (thirdPartyStatus != null) sb.append("    thirdPartyStatus: ").append(toIndentedString(thirdPartyStatus)).append("\n");
     if (passengerType != null) sb.append("    passengerType: ").append(toIndentedString(passengerType)).append("\n");
     if (totalInsuranceAmount != null) sb.append("    totalInsuranceAmount: ").append(toIndentedString(totalInsuranceAmount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

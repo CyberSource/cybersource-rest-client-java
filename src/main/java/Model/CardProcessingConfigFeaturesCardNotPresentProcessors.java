@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigFeaturesCardNotPresentProcessors
  */
 
-public class CardProcessingConfigFeaturesCardNotPresentProcessors {
+public class CardProcessingConfigFeaturesCardNotPresentProcessors extends ModelExtensions {
   @SerializedName("relaxAddressVerificationSystem")
   private Boolean relaxAddressVerificationSystem = null;
 
@@ -171,12 +172,15 @@ public class CardProcessingConfigFeaturesCardNotPresentProcessors {
         Objects.equals(this.relaxAddressVerificationSystemAllowExpiredCard, cardProcessingConfigFeaturesCardNotPresentProcessors.relaxAddressVerificationSystemAllowExpiredCard) &&
         Objects.equals(this.enableEmsTransactionRiskScore, cardProcessingConfigFeaturesCardNotPresentProcessors.enableEmsTransactionRiskScore) &&
         Objects.equals(this.prestigiousPropertyIndicator, cardProcessingConfigFeaturesCardNotPresentProcessors.prestigiousPropertyIndicator) &&
-        Objects.equals(this.payouts, cardProcessingConfigFeaturesCardNotPresentProcessors.payouts);
+        Objects.equals(this.payouts, cardProcessingConfigFeaturesCardNotPresentProcessors.payouts) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(relaxAddressVerificationSystem, relaxAddressVerificationSystemAllowZipWithoutCountry, relaxAddressVerificationSystemAllowExpiredCard, enableEmsTransactionRiskScore, prestigiousPropertyIndicator, payouts);
+    int hashCode = Objects.hash(relaxAddressVerificationSystem, relaxAddressVerificationSystemAllowZipWithoutCountry, relaxAddressVerificationSystemAllowExpiredCard, enableEmsTransactionRiskScore, prestigiousPropertyIndicator, payouts);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class CardProcessingConfigFeaturesCardNotPresentProcessors {
     if (enableEmsTransactionRiskScore != null) sb.append("    enableEmsTransactionRiskScore: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableEmsTransactionRiskScore").matches() ? "[REDACTED]" : toIndentedString(enableEmsTransactionRiskScore)).append("\n");
     if (prestigiousPropertyIndicator != null) sb.append("    prestigiousPropertyIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("prestigiousPropertyIndicator").matches() ? "[REDACTED]" : toIndentedString(prestigiousPropertyIndicator)).append("\n");
     if (payouts != null) sb.append("    payouts: ").append(SENSITIVE_FIELD_PATTERN.matcher("payouts").matches() ? "[REDACTED]" : toIndentedString(payouts)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class CardProcessingConfigFeaturesCardNotPresentProcessors {
     if (enableEmsTransactionRiskScore != null) sb.append("    enableEmsTransactionRiskScore: ").append(toIndentedString(enableEmsTransactionRiskScore)).append("\n");
     if (prestigiousPropertyIndicator != null) sb.append("    prestigiousPropertyIndicator: ").append(toIndentedString(prestigiousPropertyIndicator)).append("\n");
     if (payouts != null) sb.append("    payouts: ").append(toIndentedString(payouts)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

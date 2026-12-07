@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoicesGet200ResponseInvoiceHistory
  */
 
-public class InvoicingV2InvoicesGet200ResponseInvoiceHistory {
+public class InvoicingV2InvoicesGet200ResponseInvoiceHistory extends ModelExtensions {
   @SerializedName("event")
   private String event = null;
 
@@ -106,12 +107,15 @@ public class InvoicingV2InvoicesGet200ResponseInvoiceHistory {
     InvoicingV2InvoicesGet200ResponseInvoiceHistory invoicingV2InvoicesGet200ResponseInvoiceHistory = (InvoicingV2InvoicesGet200ResponseInvoiceHistory) o;
     return Objects.equals(this.event, invoicingV2InvoicesGet200ResponseInvoiceHistory.event) &&
         Objects.equals(this.date, invoicingV2InvoicesGet200ResponseInvoiceHistory.date) &&
-        Objects.equals(this.transactionDetails, invoicingV2InvoicesGet200ResponseInvoiceHistory.transactionDetails);
+        Objects.equals(this.transactionDetails, invoicingV2InvoicesGet200ResponseInvoiceHistory.transactionDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(event, date, transactionDetails);
+    int hashCode = Objects.hash(event, date, transactionDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -141,6 +145,7 @@ public class InvoicingV2InvoicesGet200ResponseInvoiceHistory {
     if (event != null) sb.append("    event: ").append(SENSITIVE_FIELD_PATTERN.matcher("event").matches() ? "[REDACTED]" : toIndentedString(event)).append("\n");
     if (date != null) sb.append("    date: ").append(SENSITIVE_FIELD_PATTERN.matcher("date").matches() ? "[REDACTED]" : toIndentedString(date)).append("\n");
     if (transactionDetails != null) sb.append("    transactionDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionDetails").matches() ? "[REDACTED]" : toIndentedString(transactionDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -162,6 +167,7 @@ public class InvoicingV2InvoicesGet200ResponseInvoiceHistory {
     if (event != null) sb.append("    event: ").append(toIndentedString(event)).append("\n");
     if (date != null) sb.append("    date: ").append(toIndentedString(date)).append("\n");
     if (transactionDetails != null) sb.append("    transactionDetails: ").append(toIndentedString(transactionDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

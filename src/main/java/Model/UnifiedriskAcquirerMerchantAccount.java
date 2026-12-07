@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Container for the merchant&#39;s acquiring bank account details, security deposits, and settlement configuration
  */
 @ApiModel(description = "Container for the merchant's acquiring bank account details, security deposits, and settlement configuration")
 
-public class UnifiedriskAcquirerMerchantAccount {
+public class UnifiedriskAcquirerMerchantAccount extends ModelExtensions {
   @SerializedName("merchantAccountBranchId")
   private String merchantAccountBranchId = null;
 
@@ -150,12 +151,15 @@ public class UnifiedriskAcquirerMerchantAccount {
         Objects.equals(this.merchantAccountId, unifiedriskAcquirerMerchantAccount.merchantAccountId) &&
         Objects.equals(this.merchantAccountIdFormat, unifiedriskAcquirerMerchantAccount.merchantAccountIdFormat) &&
         Objects.equals(this.securityAmount, unifiedriskAcquirerMerchantAccount.securityAmount) &&
-        Objects.equals(this.settlementFrequency, unifiedriskAcquirerMerchantAccount.settlementFrequency);
+        Objects.equals(this.settlementFrequency, unifiedriskAcquirerMerchantAccount.settlementFrequency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantAccountBranchId, merchantAccountId, merchantAccountIdFormat, securityAmount, settlementFrequency);
+    int hashCode = Objects.hash(merchantAccountBranchId, merchantAccountId, merchantAccountIdFormat, securityAmount, settlementFrequency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class UnifiedriskAcquirerMerchantAccount {
     if (merchantAccountIdFormat != null) sb.append("    merchantAccountIdFormat: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantAccountIdFormat").matches() ? "[REDACTED]" : toIndentedString(merchantAccountIdFormat)).append("\n");
     if (securityAmount != null) sb.append("    securityAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityAmount").matches() ? "[REDACTED]" : toIndentedString(securityAmount)).append("\n");
     if (settlementFrequency != null) sb.append("    settlementFrequency: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementFrequency").matches() ? "[REDACTED]" : toIndentedString(settlementFrequency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class UnifiedriskAcquirerMerchantAccount {
     if (merchantAccountIdFormat != null) sb.append("    merchantAccountIdFormat: ").append(toIndentedString(merchantAccountIdFormat)).append("\n");
     if (securityAmount != null) sb.append("    securityAmount: ").append(toIndentedString(securityAmount)).append("\n");
     if (settlementFrequency != null) sb.append("    settlementFrequency: ").append(toIndentedString(settlementFrequency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

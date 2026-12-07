@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsAlternativePaymentMethodsSubscriptionInformation
  */
 
-public class PaymentsProductsAlternativePaymentMethodsSubscriptionInformation {
+public class PaymentsProductsAlternativePaymentMethodsSubscriptionInformation extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -60,12 +61,15 @@ public class PaymentsProductsAlternativePaymentMethodsSubscriptionInformation {
       return false;
     }
     PaymentsProductsAlternativePaymentMethodsSubscriptionInformation paymentsProductsAlternativePaymentMethodsSubscriptionInformation = (PaymentsProductsAlternativePaymentMethodsSubscriptionInformation) o;
-    return Objects.equals(this.enabled, paymentsProductsAlternativePaymentMethodsSubscriptionInformation.enabled);
+    return Objects.equals(this.enabled, paymentsProductsAlternativePaymentMethodsSubscriptionInformation.enabled) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled);
+    int hashCode = Objects.hash(enabled);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PaymentsProductsAlternativePaymentMethodsSubscriptionInformation {
     sb.append("class PaymentsProductsAlternativePaymentMethodsSubscriptionInformation {\n");
     
     if (enabled != null) sb.append("    enabled: ").append(SENSITIVE_FIELD_PATTERN.matcher("enabled").matches() ? "[REDACTED]" : toIndentedString(enabled)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PaymentsProductsAlternativePaymentMethodsSubscriptionInformation {
     sb.append("class PaymentsProductsAlternativePaymentMethodsSubscriptionInformation {\n");
     
     if (enabled != null) sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

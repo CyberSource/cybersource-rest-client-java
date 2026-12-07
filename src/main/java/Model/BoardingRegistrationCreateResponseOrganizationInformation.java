@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingRegistrationCreateResponseOrganizationInformation
  */
 
-public class BoardingRegistrationCreateResponseOrganizationInformation {
+public class BoardingRegistrationCreateResponseOrganizationInformation extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -114,12 +115,15 @@ public class BoardingRegistrationCreateResponseOrganizationInformation {
     BoardingRegistrationCreateResponseOrganizationInformation boardingRegistrationCreateResponseOrganizationInformation = (BoardingRegistrationCreateResponseOrganizationInformation) o;
     return Objects.equals(this.organizationId, boardingRegistrationCreateResponseOrganizationInformation.organizationId) &&
         Objects.equals(this.parentOrganizationId, boardingRegistrationCreateResponseOrganizationInformation.parentOrganizationId) &&
-        Objects.equals(this.childOrganizations, boardingRegistrationCreateResponseOrganizationInformation.childOrganizations);
+        Objects.equals(this.childOrganizations, boardingRegistrationCreateResponseOrganizationInformation.childOrganizations) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId, parentOrganizationId, childOrganizations);
+    int hashCode = Objects.hash(organizationId, parentOrganizationId, childOrganizations);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -149,6 +153,7 @@ public class BoardingRegistrationCreateResponseOrganizationInformation {
     if (organizationId != null) sb.append("    organizationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("organizationId").matches() ? "[REDACTED]" : toIndentedString(organizationId)).append("\n");
     if (parentOrganizationId != null) sb.append("    parentOrganizationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("parentOrganizationId").matches() ? "[REDACTED]" : toIndentedString(parentOrganizationId)).append("\n");
     if (childOrganizations != null) sb.append("    childOrganizations: ").append(SENSITIVE_FIELD_PATTERN.matcher("childOrganizations").matches() ? "[REDACTED]" : toIndentedString(childOrganizations)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -170,6 +175,7 @@ public class BoardingRegistrationCreateResponseOrganizationInformation {
     if (organizationId != null) sb.append("    organizationId: ").append(toIndentedString(organizationId)).append("\n");
     if (parentOrganizationId != null) sb.append("    parentOrganizationId: ").append(toIndentedString(parentOrganizationId)).append("\n");
     if (childOrganizations != null) sb.append("    childOrganizations: ").append(toIndentedString(childOrganizations)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

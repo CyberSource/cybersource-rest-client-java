@@ -23,31 +23,32 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsAggregatorInformation
  */
 
-public class Riskv1decisionsAggregatorInformation {
-  @SerializedName("serviceProviderName")
-  private String serviceProviderName = null;
+public class Riskv1decisionsAggregatorInformation extends ModelExtensions {
+  @SerializedName("serviceProvidername")
+  private String serviceProvidername = null;
 
-  public Riskv1decisionsAggregatorInformation serviceProviderName(String serviceProviderName) {
-    this.serviceProviderName = serviceProviderName;
+  public Riskv1decisionsAggregatorInformation serviceProvidername(String serviceProvidername) {
+    this.serviceProvidername = serviceProvidername;
     return this;
   }
 
    /**
    * Full payfac (payment facilitator) name required to assist issuer screening.
-   * @return serviceProviderName
+   * @return serviceProvidername
   **/
   @ApiModelProperty(value = "Full payfac (payment facilitator) name required to assist issuer screening.")
-  public String getServiceProviderName() {
-    return serviceProviderName;
+  public String getServiceProvidername() {
+    return serviceProvidername;
   }
 
-  public void setServiceProviderName(String serviceProviderName) {
-    this.serviceProviderName = serviceProviderName;
+  public void setServiceProvidername(String serviceProvidername) {
+    this.serviceProvidername = serviceProvidername;
   }
 
 
@@ -60,12 +61,15 @@ public class Riskv1decisionsAggregatorInformation {
       return false;
     }
     Riskv1decisionsAggregatorInformation riskv1decisionsAggregatorInformation = (Riskv1decisionsAggregatorInformation) o;
-    return Objects.equals(this.serviceProviderName, riskv1decisionsAggregatorInformation.serviceProviderName);
+    return Objects.equals(this.serviceProvidername, riskv1decisionsAggregatorInformation.serviceProvidername) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(serviceProviderName);
+    int hashCode = Objects.hash(serviceProvidername);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -92,7 +96,8 @@ public class Riskv1decisionsAggregatorInformation {
     StringBuilder sb = new StringBuilder();
     sb.append("class Riskv1decisionsAggregatorInformation {\n");
     
-    if (serviceProviderName != null) sb.append("    serviceProviderName: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceProviderName").matches() ? "[REDACTED]" : toIndentedString(serviceProviderName)).append("\n");
+    if (serviceProvidername != null) sb.append("    serviceProvidername: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceProvidername").matches() ? "[REDACTED]" : toIndentedString(serviceProvidername)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -111,7 +116,8 @@ public class Riskv1decisionsAggregatorInformation {
     StringBuilder sb = new StringBuilder();
     sb.append("class Riskv1decisionsAggregatorInformation {\n");
     
-    if (serviceProviderName != null) sb.append("    serviceProviderName: ").append(toIndentedString(serviceProviderName)).append("\n");
+    if (serviceProvidername != null) sb.append("    serviceProvidername: ").append(toIndentedString(serviceProvidername)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

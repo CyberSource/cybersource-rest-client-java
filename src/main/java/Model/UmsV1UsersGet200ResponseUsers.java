@@ -29,12 +29,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UmsV1UsersGet200ResponseUsers
  */
 
-public class UmsV1UsersGet200ResponseUsers {
+public class UmsV1UsersGet200ResponseUsers extends ModelExtensions {
   @SerializedName("accountInformation")
   private UmsV1UsersGet200ResponseAccountInformation accountInformation = null;
 
@@ -140,12 +141,15 @@ public class UmsV1UsersGet200ResponseUsers {
     return Objects.equals(this.accountInformation, umsV1UsersGet200ResponseUsers.accountInformation) &&
         Objects.equals(this.organizationInformation, umsV1UsersGet200ResponseUsers.organizationInformation) &&
         Objects.equals(this.contactInformation, umsV1UsersGet200ResponseUsers.contactInformation) &&
-        Objects.equals(this.customFields, umsV1UsersGet200ResponseUsers.customFields);
+        Objects.equals(this.customFields, umsV1UsersGet200ResponseUsers.customFields) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountInformation, organizationInformation, contactInformation, customFields);
+    int hashCode = Objects.hash(accountInformation, organizationInformation, contactInformation, customFields);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -176,6 +180,7 @@ public class UmsV1UsersGet200ResponseUsers {
     if (organizationInformation != null) sb.append("    organizationInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("organizationInformation").matches() ? "[REDACTED]" : toIndentedString(organizationInformation)).append("\n");
     if (contactInformation != null) sb.append("    contactInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("contactInformation").matches() ? "[REDACTED]" : toIndentedString(contactInformation)).append("\n");
     if (customFields != null) sb.append("    customFields: ").append(SENSITIVE_FIELD_PATTERN.matcher("customFields").matches() ? "[REDACTED]" : toIndentedString(customFields)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -198,6 +203,7 @@ public class UmsV1UsersGet200ResponseUsers {
     if (organizationInformation != null) sb.append("    organizationInformation: ").append(toIndentedString(organizationInformation)).append("\n");
     if (contactInformation != null) sb.append("    contactInformation: ").append(toIndentedString(contactInformation)).append("\n");
     if (customFields != null) sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

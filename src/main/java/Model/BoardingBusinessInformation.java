@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingBusinessInformation
  */
 
-public class BoardingBusinessInformation {
+public class BoardingBusinessInformation extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -394,12 +395,15 @@ public class BoardingBusinessInformation {
         Objects.equals(this.businessContact, boardingBusinessInformation.businessContact) &&
         Objects.equals(this.technicalContact, boardingBusinessInformation.technicalContact) &&
         Objects.equals(this.emergencyContact, boardingBusinessInformation.emergencyContact) &&
-        Objects.equals(this.merchantCategoryCode, boardingBusinessInformation.merchantCategoryCode);
+        Objects.equals(this.merchantCategoryCode, boardingBusinessInformation.merchantCategoryCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, locale, localizedNames, doingBusinessAs, description, startDate, address, timeZone, websiteUrl, type, taxId, phoneNumber, businessContact, technicalContact, emergencyContact, merchantCategoryCode);
+    int hashCode = Objects.hash(name, locale, localizedNames, doingBusinessAs, description, startDate, address, timeZone, websiteUrl, type, taxId, phoneNumber, businessContact, technicalContact, emergencyContact, merchantCategoryCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -442,6 +446,7 @@ public class BoardingBusinessInformation {
     if (technicalContact != null) sb.append("    technicalContact: ").append(SENSITIVE_FIELD_PATTERN.matcher("technicalContact").matches() ? "[REDACTED]" : toIndentedString(technicalContact)).append("\n");
     if (emergencyContact != null) sb.append("    emergencyContact: ").append(SENSITIVE_FIELD_PATTERN.matcher("emergencyContact").matches() ? "[REDACTED]" : toIndentedString(emergencyContact)).append("\n");
     if (merchantCategoryCode != null) sb.append("    merchantCategoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCategoryCode").matches() ? "[REDACTED]" : toIndentedString(merchantCategoryCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -476,6 +481,7 @@ public class BoardingBusinessInformation {
     if (technicalContact != null) sb.append("    technicalContact: ").append(toIndentedString(technicalContact)).append("\n");
     if (emergencyContact != null) sb.append("    emergencyContact: ").append(toIndentedString(emergencyContact)).append("\n");
     if (merchantCategoryCode != null) sb.append("    merchantCategoryCode: ").append(toIndentedString(merchantCategoryCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

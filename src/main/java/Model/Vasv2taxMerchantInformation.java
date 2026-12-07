@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vasv2taxMerchantInformation
  */
 
-public class Vasv2taxMerchantInformation {
+public class Vasv2taxMerchantInformation extends ModelExtensions {
   @SerializedName("vatRegistrationNumber")
   private String vatRegistrationNumber = null;
 
@@ -60,12 +61,15 @@ public class Vasv2taxMerchantInformation {
       return false;
     }
     Vasv2taxMerchantInformation vasv2taxMerchantInformation = (Vasv2taxMerchantInformation) o;
-    return Objects.equals(this.vatRegistrationNumber, vasv2taxMerchantInformation.vatRegistrationNumber);
+    return Objects.equals(this.vatRegistrationNumber, vasv2taxMerchantInformation.vatRegistrationNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(vatRegistrationNumber);
+    int hashCode = Objects.hash(vatRegistrationNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Vasv2taxMerchantInformation {
     sb.append("class Vasv2taxMerchantInformation {\n");
     
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("vatRegistrationNumber").matches() ? "[REDACTED]" : toIndentedString(vatRegistrationNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Vasv2taxMerchantInformation {
     sb.append("class Vasv2taxMerchantInformation {\n");
     
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(toIndentedString(vatRegistrationNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

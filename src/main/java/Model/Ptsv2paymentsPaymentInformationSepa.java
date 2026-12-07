@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsPaymentInformationSepa
  */
 
-public class Ptsv2paymentsPaymentInformationSepa {
+public class Ptsv2paymentsPaymentInformationSepa extends ModelExtensions {
   @SerializedName("directDebit")
   private Ptsv2paymentsPaymentInformationSepaDirectDebit directDebit = null;
 
@@ -61,12 +62,15 @@ public class Ptsv2paymentsPaymentInformationSepa {
       return false;
     }
     Ptsv2paymentsPaymentInformationSepa ptsv2paymentsPaymentInformationSepa = (Ptsv2paymentsPaymentInformationSepa) o;
-    return Objects.equals(this.directDebit, ptsv2paymentsPaymentInformationSepa.directDebit);
+    return Objects.equals(this.directDebit, ptsv2paymentsPaymentInformationSepa.directDebit) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(directDebit);
+    int hashCode = Objects.hash(directDebit);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Ptsv2paymentsPaymentInformationSepa {
     sb.append("class Ptsv2paymentsPaymentInformationSepa {\n");
     
     if (directDebit != null) sb.append("    directDebit: ").append(SENSITIVE_FIELD_PATTERN.matcher("directDebit").matches() ? "[REDACTED]" : toIndentedString(directDebit)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Ptsv2paymentsPaymentInformationSepa {
     sb.append("class Ptsv2paymentsPaymentInformationSepa {\n");
     
     if (directDebit != null) sb.append("    directDebit: ").append(toIndentedString(directDebit)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

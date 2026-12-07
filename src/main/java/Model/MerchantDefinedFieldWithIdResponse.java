@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * MerchantDefinedFieldWithIdResponse
  */
 
-public class MerchantDefinedFieldWithIdResponse {
+public class MerchantDefinedFieldWithIdResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -302,12 +303,15 @@ public class MerchantDefinedFieldWithIdResponse {
         Objects.equals(this.merchantId, merchantDefinedFieldWithIdResponse.merchantId) &&
         Objects.equals(this.referenceType, merchantDefinedFieldWithIdResponse.referenceType) &&
         Objects.equals(this.readOnly, merchantDefinedFieldWithIdResponse.readOnly) &&
-        Objects.equals(this.merchantDefinedDataIndex, merchantDefinedFieldWithIdResponse.merchantDefinedDataIndex);
+        Objects.equals(this.merchantDefinedDataIndex, merchantDefinedFieldWithIdResponse.merchantDefinedDataIndex) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, fieldType, label, customerVisible, textMinLength, textMaxLength, possibleValues, textDefaultValue, merchantId, referenceType, readOnly, merchantDefinedDataIndex);
+    int hashCode = Objects.hash(id, fieldType, label, customerVisible, textMinLength, textMaxLength, possibleValues, textDefaultValue, merchantId, referenceType, readOnly, merchantDefinedDataIndex);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -346,6 +350,7 @@ public class MerchantDefinedFieldWithIdResponse {
     if (referenceType != null) sb.append("    referenceType: ").append(SENSITIVE_FIELD_PATTERN.matcher("referenceType").matches() ? "[REDACTED]" : toIndentedString(referenceType)).append("\n");
     if (readOnly != null) sb.append("    readOnly: ").append(SENSITIVE_FIELD_PATTERN.matcher("readOnly").matches() ? "[REDACTED]" : toIndentedString(readOnly)).append("\n");
     if (merchantDefinedDataIndex != null) sb.append("    merchantDefinedDataIndex: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDefinedDataIndex").matches() ? "[REDACTED]" : toIndentedString(merchantDefinedDataIndex)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -376,6 +381,7 @@ public class MerchantDefinedFieldWithIdResponse {
     if (referenceType != null) sb.append("    referenceType: ").append(toIndentedString(referenceType)).append("\n");
     if (readOnly != null) sb.append("    readOnly: ").append(toIndentedString(readOnly)).append("\n");
     if (merchantDefinedDataIndex != null) sb.append("    merchantDefinedDataIndex: ").append(toIndentedString(merchantDefinedDataIndex)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

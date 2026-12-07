@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains card verification control flags for transaction-level verification settings.
  */
 @ApiModel(description = "Contains card verification control flags for transaction-level verification settings.")
 
-public class Ptsv2paymentsProcessingInformationCardVerification {
+public class Ptsv2paymentsProcessingInformationCardVerification extends ModelExtensions {
   @SerializedName("checkAVS")
   private String checkAVS = null;
 
@@ -83,12 +84,15 @@ public class Ptsv2paymentsProcessingInformationCardVerification {
     }
     Ptsv2paymentsProcessingInformationCardVerification ptsv2paymentsProcessingInformationCardVerification = (Ptsv2paymentsProcessingInformationCardVerification) o;
     return Objects.equals(this.checkAVS, ptsv2paymentsProcessingInformationCardVerification.checkAVS) &&
-        Objects.equals(this.checkANI, ptsv2paymentsProcessingInformationCardVerification.checkANI);
+        Objects.equals(this.checkANI, ptsv2paymentsProcessingInformationCardVerification.checkANI) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(checkAVS, checkANI);
+    int hashCode = Objects.hash(checkAVS, checkANI);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Ptsv2paymentsProcessingInformationCardVerification {
     
     if (checkAVS != null) sb.append("    checkAVS: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkAVS").matches() ? "[REDACTED]" : toIndentedString(checkAVS)).append("\n");
     if (checkANI != null) sb.append("    checkANI: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkANI").matches() ? "[REDACTED]" : toIndentedString(checkANI)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Ptsv2paymentsProcessingInformationCardVerification {
     
     if (checkAVS != null) sb.append("    checkAVS: ").append(toIndentedString(checkAVS)).append("\n");
     if (checkANI != null) sb.append("    checkANI: ").append(toIndentedString(checkANI)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

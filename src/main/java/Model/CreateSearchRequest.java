@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateSearchRequest
  */
 
-public class CreateSearchRequest {
+public class CreateSearchRequest extends ModelExtensions {
   @SerializedName("save")
   private Boolean save = null;
 
@@ -192,12 +193,15 @@ public class CreateSearchRequest {
         Objects.equals(this.query, createSearchRequest.query) &&
         Objects.equals(this.offset, createSearchRequest.offset) &&
         Objects.equals(this.limit, createSearchRequest.limit) &&
-        Objects.equals(this.sort, createSearchRequest.sort);
+        Objects.equals(this.sort, createSearchRequest.sort) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(save, name, timezone, query, offset, limit, sort);
+    int hashCode = Objects.hash(save, name, timezone, query, offset, limit, sort);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class CreateSearchRequest {
     if (offset != null) sb.append("    offset: ").append(SENSITIVE_FIELD_PATTERN.matcher("offset").matches() ? "[REDACTED]" : toIndentedString(offset)).append("\n");
     if (limit != null) sb.append("    limit: ").append(SENSITIVE_FIELD_PATTERN.matcher("limit").matches() ? "[REDACTED]" : toIndentedString(limit)).append("\n");
     if (sort != null) sb.append("    sort: ").append(SENSITIVE_FIELD_PATTERN.matcher("sort").matches() ? "[REDACTED]" : toIndentedString(sort)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class CreateSearchRequest {
     if (offset != null) sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
     if (limit != null) sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
     if (sort != null) sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

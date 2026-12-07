@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv1pushfundstransferPointOfServiceInformationEmv
  */
 
-public class Ptsv1pushfundstransferPointOfServiceInformationEmv {
+public class Ptsv1pushfundstransferPointOfServiceInformationEmv extends ModelExtensions {
   @SerializedName("cardSequenceNumber")
   private String cardSequenceNumber = null;
 
@@ -60,12 +61,15 @@ public class Ptsv1pushfundstransferPointOfServiceInformationEmv {
       return false;
     }
     Ptsv1pushfundstransferPointOfServiceInformationEmv ptsv1pushfundstransferPointOfServiceInformationEmv = (Ptsv1pushfundstransferPointOfServiceInformationEmv) o;
-    return Objects.equals(this.cardSequenceNumber, ptsv1pushfundstransferPointOfServiceInformationEmv.cardSequenceNumber);
+    return Objects.equals(this.cardSequenceNumber, ptsv1pushfundstransferPointOfServiceInformationEmv.cardSequenceNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardSequenceNumber);
+    int hashCode = Objects.hash(cardSequenceNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv1pushfundstransferPointOfServiceInformationEmv {
     sb.append("class Ptsv1pushfundstransferPointOfServiceInformationEmv {\n");
     
     if (cardSequenceNumber != null) sb.append("    cardSequenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardSequenceNumber").matches() ? "[REDACTED]" : toIndentedString(cardSequenceNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv1pushfundstransferPointOfServiceInformationEmv {
     sb.append("class Ptsv1pushfundstransferPointOfServiceInformationEmv {\n");
     
     if (cardSequenceNumber != null) sb.append("    cardSequenceNumber: ").append(toIndentedString(cardSequenceNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

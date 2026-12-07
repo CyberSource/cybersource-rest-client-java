@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateQueryApiResponsePaymentInformation
  */
 
-public class CreateQueryApiResponsePaymentInformation {
+public class CreateQueryApiResponsePaymentInformation extends ModelExtensions {
   @SerializedName("suffix")
   private String suffix = null;
 
@@ -105,12 +106,15 @@ public class CreateQueryApiResponsePaymentInformation {
     CreateQueryApiResponsePaymentInformation createQueryApiResponsePaymentInformation = (CreateQueryApiResponsePaymentInformation) o;
     return Objects.equals(this.suffix, createQueryApiResponsePaymentInformation.suffix) &&
         Objects.equals(this.prefix, createQueryApiResponsePaymentInformation.prefix) &&
-        Objects.equals(this.card, createQueryApiResponsePaymentInformation.card);
+        Objects.equals(this.card, createQueryApiResponsePaymentInformation.card) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(suffix, prefix, card);
+    int hashCode = Objects.hash(suffix, prefix, card);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class CreateQueryApiResponsePaymentInformation {
     if (suffix != null) sb.append("    suffix: ").append(SENSITIVE_FIELD_PATTERN.matcher("suffix").matches() ? "[REDACTED]" : toIndentedString(suffix)).append("\n");
     if (prefix != null) sb.append("    prefix: ").append(SENSITIVE_FIELD_PATTERN.matcher("prefix").matches() ? "[REDACTED]" : toIndentedString(prefix)).append("\n");
     if (card != null) sb.append("    card: ").append(SENSITIVE_FIELD_PATTERN.matcher("card").matches() ? "[REDACTED]" : toIndentedString(card)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class CreateQueryApiResponsePaymentInformation {
     if (suffix != null) sb.append("    suffix: ").append(toIndentedString(suffix)).append("\n");
     if (prefix != null) sb.append("    prefix: ").append(toIndentedString(prefix)).append("\n");
     if (card != null) sb.append("    card: ").append(toIndentedString(card)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

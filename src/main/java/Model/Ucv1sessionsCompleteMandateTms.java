@@ -25,13 +25,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Configure Unified Checkout to create a TMS token at the end of the payment journey 
  */
 @ApiModel(description = "Configure Unified Checkout to create a TMS token at the end of the payment journey ")
 
-public class Ucv1sessionsCompleteMandateTms {
+public class Ucv1sessionsCompleteMandateTms extends ModelExtensions {
   @SerializedName("tokenCreate")
   private Boolean tokenCreate = null;
 
@@ -93,12 +94,15 @@ public class Ucv1sessionsCompleteMandateTms {
     }
     Ucv1sessionsCompleteMandateTms ucv1sessionsCompleteMandateTms = (Ucv1sessionsCompleteMandateTms) o;
     return Objects.equals(this.tokenCreate, ucv1sessionsCompleteMandateTms.tokenCreate) &&
-        Objects.equals(this.tokenTypes, ucv1sessionsCompleteMandateTms.tokenTypes);
+        Objects.equals(this.tokenTypes, ucv1sessionsCompleteMandateTms.tokenTypes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tokenCreate, tokenTypes);
+    int hashCode = Objects.hash(tokenCreate, tokenTypes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -127,6 +131,7 @@ public class Ucv1sessionsCompleteMandateTms {
     
     if (tokenCreate != null) sb.append("    tokenCreate: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenCreate").matches() ? "[REDACTED]" : toIndentedString(tokenCreate)).append("\n");
     if (tokenTypes != null) sb.append("    tokenTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenTypes").matches() ? "[REDACTED]" : toIndentedString(tokenTypes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -147,6 +152,7 @@ public class Ucv1sessionsCompleteMandateTms {
     
     if (tokenCreate != null) sb.append("    tokenCreate: ").append(toIndentedString(tokenCreate)).append("\n");
     if (tokenTypes != null) sb.append("    tokenTypes: ").append(toIndentedString(tokenTypes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * SAConfigPaymentTypesCardTypes
  */
 
-public class SAConfigPaymentTypesCardTypes {
+public class SAConfigPaymentTypesCardTypes extends ModelExtensions {
   @SerializedName("discover")
   private SAConfigPaymentTypesCardTypesDiscover discover = null;
 
@@ -127,12 +128,15 @@ public class SAConfigPaymentTypesCardTypes {
     return Objects.equals(this.discover, saConfigPaymentTypesCardTypes.discover) &&
         Objects.equals(this.amex, saConfigPaymentTypesCardTypes.amex) &&
         Objects.equals(this.masterCard, saConfigPaymentTypesCardTypes.masterCard) &&
-        Objects.equals(this.visa, saConfigPaymentTypesCardTypes.visa);
+        Objects.equals(this.visa, saConfigPaymentTypesCardTypes.visa) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(discover, amex, masterCard, visa);
+    int hashCode = Objects.hash(discover, amex, masterCard, visa);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class SAConfigPaymentTypesCardTypes {
     if (amex != null) sb.append("    amex: ").append(SENSITIVE_FIELD_PATTERN.matcher("amex").matches() ? "[REDACTED]" : toIndentedString(amex)).append("\n");
     if (masterCard != null) sb.append("    masterCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("masterCard").matches() ? "[REDACTED]" : toIndentedString(masterCard)).append("\n");
     if (visa != null) sb.append("    visa: ").append(SENSITIVE_FIELD_PATTERN.matcher("visa").matches() ? "[REDACTED]" : toIndentedString(visa)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class SAConfigPaymentTypesCardTypes {
     if (amex != null) sb.append("    amex: ").append(toIndentedString(amex)).append("\n");
     if (masterCard != null) sb.append("    masterCard: ").append(toIndentedString(masterCard)).append("\n");
     if (visa != null) sb.append("    visa: ").append(toIndentedString(visa)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

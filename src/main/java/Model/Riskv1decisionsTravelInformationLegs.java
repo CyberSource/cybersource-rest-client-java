@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsTravelInformationLegs
  */
 
-public class Riskv1decisionsTravelInformationLegs {
+public class Riskv1decisionsTravelInformationLegs extends ModelExtensions {
   @SerializedName("origination")
   private String origination = null;
 
@@ -148,12 +149,15 @@ public class Riskv1decisionsTravelInformationLegs {
         Objects.equals(this.destination, riskv1decisionsTravelInformationLegs.destination) &&
         Objects.equals(this.carrierCode, riskv1decisionsTravelInformationLegs.carrierCode) &&
         Objects.equals(this.departureDate, riskv1decisionsTravelInformationLegs.departureDate) &&
-        Objects.equals(this.departureTime, riskv1decisionsTravelInformationLegs.departureTime);
+        Objects.equals(this.departureTime, riskv1decisionsTravelInformationLegs.departureTime) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(origination, destination, carrierCode, departureDate, departureTime);
+    int hashCode = Objects.hash(origination, destination, carrierCode, departureDate, departureTime);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Riskv1decisionsTravelInformationLegs {
     if (carrierCode != null) sb.append("    carrierCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("carrierCode").matches() ? "[REDACTED]" : toIndentedString(carrierCode)).append("\n");
     if (departureDate != null) sb.append("    departureDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("departureDate").matches() ? "[REDACTED]" : toIndentedString(departureDate)).append("\n");
     if (departureTime != null) sb.append("    departureTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("departureTime").matches() ? "[REDACTED]" : toIndentedString(departureTime)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Riskv1decisionsTravelInformationLegs {
     if (carrierCode != null) sb.append("    carrierCode: ").append(toIndentedString(carrierCode)).append("\n");
     if (departureDate != null) sb.append("    departureDate: ").append(toIndentedString(departureDate)).append("\n");
     if (departureTime != null) sb.append("    departureTime: ").append(toIndentedString(departureTime)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

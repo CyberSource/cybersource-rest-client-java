@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PostPaymentCredentialsResponseLinks
  */
 
-public class PostPaymentCredentialsResponseLinks {
+public class PostPaymentCredentialsResponseLinks extends ModelExtensions {
   @SerializedName("customer")
   private PostPaymentCredentialsResponseLinksCustomer customer = null;
 
@@ -130,12 +131,15 @@ public class PostPaymentCredentialsResponseLinks {
     return Objects.equals(this.customer, postPaymentCredentialsResponseLinks.customer) &&
         Objects.equals(this.paymentInstruments, postPaymentCredentialsResponseLinks.paymentInstruments) &&
         Objects.equals(this.instrumentIdentifier, postPaymentCredentialsResponseLinks.instrumentIdentifier) &&
-        Objects.equals(this.tokenizedCard, postPaymentCredentialsResponseLinks.tokenizedCard);
+        Objects.equals(this.tokenizedCard, postPaymentCredentialsResponseLinks.tokenizedCard) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customer, paymentInstruments, instrumentIdentifier, tokenizedCard);
+    int hashCode = Objects.hash(customer, paymentInstruments, instrumentIdentifier, tokenizedCard);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class PostPaymentCredentialsResponseLinks {
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInstruments").matches() ? "[REDACTED]" : toIndentedString(paymentInstruments)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentIdentifier").matches() ? "[REDACTED]" : toIndentedString(instrumentIdentifier)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCard").matches() ? "[REDACTED]" : toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class PostPaymentCredentialsResponseLinks {
     if (paymentInstruments != null) sb.append("    paymentInstruments: ").append(toIndentedString(paymentInstruments)).append("\n");
     if (instrumentIdentifier != null) sb.append("    instrumentIdentifier: ").append(toIndentedString(instrumentIdentifier)).append("\n");
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigFeaturesCardPresent
  */
 
-public class CardProcessingConfigFeaturesCardPresent {
+public class CardProcessingConfigFeaturesCardPresent extends ModelExtensions {
   @SerializedName("processors")
   private Map<String, CardProcessingConfigFeaturesCardPresentProcessors> processors = null;
 
@@ -94,12 +95,15 @@ public class CardProcessingConfigFeaturesCardPresent {
     }
     CardProcessingConfigFeaturesCardPresent cardProcessingConfigFeaturesCardPresent = (CardProcessingConfigFeaturesCardPresent) o;
     return Objects.equals(this.processors, cardProcessingConfigFeaturesCardPresent.processors) &&
-        Objects.equals(this.enableTerminalIdLookup, cardProcessingConfigFeaturesCardPresent.enableTerminalIdLookup);
+        Objects.equals(this.enableTerminalIdLookup, cardProcessingConfigFeaturesCardPresent.enableTerminalIdLookup) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processors, enableTerminalIdLookup);
+    int hashCode = Objects.hash(processors, enableTerminalIdLookup);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -128,6 +132,7 @@ public class CardProcessingConfigFeaturesCardPresent {
     
     if (processors != null) sb.append("    processors: ").append(SENSITIVE_FIELD_PATTERN.matcher("processors").matches() ? "[REDACTED]" : toIndentedString(processors)).append("\n");
     if (enableTerminalIdLookup != null) sb.append("    enableTerminalIdLookup: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableTerminalIdLookup").matches() ? "[REDACTED]" : toIndentedString(enableTerminalIdLookup)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -148,6 +153,7 @@ public class CardProcessingConfigFeaturesCardPresent {
     
     if (processors != null) sb.append("    processors: ").append(toIndentedString(processors)).append("\n");
     if (enableTerminalIdLookup != null) sb.append("    enableTerminalIdLookup: ").append(toIndentedString(enableTerminalIdLookup)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

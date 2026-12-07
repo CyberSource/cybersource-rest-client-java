@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessorInformationReversalNetwork
  */
 
-public class Ptsv2paymentsProcessorInformationReversalNetwork {
+public class Ptsv2paymentsProcessorInformationReversalNetwork extends ModelExtensions {
   @SerializedName("economicallyRelatedTxnId")
   private String economicallyRelatedTxnId = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsProcessorInformationReversalNetwork {
       return false;
     }
     Ptsv2paymentsProcessorInformationReversalNetwork ptsv2paymentsProcessorInformationReversalNetwork = (Ptsv2paymentsProcessorInformationReversalNetwork) o;
-    return Objects.equals(this.economicallyRelatedTxnId, ptsv2paymentsProcessorInformationReversalNetwork.economicallyRelatedTxnId);
+    return Objects.equals(this.economicallyRelatedTxnId, ptsv2paymentsProcessorInformationReversalNetwork.economicallyRelatedTxnId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(economicallyRelatedTxnId);
+    int hashCode = Objects.hash(economicallyRelatedTxnId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsProcessorInformationReversalNetwork {
     sb.append("class Ptsv2paymentsProcessorInformationReversalNetwork {\n");
     
     if (economicallyRelatedTxnId != null) sb.append("    economicallyRelatedTxnId: ").append(SENSITIVE_FIELD_PATTERN.matcher("economicallyRelatedTxnId").matches() ? "[REDACTED]" : toIndentedString(economicallyRelatedTxnId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsProcessorInformationReversalNetwork {
     sb.append("class Ptsv2paymentsProcessorInformationReversalNetwork {\n");
     
     if (economicallyRelatedTxnId != null) sb.append("    economicallyRelatedTxnId: ").append(toIndentedString(economicallyRelatedTxnId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

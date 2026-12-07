@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VirtualTerminalGlobalPaymentSettingsBasicInformation
  */
 
-public class VirtualTerminalGlobalPaymentSettingsBasicInformation {
+public class VirtualTerminalGlobalPaymentSettingsBasicInformation extends ModelExtensions {
   @SerializedName("defaultStandardEntryClassCode")
   private String defaultStandardEntryClassCode = null;
 
@@ -236,12 +237,15 @@ public class VirtualTerminalGlobalPaymentSettingsBasicInformation {
         Objects.equals(this.defaultTransactionSource, virtualTerminalGlobalPaymentSettingsBasicInformation.defaultTransactionSource) &&
         Objects.equals(this.displayRetail, virtualTerminalGlobalPaymentSettingsBasicInformation.displayRetail) &&
         Objects.equals(this.displayMoto, virtualTerminalGlobalPaymentSettingsBasicInformation.displayMoto) &&
-        Objects.equals(this.displayInternet, virtualTerminalGlobalPaymentSettingsBasicInformation.displayInternet);
+        Objects.equals(this.displayInternet, virtualTerminalGlobalPaymentSettingsBasicInformation.displayInternet) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(defaultStandardEntryClassCode, defaultCountryCode, defaultCurrencyCode, defaultTransactionType, defaultPaymentType, defaultTransactionSource, displayRetail, displayMoto, displayInternet);
+    int hashCode = Objects.hash(defaultStandardEntryClassCode, defaultCountryCode, defaultCurrencyCode, defaultTransactionType, defaultPaymentType, defaultTransactionSource, displayRetail, displayMoto, displayInternet);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -277,6 +281,7 @@ public class VirtualTerminalGlobalPaymentSettingsBasicInformation {
     if (displayRetail != null) sb.append("    displayRetail: ").append(SENSITIVE_FIELD_PATTERN.matcher("displayRetail").matches() ? "[REDACTED]" : toIndentedString(displayRetail)).append("\n");
     if (displayMoto != null) sb.append("    displayMoto: ").append(SENSITIVE_FIELD_PATTERN.matcher("displayMoto").matches() ? "[REDACTED]" : toIndentedString(displayMoto)).append("\n");
     if (displayInternet != null) sb.append("    displayInternet: ").append(SENSITIVE_FIELD_PATTERN.matcher("displayInternet").matches() ? "[REDACTED]" : toIndentedString(displayInternet)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -304,6 +309,7 @@ public class VirtualTerminalGlobalPaymentSettingsBasicInformation {
     if (displayRetail != null) sb.append("    displayRetail: ").append(toIndentedString(displayRetail)).append("\n");
     if (displayMoto != null) sb.append("    displayMoto: ").append(toIndentedString(displayMoto)).append("\n");
     if (displayInternet != null) sb.append("    displayInternet: ").append(toIndentedString(displayInternet)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

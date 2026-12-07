@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv2TokenizedCardMetadataIssuerBankApplications
  */
 
-public class Tmsv2TokenizedCardMetadataIssuerBankApplications {
+public class Tmsv2TokenizedCardMetadataIssuerBankApplications extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -64,12 +65,15 @@ public class Tmsv2TokenizedCardMetadataIssuerBankApplications {
     }
     Tmsv2TokenizedCardMetadataIssuerBankApplications tmsv2TokenizedCardMetadataIssuerBankApplications = (Tmsv2TokenizedCardMetadataIssuerBankApplications) o;
     return Objects.equals(this.name, tmsv2TokenizedCardMetadataIssuerBankApplications.name) &&
-        Objects.equals(this.address, tmsv2TokenizedCardMetadataIssuerBankApplications.address);
+        Objects.equals(this.address, tmsv2TokenizedCardMetadataIssuerBankApplications.address) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, address);
+    int hashCode = Objects.hash(name, address);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -98,6 +102,7 @@ public class Tmsv2TokenizedCardMetadataIssuerBankApplications {
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (address != null) sb.append("    address: ").append(SENSITIVE_FIELD_PATTERN.matcher("address").matches() ? "[REDACTED]" : toIndentedString(address)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -118,6 +123,7 @@ public class Tmsv2TokenizedCardMetadataIssuerBankApplications {
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (address != null) sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

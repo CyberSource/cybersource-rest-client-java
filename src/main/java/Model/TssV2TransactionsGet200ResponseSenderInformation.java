@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseSenderInformation
  */
 
-public class TssV2TransactionsGet200ResponseSenderInformation {
+public class TssV2TransactionsGet200ResponseSenderInformation extends ModelExtensions {
   @SerializedName("referenceNumber")
   private String referenceNumber = null;
 
@@ -60,12 +61,15 @@ public class TssV2TransactionsGet200ResponseSenderInformation {
       return false;
     }
     TssV2TransactionsGet200ResponseSenderInformation tssV2TransactionsGet200ResponseSenderInformation = (TssV2TransactionsGet200ResponseSenderInformation) o;
-    return Objects.equals(this.referenceNumber, tssV2TransactionsGet200ResponseSenderInformation.referenceNumber);
+    return Objects.equals(this.referenceNumber, tssV2TransactionsGet200ResponseSenderInformation.referenceNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(referenceNumber);
+    int hashCode = Objects.hash(referenceNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class TssV2TransactionsGet200ResponseSenderInformation {
     sb.append("class TssV2TransactionsGet200ResponseSenderInformation {\n");
     
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("referenceNumber").matches() ? "[REDACTED]" : toIndentedString(referenceNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class TssV2TransactionsGet200ResponseSenderInformation {
     sb.append("class TssV2TransactionsGet200ResponseSenderInformation {\n");
     
     if (referenceNumber != null) sb.append("    referenceNumber: ").append(toIndentedString(referenceNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataOrderInformationAmountDetails
  */
 
-public class Upv1capturecontextsDataOrderInformationAmountDetails {
+public class Upv1capturecontextsDataOrderInformationAmountDetails extends ModelExtensions {
   @SerializedName("totalAmount")
   private String totalAmount = null;
 
@@ -216,12 +217,15 @@ public class Upv1capturecontextsDataOrderInformationAmountDetails {
         Objects.equals(this.subTotalAmount, upv1capturecontextsDataOrderInformationAmountDetails.subTotalAmount) &&
         Objects.equals(this.serviceFeeAmount, upv1capturecontextsDataOrderInformationAmountDetails.serviceFeeAmount) &&
         Objects.equals(this.taxAmount, upv1capturecontextsDataOrderInformationAmountDetails.taxAmount) &&
-        Objects.equals(this.taxDetails, upv1capturecontextsDataOrderInformationAmountDetails.taxDetails);
+        Objects.equals(this.taxDetails, upv1capturecontextsDataOrderInformationAmountDetails.taxDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalAmount, currency, surcharge, discountAmount, subTotalAmount, serviceFeeAmount, taxAmount, taxDetails);
+    int hashCode = Objects.hash(totalAmount, currency, surcharge, discountAmount, subTotalAmount, serviceFeeAmount, taxAmount, taxDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -256,6 +260,7 @@ public class Upv1capturecontextsDataOrderInformationAmountDetails {
     if (serviceFeeAmount != null) sb.append("    serviceFeeAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceFeeAmount").matches() ? "[REDACTED]" : toIndentedString(serviceFeeAmount)).append("\n");
     if (taxAmount != null) sb.append("    taxAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxAmount").matches() ? "[REDACTED]" : toIndentedString(taxAmount)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxDetails").matches() ? "[REDACTED]" : toIndentedString(taxDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -282,6 +287,7 @@ public class Upv1capturecontextsDataOrderInformationAmountDetails {
     if (serviceFeeAmount != null) sb.append("    serviceFeeAmount: ").append(toIndentedString(serviceFeeAmount)).append("\n");
     if (taxAmount != null) sb.append("    taxAmount: ").append(toIndentedString(taxAmount)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(toIndentedString(taxDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

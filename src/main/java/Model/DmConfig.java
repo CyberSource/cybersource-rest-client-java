@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * DmConfig
  */
 
-public class DmConfig {
+public class DmConfig extends ModelExtensions {
   @SerializedName("processingOptions")
   private DmConfigProcessingOptions processingOptions = null;
 
@@ -130,12 +131,15 @@ public class DmConfig {
     return Objects.equals(this.processingOptions, dmConfig.processingOptions) &&
         Objects.equals(this.organization, dmConfig.organization) &&
         Objects.equals(this.portfolioControls, dmConfig.portfolioControls) &&
-        Objects.equals(this.thirdparty, dmConfig.thirdparty);
+        Objects.equals(this.thirdparty, dmConfig.thirdparty) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processingOptions, organization, portfolioControls, thirdparty);
+    int hashCode = Objects.hash(processingOptions, organization, portfolioControls, thirdparty);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class DmConfig {
     if (organization != null) sb.append("    organization: ").append(SENSITIVE_FIELD_PATTERN.matcher("organization").matches() ? "[REDACTED]" : toIndentedString(organization)).append("\n");
     if (portfolioControls != null) sb.append("    portfolioControls: ").append(SENSITIVE_FIELD_PATTERN.matcher("portfolioControls").matches() ? "[REDACTED]" : toIndentedString(portfolioControls)).append("\n");
     if (thirdparty != null) sb.append("    thirdparty: ").append(SENSITIVE_FIELD_PATTERN.matcher("thirdparty").matches() ? "[REDACTED]" : toIndentedString(thirdparty)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class DmConfig {
     if (organization != null) sb.append("    organization: ").append(toIndentedString(organization)).append("\n");
     if (portfolioControls != null) sb.append("    portfolioControls: ").append(toIndentedString(portfolioControls)).append("\n");
     if (thirdparty != null) sb.append("    thirdparty: ").append(toIndentedString(thirdparty)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentVerificationCardSecurityAvs
  */
 
-public class UnifiedriskPaymentVerificationCardSecurityAvs {
+public class UnifiedriskPaymentVerificationCardSecurityAvs extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -104,12 +105,15 @@ public class UnifiedriskPaymentVerificationCardSecurityAvs {
     UnifiedriskPaymentVerificationCardSecurityAvs unifiedriskPaymentVerificationCardSecurityAvs = (UnifiedriskPaymentVerificationCardSecurityAvs) o;
     return Objects.equals(this.code, unifiedriskPaymentVerificationCardSecurityAvs.code) &&
         Objects.equals(this.daysValid, unifiedriskPaymentVerificationCardSecurityAvs.daysValid) &&
-        Objects.equals(this.timesValid, unifiedriskPaymentVerificationCardSecurityAvs.timesValid);
+        Objects.equals(this.timesValid, unifiedriskPaymentVerificationCardSecurityAvs.timesValid) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, daysValid, timesValid);
+    int hashCode = Objects.hash(code, daysValid, timesValid);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class UnifiedriskPaymentVerificationCardSecurityAvs {
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
     if (daysValid != null) sb.append("    daysValid: ").append(SENSITIVE_FIELD_PATTERN.matcher("daysValid").matches() ? "[REDACTED]" : toIndentedString(daysValid)).append("\n");
     if (timesValid != null) sb.append("    timesValid: ").append(SENSITIVE_FIELD_PATTERN.matcher("timesValid").matches() ? "[REDACTED]" : toIndentedString(timesValid)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class UnifiedriskPaymentVerificationCardSecurityAvs {
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
     if (daysValid != null) sb.append("    daysValid: ").append(toIndentedString(daysValid)).append("\n");
     if (timesValid != null) sb.append("    timesValid: ").append(toIndentedString(timesValid)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

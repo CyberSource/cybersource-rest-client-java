@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2creditsProcessingInformationBankTransferOptions
  */
 
-public class Ptsv2creditsProcessingInformationBankTransferOptions {
+public class Ptsv2creditsProcessingInformationBankTransferOptions extends ModelExtensions {
   @SerializedName("customerMemo")
   private String customerMemo = null;
 
@@ -192,12 +193,15 @@ public class Ptsv2creditsProcessingInformationBankTransferOptions {
         Objects.equals(this.terminalState, ptsv2creditsProcessingInformationBankTransferOptions.terminalState) &&
         Objects.equals(this.effectiveDate, ptsv2creditsProcessingInformationBankTransferOptions.effectiveDate) &&
         Objects.equals(this.partialPaymentId, ptsv2creditsProcessingInformationBankTransferOptions.partialPaymentId) &&
-        Objects.equals(this.settlementMethod, ptsv2creditsProcessingInformationBankTransferOptions.settlementMethod);
+        Objects.equals(this.settlementMethod, ptsv2creditsProcessingInformationBankTransferOptions.settlementMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerMemo, secCode, terminalCity, terminalState, effectiveDate, partialPaymentId, settlementMethod);
+    int hashCode = Objects.hash(customerMemo, secCode, terminalCity, terminalState, effectiveDate, partialPaymentId, settlementMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class Ptsv2creditsProcessingInformationBankTransferOptions {
     if (effectiveDate != null) sb.append("    effectiveDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("effectiveDate").matches() ? "[REDACTED]" : toIndentedString(effectiveDate)).append("\n");
     if (partialPaymentId != null) sb.append("    partialPaymentId: ").append(SENSITIVE_FIELD_PATTERN.matcher("partialPaymentId").matches() ? "[REDACTED]" : toIndentedString(partialPaymentId)).append("\n");
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementMethod").matches() ? "[REDACTED]" : toIndentedString(settlementMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class Ptsv2creditsProcessingInformationBankTransferOptions {
     if (effectiveDate != null) sb.append("    effectiveDate: ").append(toIndentedString(effectiveDate)).append("\n");
     if (partialPaymentId != null) sb.append("    partialPaymentId: ").append(toIndentedString(partialPaymentId)).append("\n");
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(toIndentedString(settlementMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

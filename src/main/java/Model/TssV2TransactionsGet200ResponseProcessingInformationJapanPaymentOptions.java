@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOptions
  */
 
-public class TssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOptions {
+public class TssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOptions extends ModelExtensions {
   @SerializedName("paymentMethod")
   private String paymentMethod = null;
 
@@ -247,12 +248,15 @@ public class TssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOpt
         Objects.equals(this.bonuses, tssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOptions.bonuses) &&
         Objects.equals(this.firstBillingMonth, tssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOptions.firstBillingMonth) &&
         Objects.equals(this.numberOfInstallments, tssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOptions.numberOfInstallments) &&
-        Objects.equals(this.preApprovalType, tssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOptions.preApprovalType);
+        Objects.equals(this.preApprovalType, tssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOptions.preApprovalType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentMethod, terminalId, businessName, businessNameKatakana, businessNameEnglish, bonuses, firstBillingMonth, numberOfInstallments, preApprovalType);
+    int hashCode = Objects.hash(paymentMethod, terminalId, businessName, businessNameKatakana, businessNameEnglish, bonuses, firstBillingMonth, numberOfInstallments, preApprovalType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -288,6 +292,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOpt
     if (firstBillingMonth != null) sb.append("    firstBillingMonth: ").append(SENSITIVE_FIELD_PATTERN.matcher("firstBillingMonth").matches() ? "[REDACTED]" : toIndentedString(firstBillingMonth)).append("\n");
     if (numberOfInstallments != null) sb.append("    numberOfInstallments: ").append(SENSITIVE_FIELD_PATTERN.matcher("numberOfInstallments").matches() ? "[REDACTED]" : toIndentedString(numberOfInstallments)).append("\n");
     if (preApprovalType != null) sb.append("    preApprovalType: ").append(SENSITIVE_FIELD_PATTERN.matcher("preApprovalType").matches() ? "[REDACTED]" : toIndentedString(preApprovalType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -315,6 +320,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformationJapanPaymentOpt
     if (firstBillingMonth != null) sb.append("    firstBillingMonth: ").append(toIndentedString(firstBillingMonth)).append("\n");
     if (numberOfInstallments != null) sb.append("    numberOfInstallments: ").append(toIndentedString(numberOfInstallments)).append("\n");
     if (preApprovalType != null) sb.append("    preApprovalType: ").append(toIndentedString(preApprovalType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

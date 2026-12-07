@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * This is a server-to-server API request to generate the capture context that can be used to initiate an instance of Microform on an acceptance page.   The capture context is a digitally signed JWT that provides authentication, one-time keys, and the target origin to the Microform Integration application. 
  */
 @ApiModel(description = "This is a server-to-server API request to generate the capture context that can be used to initiate an instance of Microform on an acceptance page.   The capture context is a digitally signed JWT that provides authentication, one-time keys, and the target origin to the Microform Integration application. ")
 
-public class GenerateCaptureContextRequest {
+public class GenerateCaptureContextRequest extends ModelExtensions {
   @SerializedName("clientVersion")
   private String clientVersion = null;
 
@@ -176,12 +177,15 @@ public class GenerateCaptureContextRequest {
         Objects.equals(this.targetOrigins, generateCaptureContextRequest.targetOrigins) &&
         Objects.equals(this.allowedCardNetworks, generateCaptureContextRequest.allowedCardNetworks) &&
         Objects.equals(this.allowedPaymentTypes, generateCaptureContextRequest.allowedPaymentTypes) &&
-        Objects.equals(this.transientTokenResponseOptions, generateCaptureContextRequest.transientTokenResponseOptions);
+        Objects.equals(this.transientTokenResponseOptions, generateCaptureContextRequest.transientTokenResponseOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientVersion, targetOrigins, allowedCardNetworks, allowedPaymentTypes, transientTokenResponseOptions);
+    int hashCode = Objects.hash(clientVersion, targetOrigins, allowedCardNetworks, allowedPaymentTypes, transientTokenResponseOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -213,6 +217,7 @@ public class GenerateCaptureContextRequest {
     if (allowedCardNetworks != null) sb.append("    allowedCardNetworks: ").append(SENSITIVE_FIELD_PATTERN.matcher("allowedCardNetworks").matches() ? "[REDACTED]" : toIndentedString(allowedCardNetworks)).append("\n");
     if (allowedPaymentTypes != null) sb.append("    allowedPaymentTypes: ").append(SENSITIVE_FIELD_PATTERN.matcher("allowedPaymentTypes").matches() ? "[REDACTED]" : toIndentedString(allowedPaymentTypes)).append("\n");
     if (transientTokenResponseOptions != null) sb.append("    transientTokenResponseOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("transientTokenResponseOptions").matches() ? "[REDACTED]" : toIndentedString(transientTokenResponseOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -236,6 +241,7 @@ public class GenerateCaptureContextRequest {
     if (allowedCardNetworks != null) sb.append("    allowedCardNetworks: ").append(toIndentedString(allowedCardNetworks)).append("\n");
     if (allowedPaymentTypes != null) sb.append("    allowedPaymentTypes: ").append(toIndentedString(allowedPaymentTypes)).append("\n");
     if (transientTokenResponseOptions != null) sb.append("    transientTokenResponseOptions: ").append(toIndentedString(transientTokenResponseOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2payoutsMerchantInformation
  */
 
-public class Ptsv2payoutsMerchantInformation {
+public class Ptsv2payoutsMerchantInformation extends ModelExtensions {
   @SerializedName("categoryCode")
   private Integer categoryCode = null;
 
@@ -128,12 +129,15 @@ public class Ptsv2payoutsMerchantInformation {
     return Objects.equals(this.categoryCode, ptsv2payoutsMerchantInformation.categoryCode) &&
         Objects.equals(this.submitLocalDateTime, ptsv2payoutsMerchantInformation.submitLocalDateTime) &&
         Objects.equals(this.vatRegistrationNumber, ptsv2payoutsMerchantInformation.vatRegistrationNumber) &&
-        Objects.equals(this.merchantDescriptor, ptsv2payoutsMerchantInformation.merchantDescriptor);
+        Objects.equals(this.merchantDescriptor, ptsv2payoutsMerchantInformation.merchantDescriptor) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(categoryCode, submitLocalDateTime, vatRegistrationNumber, merchantDescriptor);
+    int hashCode = Objects.hash(categoryCode, submitLocalDateTime, vatRegistrationNumber, merchantDescriptor);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class Ptsv2payoutsMerchantInformation {
     if (submitLocalDateTime != null) sb.append("    submitLocalDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitLocalDateTime").matches() ? "[REDACTED]" : toIndentedString(submitLocalDateTime)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("vatRegistrationNumber").matches() ? "[REDACTED]" : toIndentedString(vatRegistrationNumber)).append("\n");
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantDescriptor").matches() ? "[REDACTED]" : toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class Ptsv2payoutsMerchantInformation {
     if (submitLocalDateTime != null) sb.append("    submitLocalDateTime: ").append(toIndentedString(submitLocalDateTime)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(toIndentedString(vatRegistrationNumber)).append("\n");
     if (merchantDescriptor != null) sb.append("    merchantDescriptor: ").append(toIndentedString(merchantDescriptor)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

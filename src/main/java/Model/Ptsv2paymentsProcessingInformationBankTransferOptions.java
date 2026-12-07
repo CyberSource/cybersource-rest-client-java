@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessingInformationBankTransferOptions
  */
 
-public class Ptsv2paymentsProcessingInformationBankTransferOptions {
+public class Ptsv2paymentsProcessingInformationBankTransferOptions extends ModelExtensions {
   @SerializedName("declineAvsFlags")
   private String declineAvsFlags = null;
 
@@ -280,12 +281,15 @@ public class Ptsv2paymentsProcessingInformationBankTransferOptions {
         Objects.equals(this.paymentCategoryCode, ptsv2paymentsProcessingInformationBankTransferOptions.paymentCategoryCode) &&
         Objects.equals(this.settlementMethod, ptsv2paymentsProcessingInformationBankTransferOptions.settlementMethod) &&
         Objects.equals(this.fraudScreeningLevel, ptsv2paymentsProcessingInformationBankTransferOptions.fraudScreeningLevel) &&
-        Objects.equals(this.customerPresent, ptsv2paymentsProcessingInformationBankTransferOptions.customerPresent);
+        Objects.equals(this.customerPresent, ptsv2paymentsProcessingInformationBankTransferOptions.customerPresent) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(declineAvsFlags, secCode, terminalCity, terminalState, effectiveDate, partialPaymentId, customerMemo, paymentCategoryCode, settlementMethod, fraudScreeningLevel, customerPresent);
+    int hashCode = Objects.hash(declineAvsFlags, secCode, terminalCity, terminalState, effectiveDate, partialPaymentId, customerMemo, paymentCategoryCode, settlementMethod, fraudScreeningLevel, customerPresent);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -323,6 +327,7 @@ public class Ptsv2paymentsProcessingInformationBankTransferOptions {
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementMethod").matches() ? "[REDACTED]" : toIndentedString(settlementMethod)).append("\n");
     if (fraudScreeningLevel != null) sb.append("    fraudScreeningLevel: ").append(SENSITIVE_FIELD_PATTERN.matcher("fraudScreeningLevel").matches() ? "[REDACTED]" : toIndentedString(fraudScreeningLevel)).append("\n");
     if (customerPresent != null) sb.append("    customerPresent: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerPresent").matches() ? "[REDACTED]" : toIndentedString(customerPresent)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class Ptsv2paymentsProcessingInformationBankTransferOptions {
     if (settlementMethod != null) sb.append("    settlementMethod: ").append(toIndentedString(settlementMethod)).append("\n");
     if (fraudScreeningLevel != null) sb.append("    fraudScreeningLevel: ").append(toIndentedString(fraudScreeningLevel)).append("\n");
     if (customerPresent != null) sb.append("    customerPresent: ").append(toIndentedString(customerPresent)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

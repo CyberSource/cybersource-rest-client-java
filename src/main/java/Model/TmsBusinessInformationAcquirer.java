@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TmsBusinessInformationAcquirer
  */
 
-public class TmsBusinessInformationAcquirer {
+public class TmsBusinessInformationAcquirer extends ModelExtensions {
   @SerializedName("acquirerId")
   private String acquirerId = null;
 
@@ -82,12 +83,15 @@ public class TmsBusinessInformationAcquirer {
     }
     TmsBusinessInformationAcquirer tmsBusinessInformationAcquirer = (TmsBusinessInformationAcquirer) o;
     return Objects.equals(this.acquirerId, tmsBusinessInformationAcquirer.acquirerId) &&
-        Objects.equals(this.acquirerMerchantId, tmsBusinessInformationAcquirer.acquirerMerchantId);
+        Objects.equals(this.acquirerMerchantId, tmsBusinessInformationAcquirer.acquirerMerchantId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerId, acquirerMerchantId);
+    int hashCode = Objects.hash(acquirerId, acquirerMerchantId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TmsBusinessInformationAcquirer {
     
     if (acquirerId != null) sb.append("    acquirerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerId").matches() ? "[REDACTED]" : toIndentedString(acquirerId)).append("\n");
     if (acquirerMerchantId != null) sb.append("    acquirerMerchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerMerchantId").matches() ? "[REDACTED]" : toIndentedString(acquirerMerchantId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TmsBusinessInformationAcquirer {
     
     if (acquirerId != null) sb.append("    acquirerId: ").append(toIndentedString(acquirerId)).append("\n");
     if (acquirerMerchantId != null) sb.append("    acquirerMerchantId: ").append(toIndentedString(acquirerMerchantId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

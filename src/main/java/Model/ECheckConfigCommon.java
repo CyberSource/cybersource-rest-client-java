@@ -28,12 +28,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ECheckConfigCommon
  */
 
-public class ECheckConfigCommon {
+public class ECheckConfigCommon extends ModelExtensions {
   @SerializedName("processors")
   private Map<String, ECheckConfigCommonProcessors> processors = null;
 
@@ -183,12 +184,15 @@ public class ECheckConfigCommon {
         Objects.equals(this.accountHolderName, echeckConfigCommon.accountHolderName) &&
         Objects.equals(this.accountType, echeckConfigCommon.accountType) &&
         Objects.equals(this.accountRoutingNumber, echeckConfigCommon.accountRoutingNumber) &&
-        Objects.equals(this.accountNumber, echeckConfigCommon.accountNumber);
+        Objects.equals(this.accountNumber, echeckConfigCommon.accountNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(processors, internalOnly, accountHolderName, accountType, accountRoutingNumber, accountNumber);
+    int hashCode = Objects.hash(processors, internalOnly, accountHolderName, accountType, accountRoutingNumber, accountNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -221,6 +225,7 @@ public class ECheckConfigCommon {
     if (accountType != null) sb.append("    accountType: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountType").matches() ? "[REDACTED]" : toIndentedString(accountType)).append("\n");
     if (accountRoutingNumber != null) sb.append("    accountRoutingNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountRoutingNumber").matches() ? "[REDACTED]" : toIndentedString(accountRoutingNumber)).append("\n");
     if (accountNumber != null) sb.append("    accountNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountNumber").matches() ? "[REDACTED]" : toIndentedString(accountNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -245,6 +250,7 @@ public class ECheckConfigCommon {
     if (accountType != null) sb.append("    accountType: ").append(toIndentedString(accountType)).append("\n");
     if (accountRoutingNumber != null) sb.append("    accountRoutingNumber: ").append(toIndentedString(accountRoutingNumber)).append("\n");
     if (accountNumber != null) sb.append("    accountNumber: ").append(toIndentedString(accountNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

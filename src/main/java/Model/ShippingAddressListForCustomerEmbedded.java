@@ -26,13 +26,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Shipping Address Resources. 
  */
 @ApiModel(description = "Shipping Address Resources. ")
 
-public class ShippingAddressListForCustomerEmbedded {
+public class ShippingAddressListForCustomerEmbedded extends ModelExtensions {
   @SerializedName("shippingAddresses")
   private List<DefaultShippingAddress> shippingAddresses = null;
 
@@ -55,12 +56,15 @@ public class ShippingAddressListForCustomerEmbedded {
       return false;
     }
     ShippingAddressListForCustomerEmbedded shippingAddressListForCustomerEmbedded = (ShippingAddressListForCustomerEmbedded) o;
-    return Objects.equals(this.shippingAddresses, shippingAddressListForCustomerEmbedded.shippingAddresses);
+    return Objects.equals(this.shippingAddresses, shippingAddressListForCustomerEmbedded.shippingAddresses) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(shippingAddresses);
+    int hashCode = Objects.hash(shippingAddresses);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -88,6 +92,7 @@ public class ShippingAddressListForCustomerEmbedded {
     sb.append("class ShippingAddressListForCustomerEmbedded {\n");
     
     if (shippingAddresses != null) sb.append("    shippingAddresses: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingAddresses").matches() ? "[REDACTED]" : toIndentedString(shippingAddresses)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -107,6 +112,7 @@ public class ShippingAddressListForCustomerEmbedded {
     sb.append("class ShippingAddressListForCustomerEmbedded {\n");
     
     if (shippingAddresses != null) sb.append("    shippingAddresses: ").append(toIndentedString(shippingAddresses)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

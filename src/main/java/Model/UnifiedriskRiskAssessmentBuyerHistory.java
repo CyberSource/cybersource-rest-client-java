@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskRiskAssessmentBuyerHistory
  */
 
-public class UnifiedriskRiskAssessmentBuyerHistory {
+public class UnifiedriskRiskAssessmentBuyerHistory extends ModelExtensions {
   @SerializedName("accountPurchases")
   private Integer accountPurchases = null;
 
@@ -238,12 +239,15 @@ public class UnifiedriskRiskAssessmentBuyerHistory {
         Objects.equals(this.transactionCountDay, unifiedriskRiskAssessmentBuyerHistory.transactionCountDay) &&
         Objects.equals(this.transactionCountYear, unifiedriskRiskAssessmentBuyerHistory.transactionCountYear) &&
         Objects.equals(this.customerAccount, unifiedriskRiskAssessmentBuyerHistory.customerAccount) &&
-        Objects.equals(this.accountHistory, unifiedriskRiskAssessmentBuyerHistory.accountHistory);
+        Objects.equals(this.accountHistory, unifiedriskRiskAssessmentBuyerHistory.accountHistory) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountPurchases, addCardAttempts, priorSuspiciousActivity, paymentAccountHistory, paymentAccountDate, transactionCountDay, transactionCountYear, customerAccount, accountHistory);
+    int hashCode = Objects.hash(accountPurchases, addCardAttempts, priorSuspiciousActivity, paymentAccountHistory, paymentAccountDate, transactionCountDay, transactionCountYear, customerAccount, accountHistory);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -279,6 +283,7 @@ public class UnifiedriskRiskAssessmentBuyerHistory {
     if (transactionCountYear != null) sb.append("    transactionCountYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionCountYear").matches() ? "[REDACTED]" : toIndentedString(transactionCountYear)).append("\n");
     if (customerAccount != null) sb.append("    customerAccount: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerAccount").matches() ? "[REDACTED]" : toIndentedString(customerAccount)).append("\n");
     if (accountHistory != null) sb.append("    accountHistory: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountHistory").matches() ? "[REDACTED]" : toIndentedString(accountHistory)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -306,6 +311,7 @@ public class UnifiedriskRiskAssessmentBuyerHistory {
     if (transactionCountYear != null) sb.append("    transactionCountYear: ").append(toIndentedString(transactionCountYear)).append("\n");
     if (customerAccount != null) sb.append("    customerAccount: ").append(toIndentedString(customerAccount)).append("\n");
     if (accountHistory != null) sb.append("    accountHistory: ").append(toIndentedString(accountHistory)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

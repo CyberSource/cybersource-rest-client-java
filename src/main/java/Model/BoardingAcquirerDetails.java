@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains the specific configuration details for an acquirer.
  */
 @ApiModel(description = "Contains the specific configuration details for an acquirer.")
 
-public class BoardingAcquirerDetails {
+public class BoardingAcquirerDetails extends ModelExtensions {
   @SerializedName("acquirerAccountId")
   private String acquirerAccountId = null;
 
@@ -392,12 +393,15 @@ public class BoardingAcquirerDetails {
         Objects.equals(this.centerName, boardingAcquirerDetails.centerName) &&
         Objects.equals(this.fbnIdentificationFlag, boardingAcquirerDetails.fbnIdentificationFlag) &&
         Objects.equals(this.retailSupported, boardingAcquirerDetails.retailSupported) &&
-        Objects.equals(this.paymentOptions, boardingAcquirerDetails.paymentOptions);
+        Objects.equals(this.paymentOptions, boardingAcquirerDetails.paymentOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerAccountId, summerBonusStartDate, summerBonusEndDate, summerBonusMonth, winterBonusStartDate, winterBonusEndDate, winterBonusMonth, numberOfInstallments, paymentModes, numberOfInstallmentPayments, numberOfIntegratedInstallments, numberOfBonusPayments, centerName, fbnIdentificationFlag, retailSupported, paymentOptions);
+    int hashCode = Objects.hash(acquirerAccountId, summerBonusStartDate, summerBonusEndDate, summerBonusMonth, winterBonusStartDate, winterBonusEndDate, winterBonusMonth, numberOfInstallments, paymentModes, numberOfInstallmentPayments, numberOfIntegratedInstallments, numberOfBonusPayments, centerName, fbnIdentificationFlag, retailSupported, paymentOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -440,6 +444,7 @@ public class BoardingAcquirerDetails {
     if (fbnIdentificationFlag != null) sb.append("    fbnIdentificationFlag: ").append(SENSITIVE_FIELD_PATTERN.matcher("fbnIdentificationFlag").matches() ? "[REDACTED]" : toIndentedString(fbnIdentificationFlag)).append("\n");
     if (retailSupported != null) sb.append("    retailSupported: ").append(SENSITIVE_FIELD_PATTERN.matcher("retailSupported").matches() ? "[REDACTED]" : toIndentedString(retailSupported)).append("\n");
     if (paymentOptions != null) sb.append("    paymentOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentOptions").matches() ? "[REDACTED]" : toIndentedString(paymentOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -474,6 +479,7 @@ public class BoardingAcquirerDetails {
     if (fbnIdentificationFlag != null) sb.append("    fbnIdentificationFlag: ").append(toIndentedString(fbnIdentificationFlag)).append("\n");
     if (retailSupported != null) sb.append("    retailSupported: ").append(toIndentedString(retailSupported)).append("\n");
     if (paymentOptions != null) sb.append("    paymentOptions: ").append(toIndentedString(paymentOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

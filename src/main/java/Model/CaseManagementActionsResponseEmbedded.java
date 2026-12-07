@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * This object includes either a capture or reversal object. They each has the status of the action and link to the GET method to the following-on capture transaction or reversal transaction. 
  */
 @ApiModel(description = "This object includes either a capture or reversal object. They each has the status of the action and link to the GET method to the following-on capture transaction or reversal transaction. ")
 
-public class CaseManagementActionsResponseEmbedded {
+public class CaseManagementActionsResponseEmbedded extends ModelExtensions {
   @SerializedName("capture")
   private CaseManagementActionsResponseEmbeddedCapture capture = null;
 
@@ -85,12 +86,15 @@ public class CaseManagementActionsResponseEmbedded {
     }
     CaseManagementActionsResponseEmbedded caseManagementActionsResponseEmbedded = (CaseManagementActionsResponseEmbedded) o;
     return Objects.equals(this.capture, caseManagementActionsResponseEmbedded.capture) &&
-        Objects.equals(this.reversal, caseManagementActionsResponseEmbedded.reversal);
+        Objects.equals(this.reversal, caseManagementActionsResponseEmbedded.reversal) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(capture, reversal);
+    int hashCode = Objects.hash(capture, reversal);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -119,6 +123,7 @@ public class CaseManagementActionsResponseEmbedded {
     
     if (capture != null) sb.append("    capture: ").append(SENSITIVE_FIELD_PATTERN.matcher("capture").matches() ? "[REDACTED]" : toIndentedString(capture)).append("\n");
     if (reversal != null) sb.append("    reversal: ").append(SENSITIVE_FIELD_PATTERN.matcher("reversal").matches() ? "[REDACTED]" : toIndentedString(reversal)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -139,6 +144,7 @@ public class CaseManagementActionsResponseEmbedded {
     
     if (capture != null) sb.append("    capture: ").append(toIndentedString(capture)).append("\n");
     if (reversal != null) sb.append("    reversal: ").append(toIndentedString(reversal)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

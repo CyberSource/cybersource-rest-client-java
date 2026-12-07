@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingPayoutsConfigurationsCommon
  */
 
-public class BoardingPayoutsConfigurationsCommon {
+public class BoardingPayoutsConfigurationsCommon extends ModelExtensions {
   @SerializedName("paymentTypes")
   private List<String> paymentTypes = null;
 
@@ -145,12 +146,15 @@ public class BoardingPayoutsConfigurationsCommon {
     return Objects.equals(this.paymentTypes, boardingPayoutsConfigurationsCommon.paymentTypes) &&
         Objects.equals(this.businessApplicationId, boardingPayoutsConfigurationsCommon.businessApplicationId) &&
         Objects.equals(this.defaultBusinessApplicationId, boardingPayoutsConfigurationsCommon.defaultBusinessApplicationId) &&
-        Objects.equals(this.aggregator, boardingPayoutsConfigurationsCommon.aggregator);
+        Objects.equals(this.aggregator, boardingPayoutsConfigurationsCommon.aggregator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentTypes, businessApplicationId, defaultBusinessApplicationId, aggregator);
+    int hashCode = Objects.hash(paymentTypes, businessApplicationId, defaultBusinessApplicationId, aggregator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -181,6 +185,7 @@ public class BoardingPayoutsConfigurationsCommon {
     if (businessApplicationId != null) sb.append("    businessApplicationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessApplicationId").matches() ? "[REDACTED]" : toIndentedString(businessApplicationId)).append("\n");
     if (defaultBusinessApplicationId != null) sb.append("    defaultBusinessApplicationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("defaultBusinessApplicationId").matches() ? "[REDACTED]" : toIndentedString(defaultBusinessApplicationId)).append("\n");
     if (aggregator != null) sb.append("    aggregator: ").append(SENSITIVE_FIELD_PATTERN.matcher("aggregator").matches() ? "[REDACTED]" : toIndentedString(aggregator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -203,6 +208,7 @@ public class BoardingPayoutsConfigurationsCommon {
     if (businessApplicationId != null) sb.append("    businessApplicationId: ").append(toIndentedString(businessApplicationId)).append("\n");
     if (defaultBusinessApplicationId != null) sb.append("    defaultBusinessApplicationId: ").append(toIndentedString(defaultBusinessApplicationId)).append("\n");
     if (aggregator != null) sb.append("    aggregator: ").append(toIndentedString(aggregator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

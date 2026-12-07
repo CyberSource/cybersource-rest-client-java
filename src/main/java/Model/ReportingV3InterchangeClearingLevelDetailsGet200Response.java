@@ -15,7 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import Model.ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails;
+import Model.InterchangeClearingLevelDetails;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3InterchangeClearingLevelDetailsGet200Response
  */
 
-public class ReportingV3InterchangeClearingLevelDetailsGet200Response {
+public class ReportingV3InterchangeClearingLevelDetailsGet200Response extends ModelExtensions {
   @SerializedName("startDate")
   private DateTime startDate = null;
 
@@ -40,7 +41,7 @@ public class ReportingV3InterchangeClearingLevelDetailsGet200Response {
   private DateTime endDate = null;
 
   @SerializedName("interchangeClearingLevelDetails")
-  private List<ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails> interchangeClearingLevelDetails = null;
+  private List<InterchangeClearingLevelDetails> interchangeClearingLevelDetails = null;
 
   public ReportingV3InterchangeClearingLevelDetailsGet200Response startDate(DateTime startDate) {
     this.startDate = startDate;
@@ -78,14 +79,14 @@ public class ReportingV3InterchangeClearingLevelDetailsGet200Response {
     this.endDate = endDate;
   }
 
-  public ReportingV3InterchangeClearingLevelDetailsGet200Response interchangeClearingLevelDetails(List<ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails> interchangeClearingLevelDetails) {
+  public ReportingV3InterchangeClearingLevelDetailsGet200Response interchangeClearingLevelDetails(List<InterchangeClearingLevelDetails> interchangeClearingLevelDetails) {
     this.interchangeClearingLevelDetails = interchangeClearingLevelDetails;
     return this;
   }
 
-  public ReportingV3InterchangeClearingLevelDetailsGet200Response addInterchangeClearingLevelDetailsItem(ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails interchangeClearingLevelDetailsItem) {
+  public ReportingV3InterchangeClearingLevelDetailsGet200Response addInterchangeClearingLevelDetailsItem(InterchangeClearingLevelDetails interchangeClearingLevelDetailsItem) {
     if (this.interchangeClearingLevelDetails == null) {
-      this.interchangeClearingLevelDetails = new ArrayList<ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails>();
+      this.interchangeClearingLevelDetails = new ArrayList<InterchangeClearingLevelDetails>();
     }
     this.interchangeClearingLevelDetails.add(interchangeClearingLevelDetailsItem);
     return this;
@@ -96,11 +97,11 @@ public class ReportingV3InterchangeClearingLevelDetailsGet200Response {
    * @return interchangeClearingLevelDetails
   **/
   @ApiModelProperty(value = "List of InterchangeClearingLevelDetail")
-  public List<ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails> getInterchangeClearingLevelDetails() {
+  public List<InterchangeClearingLevelDetails> getInterchangeClearingLevelDetails() {
     return interchangeClearingLevelDetails;
   }
 
-  public void setInterchangeClearingLevelDetails(List<ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails> interchangeClearingLevelDetails) {
+  public void setInterchangeClearingLevelDetails(List<InterchangeClearingLevelDetails> interchangeClearingLevelDetails) {
     this.interchangeClearingLevelDetails = interchangeClearingLevelDetails;
   }
 
@@ -116,12 +117,15 @@ public class ReportingV3InterchangeClearingLevelDetailsGet200Response {
     ReportingV3InterchangeClearingLevelDetailsGet200Response reportingV3InterchangeClearingLevelDetailsGet200Response = (ReportingV3InterchangeClearingLevelDetailsGet200Response) o;
     return Objects.equals(this.startDate, reportingV3InterchangeClearingLevelDetailsGet200Response.startDate) &&
         Objects.equals(this.endDate, reportingV3InterchangeClearingLevelDetailsGet200Response.endDate) &&
-        Objects.equals(this.interchangeClearingLevelDetails, reportingV3InterchangeClearingLevelDetailsGet200Response.interchangeClearingLevelDetails);
+        Objects.equals(this.interchangeClearingLevelDetails, reportingV3InterchangeClearingLevelDetailsGet200Response.interchangeClearingLevelDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(startDate, endDate, interchangeClearingLevelDetails);
+    int hashCode = Objects.hash(startDate, endDate, interchangeClearingLevelDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -151,6 +155,7 @@ public class ReportingV3InterchangeClearingLevelDetailsGet200Response {
     if (startDate != null) sb.append("    startDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("startDate").matches() ? "[REDACTED]" : toIndentedString(startDate)).append("\n");
     if (endDate != null) sb.append("    endDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("endDate").matches() ? "[REDACTED]" : toIndentedString(endDate)).append("\n");
     if (interchangeClearingLevelDetails != null) sb.append("    interchangeClearingLevelDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("interchangeClearingLevelDetails").matches() ? "[REDACTED]" : toIndentedString(interchangeClearingLevelDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -172,6 +177,7 @@ public class ReportingV3InterchangeClearingLevelDetailsGet200Response {
     if (startDate != null) sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
     if (endDate != null) sb.append("    endDate: ").append(toIndentedString(endDate)).append("\n");
     if (interchangeClearingLevelDetails != null) sb.append("    interchangeClearingLevelDetails: ").append(toIndentedString(interchangeClearingLevelDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

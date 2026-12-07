@@ -15,7 +15,7 @@ package Api;
 
 import Model.AccountValidationsRequest;
 import Model.BankAccountValidationResponse;
-import Model.InlineResponse4005;
+import Model.InlineResponse4004;
 import Model.InlineResponse4032;
 import Model.InlineResponse4045;
 import Model.InlineResponse4222;

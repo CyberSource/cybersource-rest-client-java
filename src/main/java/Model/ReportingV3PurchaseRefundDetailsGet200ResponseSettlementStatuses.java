@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Settlement Status Section Values.
  */
 @ApiModel(description = "Settlement Status Section Values.")
 
-public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses {
+public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses extends ModelExtensions {
   @SerializedName("requestId")
   private String requestId = null;
 
@@ -150,12 +151,15 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses {
         Objects.equals(this.status, reportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses.status) &&
         Objects.equals(this.settlementTime, reportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses.settlementTime) &&
         Objects.equals(this.reasonCode, reportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses.reasonCode) &&
-        Objects.equals(this.errorText, reportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses.errorText);
+        Objects.equals(this.errorText, reportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses.errorText) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, status, settlementTime, reasonCode, errorText);
+    int hashCode = Objects.hash(requestId, status, settlementTime, reasonCode, errorText);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses {
     if (settlementTime != null) sb.append("    settlementTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("settlementTime").matches() ? "[REDACTED]" : toIndentedString(settlementTime)).append("\n");
     if (reasonCode != null) sb.append("    reasonCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("reasonCode").matches() ? "[REDACTED]" : toIndentedString(reasonCode)).append("\n");
     if (errorText != null) sb.append("    errorText: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorText").matches() ? "[REDACTED]" : toIndentedString(errorText)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class ReportingV3PurchaseRefundDetailsGet200ResponseSettlementStatuses {
     if (settlementTime != null) sb.append("    settlementTime: ").append(toIndentedString(settlementTime)).append("\n");
     if (reasonCode != null) sb.append("    reasonCode: ").append(toIndentedString(reasonCode)).append("\n");
     if (errorText != null) sb.append("    errorText: ").append(toIndentedString(errorText)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

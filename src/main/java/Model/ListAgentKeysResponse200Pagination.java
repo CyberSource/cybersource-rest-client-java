@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Pagination metadata for paginated list responses.
  */
 @ApiModel(description = "Pagination metadata for paginated list responses.")
 
-public class ListAgentKeysResponse200Pagination {
+public class ListAgentKeysResponse200Pagination extends ModelExtensions {
   @SerializedName("totalItems")
   private Integer totalItems = null;
 
@@ -171,12 +172,15 @@ public class ListAgentKeysResponse200Pagination {
         Objects.equals(this.currentPage, listAgentKeysResponse200Pagination.currentPage) &&
         Objects.equals(this.pageSize, listAgentKeysResponse200Pagination.pageSize) &&
         Objects.equals(this.hasNext, listAgentKeysResponse200Pagination.hasNext) &&
-        Objects.equals(this.hasPrev, listAgentKeysResponse200Pagination.hasPrev);
+        Objects.equals(this.hasPrev, listAgentKeysResponse200Pagination.hasPrev) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalItems, totalPages, currentPage, pageSize, hasNext, hasPrev);
+    int hashCode = Objects.hash(totalItems, totalPages, currentPage, pageSize, hasNext, hasPrev);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class ListAgentKeysResponse200Pagination {
     if (pageSize != null) sb.append("    pageSize: ").append(SENSITIVE_FIELD_PATTERN.matcher("pageSize").matches() ? "[REDACTED]" : toIndentedString(pageSize)).append("\n");
     if (hasNext != null) sb.append("    hasNext: ").append(SENSITIVE_FIELD_PATTERN.matcher("hasNext").matches() ? "[REDACTED]" : toIndentedString(hasNext)).append("\n");
     if (hasPrev != null) sb.append("    hasPrev: ").append(SENSITIVE_FIELD_PATTERN.matcher("hasPrev").matches() ? "[REDACTED]" : toIndentedString(hasPrev)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class ListAgentKeysResponse200Pagination {
     if (pageSize != null) sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     if (hasNext != null) sb.append("    hasNext: ").append(toIndentedString(hasNext)).append("\n");
     if (hasPrev != null) sb.append("    hasPrev: ").append(toIndentedString(hasPrev)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification
  */
 
-public class PtsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification {
+public class PtsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentifica
     }
     PtsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification ptsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification = (PtsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification) o;
     return Objects.equals(this.type, ptsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification.type) &&
-        Objects.equals(this.id, ptsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification.id);
+        Objects.equals(this.id, ptsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentification.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, id);
+    int hashCode = Objects.hash(type, id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentifica
     
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsOrderPost201ResponseBuyerInformationPersonalIdentifica
     
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.LocalDate;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Container for Fedwire and SWIFT wire transfer specific fields, including IMAD/OMAD tracking data, OFAC compliance flags, and inter-agent messaging
  */
 @ApiModel(description = "Container for Fedwire and SWIFT wire transfer specific fields, including IMAD/OMAD tracking data, OFAC compliance flags, and inter-agent messaging")
 
-public class UnifiedriskPaymentWire {
+public class UnifiedriskPaymentWire extends ModelExtensions {
   @SerializedName("addenda")
   private String addenda = null;
 
@@ -350,12 +351,15 @@ public class UnifiedriskPaymentWire {
         Objects.equals(this.omadOutputDestinationId, unifiedriskPaymentWire.omadOutputDestinationId) &&
         Objects.equals(this.omadOutputSequencer, unifiedriskPaymentWire.omadOutputSequencer) &&
         Objects.equals(this.omadOutputTime, unifiedriskPaymentWire.omadOutputTime) &&
-        Objects.equals(this.supervisorOverrideFlag, unifiedriskPaymentWire.supervisorOverrideFlag);
+        Objects.equals(this.supervisorOverrideFlag, unifiedriskPaymentWire.supervisorOverrideFlag) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addenda, agentToAgentMsg, businessFunctionCode, debtorToCreditorMsg, imadInputCycleDate, imadInputSequenceNumber, imadInputSource, ofacCheckCompletedFlag, omadOutputCycleDate, omadOutputDate, omadOutputDestinationId, omadOutputSequencer, omadOutputTime, supervisorOverrideFlag);
+    int hashCode = Objects.hash(addenda, agentToAgentMsg, businessFunctionCode, debtorToCreditorMsg, imadInputCycleDate, imadInputSequenceNumber, imadInputSource, ofacCheckCompletedFlag, omadOutputCycleDate, omadOutputDate, omadOutputDestinationId, omadOutputSequencer, omadOutputTime, supervisorOverrideFlag);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -396,6 +400,7 @@ public class UnifiedriskPaymentWire {
     if (omadOutputSequencer != null) sb.append("    omadOutputSequencer: ").append(SENSITIVE_FIELD_PATTERN.matcher("omadOutputSequencer").matches() ? "[REDACTED]" : toIndentedString(omadOutputSequencer)).append("\n");
     if (omadOutputTime != null) sb.append("    omadOutputTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("omadOutputTime").matches() ? "[REDACTED]" : toIndentedString(omadOutputTime)).append("\n");
     if (supervisorOverrideFlag != null) sb.append("    supervisorOverrideFlag: ").append(SENSITIVE_FIELD_PATTERN.matcher("supervisorOverrideFlag").matches() ? "[REDACTED]" : toIndentedString(supervisorOverrideFlag)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -428,6 +433,7 @@ public class UnifiedriskPaymentWire {
     if (omadOutputSequencer != null) sb.append("    omadOutputSequencer: ").append(toIndentedString(omadOutputSequencer)).append("\n");
     if (omadOutputTime != null) sb.append("    omadOutputTime: ").append(toIndentedString(omadOutputTime)).append("\n");
     if (supervisorOverrideFlag != null) sb.append("    supervisorOverrideFlag: ").append(toIndentedString(supervisorOverrideFlag)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

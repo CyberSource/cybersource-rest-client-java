@@ -15,6 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import Model.Iccv1credentialsforinstructionAgent;
 import Model.Iccv1instructionsinstructionIdconfirmationsConfirmationData;
 import Model.Iccv1tokensPaymentInformation;
 import com.google.gson.TypeAdapter;
@@ -27,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AgenticConfirmTransactionEventsRequest
  */
 
-public class AgenticConfirmTransactionEventsRequest {
+public class AgenticConfirmTransactionEventsRequest extends ModelExtensions {
   @SerializedName("clientCorrelationId")
   private String clientCorrelationId = null;
 
@@ -42,16 +44,25 @@ public class AgenticConfirmTransactionEventsRequest {
   @SerializedName("confirmationData")
   private List<Iccv1instructionsinstructionIdconfirmationsConfirmationData> confirmationData = new ArrayList<Iccv1instructionsinstructionIdconfirmationsConfirmationData>();
 
+  @SerializedName("agent")
+  private Iccv1credentialsforinstructionAgent agent = null;
+
+  @SerializedName("instructionCompleted")
+  private Boolean instructionCompleted = null;
+
+  @SerializedName("mandatesCompleted")
+  private Boolean mandatesCompleted = null;
+
   public AgenticConfirmTransactionEventsRequest clientCorrelationId(String clientCorrelationId) {
     this.clientCorrelationId = clientCorrelationId;
     return this;
   }
 
    /**
-   * Client Correlation Id used during the tokenization or during FIDO assertion.
+   * (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
    * @return clientCorrelationId
   **/
-  @ApiModelProperty(required = true, value = "Client Correlation Id used during the tokenization or during FIDO assertion.")
+  @ApiModelProperty(required = true, value = "(Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.")
   public String getClientCorrelationId() {
     return clientCorrelationId;
   }
@@ -101,6 +112,60 @@ public class AgenticConfirmTransactionEventsRequest {
     this.confirmationData = confirmationData;
   }
 
+  public AgenticConfirmTransactionEventsRequest agent(Iccv1credentialsforinstructionAgent agent) {
+    this.agent = agent;
+    return this;
+  }
+
+   /**
+   * Get agent
+   * @return agent
+  **/
+  @ApiModelProperty(value = "")
+  public Iccv1credentialsforinstructionAgent getAgent() {
+    return agent;
+  }
+
+  public void setAgent(Iccv1credentialsforinstructionAgent agent) {
+    this.agent = agent;
+  }
+
+  public AgenticConfirmTransactionEventsRequest instructionCompleted(Boolean instructionCompleted) {
+    this.instructionCompleted = instructionCompleted;
+    return this;
+  }
+
+   /**
+   * (Optional) For purchase intents created with Credentials for instruction only. Set to true to mark the purchase intent COMPLETED and prevent further credential retrievals. Ignored for other purchase intents. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; when omitted or false, the purchase intent stays ACTIVE. Send true only when no further credential retrievals are needed; it also overrides the mandateReferenceData status values.
+   * @return instructionCompleted
+  **/
+  @ApiModelProperty(value = "(Optional) For purchase intents created with Credentials for instruction only. Set to true to mark the purchase intent COMPLETED and prevent further credential retrievals. Ignored for other purchase intents. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; when omitted or false, the purchase intent stays ACTIVE. Send true only when no further credential retrievals are needed; it also overrides the mandateReferenceData status values.")
+  public Boolean InstructionCompleted() {
+    return instructionCompleted;
+  }
+
+  public void setInstructionCompleted(Boolean instructionCompleted) {
+    this.instructionCompleted = instructionCompleted;
+  }
+
+  public AgenticConfirmTransactionEventsRequest mandatesCompleted(Boolean mandatesCompleted) {
+    this.mandatesCompleted = mandatesCompleted;
+    return this;
+  }
+
+   /**
+   * (Optional) For other purchase intents only; ignored for purchase intents created with Credentials for instruction. Set to true to mark all mandates linked to this purchase intent as completed, with your agent treated as the authoritative source for reconciliation.
+   * @return mandatesCompleted
+  **/
+  @ApiModelProperty(value = "(Optional) For other purchase intents only; ignored for purchase intents created with Credentials for instruction. Set to true to mark all mandates linked to this purchase intent as completed, with your agent treated as the authoritative source for reconciliation.")
+  public Boolean MandatesCompleted() {
+    return mandatesCompleted;
+  }
+
+  public void setMandatesCompleted(Boolean mandatesCompleted) {
+    this.mandatesCompleted = mandatesCompleted;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -113,12 +178,18 @@ public class AgenticConfirmTransactionEventsRequest {
     AgenticConfirmTransactionEventsRequest agenticConfirmTransactionEventsRequest = (AgenticConfirmTransactionEventsRequest) o;
     return Objects.equals(this.clientCorrelationId, agenticConfirmTransactionEventsRequest.clientCorrelationId) &&
         Objects.equals(this.paymentInformation, agenticConfirmTransactionEventsRequest.paymentInformation) &&
-        Objects.equals(this.confirmationData, agenticConfirmTransactionEventsRequest.confirmationData);
+        Objects.equals(this.confirmationData, agenticConfirmTransactionEventsRequest.confirmationData) &&
+        Objects.equals(this.agent, agenticConfirmTransactionEventsRequest.agent) &&
+        Objects.equals(this.instructionCompleted, agenticConfirmTransactionEventsRequest.instructionCompleted) &&
+        Objects.equals(this.mandatesCompleted, agenticConfirmTransactionEventsRequest.mandatesCompleted) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCorrelationId, paymentInformation, confirmationData);
+    int hashCode = Objects.hash(clientCorrelationId, paymentInformation, confirmationData, agent, instructionCompleted, mandatesCompleted);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -148,6 +219,10 @@ public class AgenticConfirmTransactionEventsRequest {
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientCorrelationId").matches() ? "[REDACTED]" : toIndentedString(clientCorrelationId)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (confirmationData != null) sb.append("    confirmationData: ").append(SENSITIVE_FIELD_PATTERN.matcher("confirmationData").matches() ? "[REDACTED]" : toIndentedString(confirmationData)).append("\n");
+    if (agent != null) sb.append("    agent: ").append(SENSITIVE_FIELD_PATTERN.matcher("agent").matches() ? "[REDACTED]" : toIndentedString(agent)).append("\n");
+    if (instructionCompleted != null) sb.append("    instructionCompleted: ").append(SENSITIVE_FIELD_PATTERN.matcher("instructionCompleted").matches() ? "[REDACTED]" : toIndentedString(instructionCompleted)).append("\n");
+    if (mandatesCompleted != null) sb.append("    mandatesCompleted: ").append(SENSITIVE_FIELD_PATTERN.matcher("mandatesCompleted").matches() ? "[REDACTED]" : toIndentedString(mandatesCompleted)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -169,6 +244,10 @@ public class AgenticConfirmTransactionEventsRequest {
     if (clientCorrelationId != null) sb.append("    clientCorrelationId: ").append(toIndentedString(clientCorrelationId)).append("\n");
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (confirmationData != null) sb.append("    confirmationData: ").append(toIndentedString(confirmationData)).append("\n");
+    if (agent != null) sb.append("    agent: ").append(toIndentedString(agent)).append("\n");
+    if (instructionCompleted != null) sb.append("    instructionCompleted: ").append(toIndentedString(instructionCompleted)).append("\n");
+    if (mandatesCompleted != null) sb.append("    mandatesCompleted: ").append(toIndentedString(mandatesCompleted)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

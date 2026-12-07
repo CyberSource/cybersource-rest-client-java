@@ -32,12 +32,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsOrderInformation
  */
 
-public class Ptsv2paymentsidrefundsOrderInformation {
+public class Ptsv2paymentsidrefundsOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Ptsv2paymentsidcapturesOrderInformationAmountDetails amountDetails = null;
 
@@ -209,12 +210,15 @@ public class Ptsv2paymentsidrefundsOrderInformation {
         Objects.equals(this.lineItems, ptsv2paymentsidrefundsOrderInformation.lineItems) &&
         Objects.equals(this.invoiceDetails, ptsv2paymentsidrefundsOrderInformation.invoiceDetails) &&
         Objects.equals(this.shippingDetails, ptsv2paymentsidrefundsOrderInformation.shippingDetails) &&
-        Objects.equals(this.digitalCurrency, ptsv2paymentsidrefundsOrderInformation.digitalCurrency);
+        Objects.equals(this.digitalCurrency, ptsv2paymentsidrefundsOrderInformation.digitalCurrency) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, billTo, shipTo, lineItems, invoiceDetails, shippingDetails, digitalCurrency);
+    int hashCode = Objects.hash(amountDetails, billTo, shipTo, lineItems, invoiceDetails, shippingDetails, digitalCurrency);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -248,6 +252,7 @@ public class Ptsv2paymentsidrefundsOrderInformation {
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceDetails").matches() ? "[REDACTED]" : toIndentedString(invoiceDetails)).append("\n");
     if (shippingDetails != null) sb.append("    shippingDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingDetails").matches() ? "[REDACTED]" : toIndentedString(shippingDetails)).append("\n");
     if (digitalCurrency != null) sb.append("    digitalCurrency: ").append(SENSITIVE_FIELD_PATTERN.matcher("digitalCurrency").matches() ? "[REDACTED]" : toIndentedString(digitalCurrency)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -273,6 +278,7 @@ public class Ptsv2paymentsidrefundsOrderInformation {
     if (invoiceDetails != null) sb.append("    invoiceDetails: ").append(toIndentedString(invoiceDetails)).append("\n");
     if (shippingDetails != null) sb.append("    shippingDetails: ").append(toIndentedString(shippingDetails)).append("\n");
     if (digitalCurrency != null) sb.append("    digitalCurrency: ").append(toIndentedString(digitalCurrency)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsAggregatorInformationSubMerchant
  */
 
-public class Ptsv2paymentsAggregatorInformationSubMerchant {
+public class Ptsv2paymentsAggregatorInformationSubMerchant extends ModelExtensions {
   @SerializedName("cardAcceptorId")
   private String cardAcceptorId = null;
 
@@ -303,12 +304,15 @@ public class Ptsv2paymentsAggregatorInformationSubMerchant {
         Objects.equals(this.country, ptsv2paymentsAggregatorInformationSubMerchant.country) &&
         Objects.equals(this.email, ptsv2paymentsAggregatorInformationSubMerchant.email) &&
         Objects.equals(this.phoneNumber, ptsv2paymentsAggregatorInformationSubMerchant.phoneNumber) &&
-        Objects.equals(this.merchantCategoryCode, ptsv2paymentsAggregatorInformationSubMerchant.merchantCategoryCode);
+        Objects.equals(this.merchantCategoryCode, ptsv2paymentsAggregatorInformationSubMerchant.merchantCategoryCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardAcceptorId, id, name, address1, locality, administrativeArea, region, postalCode, country, email, phoneNumber, merchantCategoryCode);
+    int hashCode = Objects.hash(cardAcceptorId, id, name, address1, locality, administrativeArea, region, postalCode, country, email, phoneNumber, merchantCategoryCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -347,6 +351,7 @@ public class Ptsv2paymentsAggregatorInformationSubMerchant {
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (merchantCategoryCode != null) sb.append("    merchantCategoryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCategoryCode").matches() ? "[REDACTED]" : toIndentedString(merchantCategoryCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -377,6 +382,7 @@ public class Ptsv2paymentsAggregatorInformationSubMerchant {
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (merchantCategoryCode != null) sb.append("    merchantCategoryCode: ").append(toIndentedString(merchantCategoryCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

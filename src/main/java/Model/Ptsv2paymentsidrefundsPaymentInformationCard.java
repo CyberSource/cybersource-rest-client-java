@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsPaymentInformationCard
  */
 
-public class Ptsv2paymentsidrefundsPaymentInformationCard {
+public class Ptsv2paymentsidrefundsPaymentInformationCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -302,12 +303,15 @@ public class Ptsv2paymentsidrefundsPaymentInformationCard {
         Objects.equals(this.sourceAccountType, ptsv2paymentsidrefundsPaymentInformationCard.sourceAccountType) &&
         Objects.equals(this.sourceAccountTypeDetails, ptsv2paymentsidrefundsPaymentInformationCard.sourceAccountTypeDetails) &&
         Objects.equals(this.securityCode, ptsv2paymentsidrefundsPaymentInformationCard.securityCode) &&
-        Objects.equals(this.useAs, ptsv2paymentsidrefundsPaymentInformationCard.useAs);
+        Objects.equals(this.useAs, ptsv2paymentsidrefundsPaymentInformationCard.useAs) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, expirationMonth, expirationYear, type, accountEncoderId, issueNumber, startMonth, startYear, sourceAccountType, sourceAccountTypeDetails, securityCode, useAs);
+    int hashCode = Objects.hash(number, expirationMonth, expirationYear, type, accountEncoderId, issueNumber, startMonth, startYear, sourceAccountType, sourceAccountTypeDetails, securityCode, useAs);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -346,6 +350,7 @@ public class Ptsv2paymentsidrefundsPaymentInformationCard {
     if (sourceAccountTypeDetails != null) sb.append("    sourceAccountTypeDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("sourceAccountTypeDetails").matches() ? "[REDACTED]" : toIndentedString(sourceAccountTypeDetails)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("securityCode").matches() ? "[REDACTED]" : toIndentedString(securityCode)).append("\n");
     if (useAs != null) sb.append("    useAs: ").append(SENSITIVE_FIELD_PATTERN.matcher("useAs").matches() ? "[REDACTED]" : toIndentedString(useAs)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -376,6 +381,7 @@ public class Ptsv2paymentsidrefundsPaymentInformationCard {
     if (sourceAccountTypeDetails != null) sb.append("    sourceAccountTypeDetails: ").append(toIndentedString(sourceAccountTypeDetails)).append("\n");
     if (securityCode != null) sb.append("    securityCode: ").append(toIndentedString(securityCode)).append("\n");
     if (useAs != null) sb.append("    useAs: ").append(toIndentedString(useAs)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

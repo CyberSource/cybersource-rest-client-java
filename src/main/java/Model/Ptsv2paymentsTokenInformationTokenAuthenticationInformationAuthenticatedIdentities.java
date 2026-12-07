@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenticatedIdentities
  */
 
-public class Ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenticatedIdentities {
+public class Ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenticatedIdentities extends ModelExtensions {
   @SerializedName("data")
   private String data = null;
 
@@ -148,12 +149,15 @@ public class Ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenti
         Objects.equals(this.provider, ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenticatedIdentities.provider) &&
         Objects.equals(this.id, ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenticatedIdentities.id) &&
         Objects.equals(this.relyingPartyId, ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenticatedIdentities.relyingPartyId) &&
-        Objects.equals(this.userAuthenticationMethod, ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenticatedIdentities.userAuthenticationMethod);
+        Objects.equals(this.userAuthenticationMethod, ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenticatedIdentities.userAuthenticationMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, provider, id, relyingPartyId, userAuthenticationMethod);
+    int hashCode = Objects.hash(data, provider, id, relyingPartyId, userAuthenticationMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenti
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (relyingPartyId != null) sb.append("    relyingPartyId: ").append(SENSITIVE_FIELD_PATTERN.matcher("relyingPartyId").matches() ? "[REDACTED]" : toIndentedString(relyingPartyId)).append("\n");
     if (userAuthenticationMethod != null) sb.append("    userAuthenticationMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("userAuthenticationMethod").matches() ? "[REDACTED]" : toIndentedString(userAuthenticationMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ptsv2paymentsTokenInformationTokenAuthenticationInformationAuthenti
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (relyingPartyId != null) sb.append("    relyingPartyId: ").append(toIndentedString(relyingPartyId)).append("\n");
     if (userAuthenticationMethod != null) sb.append("    userAuthenticationMethod: ").append(toIndentedString(userAuthenticationMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

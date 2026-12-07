@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * This object includes the status of the action and link to the GET method to the following-on reversal transaction. 
  */
 @ApiModel(description = "This object includes the status of the action and link to the GET method to the following-on reversal transaction. ")
 
-public class CaseManagementActionsResponseEmbeddedReversal {
+public class CaseManagementActionsResponseEmbeddedReversal extends ModelExtensions {
   @SerializedName("status")
   private String status = null;
 
@@ -84,12 +85,15 @@ public class CaseManagementActionsResponseEmbeddedReversal {
     }
     CaseManagementActionsResponseEmbeddedReversal caseManagementActionsResponseEmbeddedReversal = (CaseManagementActionsResponseEmbeddedReversal) o;
     return Objects.equals(this.status, caseManagementActionsResponseEmbeddedReversal.status) &&
-        Objects.equals(this.links, caseManagementActionsResponseEmbeddedReversal.links);
+        Objects.equals(this.links, caseManagementActionsResponseEmbeddedReversal.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, links);
+    int hashCode = Objects.hash(status, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class CaseManagementActionsResponseEmbeddedReversal {
     
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class CaseManagementActionsResponseEmbeddedReversal {
     
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

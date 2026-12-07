@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains processing information, such as the type and collection details.
  */
 @ApiModel(description = "Contains processing information, such as the type and collection details.")
 
-public class PblPaymentLinksAllGet200ResponseProcessingInformation {
+public class PblPaymentLinksAllGet200ResponseProcessingInformation extends ModelExtensions {
   @SerializedName("linkType")
   private String linkType = null;
 
@@ -61,12 +62,15 @@ public class PblPaymentLinksAllGet200ResponseProcessingInformation {
       return false;
     }
     PblPaymentLinksAllGet200ResponseProcessingInformation pblPaymentLinksAllGet200ResponseProcessingInformation = (PblPaymentLinksAllGet200ResponseProcessingInformation) o;
-    return Objects.equals(this.linkType, pblPaymentLinksAllGet200ResponseProcessingInformation.linkType);
+    return Objects.equals(this.linkType, pblPaymentLinksAllGet200ResponseProcessingInformation.linkType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(linkType);
+    int hashCode = Objects.hash(linkType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PblPaymentLinksAllGet200ResponseProcessingInformation {
     sb.append("class PblPaymentLinksAllGet200ResponseProcessingInformation {\n");
     
     if (linkType != null) sb.append("    linkType: ").append(SENSITIVE_FIELD_PATTERN.matcher("linkType").matches() ? "[REDACTED]" : toIndentedString(linkType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PblPaymentLinksAllGet200ResponseProcessingInformation {
     sb.append("class PblPaymentLinksAllGet200ResponseProcessingInformation {\n");
     
     if (linkType != null) sb.append("    linkType: ").append(toIndentedString(linkType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * V1FileDetailsGet200Response
  */
 
-public class V1FileDetailsGet200Response {
+public class V1FileDetailsGet200Response extends ModelExtensions {
   @SerializedName("fileDetails")
   private List<V1FileDetailsGet200ResponseFileDetails> fileDetails = null;
 
@@ -94,12 +95,15 @@ public class V1FileDetailsGet200Response {
     }
     V1FileDetailsGet200Response v1FileDetailsGet200Response = (V1FileDetailsGet200Response) o;
     return Objects.equals(this.fileDetails, v1FileDetailsGet200Response.fileDetails) &&
-        Objects.equals(this.links, v1FileDetailsGet200Response.links);
+        Objects.equals(this.links, v1FileDetailsGet200Response.links) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fileDetails, links);
+    int hashCode = Objects.hash(fileDetails, links);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -128,6 +132,7 @@ public class V1FileDetailsGet200Response {
     
     if (fileDetails != null) sb.append("    fileDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("fileDetails").matches() ? "[REDACTED]" : toIndentedString(fileDetails)).append("\n");
     if (links != null) sb.append("    links: ").append(SENSITIVE_FIELD_PATTERN.matcher("links").matches() ? "[REDACTED]" : toIndentedString(links)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -148,6 +153,7 @@ public class V1FileDetailsGet200Response {
     
     if (fileDetails != null) sb.append("    fileDetails: ").append(toIndentedString(fileDetails)).append("\n");
     if (links != null) sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

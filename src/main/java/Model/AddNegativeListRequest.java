@@ -29,12 +29,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AddNegativeListRequest
  */
 
-public class AddNegativeListRequest {
+public class AddNegativeListRequest extends ModelExtensions {
   @SerializedName("orderInformation")
   private Riskv1liststypeentriesOrderInformation orderInformation = null;
 
@@ -176,12 +177,15 @@ public class AddNegativeListRequest {
         Objects.equals(this.clientReferenceInformation, addNegativeListRequest.clientReferenceInformation) &&
         Objects.equals(this.deviceInformation, addNegativeListRequest.deviceInformation) &&
         Objects.equals(this.riskInformation, addNegativeListRequest.riskInformation) &&
-        Objects.equals(this.buyerInformation, addNegativeListRequest.buyerInformation);
+        Objects.equals(this.buyerInformation, addNegativeListRequest.buyerInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(orderInformation, paymentInformation, clientReferenceInformation, deviceInformation, riskInformation, buyerInformation);
+    int hashCode = Objects.hash(orderInformation, paymentInformation, clientReferenceInformation, deviceInformation, riskInformation, buyerInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -214,6 +218,7 @@ public class AddNegativeListRequest {
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceInformation").matches() ? "[REDACTED]" : toIndentedString(deviceInformation)).append("\n");
     if (riskInformation != null) sb.append("    riskInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("riskInformation").matches() ? "[REDACTED]" : toIndentedString(riskInformation)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerInformation").matches() ? "[REDACTED]" : toIndentedString(buyerInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -238,6 +243,7 @@ public class AddNegativeListRequest {
     if (deviceInformation != null) sb.append("    deviceInformation: ").append(toIndentedString(deviceInformation)).append("\n");
     if (riskInformation != null) sb.append("    riskInformation: ").append(toIndentedString(riskInformation)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(toIndentedString(buyerInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

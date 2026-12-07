@@ -27,12 +27,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InlineResponse4011
  */
 
-public class InlineResponse4011 {
+public class InlineResponse4011 extends ModelExtensions {
   @SerializedName("_links")
   private InlineResponse4011Links links = null;
 
@@ -204,12 +205,15 @@ public class InlineResponse4011 {
         Objects.equals(this.detail, inlineResponse4011.detail) &&
         Objects.equals(this.fields, inlineResponse4011.fields) &&
         Objects.equals(this.localizationKey, inlineResponse4011.localizationKey) &&
-        Objects.equals(this.message, inlineResponse4011.message);
+        Objects.equals(this.message, inlineResponse4011.message) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, code, correlationId, detail, fields, localizationKey, message);
+    int hashCode = Objects.hash(links, code, correlationId, detail, fields, localizationKey, message);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -243,6 +247,7 @@ public class InlineResponse4011 {
     if (fields != null) sb.append("    fields: ").append(SENSITIVE_FIELD_PATTERN.matcher("fields").matches() ? "[REDACTED]" : toIndentedString(fields)).append("\n");
     if (localizationKey != null) sb.append("    localizationKey: ").append(SENSITIVE_FIELD_PATTERN.matcher("localizationKey").matches() ? "[REDACTED]" : toIndentedString(localizationKey)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -268,6 +273,7 @@ public class InlineResponse4011 {
     if (fields != null) sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
     if (localizationKey != null) sb.append("    localizationKey: ").append(toIndentedString(localizationKey)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

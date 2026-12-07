@@ -15,7 +15,7 @@ package Model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import Model.UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights;
+import Model.RISKINSIGHTSPackagesTransactionInsightsInsights;
 import Model.VpriTransactionInsightsAdditionalData;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -25,13 +25,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Transaction-level risk package produced by the AIP (AI Platform) engine, containing the risk score, insight codes, behavioral signals, and supplementary card BIN data.
  */
 @ApiModel(description = "Transaction-level risk package produced by the AIP (AI Platform) engine, containing the risk score, insight codes, behavioral signals, and supplementary card BIN data.")
 
-public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights {
+public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -45,7 +46,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionIns
   private Integer score = null;
 
   @SerializedName("insights")
-  private UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights insights = null;
+  private RISKINSIGHTSPackagesTransactionInsightsInsights insights = null;
 
   @SerializedName("additionalData")
   private VpriTransactionInsightsAdditionalData additionalData = null;
@@ -124,7 +125,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionIns
     this.score = score;
   }
 
-  public UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights insights(UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights insights) {
+  public UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights insights(RISKINSIGHTSPackagesTransactionInsightsInsights insights) {
     this.insights = insights;
     return this;
   }
@@ -134,11 +135,11 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionIns
    * @return insights
   **/
   @ApiModelProperty(value = "")
-  public UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights getInsights() {
+  public RISKINSIGHTSPackagesTransactionInsightsInsights getInsights() {
     return insights;
   }
 
-  public void setInsights(UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights insights) {
+  public void setInsights(RISKINSIGHTSPackagesTransactionInsightsInsights insights) {
     this.insights = insights;
   }
 
@@ -175,12 +176,15 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionIns
         Objects.equals(this.type, unifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights.type) &&
         Objects.equals(this.score, unifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights.score) &&
         Objects.equals(this.insights, unifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights.insights) &&
-        Objects.equals(this.additionalData, unifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights.additionalData);
+        Objects.equals(this.additionalData, unifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsights.additionalData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, type, score, insights, additionalData);
+    int hashCode = Objects.hash(id, name, type, score, insights, additionalData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -213,6 +217,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionIns
     if (score != null) sb.append("    score: ").append(SENSITIVE_FIELD_PATTERN.matcher("score").matches() ? "[REDACTED]" : toIndentedString(score)).append("\n");
     if (insights != null) sb.append("    insights: ").append(SENSITIVE_FIELD_PATTERN.matcher("insights").matches() ? "[REDACTED]" : toIndentedString(insights)).append("\n");
     if (additionalData != null) sb.append("    additionalData: ").append(SENSITIVE_FIELD_PATTERN.matcher("additionalData").matches() ? "[REDACTED]" : toIndentedString(additionalData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -237,6 +242,7 @@ public class UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionIns
     if (score != null) sb.append("    score: ").append(toIndentedString(score)).append("\n");
     if (insights != null) sb.append("    insights: ").append(toIndentedString(insights)).append("\n");
     if (additionalData != null) sb.append("    additionalData: ").append(toIndentedString(additionalData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

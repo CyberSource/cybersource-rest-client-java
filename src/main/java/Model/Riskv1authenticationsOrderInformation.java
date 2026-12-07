@@ -29,12 +29,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1authenticationsOrderInformation
  */
 
-public class Riskv1authenticationsOrderInformation {
+public class Riskv1authenticationsOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private Riskv1authenticationsOrderInformationAmountDetails amountDetails = null;
 
@@ -228,12 +229,15 @@ public class Riskv1authenticationsOrderInformation {
         Objects.equals(this.shipTo, riskv1authenticationsOrderInformation.shipTo) &&
         Objects.equals(this.lineItems, riskv1authenticationsOrderInformation.lineItems) &&
         Objects.equals(this.billTo, riskv1authenticationsOrderInformation.billTo) &&
-        Objects.equals(this.totalOffersCount, riskv1authenticationsOrderInformation.totalOffersCount);
+        Objects.equals(this.totalOffersCount, riskv1authenticationsOrderInformation.totalOffersCount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails, preOrder, preOrderDate, reordered, shipTo, lineItems, billTo, totalOffersCount);
+    int hashCode = Objects.hash(amountDetails, preOrder, preOrderDate, reordered, shipTo, lineItems, billTo, totalOffersCount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -268,6 +272,7 @@ public class Riskv1authenticationsOrderInformation {
     if (lineItems != null) sb.append("    lineItems: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItems").matches() ? "[REDACTED]" : toIndentedString(lineItems)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("billTo").matches() ? "[REDACTED]" : toIndentedString(billTo)).append("\n");
     if (totalOffersCount != null) sb.append("    totalOffersCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalOffersCount").matches() ? "[REDACTED]" : toIndentedString(totalOffersCount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -294,6 +299,7 @@ public class Riskv1authenticationsOrderInformation {
     if (lineItems != null) sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
     if (billTo != null) sb.append("    billTo: ").append(toIndentedString(billTo)).append("\n");
     if (totalOffersCount != null) sb.append("    totalOffersCount: ").append(toIndentedString(totalOffersCount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

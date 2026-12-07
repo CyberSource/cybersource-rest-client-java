@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateBinLookupRequest
  */
 
-public class CreateBinLookupRequest {
+public class CreateBinLookupRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private Binv1binlookupClientReferenceInformation clientReferenceInformation = null;
 
@@ -130,12 +131,15 @@ public class CreateBinLookupRequest {
     return Objects.equals(this.clientReferenceInformation, createBinLookupRequest.clientReferenceInformation) &&
         Objects.equals(this.paymentInformation, createBinLookupRequest.paymentInformation) &&
         Objects.equals(this.tokenInformation, createBinLookupRequest.tokenInformation) &&
-        Objects.equals(this.processingInformation, createBinLookupRequest.processingInformation);
+        Objects.equals(this.processingInformation, createBinLookupRequest.processingInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, paymentInformation, tokenInformation, processingInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, paymentInformation, tokenInformation, processingInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class CreateBinLookupRequest {
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentInformation").matches() ? "[REDACTED]" : toIndentedString(paymentInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenInformation").matches() ? "[REDACTED]" : toIndentedString(tokenInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class CreateBinLookupRequest {
     if (paymentInformation != null) sb.append("    paymentInformation: ").append(toIndentedString(paymentInformation)).append("\n");
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(toIndentedString(tokenInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

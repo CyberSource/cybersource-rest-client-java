@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PayoutsPost201ResponseIssuerInformation
  */
 
-public class PtsV2PayoutsPost201ResponseIssuerInformation {
+public class PtsV2PayoutsPost201ResponseIssuerInformation extends ModelExtensions {
   @SerializedName("octDomesticParticipantIndicator")
   private Boolean octDomesticParticipantIndicator = null;
 
@@ -390,12 +391,15 @@ public class PtsV2PayoutsPost201ResponseIssuerInformation {
         Objects.equals(this.octOnlineGamblingCrossBorderIndicator, ptsV2PayoutsPost201ResponseIssuerInformation.octOnlineGamblingCrossBorderIndicator) &&
         Objects.equals(this.octOnlineGamblingFastFundsDomesticIndicator, ptsV2PayoutsPost201ResponseIssuerInformation.octOnlineGamblingFastFundsDomesticIndicator) &&
         Objects.equals(this.octOnlineGamblingFastFundsCrossBorderIndicator, ptsV2PayoutsPost201ResponseIssuerInformation.octOnlineGamblingFastFundsCrossBorderIndicator) &&
-        Objects.equals(this.serviceProcessingType, ptsV2PayoutsPost201ResponseIssuerInformation.serviceProcessingType);
+        Objects.equals(this.serviceProcessingType, ptsV2PayoutsPost201ResponseIssuerInformation.serviceProcessingType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(octDomesticParticipantIndicator, octCrossBorderParticipantIndicator, octMoneyTransferDomesticIndicator, octMoneyTransferCrossBorderIndicator, octMoneyTransferFastFundsDomesticIndicator, octMoneyTransferFastFundsCrossBorderIndicator, octMoneyTransferMerchantCountryRestricted, octNonMoneyTransferDomesticIndicator, octNonMoneyTransferCrossBorderIndicator, octNonMoneyTransferFastFundsDomesticIndicator, octNonMoneyTransferFastFundsCrossBorderIndicator, octOnlineGamblingDomesticIndicator, octOnlineGamblingCrossBorderIndicator, octOnlineGamblingFastFundsDomesticIndicator, octOnlineGamblingFastFundsCrossBorderIndicator, serviceProcessingType);
+    int hashCode = Objects.hash(octDomesticParticipantIndicator, octCrossBorderParticipantIndicator, octMoneyTransferDomesticIndicator, octMoneyTransferCrossBorderIndicator, octMoneyTransferFastFundsDomesticIndicator, octMoneyTransferFastFundsCrossBorderIndicator, octMoneyTransferMerchantCountryRestricted, octNonMoneyTransferDomesticIndicator, octNonMoneyTransferCrossBorderIndicator, octNonMoneyTransferFastFundsDomesticIndicator, octNonMoneyTransferFastFundsCrossBorderIndicator, octOnlineGamblingDomesticIndicator, octOnlineGamblingCrossBorderIndicator, octOnlineGamblingFastFundsDomesticIndicator, octOnlineGamblingFastFundsCrossBorderIndicator, serviceProcessingType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -438,6 +442,7 @@ public class PtsV2PayoutsPost201ResponseIssuerInformation {
     if (octOnlineGamblingFastFundsDomesticIndicator != null) sb.append("    octOnlineGamblingFastFundsDomesticIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("octOnlineGamblingFastFundsDomesticIndicator").matches() ? "[REDACTED]" : toIndentedString(octOnlineGamblingFastFundsDomesticIndicator)).append("\n");
     if (octOnlineGamblingFastFundsCrossBorderIndicator != null) sb.append("    octOnlineGamblingFastFundsCrossBorderIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("octOnlineGamblingFastFundsCrossBorderIndicator").matches() ? "[REDACTED]" : toIndentedString(octOnlineGamblingFastFundsCrossBorderIndicator)).append("\n");
     if (serviceProcessingType != null) sb.append("    serviceProcessingType: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceProcessingType").matches() ? "[REDACTED]" : toIndentedString(serviceProcessingType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -472,6 +477,7 @@ public class PtsV2PayoutsPost201ResponseIssuerInformation {
     if (octOnlineGamblingFastFundsDomesticIndicator != null) sb.append("    octOnlineGamblingFastFundsDomesticIndicator: ").append(toIndentedString(octOnlineGamblingFastFundsDomesticIndicator)).append("\n");
     if (octOnlineGamblingFastFundsCrossBorderIndicator != null) sb.append("    octOnlineGamblingFastFundsCrossBorderIndicator: ").append(toIndentedString(octOnlineGamblingFastFundsCrossBorderIndicator)).append("\n");
     if (serviceProcessingType != null) sb.append("    serviceProcessingType: ").append(toIndentedString(serviceProcessingType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

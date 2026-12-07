@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * These details are only returned when the invoice event is &#x60;payment&#x60;.
  */
 @ApiModel(description = "These details are only returned when the invoice event is `payment`.")
 
-public class InvoicingV2InvoicesGet200ResponseTransactionDetails {
+public class InvoicingV2InvoicesGet200ResponseTransactionDetails extends ModelExtensions {
   @SerializedName("transactionId")
   private String transactionId = null;
 
@@ -83,12 +84,15 @@ public class InvoicingV2InvoicesGet200ResponseTransactionDetails {
     }
     InvoicingV2InvoicesGet200ResponseTransactionDetails invoicingV2InvoicesGet200ResponseTransactionDetails = (InvoicingV2InvoicesGet200ResponseTransactionDetails) o;
     return Objects.equals(this.transactionId, invoicingV2InvoicesGet200ResponseTransactionDetails.transactionId) &&
-        Objects.equals(this.amount, invoicingV2InvoicesGet200ResponseTransactionDetails.amount);
+        Objects.equals(this.amount, invoicingV2InvoicesGet200ResponseTransactionDetails.amount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, amount);
+    int hashCode = Objects.hash(transactionId, amount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class InvoicingV2InvoicesGet200ResponseTransactionDetails {
     
     if (transactionId != null) sb.append("    transactionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionId").matches() ? "[REDACTED]" : toIndentedString(transactionId)).append("\n");
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class InvoicingV2InvoicesGet200ResponseTransactionDetails {
     
     if (transactionId != null) sb.append("    transactionId: ").append(toIndentedString(transactionId)).append("\n");
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

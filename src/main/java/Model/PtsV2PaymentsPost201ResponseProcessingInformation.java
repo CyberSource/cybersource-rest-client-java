@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessingInformation
  */
 
-public class PtsV2PaymentsPost201ResponseProcessingInformation {
+public class PtsV2PaymentsPost201ResponseProcessingInformation extends ModelExtensions {
   @SerializedName("bankTransferOptions")
   private PtsV2PaymentsPost201ResponseProcessingInformationBankTransferOptions bankTransferOptions = null;
 
@@ -196,12 +197,15 @@ public class PtsV2PaymentsPost201ResponseProcessingInformation {
         Objects.equals(this.digitalServiceIndicator, ptsV2PaymentsPost201ResponseProcessingInformation.digitalServiceIndicator) &&
         Objects.equals(this.captureOptions, ptsV2PaymentsPost201ResponseProcessingInformation.captureOptions) &&
         Objects.equals(this.authorizationOptions, ptsV2PaymentsPost201ResponseProcessingInformation.authorizationOptions) &&
-        Objects.equals(this.purchaseOptions, ptsV2PaymentsPost201ResponseProcessingInformation.purchaseOptions);
+        Objects.equals(this.purchaseOptions, ptsV2PaymentsPost201ResponseProcessingInformation.purchaseOptions) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bankTransferOptions, paymentSolution, enhancedDataEnabled, digitalServiceIndicator, captureOptions, authorizationOptions, purchaseOptions);
+    int hashCode = Objects.hash(bankTransferOptions, paymentSolution, enhancedDataEnabled, digitalServiceIndicator, captureOptions, authorizationOptions, purchaseOptions);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -235,6 +239,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformation {
     if (captureOptions != null) sb.append("    captureOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("captureOptions").matches() ? "[REDACTED]" : toIndentedString(captureOptions)).append("\n");
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("authorizationOptions").matches() ? "[REDACTED]" : toIndentedString(authorizationOptions)).append("\n");
     if (purchaseOptions != null) sb.append("    purchaseOptions: ").append(SENSITIVE_FIELD_PATTERN.matcher("purchaseOptions").matches() ? "[REDACTED]" : toIndentedString(purchaseOptions)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -260,6 +265,7 @@ public class PtsV2PaymentsPost201ResponseProcessingInformation {
     if (captureOptions != null) sb.append("    captureOptions: ").append(toIndentedString(captureOptions)).append("\n");
     if (authorizationOptions != null) sb.append("    authorizationOptions: ").append(toIndentedString(authorizationOptions)).append("\n");
     if (purchaseOptions != null) sb.append("    purchaseOptions: ").append(toIndentedString(purchaseOptions)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

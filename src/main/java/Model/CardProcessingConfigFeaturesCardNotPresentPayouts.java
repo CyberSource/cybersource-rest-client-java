@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfigFeaturesCardNotPresentPayouts
  */
 
-public class CardProcessingConfigFeaturesCardNotPresentPayouts {
+public class CardProcessingConfigFeaturesCardNotPresentPayouts extends ModelExtensions {
   @SerializedName("reimbursementCode")
   private String reimbursementCode = null;
 
@@ -248,12 +249,15 @@ public class CardProcessingConfigFeaturesCardNotPresentPayouts {
         Objects.equals(this.networkOrder, cardProcessingConfigFeaturesCardNotPresentPayouts.networkOrder) &&
         Objects.equals(this.currencies, cardProcessingConfigFeaturesCardNotPresentPayouts.currencies) &&
         Objects.equals(this.merchantId, cardProcessingConfigFeaturesCardNotPresentPayouts.merchantId) &&
-        Objects.equals(this.terminalId, cardProcessingConfigFeaturesCardNotPresentPayouts.terminalId);
+        Objects.equals(this.terminalId, cardProcessingConfigFeaturesCardNotPresentPayouts.terminalId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(reimbursementCode, acquiringInstitutionId, businessApplicationId, financialInstitutionId, merchantAbaNumber, networkOrder, currencies, merchantId, terminalId);
+    int hashCode = Objects.hash(reimbursementCode, acquiringInstitutionId, businessApplicationId, financialInstitutionId, merchantAbaNumber, networkOrder, currencies, merchantId, terminalId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -289,6 +293,7 @@ public class CardProcessingConfigFeaturesCardNotPresentPayouts {
     if (currencies != null) sb.append("    currencies: ").append(SENSITIVE_FIELD_PATTERN.matcher("currencies").matches() ? "[REDACTED]" : toIndentedString(currencies)).append("\n");
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (terminalId != null) sb.append("    terminalId: ").append(SENSITIVE_FIELD_PATTERN.matcher("terminalId").matches() ? "[REDACTED]" : toIndentedString(terminalId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -316,6 +321,7 @@ public class CardProcessingConfigFeaturesCardNotPresentPayouts {
     if (currencies != null) sb.append("    currencies: ").append(toIndentedString(currencies)).append("\n");
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (terminalId != null) sb.append("    terminalId: ").append(toIndentedString(terminalId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

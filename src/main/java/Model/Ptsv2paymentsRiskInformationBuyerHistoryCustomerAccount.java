@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount
  */
 
-public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount {
+public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount extends ModelExtensions {
   @SerializedName("lastChangeDate")
   private String lastChangeDate = null;
 
@@ -305,12 +306,15 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount {
         Objects.equals(this.paymentMethodsCount, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount.paymentMethodsCount) &&
         Objects.equals(this.totalOrdersCount, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount.totalOrdersCount) &&
         Objects.equals(this.proofOfIdReceived, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount.proofOfIdReceived) &&
-        Objects.equals(this.lastEmailChangeDate, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount.lastEmailChangeDate);
+        Objects.equals(this.lastEmailChangeDate, ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount.lastEmailChangeDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(lastChangeDate, creationHistory, modificationHistory, passwordHistory, createDate, passwordChangeDate, previousLogin, previousOrder, paymentMethodsCount, totalOrdersCount, proofOfIdReceived, lastEmailChangeDate);
+    int hashCode = Objects.hash(lastChangeDate, creationHistory, modificationHistory, passwordHistory, createDate, passwordChangeDate, previousLogin, previousOrder, paymentMethodsCount, totalOrdersCount, proofOfIdReceived, lastEmailChangeDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -349,6 +353,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount {
     if (totalOrdersCount != null) sb.append("    totalOrdersCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("totalOrdersCount").matches() ? "[REDACTED]" : toIndentedString(totalOrdersCount)).append("\n");
     if (proofOfIdReceived != null) sb.append("    proofOfIdReceived: ").append(SENSITIVE_FIELD_PATTERN.matcher("proofOfIdReceived").matches() ? "[REDACTED]" : toIndentedString(proofOfIdReceived)).append("\n");
     if (lastEmailChangeDate != null) sb.append("    lastEmailChangeDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastEmailChangeDate").matches() ? "[REDACTED]" : toIndentedString(lastEmailChangeDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -379,6 +384,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount {
     if (totalOrdersCount != null) sb.append("    totalOrdersCount: ").append(toIndentedString(totalOrdersCount)).append("\n");
     if (proofOfIdReceived != null) sb.append("    proofOfIdReceived: ").append(toIndentedString(proofOfIdReceived)).append("\n");
     if (lastEmailChangeDate != null) sb.append("    lastEmailChangeDate: ").append(toIndentedString(lastEmailChangeDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

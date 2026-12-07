@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseRiskInformationRules
  */
 
-public class PtsV2PaymentsPost201ResponseRiskInformationRules {
+public class PtsV2PaymentsPost201ResponseRiskInformationRules extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -82,12 +83,15 @@ public class PtsV2PaymentsPost201ResponseRiskInformationRules {
     }
     PtsV2PaymentsPost201ResponseRiskInformationRules ptsV2PaymentsPost201ResponseRiskInformationRules = (PtsV2PaymentsPost201ResponseRiskInformationRules) o;
     return Objects.equals(this.name, ptsV2PaymentsPost201ResponseRiskInformationRules.name) &&
-        Objects.equals(this.decision, ptsV2PaymentsPost201ResponseRiskInformationRules.decision);
+        Objects.equals(this.decision, ptsV2PaymentsPost201ResponseRiskInformationRules.decision) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, decision);
+    int hashCode = Objects.hash(name, decision);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationRules {
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (decision != null) sb.append("    decision: ").append(SENSITIVE_FIELD_PATTERN.matcher("decision").matches() ? "[REDACTED]" : toIndentedString(decision)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class PtsV2PaymentsPost201ResponseRiskInformationRules {
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (decision != null) sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

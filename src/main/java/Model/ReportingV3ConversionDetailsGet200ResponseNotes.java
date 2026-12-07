@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3ConversionDetailsGet200ResponseNotes
  */
 
-public class ReportingV3ConversionDetailsGet200ResponseNotes {
+public class ReportingV3ConversionDetailsGet200ResponseNotes extends ModelExtensions {
   @SerializedName("time")
   private DateTime time = null;
 
@@ -105,12 +106,15 @@ public class ReportingV3ConversionDetailsGet200ResponseNotes {
     ReportingV3ConversionDetailsGet200ResponseNotes reportingV3ConversionDetailsGet200ResponseNotes = (ReportingV3ConversionDetailsGet200ResponseNotes) o;
     return Objects.equals(this.time, reportingV3ConversionDetailsGet200ResponseNotes.time) &&
         Objects.equals(this.addedBy, reportingV3ConversionDetailsGet200ResponseNotes.addedBy) &&
-        Objects.equals(this.comments, reportingV3ConversionDetailsGet200ResponseNotes.comments);
+        Objects.equals(this.comments, reportingV3ConversionDetailsGet200ResponseNotes.comments) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(time, addedBy, comments);
+    int hashCode = Objects.hash(time, addedBy, comments);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class ReportingV3ConversionDetailsGet200ResponseNotes {
     if (time != null) sb.append("    time: ").append(SENSITIVE_FIELD_PATTERN.matcher("time").matches() ? "[REDACTED]" : toIndentedString(time)).append("\n");
     if (addedBy != null) sb.append("    addedBy: ").append(SENSITIVE_FIELD_PATTERN.matcher("addedBy").matches() ? "[REDACTED]" : toIndentedString(addedBy)).append("\n");
     if (comments != null) sb.append("    comments: ").append(SENSITIVE_FIELD_PATTERN.matcher("comments").matches() ? "[REDACTED]" : toIndentedString(comments)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class ReportingV3ConversionDetailsGet200ResponseNotes {
     if (time != null) sb.append("    time: ").append(toIndentedString(time)).append("\n");
     if (addedBy != null) sb.append("    addedBy: ").append(toIndentedString(addedBy)).append("\n");
     if (comments != null) sb.append("    comments: ").append(toIndentedString(comments)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsMerchantInformation
  */
 
-public class Ptsv2paymentsMerchantInformation {
+public class Ptsv2paymentsMerchantInformation extends ModelExtensions {
   @SerializedName("merchantDescriptor")
   private Ptsv2paymentsMerchantInformationMerchantDescriptor merchantDescriptor = null;
 
@@ -439,12 +440,15 @@ public class Ptsv2paymentsMerchantInformation {
         Objects.equals(this.partnerIdCode, ptsv2paymentsMerchantInformation.partnerIdCode) &&
         Objects.equals(this.serviceLocation, ptsv2paymentsMerchantInformation.serviceLocation) &&
         Objects.equals(this.noteToBuyer, ptsv2paymentsMerchantInformation.noteToBuyer) &&
-        Objects.equals(this.merchantName, ptsv2paymentsMerchantInformation.merchantName);
+        Objects.equals(this.merchantName, ptsv2paymentsMerchantInformation.merchantName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantDescriptor, domainName, salesOrganizationId, categoryCode, categoryCodeDomestic, taxId, vatRegistrationNumber, cardAcceptorReferenceNumber, transactionLocalDateTime, serviceFeeDescriptor, cancelUrl, successUrl, failureUrl, returnUrl, partnerIdCode, serviceLocation, noteToBuyer, merchantName);
+    int hashCode = Objects.hash(merchantDescriptor, domainName, salesOrganizationId, categoryCode, categoryCodeDomestic, taxId, vatRegistrationNumber, cardAcceptorReferenceNumber, transactionLocalDateTime, serviceFeeDescriptor, cancelUrl, successUrl, failureUrl, returnUrl, partnerIdCode, serviceLocation, noteToBuyer, merchantName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -489,6 +493,7 @@ public class Ptsv2paymentsMerchantInformation {
     if (serviceLocation != null) sb.append("    serviceLocation: ").append(SENSITIVE_FIELD_PATTERN.matcher("serviceLocation").matches() ? "[REDACTED]" : toIndentedString(serviceLocation)).append("\n");
     if (noteToBuyer != null) sb.append("    noteToBuyer: ").append(SENSITIVE_FIELD_PATTERN.matcher("noteToBuyer").matches() ? "[REDACTED]" : toIndentedString(noteToBuyer)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantName").matches() ? "[REDACTED]" : toIndentedString(merchantName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -525,6 +530,7 @@ public class Ptsv2paymentsMerchantInformation {
     if (serviceLocation != null) sb.append("    serviceLocation: ").append(toIndentedString(serviceLocation)).append("\n");
     if (noteToBuyer != null) sb.append("    noteToBuyer: ").append(toIndentedString(noteToBuyer)).append("\n");
     if (merchantName != null) sb.append("    merchantName: ").append(toIndentedString(merchantName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

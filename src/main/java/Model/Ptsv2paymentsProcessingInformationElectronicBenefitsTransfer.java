@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsProcessingInformationElectronicBenefitsTransfer
  */
 
-public class Ptsv2paymentsProcessingInformationElectronicBenefitsTransfer {
+public class Ptsv2paymentsProcessingInformationElectronicBenefitsTransfer extends ModelExtensions {
   @SerializedName("category")
   private String category = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsProcessingInformationElectronicBenefitsTransfer {
     }
     Ptsv2paymentsProcessingInformationElectronicBenefitsTransfer ptsv2paymentsProcessingInformationElectronicBenefitsTransfer = (Ptsv2paymentsProcessingInformationElectronicBenefitsTransfer) o;
     return Objects.equals(this.category, ptsv2paymentsProcessingInformationElectronicBenefitsTransfer.category) &&
-        Objects.equals(this.voucherSerialNumber, ptsv2paymentsProcessingInformationElectronicBenefitsTransfer.voucherSerialNumber);
+        Objects.equals(this.voucherSerialNumber, ptsv2paymentsProcessingInformationElectronicBenefitsTransfer.voucherSerialNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(category, voucherSerialNumber);
+    int hashCode = Objects.hash(category, voucherSerialNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsProcessingInformationElectronicBenefitsTransfer {
     
     if (category != null) sb.append("    category: ").append(SENSITIVE_FIELD_PATTERN.matcher("category").matches() ? "[REDACTED]" : toIndentedString(category)).append("\n");
     if (voucherSerialNumber != null) sb.append("    voucherSerialNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("voucherSerialNumber").matches() ? "[REDACTED]" : toIndentedString(voucherSerialNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsProcessingInformationElectronicBenefitsTransfer {
     
     if (category != null) sb.append("    category: ").append(toIndentedString(category)).append("\n");
     if (voucherSerialNumber != null) sb.append("    voucherSerialNumber: ").append(toIndentedString(voucherSerialNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

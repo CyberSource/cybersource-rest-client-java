@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentVerificationAuthentication
  */
 
-public class UnifiedriskPaymentVerificationAuthentication {
+public class UnifiedriskPaymentVerificationAuthentication extends ModelExtensions {
   @SerializedName("biometric")
   private String biometric = null;
 
@@ -150,12 +151,15 @@ public class UnifiedriskPaymentVerificationAuthentication {
         Objects.equals(this.password, unifiedriskPaymentVerificationAuthentication.password) &&
         Objects.equals(this.otp, unifiedriskPaymentVerificationAuthentication.otp) &&
         Objects.equals(this.pin, unifiedriskPaymentVerificationAuthentication.pin) &&
-        Objects.equals(this.threeDS, unifiedriskPaymentVerificationAuthentication.threeDS);
+        Objects.equals(this.threeDS, unifiedriskPaymentVerificationAuthentication.threeDS) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(biometric, password, otp, pin, threeDS);
+    int hashCode = Objects.hash(biometric, password, otp, pin, threeDS);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class UnifiedriskPaymentVerificationAuthentication {
     if (otp != null) sb.append("    otp: ").append(SENSITIVE_FIELD_PATTERN.matcher("otp").matches() ? "[REDACTED]" : toIndentedString(otp)).append("\n");
     if (pin != null) sb.append("    pin: ").append(SENSITIVE_FIELD_PATTERN.matcher("pin").matches() ? "[REDACTED]" : toIndentedString(pin)).append("\n");
     if (threeDS != null) sb.append("    threeDS: ").append(SENSITIVE_FIELD_PATTERN.matcher("threeDS").matches() ? "[REDACTED]" : toIndentedString(threeDS)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class UnifiedriskPaymentVerificationAuthentication {
     if (otp != null) sb.append("    otp: ").append(toIndentedString(otp)).append("\n");
     if (pin != null) sb.append("    pin: ").append(toIndentedString(pin)).append("\n");
     if (threeDS != null) sb.append("    threeDS: ").append(toIndentedString(threeDS)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

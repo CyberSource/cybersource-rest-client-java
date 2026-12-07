@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsRiskInformationBuyerHistory
  */
 
-public class Ptsv2paymentsRiskInformationBuyerHistory {
+public class Ptsv2paymentsRiskInformationBuyerHistory extends ModelExtensions {
   @SerializedName("customerAccount")
   private Ptsv2paymentsRiskInformationBuyerHistoryCustomerAccount customerAccount = null;
 
@@ -261,12 +262,15 @@ public class Ptsv2paymentsRiskInformationBuyerHistory {
         Objects.equals(this.paymentAccountDate, ptsv2paymentsRiskInformationBuyerHistory.paymentAccountDate) &&
         Objects.equals(this.transactionCountDay, ptsv2paymentsRiskInformationBuyerHistory.transactionCountDay) &&
         Objects.equals(this.transactionCountYear, ptsv2paymentsRiskInformationBuyerHistory.transactionCountYear) &&
-        Objects.equals(this.failedPaymentAttemptsCount, ptsv2paymentsRiskInformationBuyerHistory.failedPaymentAttemptsCount);
+        Objects.equals(this.failedPaymentAttemptsCount, ptsv2paymentsRiskInformationBuyerHistory.failedPaymentAttemptsCount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerAccount, accountHistory, accountPurchases, addCardAttempts, priorSuspiciousActivity, paymentAccountHistory, paymentAccountDate, transactionCountDay, transactionCountYear, failedPaymentAttemptsCount);
+    int hashCode = Objects.hash(customerAccount, accountHistory, accountPurchases, addCardAttempts, priorSuspiciousActivity, paymentAccountHistory, paymentAccountDate, transactionCountDay, transactionCountYear, failedPaymentAttemptsCount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -303,6 +307,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistory {
     if (transactionCountDay != null) sb.append("    transactionCountDay: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionCountDay").matches() ? "[REDACTED]" : toIndentedString(transactionCountDay)).append("\n");
     if (transactionCountYear != null) sb.append("    transactionCountYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionCountYear").matches() ? "[REDACTED]" : toIndentedString(transactionCountYear)).append("\n");
     if (failedPaymentAttemptsCount != null) sb.append("    failedPaymentAttemptsCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("failedPaymentAttemptsCount").matches() ? "[REDACTED]" : toIndentedString(failedPaymentAttemptsCount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -331,6 +336,7 @@ public class Ptsv2paymentsRiskInformationBuyerHistory {
     if (transactionCountDay != null) sb.append("    transactionCountDay: ").append(toIndentedString(transactionCountDay)).append("\n");
     if (transactionCountYear != null) sb.append("    transactionCountYear: ").append(toIndentedString(transactionCountYear)).append("\n");
     if (failedPaymentAttemptsCount != null) sb.append("    failedPaymentAttemptsCount: ").append(toIndentedString(failedPaymentAttemptsCount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

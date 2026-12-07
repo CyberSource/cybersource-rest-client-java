@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsIntegrationInformationOauth2
  */
 
-public class Boardingv1registrationsIntegrationInformationOauth2 {
+public class Boardingv1registrationsIntegrationInformationOauth2 extends ModelExtensions {
   @SerializedName("client_id")
   private String clientId = null;
 
@@ -82,12 +83,15 @@ public class Boardingv1registrationsIntegrationInformationOauth2 {
     }
     Boardingv1registrationsIntegrationInformationOauth2 boardingv1registrationsIntegrationInformationOauth2 = (Boardingv1registrationsIntegrationInformationOauth2) o;
     return Objects.equals(this.clientId, boardingv1registrationsIntegrationInformationOauth2.clientId) &&
-        Objects.equals(this.state, boardingv1registrationsIntegrationInformationOauth2.state);
+        Objects.equals(this.state, boardingv1registrationsIntegrationInformationOauth2.state) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientId, state);
+    int hashCode = Objects.hash(clientId, state);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Boardingv1registrationsIntegrationInformationOauth2 {
     
     if (clientId != null) sb.append("    clientId: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientId").matches() ? "[REDACTED]" : toIndentedString(clientId)).append("\n");
     if (state != null) sb.append("    state: ").append(SENSITIVE_FIELD_PATTERN.matcher("state").matches() ? "[REDACTED]" : toIndentedString(state)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Boardingv1registrationsIntegrationInformationOauth2 {
     
     if (clientId != null) sb.append("    clientId: ").append(toIndentedString(clientId)).append("\n");
     if (state != null) sb.append("    state: ").append(toIndentedString(state)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

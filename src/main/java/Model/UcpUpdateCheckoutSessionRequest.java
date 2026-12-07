@@ -30,13 +30,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UCP session update payload. All fields are optional — only included fields are applied.
  */
 @ApiModel(description = "UCP session update payload. All fields are optional — only included fields are applied.")
 
-public class UcpUpdateCheckoutSessionRequest {
+public class UcpUpdateCheckoutSessionRequest extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -208,12 +209,15 @@ public class UcpUpdateCheckoutSessionRequest {
         Objects.equals(this.currency, ucpUpdateCheckoutSessionRequest.currency) &&
         Objects.equals(this.payment, ucpUpdateCheckoutSessionRequest.payment) &&
         Objects.equals(this.fulfillment, ucpUpdateCheckoutSessionRequest.fulfillment) &&
-        Objects.equals(this.discounts, ucpUpdateCheckoutSessionRequest.discounts);
+        Objects.equals(this.discounts, ucpUpdateCheckoutSessionRequest.discounts) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, lineItems, buyer, currency, payment, fulfillment, discounts);
+    int hashCode = Objects.hash(id, lineItems, buyer, currency, payment, fulfillment, discounts);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -247,6 +251,7 @@ public class UcpUpdateCheckoutSessionRequest {
     if (payment != null) sb.append("    payment: ").append(SENSITIVE_FIELD_PATTERN.matcher("payment").matches() ? "[REDACTED]" : toIndentedString(payment)).append("\n");
     if (fulfillment != null) sb.append("    fulfillment: ").append(SENSITIVE_FIELD_PATTERN.matcher("fulfillment").matches() ? "[REDACTED]" : toIndentedString(fulfillment)).append("\n");
     if (discounts != null) sb.append("    discounts: ").append(SENSITIVE_FIELD_PATTERN.matcher("discounts").matches() ? "[REDACTED]" : toIndentedString(discounts)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -272,6 +277,7 @@ public class UcpUpdateCheckoutSessionRequest {
     if (payment != null) sb.append("    payment: ").append(toIndentedString(payment)).append("\n");
     if (fulfillment != null) sb.append("    fulfillment: ").append(toIndentedString(fulfillment)).append("\n");
     if (discounts != null) sb.append("    discounts: ").append(toIndentedString(discounts)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

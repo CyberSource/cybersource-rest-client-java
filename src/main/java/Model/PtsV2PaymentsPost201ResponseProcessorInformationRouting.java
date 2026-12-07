@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseProcessorInformationRouting
  */
 
-public class PtsV2PaymentsPost201ResponseProcessorInformationRouting {
+public class PtsV2PaymentsPost201ResponseProcessorInformationRouting extends ModelExtensions {
   @SerializedName("network")
   private String network = null;
 
@@ -104,12 +105,15 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationRouting {
     PtsV2PaymentsPost201ResponseProcessorInformationRouting ptsV2PaymentsPost201ResponseProcessorInformationRouting = (PtsV2PaymentsPost201ResponseProcessorInformationRouting) o;
     return Objects.equals(this.network, ptsV2PaymentsPost201ResponseProcessorInformationRouting.network) &&
         Objects.equals(this.networkName, ptsV2PaymentsPost201ResponseProcessorInformationRouting.networkName) &&
-        Objects.equals(this.customerSignatureRequired, ptsV2PaymentsPost201ResponseProcessorInformationRouting.customerSignatureRequired);
+        Objects.equals(this.customerSignatureRequired, ptsV2PaymentsPost201ResponseProcessorInformationRouting.customerSignatureRequired) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(network, networkName, customerSignatureRequired);
+    int hashCode = Objects.hash(network, networkName, customerSignatureRequired);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationRouting {
     if (network != null) sb.append("    network: ").append(SENSITIVE_FIELD_PATTERN.matcher("network").matches() ? "[REDACTED]" : toIndentedString(network)).append("\n");
     if (networkName != null) sb.append("    networkName: ").append(SENSITIVE_FIELD_PATTERN.matcher("networkName").matches() ? "[REDACTED]" : toIndentedString(networkName)).append("\n");
     if (customerSignatureRequired != null) sb.append("    customerSignatureRequired: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerSignatureRequired").matches() ? "[REDACTED]" : toIndentedString(customerSignatureRequired)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class PtsV2PaymentsPost201ResponseProcessorInformationRouting {
     if (network != null) sb.append("    network: ").append(toIndentedString(network)).append("\n");
     if (networkName != null) sb.append("    networkName: ").append(toIndentedString(networkName)).append("\n");
     if (customerSignatureRequired != null) sb.append("    customerSignatureRequired: ").append(toIndentedString(customerSignatureRequired)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

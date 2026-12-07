@@ -27,13 +27,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * string [1 .. 40] characters  The name of the Payouts processor. 
  */
 @ApiModel(description = "string [1 .. 40] characters  The name of the Payouts processor. ")
 
-public class BoardingPayoutsConfigurationsProcessors {
+public class BoardingPayoutsConfigurationsProcessors extends ModelExtensions {
   @SerializedName("enabled")
   private Boolean enabled = null;
 
@@ -559,12 +560,15 @@ public class BoardingPayoutsConfigurationsProcessors {
         Objects.equals(this.merchantDescriptor, boardingPayoutsConfigurationsProcessors.merchantDescriptor) &&
         Objects.equals(this.operatingEnvironment, boardingPayoutsConfigurationsProcessors.operatingEnvironment) &&
         Objects.equals(this.interchangeRateDesignator, boardingPayoutsConfigurationsProcessors.interchangeRateDesignator) &&
-        Objects.equals(this.partnerIdentifier, boardingPayoutsConfigurationsProcessors.partnerIdentifier);
+        Objects.equals(this.partnerIdentifier, boardingPayoutsConfigurationsProcessors.partnerIdentifier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, acquirer, currencies, countries, merchantId, terminalId, businessCategoryValidation, payoutsTransactionTypes, merchantPseudoAbaNumber, binLookupEligibilityCheck, feeProgramId, cpsAuthorizationCharacteristicsId, nationalReimbursementFee, settlementServiceId, sharingGroupCode, allowCryptoCurrencyPurchase, merchantMvv, electronicCommerceId, merchantDescriptor, operatingEnvironment, interchangeRateDesignator, partnerIdentifier);
+    int hashCode = Objects.hash(enabled, acquirer, currencies, countries, merchantId, terminalId, businessCategoryValidation, payoutsTransactionTypes, merchantPseudoAbaNumber, binLookupEligibilityCheck, feeProgramId, cpsAuthorizationCharacteristicsId, nationalReimbursementFee, settlementServiceId, sharingGroupCode, allowCryptoCurrencyPurchase, merchantMvv, electronicCommerceId, merchantDescriptor, operatingEnvironment, interchangeRateDesignator, partnerIdentifier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -613,6 +617,7 @@ public class BoardingPayoutsConfigurationsProcessors {
     if (operatingEnvironment != null) sb.append("    operatingEnvironment: ").append(SENSITIVE_FIELD_PATTERN.matcher("operatingEnvironment").matches() ? "[REDACTED]" : toIndentedString(operatingEnvironment)).append("\n");
     if (interchangeRateDesignator != null) sb.append("    interchangeRateDesignator: ").append(SENSITIVE_FIELD_PATTERN.matcher("interchangeRateDesignator").matches() ? "[REDACTED]" : toIndentedString(interchangeRateDesignator)).append("\n");
     if (partnerIdentifier != null) sb.append("    partnerIdentifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("partnerIdentifier").matches() ? "[REDACTED]" : toIndentedString(partnerIdentifier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -653,6 +658,7 @@ public class BoardingPayoutsConfigurationsProcessors {
     if (operatingEnvironment != null) sb.append("    operatingEnvironment: ").append(toIndentedString(operatingEnvironment)).append("\n");
     if (interchangeRateDesignator != null) sb.append("    interchangeRateDesignator: ").append(toIndentedString(interchangeRateDesignator)).append("\n");
     if (partnerIdentifier != null) sb.append("    partnerIdentifier: ").append(toIndentedString(partnerIdentifier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

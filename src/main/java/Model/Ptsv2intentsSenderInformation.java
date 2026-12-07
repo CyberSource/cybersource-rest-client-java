@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsSenderInformation
  */
 
-public class Ptsv2intentsSenderInformation {
+public class Ptsv2intentsSenderInformation extends ModelExtensions {
   @SerializedName("account")
   private Ptsv2intentsSenderInformationAccount account = null;
 
@@ -237,12 +238,15 @@ public class Ptsv2intentsSenderInformation {
         Objects.equals(this.countryCode, ptsv2intentsSenderInformation.countryCode) &&
         Objects.equals(this.createDate, ptsv2intentsSenderInformation.createDate) &&
         Objects.equals(this.postalCode, ptsv2intentsSenderInformation.postalCode) &&
-        Objects.equals(this.riskPopularityScore, ptsv2intentsSenderInformation.riskPopularityScore);
+        Objects.equals(this.riskPopularityScore, ptsv2intentsSenderInformation.riskPopularityScore) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(account, firstName, lastName, email, phoneNumber, countryCode, createDate, postalCode, riskPopularityScore);
+    int hashCode = Objects.hash(account, firstName, lastName, email, phoneNumber, countryCode, createDate, postalCode, riskPopularityScore);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class Ptsv2intentsSenderInformation {
     if (createDate != null) sb.append("    createDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("createDate").matches() ? "[REDACTED]" : toIndentedString(createDate)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (riskPopularityScore != null) sb.append("    riskPopularityScore: ").append(SENSITIVE_FIELD_PATTERN.matcher("riskPopularityScore").matches() ? "[REDACTED]" : toIndentedString(riskPopularityScore)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class Ptsv2intentsSenderInformation {
     if (createDate != null) sb.append("    createDate: ").append(toIndentedString(createDate)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (riskPopularityScore != null) sb.append("    riskPopularityScore: ").append(toIndentedString(riskPopularityScore)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

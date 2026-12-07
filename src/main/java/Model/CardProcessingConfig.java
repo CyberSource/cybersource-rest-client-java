@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CardProcessingConfig
  */
 
-public class CardProcessingConfig {
+public class CardProcessingConfig extends ModelExtensions {
   @SerializedName("common")
   private CardProcessingConfigCommon common = null;
 
@@ -84,12 +85,15 @@ public class CardProcessingConfig {
     }
     CardProcessingConfig cardProcessingConfig = (CardProcessingConfig) o;
     return Objects.equals(this.common, cardProcessingConfig.common) &&
-        Objects.equals(this.features, cardProcessingConfig.features);
+        Objects.equals(this.features, cardProcessingConfig.features) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(common, features);
+    int hashCode = Objects.hash(common, features);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class CardProcessingConfig {
     
     if (common != null) sb.append("    common: ").append(SENSITIVE_FIELD_PATTERN.matcher("common").matches() ? "[REDACTED]" : toIndentedString(common)).append("\n");
     if (features != null) sb.append("    features: ").append(SENSITIVE_FIELD_PATTERN.matcher("features").matches() ? "[REDACTED]" : toIndentedString(features)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class CardProcessingConfig {
     
     if (common != null) sb.append("    common: ").append(toIndentedString(common)).append("\n");
     if (features != null) sb.append("    features: ").append(toIndentedString(features)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

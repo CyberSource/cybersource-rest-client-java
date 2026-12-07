@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1liststypeentriesPaymentInformationCard
  */
 
-public class Riskv1liststypeentriesPaymentInformationCard {
+public class Riskv1liststypeentriesPaymentInformationCard extends ModelExtensions {
   @SerializedName("number")
   private String number = null;
 
@@ -104,12 +105,15 @@ public class Riskv1liststypeentriesPaymentInformationCard {
     Riskv1liststypeentriesPaymentInformationCard riskv1liststypeentriesPaymentInformationCard = (Riskv1liststypeentriesPaymentInformationCard) o;
     return Objects.equals(this.number, riskv1liststypeentriesPaymentInformationCard.number) &&
         Objects.equals(this.type, riskv1liststypeentriesPaymentInformationCard.type) &&
-        Objects.equals(this.bin, riskv1liststypeentriesPaymentInformationCard.bin);
+        Objects.equals(this.bin, riskv1liststypeentriesPaymentInformationCard.bin) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, type, bin);
+    int hashCode = Objects.hash(number, type, bin);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Riskv1liststypeentriesPaymentInformationCard {
     if (number != null) sb.append("    number: ").append(SENSITIVE_FIELD_PATTERN.matcher("number").matches() ? "[REDACTED]" : toIndentedString(number)).append("\n");
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (bin != null) sb.append("    bin: ").append(SENSITIVE_FIELD_PATTERN.matcher("bin").matches() ? "[REDACTED]" : toIndentedString(bin)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Riskv1liststypeentriesPaymentInformationCard {
     if (number != null) sb.append("    number: ").append(toIndentedString(number)).append("\n");
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (bin != null) sb.append("    bin: ").append(toIndentedString(bin)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

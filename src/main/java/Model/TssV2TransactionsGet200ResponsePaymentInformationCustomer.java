@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponsePaymentInformationCustomer
  */
 
-public class TssV2TransactionsGet200ResponsePaymentInformationCustomer {
+public class TssV2TransactionsGet200ResponsePaymentInformationCustomer extends ModelExtensions {
   @SerializedName("customerId")
   private String customerId = null;
 
@@ -82,12 +83,15 @@ public class TssV2TransactionsGet200ResponsePaymentInformationCustomer {
     }
     TssV2TransactionsGet200ResponsePaymentInformationCustomer tssV2TransactionsGet200ResponsePaymentInformationCustomer = (TssV2TransactionsGet200ResponsePaymentInformationCustomer) o;
     return Objects.equals(this.customerId, tssV2TransactionsGet200ResponsePaymentInformationCustomer.customerId) &&
-        Objects.equals(this.id, tssV2TransactionsGet200ResponsePaymentInformationCustomer.id);
+        Objects.equals(this.id, tssV2TransactionsGet200ResponsePaymentInformationCustomer.id) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerId, id);
+    int hashCode = Objects.hash(customerId, id);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationCustomer {
     
     if (customerId != null) sb.append("    customerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerId").matches() ? "[REDACTED]" : toIndentedString(customerId)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TssV2TransactionsGet200ResponsePaymentInformationCustomer {
     
     if (customerId != null) sb.append("    customerId: ").append(toIndentedString(customerId)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

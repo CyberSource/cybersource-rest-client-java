@@ -27,13 +27,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * HTTP status code for client application
  */
 @ApiModel(description = "HTTP status code for client application")
 
-public class Reportingv3ReportDownloadsGet400Response {
+public class Reportingv3ReportDownloadsGet400Response extends ModelExtensions {
   @SerializedName("submitTimeUtc")
   private DateTime submitTimeUtc = null;
 
@@ -136,12 +137,15 @@ public class Reportingv3ReportDownloadsGet400Response {
     return Objects.equals(this.submitTimeUtc, reportingv3ReportDownloadsGet400Response.submitTimeUtc) &&
         Objects.equals(this.reason, reportingv3ReportDownloadsGet400Response.reason) &&
         Objects.equals(this.message, reportingv3ReportDownloadsGet400Response.message) &&
-        Objects.equals(this.details, reportingv3ReportDownloadsGet400Response.details);
+        Objects.equals(this.details, reportingv3ReportDownloadsGet400Response.details) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(submitTimeUtc, reason, message, details);
+    int hashCode = Objects.hash(submitTimeUtc, reason, message, details);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -172,6 +176,7 @@ public class Reportingv3ReportDownloadsGet400Response {
     if (reason != null) sb.append("    reason: ").append(SENSITIVE_FIELD_PATTERN.matcher("reason").matches() ? "[REDACTED]" : toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(SENSITIVE_FIELD_PATTERN.matcher("message").matches() ? "[REDACTED]" : toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(SENSITIVE_FIELD_PATTERN.matcher("details").matches() ? "[REDACTED]" : toIndentedString(details)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -194,6 +199,7 @@ public class Reportingv3ReportDownloadsGet400Response {
     if (reason != null) sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     if (message != null) sb.append("    message: ").append(toIndentedString(message)).append("\n");
     if (details != null) sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

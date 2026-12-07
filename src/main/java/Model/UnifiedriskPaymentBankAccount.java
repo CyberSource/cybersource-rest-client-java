@@ -29,12 +29,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentBankAccount
  */
 
-public class UnifiedriskPaymentBankAccount {
+public class UnifiedriskPaymentBankAccount extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -492,12 +493,15 @@ public class UnifiedriskPaymentBankAccount {
         Objects.equals(this.creditLimit, unifiedriskPaymentBankAccount.creditLimit) &&
         Objects.equals(this.branchAddress, unifiedriskPaymentBankAccount.branchAddress) &&
         Objects.equals(this.subType, unifiedriskPaymentBankAccount.subType) &&
-        Objects.equals(this.accountOpenDate, unifiedriskPaymentBankAccount.accountOpenDate);
+        Objects.equals(this.accountOpenDate, unifiedriskPaymentBankAccount.accountOpenDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, number, numberFormat, routingNumber, iban, swiftCode, bankCode, checkNumber, checkImageReference, encoderId, branchId, flags, accountHolderName, addedAtCheckout, financialInstitution, balanceBefore, creditLimit, branchAddress, subType, accountOpenDate);
+    int hashCode = Objects.hash(type, number, numberFormat, routingNumber, iban, swiftCode, bankCode, checkNumber, checkImageReference, encoderId, branchId, flags, accountHolderName, addedAtCheckout, financialInstitution, balanceBefore, creditLimit, branchAddress, subType, accountOpenDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -544,6 +548,7 @@ public class UnifiedriskPaymentBankAccount {
     if (branchAddress != null) sb.append("    branchAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("branchAddress").matches() ? "[REDACTED]" : toIndentedString(branchAddress)).append("\n");
     if (subType != null) sb.append("    subType: ").append(SENSITIVE_FIELD_PATTERN.matcher("subType").matches() ? "[REDACTED]" : toIndentedString(subType)).append("\n");
     if (accountOpenDate != null) sb.append("    accountOpenDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountOpenDate").matches() ? "[REDACTED]" : toIndentedString(accountOpenDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -582,6 +587,7 @@ public class UnifiedriskPaymentBankAccount {
     if (branchAddress != null) sb.append("    branchAddress: ").append(toIndentedString(branchAddress)).append("\n");
     if (subType != null) sb.append("    subType: ").append(toIndentedString(subType)).append("\n");
     if (accountOpenDate != null) sb.append("    accountOpenDate: ").append(toIndentedString(accountOpenDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

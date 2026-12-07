@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * CreateSubscriptionResponseLinks
  */
 
-public class CreateSubscriptionResponseLinks {
+public class CreateSubscriptionResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private PtsV2PaymentsPost201ResponseLinksSelf self = null;
 
@@ -149,12 +150,15 @@ public class CreateSubscriptionResponseLinks {
         Objects.equals(this.update, createSubscriptionResponseLinks.update) &&
         Objects.equals(this.cancel, createSubscriptionResponseLinks.cancel) &&
         Objects.equals(this.suspend, createSubscriptionResponseLinks.suspend) &&
-        Objects.equals(this.activate, createSubscriptionResponseLinks.activate);
+        Objects.equals(this.activate, createSubscriptionResponseLinks.activate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, update, cancel, suspend, activate);
+    int hashCode = Objects.hash(self, update, cancel, suspend, activate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -186,6 +190,7 @@ public class CreateSubscriptionResponseLinks {
     if (cancel != null) sb.append("    cancel: ").append(SENSITIVE_FIELD_PATTERN.matcher("cancel").matches() ? "[REDACTED]" : toIndentedString(cancel)).append("\n");
     if (suspend != null) sb.append("    suspend: ").append(SENSITIVE_FIELD_PATTERN.matcher("suspend").matches() ? "[REDACTED]" : toIndentedString(suspend)).append("\n");
     if (activate != null) sb.append("    activate: ").append(SENSITIVE_FIELD_PATTERN.matcher("activate").matches() ? "[REDACTED]" : toIndentedString(activate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -209,6 +214,7 @@ public class CreateSubscriptionResponseLinks {
     if (cancel != null) sb.append("    cancel: ").append(toIndentedString(cancel)).append("\n");
     if (suspend != null) sb.append("    suspend: ").append(toIndentedString(suspend)).append("\n");
     if (activate != null) sb.append("    activate: ").append(toIndentedString(activate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,12 +27,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsOrderPost201ResponseOrderInformation
  */
 
-public class PtsV2PaymentsOrderPost201ResponseOrderInformation {
+public class PtsV2PaymentsOrderPost201ResponseOrderInformation extends ModelExtensions {
   @SerializedName("billTo")
   private PtsV2PaymentsOrderPost201ResponseOrderInformationBillTo billTo = null;
 
@@ -130,12 +131,15 @@ public class PtsV2PaymentsOrderPost201ResponseOrderInformation {
     return Objects.equals(this.billTo, ptsV2PaymentsOrderPost201ResponseOrderInformation.billTo) &&
         Objects.equals(this.shipTo, ptsV2PaymentsOrderPost201ResponseOrderInformation.shipTo) &&
         Objects.equals(this.amountDetails, ptsV2PaymentsOrderPost201ResponseOrderInformation.amountDetails) &&
-        Objects.equals(this.shippingDetails, ptsV2PaymentsOrderPost201ResponseOrderInformation.shippingDetails);
+        Objects.equals(this.shippingDetails, ptsV2PaymentsOrderPost201ResponseOrderInformation.shippingDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(billTo, shipTo, amountDetails, shippingDetails);
+    int hashCode = Objects.hash(billTo, shipTo, amountDetails, shippingDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -166,6 +170,7 @@ public class PtsV2PaymentsOrderPost201ResponseOrderInformation {
     if (shipTo != null) sb.append("    shipTo: ").append(SENSITIVE_FIELD_PATTERN.matcher("shipTo").matches() ? "[REDACTED]" : toIndentedString(shipTo)).append("\n");
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
     if (shippingDetails != null) sb.append("    shippingDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingDetails").matches() ? "[REDACTED]" : toIndentedString(shippingDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -188,6 +193,7 @@ public class PtsV2PaymentsOrderPost201ResponseOrderInformation {
     if (shipTo != null) sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
     if (shippingDetails != null) sb.append("    shippingDetails: ").append(toIndentedString(shippingDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationLodging
  */
 
-public class Ptsv2paymentsTravelInformationLodging {
+public class Ptsv2paymentsTravelInformationLodging extends ModelExtensions {
   @SerializedName("checkInDate")
   private String checkInDate = null;
 
@@ -1065,12 +1066,15 @@ public class Ptsv2paymentsTravelInformationLodging {
         Objects.equals(this.name, ptsv2paymentsTravelInformationLodging.name) &&
         Objects.equals(this.hotelName, ptsv2paymentsTravelInformationLodging.hotelName) &&
         Objects.equals(this.checkInDateTime, ptsv2paymentsTravelInformationLodging.checkInDateTime) &&
-        Objects.equals(this.checkOutDateTime, ptsv2paymentsTravelInformationLodging.checkOutDateTime);
+        Objects.equals(this.checkOutDateTime, ptsv2paymentsTravelInformationLodging.checkOutDateTime) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(checkInDate, checkOutDate, room, smokingPreference, numberOfRooms, numberOfGuests, roomBedType, roomTaxType, roomRateType, guestName, customerServicePhoneNumber, corporateClientCode, additionalDiscountAmount, roomLocation, specialProgramCode, totalTaxAmount, prepaidCost, foodAndBeverageCost, roomTaxAmount, adjustmentAmount, phoneCost, restaurantCost, roomServiceCost, miniBarCost, laundryCost, miscellaneousCost, giftShopCost, movieCost, healthClubCost, valetParkingCost, cashDisbursementCost, nonRoomCost, businessCenterCost, loungeBarCost, transportationCost, gratuityAmount, conferenceRoomCost, audioVisualCost, banquestCost, nonRoomTaxAmount, earlyCheckOutCost, internetAccessCost, name, hotelName, checkInDateTime, checkOutDateTime);
+    int hashCode = Objects.hash(checkInDate, checkOutDate, room, smokingPreference, numberOfRooms, numberOfGuests, roomBedType, roomTaxType, roomRateType, guestName, customerServicePhoneNumber, corporateClientCode, additionalDiscountAmount, roomLocation, specialProgramCode, totalTaxAmount, prepaidCost, foodAndBeverageCost, roomTaxAmount, adjustmentAmount, phoneCost, restaurantCost, roomServiceCost, miniBarCost, laundryCost, miscellaneousCost, giftShopCost, movieCost, healthClubCost, valetParkingCost, cashDisbursementCost, nonRoomCost, businessCenterCost, loungeBarCost, transportationCost, gratuityAmount, conferenceRoomCost, audioVisualCost, banquestCost, nonRoomTaxAmount, earlyCheckOutCost, internetAccessCost, name, hotelName, checkInDateTime, checkOutDateTime);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -1143,6 +1147,7 @@ public class Ptsv2paymentsTravelInformationLodging {
     if (hotelName != null) sb.append("    hotelName: ").append(SENSITIVE_FIELD_PATTERN.matcher("hotelName").matches() ? "[REDACTED]" : toIndentedString(hotelName)).append("\n");
     if (checkInDateTime != null) sb.append("    checkInDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkInDateTime").matches() ? "[REDACTED]" : toIndentedString(checkInDateTime)).append("\n");
     if (checkOutDateTime != null) sb.append("    checkOutDateTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("checkOutDateTime").matches() ? "[REDACTED]" : toIndentedString(checkOutDateTime)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -1207,6 +1212,7 @@ public class Ptsv2paymentsTravelInformationLodging {
     if (hotelName != null) sb.append("    hotelName: ").append(toIndentedString(hotelName)).append("\n");
     if (checkInDateTime != null) sb.append("    checkInDateTime: ").append(toIndentedString(checkInDateTime)).append("\n");
     if (checkOutDateTime != null) sb.append("    checkOutDateTime: ").append(toIndentedString(checkOutDateTime)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

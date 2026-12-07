@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains shipping information not related to address.
  */
 @ApiModel(description = "Contains shipping information not related to address.")
 
-public class Riskv1decisionsOrderInformationShippingDetails {
+public class Riskv1decisionsOrderInformationShippingDetails extends ModelExtensions {
   @SerializedName("giftWrap")
   private Boolean giftWrap = null;
 
@@ -83,12 +84,15 @@ public class Riskv1decisionsOrderInformationShippingDetails {
     }
     Riskv1decisionsOrderInformationShippingDetails riskv1decisionsOrderInformationShippingDetails = (Riskv1decisionsOrderInformationShippingDetails) o;
     return Objects.equals(this.giftWrap, riskv1decisionsOrderInformationShippingDetails.giftWrap) &&
-        Objects.equals(this.shippingMethod, riskv1decisionsOrderInformationShippingDetails.shippingMethod);
+        Objects.equals(this.shippingMethod, riskv1decisionsOrderInformationShippingDetails.shippingMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(giftWrap, shippingMethod);
+    int hashCode = Objects.hash(giftWrap, shippingMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class Riskv1decisionsOrderInformationShippingDetails {
     
     if (giftWrap != null) sb.append("    giftWrap: ").append(SENSITIVE_FIELD_PATTERN.matcher("giftWrap").matches() ? "[REDACTED]" : toIndentedString(giftWrap)).append("\n");
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingMethod").matches() ? "[REDACTED]" : toIndentedString(shippingMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class Riskv1decisionsOrderInformationShippingDetails {
     
     if (giftWrap != null) sb.append("    giftWrap: ").append(toIndentedString(giftWrap)).append("\n");
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(toIndentedString(shippingMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

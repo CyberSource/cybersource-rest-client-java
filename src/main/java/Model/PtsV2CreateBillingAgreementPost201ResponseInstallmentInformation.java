@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation
  */
 
-public class PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation {
+public class PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation extends ModelExtensions {
   @SerializedName("identifier")
   private String identifier = null;
 
@@ -60,12 +61,15 @@ public class PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation {
       return false;
     }
     PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation ptsV2CreateBillingAgreementPost201ResponseInstallmentInformation = (PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation) o;
-    return Objects.equals(this.identifier, ptsV2CreateBillingAgreementPost201ResponseInstallmentInformation.identifier);
+    return Objects.equals(this.identifier, ptsV2CreateBillingAgreementPost201ResponseInstallmentInformation.identifier) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(identifier);
+    int hashCode = Objects.hash(identifier);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation {
     sb.append("class PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation {\n");
     
     if (identifier != null) sb.append("    identifier: ").append(SENSITIVE_FIELD_PATTERN.matcher("identifier").matches() ? "[REDACTED]" : toIndentedString(identifier)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation {
     sb.append("class PtsV2CreateBillingAgreementPost201ResponseInstallmentInformation {\n");
     
     if (identifier != null) sb.append("    identifier: ").append(toIndentedString(identifier)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

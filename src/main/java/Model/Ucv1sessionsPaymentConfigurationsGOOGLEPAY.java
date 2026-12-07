@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsPaymentConfigurationsGOOGLEPAY
  */
 
-public class Ucv1sessionsPaymentConfigurationsGOOGLEPAY {
+public class Ucv1sessionsPaymentConfigurationsGOOGLEPAY extends ModelExtensions {
   @SerializedName("allowedAuthMethods")
   private List<String> allowedAuthMethods = null;
 
@@ -70,12 +71,15 @@ public class Ucv1sessionsPaymentConfigurationsGOOGLEPAY {
       return false;
     }
     Ucv1sessionsPaymentConfigurationsGOOGLEPAY ucv1sessionsPaymentConfigurationsGOOGLEPAY = (Ucv1sessionsPaymentConfigurationsGOOGLEPAY) o;
-    return Objects.equals(this.allowedAuthMethods, ucv1sessionsPaymentConfigurationsGOOGLEPAY.allowedAuthMethods);
+    return Objects.equals(this.allowedAuthMethods, ucv1sessionsPaymentConfigurationsGOOGLEPAY.allowedAuthMethods) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowedAuthMethods);
+    int hashCode = Objects.hash(allowedAuthMethods);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -103,6 +107,7 @@ public class Ucv1sessionsPaymentConfigurationsGOOGLEPAY {
     sb.append("class Ucv1sessionsPaymentConfigurationsGOOGLEPAY {\n");
     
     if (allowedAuthMethods != null) sb.append("    allowedAuthMethods: ").append(SENSITIVE_FIELD_PATTERN.matcher("allowedAuthMethods").matches() ? "[REDACTED]" : toIndentedString(allowedAuthMethods)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -122,6 +127,7 @@ public class Ucv1sessionsPaymentConfigurationsGOOGLEPAY {
     sb.append("class Ucv1sessionsPaymentConfigurationsGOOGLEPAY {\n");
     
     if (allowedAuthMethods != null) sb.append("    allowedAuthMethods: ").append(toIndentedString(allowedAuthMethods)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

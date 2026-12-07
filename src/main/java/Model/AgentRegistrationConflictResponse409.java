@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Generic error response.
  */
 @ApiModel(description = "Generic error response.")
 
-public class AgentRegistrationConflictResponse409 {
+public class AgentRegistrationConflictResponse409 extends ModelExtensions {
   @SerializedName("detail")
   private String detail = null;
 
@@ -61,12 +62,15 @@ public class AgentRegistrationConflictResponse409 {
       return false;
     }
     AgentRegistrationConflictResponse409 agentRegistrationConflictResponse409 = (AgentRegistrationConflictResponse409) o;
-    return Objects.equals(this.detail, agentRegistrationConflictResponse409.detail);
+    return Objects.equals(this.detail, agentRegistrationConflictResponse409.detail) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(detail);
+    int hashCode = Objects.hash(detail);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class AgentRegistrationConflictResponse409 {
     sb.append("class AgentRegistrationConflictResponse409 {\n");
     
     if (detail != null) sb.append("    detail: ").append(SENSITIVE_FIELD_PATTERN.matcher("detail").matches() ? "[REDACTED]" : toIndentedString(detail)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class AgentRegistrationConflictResponse409 {
     sb.append("class AgentRegistrationConflictResponse409 {\n");
     
     if (detail != null) sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

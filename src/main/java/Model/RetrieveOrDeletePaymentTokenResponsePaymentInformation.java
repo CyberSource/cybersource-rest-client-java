@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RetrieveOrDeletePaymentTokenResponsePaymentInformation
  */
 
-public class RetrieveOrDeletePaymentTokenResponsePaymentInformation {
+public class RetrieveOrDeletePaymentTokenResponsePaymentInformation extends ModelExtensions {
   @SerializedName("tokenizedPaymentMethod")
   private RetrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod tokenizedPaymentMethod = null;
 
@@ -84,12 +85,15 @@ public class RetrieveOrDeletePaymentTokenResponsePaymentInformation {
     }
     RetrieveOrDeletePaymentTokenResponsePaymentInformation retrieveOrDeletePaymentTokenResponsePaymentInformation = (RetrieveOrDeletePaymentTokenResponsePaymentInformation) o;
     return Objects.equals(this.tokenizedPaymentMethod, retrieveOrDeletePaymentTokenResponsePaymentInformation.tokenizedPaymentMethod) &&
-        Objects.equals(this.eWallet, retrieveOrDeletePaymentTokenResponsePaymentInformation.eWallet);
+        Objects.equals(this.eWallet, retrieveOrDeletePaymentTokenResponsePaymentInformation.eWallet) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tokenizedPaymentMethod, eWallet);
+    int hashCode = Objects.hash(tokenizedPaymentMethod, eWallet);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class RetrieveOrDeletePaymentTokenResponsePaymentInformation {
     
     if (tokenizedPaymentMethod != null) sb.append("    tokenizedPaymentMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedPaymentMethod").matches() ? "[REDACTED]" : toIndentedString(tokenizedPaymentMethod)).append("\n");
     if (eWallet != null) sb.append("    eWallet: ").append(SENSITIVE_FIELD_PATTERN.matcher("eWallet").matches() ? "[REDACTED]" : toIndentedString(eWallet)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class RetrieveOrDeletePaymentTokenResponsePaymentInformation {
     
     if (tokenizedPaymentMethod != null) sb.append("    tokenizedPaymentMethod: ").append(toIndentedString(tokenizedPaymentMethod)).append("\n");
     if (eWallet != null) sb.append("    eWallet: ").append(toIndentedString(eWallet)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

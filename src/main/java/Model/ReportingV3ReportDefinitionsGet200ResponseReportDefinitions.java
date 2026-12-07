@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3ReportDefinitionsGet200ResponseReportDefinitions
  */
 
-public class ReportingV3ReportDefinitionsGet200ResponseReportDefinitions {
+public class ReportingV3ReportDefinitionsGet200ResponseReportDefinitions extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -203,12 +204,15 @@ public class ReportingV3ReportDefinitionsGet200ResponseReportDefinitions {
         Objects.equals(this.supportedFormats, reportingV3ReportDefinitionsGet200ResponseReportDefinitions.supportedFormats) &&
         Objects.equals(this.description, reportingV3ReportDefinitionsGet200ResponseReportDefinitions.description) &&
         Objects.equals(this.defaultSettings, reportingV3ReportDefinitionsGet200ResponseReportDefinitions.defaultSettings) &&
-        Objects.equals(this.subscriptionType, reportingV3ReportDefinitionsGet200ResponseReportDefinitions.subscriptionType);
+        Objects.equals(this.subscriptionType, reportingV3ReportDefinitionsGet200ResponseReportDefinitions.subscriptionType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, reportDefinitionId, reportDefintionName, supportedFormats, description, defaultSettings, subscriptionType);
+    int hashCode = Objects.hash(type, reportDefinitionId, reportDefintionName, supportedFormats, description, defaultSettings, subscriptionType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -242,6 +246,7 @@ public class ReportingV3ReportDefinitionsGet200ResponseReportDefinitions {
     if (description != null) sb.append("    description: ").append(SENSITIVE_FIELD_PATTERN.matcher("description").matches() ? "[REDACTED]" : toIndentedString(description)).append("\n");
     if (defaultSettings != null) sb.append("    defaultSettings: ").append(SENSITIVE_FIELD_PATTERN.matcher("defaultSettings").matches() ? "[REDACTED]" : toIndentedString(defaultSettings)).append("\n");
     if (subscriptionType != null) sb.append("    subscriptionType: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionType").matches() ? "[REDACTED]" : toIndentedString(subscriptionType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -267,6 +272,7 @@ public class ReportingV3ReportDefinitionsGet200ResponseReportDefinitions {
     if (description != null) sb.append("    description: ").append(toIndentedString(description)).append("\n");
     if (defaultSettings != null) sb.append("    defaultSettings: ").append(toIndentedString(defaultSettings)).append("\n");
     if (subscriptionType != null) sb.append("    subscriptionType: ").append(toIndentedString(subscriptionType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

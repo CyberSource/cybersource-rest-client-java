@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UpdatePlanRequest
  */
 
-public class UpdatePlanRequest {
+public class UpdatePlanRequest extends ModelExtensions {
   @SerializedName("planInformation")
   private Rbsv1plansidPlanInformation planInformation = null;
 
@@ -107,12 +108,15 @@ public class UpdatePlanRequest {
     UpdatePlanRequest updatePlanRequest = (UpdatePlanRequest) o;
     return Objects.equals(this.planInformation, updatePlanRequest.planInformation) &&
         Objects.equals(this.processingInformation, updatePlanRequest.processingInformation) &&
-        Objects.equals(this.orderInformation, updatePlanRequest.orderInformation);
+        Objects.equals(this.orderInformation, updatePlanRequest.orderInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(planInformation, processingInformation, orderInformation);
+    int hashCode = Objects.hash(planInformation, processingInformation, orderInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class UpdatePlanRequest {
     if (planInformation != null) sb.append("    planInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("planInformation").matches() ? "[REDACTED]" : toIndentedString(planInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processingInformation").matches() ? "[REDACTED]" : toIndentedString(processingInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class UpdatePlanRequest {
     if (planInformation != null) sb.append("    planInformation: ").append(toIndentedString(planInformation)).append("\n");
     if (processingInformation != null) sb.append("    processingInformation: ").append(toIndentedString(processingInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

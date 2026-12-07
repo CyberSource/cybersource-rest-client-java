@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A typed total line in an ACP session response. Amount in minor units (cents).
  */
 @ApiModel(description = "A typed total line in an ACP session response. Amount in minor units (cents).")
 
-public class CheckoutSessionResponseTotals {
+public class CheckoutSessionResponseTotals extends ModelExtensions {
   @SerializedName("type")
   private String type = null;
 
@@ -105,12 +106,15 @@ public class CheckoutSessionResponseTotals {
     CheckoutSessionResponseTotals checkoutSessionResponseTotals = (CheckoutSessionResponseTotals) o;
     return Objects.equals(this.type, checkoutSessionResponseTotals.type) &&
         Objects.equals(this.displayText, checkoutSessionResponseTotals.displayText) &&
-        Objects.equals(this.amount, checkoutSessionResponseTotals.amount);
+        Objects.equals(this.amount, checkoutSessionResponseTotals.amount) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, displayText, amount);
+    int hashCode = Objects.hash(type, displayText, amount);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class CheckoutSessionResponseTotals {
     if (type != null) sb.append("    type: ").append(SENSITIVE_FIELD_PATTERN.matcher("type").matches() ? "[REDACTED]" : toIndentedString(type)).append("\n");
     if (displayText != null) sb.append("    displayText: ").append(SENSITIVE_FIELD_PATTERN.matcher("displayText").matches() ? "[REDACTED]" : toIndentedString(displayText)).append("\n");
     if (amount != null) sb.append("    amount: ").append(SENSITIVE_FIELD_PATTERN.matcher("amount").matches() ? "[REDACTED]" : toIndentedString(amount)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class CheckoutSessionResponseTotals {
     if (type != null) sb.append("    type: ").append(toIndentedString(type)).append("\n");
     if (displayText != null) sb.append("    displayText: ").append(toIndentedString(displayText)).append("\n");
     if (amount != null) sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * All fields are optional. publicKey and algorithm must be provided together when either is updated.
  */
 @ApiModel(description = "All fields are optional. publicKey and algorithm must be provided together when either is updated.")
 
-public class UpdateAgentKeyRequest {
+public class UpdateAgentKeyRequest extends ModelExtensions {
   @SerializedName("keyName")
   private String keyName = null;
 
@@ -128,12 +129,15 @@ public class UpdateAgentKeyRequest {
     return Objects.equals(this.keyName, updateAgentKeyRequest.keyName) &&
         Objects.equals(this.publicKey, updateAgentKeyRequest.publicKey) &&
         Objects.equals(this.algorithm, updateAgentKeyRequest.algorithm) &&
-        Objects.equals(this.expirationDate, updateAgentKeyRequest.expirationDate);
+        Objects.equals(this.expirationDate, updateAgentKeyRequest.expirationDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(keyName, publicKey, algorithm, expirationDate);
+    int hashCode = Objects.hash(keyName, publicKey, algorithm, expirationDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class UpdateAgentKeyRequest {
     if (publicKey != null) sb.append("    publicKey: ").append(SENSITIVE_FIELD_PATTERN.matcher("publicKey").matches() ? "[REDACTED]" : toIndentedString(publicKey)).append("\n");
     if (algorithm != null) sb.append("    algorithm: ").append(SENSITIVE_FIELD_PATTERN.matcher("algorithm").matches() ? "[REDACTED]" : toIndentedString(algorithm)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationDate").matches() ? "[REDACTED]" : toIndentedString(expirationDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class UpdateAgentKeyRequest {
     if (publicKey != null) sb.append("    publicKey: ").append(toIndentedString(publicKey)).append("\n");
     if (algorithm != null) sb.append("    algorithm: ").append(toIndentedString(algorithm)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

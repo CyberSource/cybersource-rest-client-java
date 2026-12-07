@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VirtualTerminalGlobalPaymentSettingsPaymentInformation
  */
 
-public class VirtualTerminalGlobalPaymentSettingsPaymentInformation {
+public class VirtualTerminalGlobalPaymentSettingsPaymentInformation extends ModelExtensions {
   @SerializedName("displayCardVerificationValue")
   private List<String> displayCardVerificationValue = null;
 
@@ -350,12 +351,15 @@ public class VirtualTerminalGlobalPaymentSettingsPaymentInformation {
         Objects.equals(this.firstNameRequired, virtualTerminalGlobalPaymentSettingsPaymentInformation.firstNameRequired) &&
         Objects.equals(this.lastNameRequired, virtualTerminalGlobalPaymentSettingsPaymentInformation.lastNameRequired) &&
         Objects.equals(this.displayFirstName, virtualTerminalGlobalPaymentSettingsPaymentInformation.displayFirstName) &&
-        Objects.equals(this.displayLastName, virtualTerminalGlobalPaymentSettingsPaymentInformation.displayLastName);
+        Objects.equals(this.displayLastName, virtualTerminalGlobalPaymentSettingsPaymentInformation.displayLastName) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(displayCardVerificationValue, requireCardVerificationValue, acceptedCardTypes, displayCreditCards, displayEchecks, displayDebtIndicator, displayBillPayment, enableEchecks, displayIgnoreECheckAvsCheckbox, firstNameRequired, lastNameRequired, displayFirstName, displayLastName);
+    int hashCode = Objects.hash(displayCardVerificationValue, requireCardVerificationValue, acceptedCardTypes, displayCreditCards, displayEchecks, displayDebtIndicator, displayBillPayment, enableEchecks, displayIgnoreECheckAvsCheckbox, firstNameRequired, lastNameRequired, displayFirstName, displayLastName);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -395,6 +399,7 @@ public class VirtualTerminalGlobalPaymentSettingsPaymentInformation {
     if (lastNameRequired != null) sb.append("    lastNameRequired: ").append(SENSITIVE_FIELD_PATTERN.matcher("lastNameRequired").matches() ? "[REDACTED]" : toIndentedString(lastNameRequired)).append("\n");
     if (displayFirstName != null) sb.append("    displayFirstName: ").append(SENSITIVE_FIELD_PATTERN.matcher("displayFirstName").matches() ? "[REDACTED]" : toIndentedString(displayFirstName)).append("\n");
     if (displayLastName != null) sb.append("    displayLastName: ").append(SENSITIVE_FIELD_PATTERN.matcher("displayLastName").matches() ? "[REDACTED]" : toIndentedString(displayLastName)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -426,6 +431,7 @@ public class VirtualTerminalGlobalPaymentSettingsPaymentInformation {
     if (lastNameRequired != null) sb.append("    lastNameRequired: ").append(toIndentedString(lastNameRequired)).append("\n");
     if (displayFirstName != null) sb.append("    displayFirstName: ").append(toIndentedString(displayFirstName)).append("\n");
     if (displayLastName != null) sb.append("    displayLastName: ").append(toIndentedString(displayLastName)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

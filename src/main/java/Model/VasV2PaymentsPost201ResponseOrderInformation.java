@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VasV2PaymentsPost201ResponseOrderInformation
  */
 
-public class VasV2PaymentsPost201ResponseOrderInformation {
+public class VasV2PaymentsPost201ResponseOrderInformation extends ModelExtensions {
   @SerializedName("exemptAmount")
   private String exemptAmount = null;
 
@@ -191,12 +192,15 @@ public class VasV2PaymentsPost201ResponseOrderInformation {
         Objects.equals(this.taxAmount, vasV2PaymentsPost201ResponseOrderInformation.taxAmount) &&
         Objects.equals(this.lineItems, vasV2PaymentsPost201ResponseOrderInformation.lineItems) &&
         Objects.equals(this.taxDetails, vasV2PaymentsPost201ResponseOrderInformation.taxDetails) &&
-        Objects.equals(this.amountDetails, vasV2PaymentsPost201ResponseOrderInformation.amountDetails);
+        Objects.equals(this.amountDetails, vasV2PaymentsPost201ResponseOrderInformation.amountDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(exemptAmount, taxableAmount, taxAmount, lineItems, taxDetails, amountDetails);
+    int hashCode = Objects.hash(exemptAmount, taxableAmount, taxAmount, lineItems, taxDetails, amountDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -229,6 +233,7 @@ public class VasV2PaymentsPost201ResponseOrderInformation {
     if (lineItems != null) sb.append("    lineItems: ").append(SENSITIVE_FIELD_PATTERN.matcher("lineItems").matches() ? "[REDACTED]" : toIndentedString(lineItems)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxDetails").matches() ? "[REDACTED]" : toIndentedString(taxDetails)).append("\n");
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -253,6 +258,7 @@ public class VasV2PaymentsPost201ResponseOrderInformation {
     if (lineItems != null) sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
     if (taxDetails != null) sb.append("    taxDetails: ").append(toIndentedString(taxDetails)).append("\n");
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -31,7 +31,7 @@ import java.io.InputStream;
 
 import Model.CreateOfferResponse;
 import Model.GetOfferResponse;
-import Model.InlineResponse4006;
+import Model.InlineResponse4005;
 import Model.InlineResponse5022;
 import Model.OfferRequest;
 

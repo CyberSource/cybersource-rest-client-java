@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataProcessingInformationBankTransferOptions
  */
 
-public class Ucv1sessionsDataProcessingInformationBankTransferOptions {
+public class Ucv1sessionsDataProcessingInformationBankTransferOptions extends ModelExtensions {
   @SerializedName("secCode")
   private String secCode = null;
 
@@ -60,12 +61,15 @@ public class Ucv1sessionsDataProcessingInformationBankTransferOptions {
       return false;
     }
     Ucv1sessionsDataProcessingInformationBankTransferOptions ucv1sessionsDataProcessingInformationBankTransferOptions = (Ucv1sessionsDataProcessingInformationBankTransferOptions) o;
-    return Objects.equals(this.secCode, ucv1sessionsDataProcessingInformationBankTransferOptions.secCode);
+    return Objects.equals(this.secCode, ucv1sessionsDataProcessingInformationBankTransferOptions.secCode) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(secCode);
+    int hashCode = Objects.hash(secCode);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ucv1sessionsDataProcessingInformationBankTransferOptions {
     sb.append("class Ucv1sessionsDataProcessingInformationBankTransferOptions {\n");
     
     if (secCode != null) sb.append("    secCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("secCode").matches() ? "[REDACTED]" : toIndentedString(secCode)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ucv1sessionsDataProcessingInformationBankTransferOptions {
     sb.append("class Ucv1sessionsDataProcessingInformationBankTransferOptions {\n");
     
     if (secCode != null) sb.append("    secCode: ").append(toIndentedString(secCode)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

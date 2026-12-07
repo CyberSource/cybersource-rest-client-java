@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Client reference information.
  */
 @ApiModel(description = "Client reference information.")
 
-public class Iccv1instructionsinstructionIdcredentialsClientReferenceInformation {
+public class Iccv1instructionsinstructionIdcredentialsClientReferenceInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -39,10 +40,10 @@ public class Iccv1instructionsinstructionIdcredentialsClientReferenceInformation
   }
 
    /**
-   * A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
+   * (Required) A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
    * @return code
   **/
-  @ApiModelProperty(required = true, value = "A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. ")
+  @ApiModelProperty(required = true, value = "(Required) A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. ")
   public String getCode() {
     return code;
   }
@@ -61,12 +62,15 @@ public class Iccv1instructionsinstructionIdcredentialsClientReferenceInformation
       return false;
     }
     Iccv1instructionsinstructionIdcredentialsClientReferenceInformation iccv1instructionsinstructionIdcredentialsClientReferenceInformation = (Iccv1instructionsinstructionIdcredentialsClientReferenceInformation) o;
-    return Objects.equals(this.code, iccv1instructionsinstructionIdcredentialsClientReferenceInformation.code);
+    return Objects.equals(this.code, iccv1instructionsinstructionIdcredentialsClientReferenceInformation.code) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code);
+    int hashCode = Objects.hash(code);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Iccv1instructionsinstructionIdcredentialsClientReferenceInformation
     sb.append("class Iccv1instructionsinstructionIdcredentialsClientReferenceInformation {\n");
     
     if (code != null) sb.append("    code: ").append(SENSITIVE_FIELD_PATTERN.matcher("code").matches() ? "[REDACTED]" : toIndentedString(code)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Iccv1instructionsinstructionIdcredentialsClientReferenceInformation
     sb.append("class Iccv1instructionsinstructionIdcredentialsClientReferenceInformation {\n");
     
     if (code != null) sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

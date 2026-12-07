@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2ModifyBillingAgreementPost201ResponseLinks
  */
 
-public class PtsV2ModifyBillingAgreementPost201ResponseLinks {
+public class PtsV2ModifyBillingAgreementPost201ResponseLinks extends ModelExtensions {
   @SerializedName("self")
   private PtsV2PaymentsPost201ResponseLinksSelf self = null;
 
@@ -83,12 +84,15 @@ public class PtsV2ModifyBillingAgreementPost201ResponseLinks {
     }
     PtsV2ModifyBillingAgreementPost201ResponseLinks ptsV2ModifyBillingAgreementPost201ResponseLinks = (PtsV2ModifyBillingAgreementPost201ResponseLinks) o;
     return Objects.equals(this.self, ptsV2ModifyBillingAgreementPost201ResponseLinks.self) &&
-        Objects.equals(this.status, ptsV2ModifyBillingAgreementPost201ResponseLinks.status);
+        Objects.equals(this.status, ptsV2ModifyBillingAgreementPost201ResponseLinks.status) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(self, status);
+    int hashCode = Objects.hash(self, status);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponseLinks {
     
     if (self != null) sb.append("    self: ").append(SENSITIVE_FIELD_PATTERN.matcher("self").matches() ? "[REDACTED]" : toIndentedString(self)).append("\n");
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class PtsV2ModifyBillingAgreementPost201ResponseLinks {
     
     if (self != null) sb.append("    self: ").append(toIndentedString(self)).append("\n");
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

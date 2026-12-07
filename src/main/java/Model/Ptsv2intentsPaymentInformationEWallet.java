@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2intentsPaymentInformationEWallet
  */
 
-public class Ptsv2intentsPaymentInformationEWallet {
+public class Ptsv2intentsPaymentInformationEWallet extends ModelExtensions {
   @SerializedName("accountId")
   private String accountId = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2intentsPaymentInformationEWallet {
       return false;
     }
     Ptsv2intentsPaymentInformationEWallet ptsv2intentsPaymentInformationEWallet = (Ptsv2intentsPaymentInformationEWallet) o;
-    return Objects.equals(this.accountId, ptsv2intentsPaymentInformationEWallet.accountId);
+    return Objects.equals(this.accountId, ptsv2intentsPaymentInformationEWallet.accountId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId);
+    int hashCode = Objects.hash(accountId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2intentsPaymentInformationEWallet {
     sb.append("class Ptsv2intentsPaymentInformationEWallet {\n");
     
     if (accountId != null) sb.append("    accountId: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountId").matches() ? "[REDACTED]" : toIndentedString(accountId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2intentsPaymentInformationEWallet {
     sb.append("class Ptsv2intentsPaymentInformationEWallet {\n");
     
     if (accountId != null) sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

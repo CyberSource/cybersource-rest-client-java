@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * BoardingPayoutsConfigurationsAcquirer
  */
 
-public class BoardingPayoutsConfigurationsAcquirer {
+public class BoardingPayoutsConfigurationsAcquirer extends ModelExtensions {
   @SerializedName("acquiringId")
   private String acquiringId = null;
 
@@ -82,12 +83,15 @@ public class BoardingPayoutsConfigurationsAcquirer {
     }
     BoardingPayoutsConfigurationsAcquirer boardingPayoutsConfigurationsAcquirer = (BoardingPayoutsConfigurationsAcquirer) o;
     return Objects.equals(this.acquiringId, boardingPayoutsConfigurationsAcquirer.acquiringId) &&
-        Objects.equals(this.country, boardingPayoutsConfigurationsAcquirer.country);
+        Objects.equals(this.country, boardingPayoutsConfigurationsAcquirer.country) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquiringId, country);
+    int hashCode = Objects.hash(acquiringId, country);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class BoardingPayoutsConfigurationsAcquirer {
     
     if (acquiringId != null) sb.append("    acquiringId: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquiringId").matches() ? "[REDACTED]" : toIndentedString(acquiringId)).append("\n");
     if (country != null) sb.append("    country: ").append(SENSITIVE_FIELD_PATTERN.matcher("country").matches() ? "[REDACTED]" : toIndentedString(country)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class BoardingPayoutsConfigurationsAcquirer {
     
     if (acquiringId != null) sb.append("    acquiringId: ").append(toIndentedString(acquiringId)).append("\n");
     if (country != null) sb.append("    country: ").append(toIndentedString(country)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * *NEW* Name of the payment processor. Example - \&quot;wellsfargoach\&quot;
  */
 @ApiModel(description = "*NEW* Name of the payment processor. Example - \"wellsfargoach\"")
 
-public class ECheckConfigFeaturesAccountValidationServiceProcessors {
+public class ECheckConfigFeaturesAccountValidationServiceProcessors extends ModelExtensions {
   @SerializedName("avsAccountOwnershipService")
   private Boolean avsAccountOwnershipService = null;
 
@@ -237,12 +238,15 @@ public class ECheckConfigFeaturesAccountValidationServiceProcessors {
         Objects.equals(this.enableAvs, echeckConfigFeaturesAccountValidationServiceProcessors.enableAvs) &&
         Objects.equals(this.avsEntityId, echeckConfigFeaturesAccountValidationServiceProcessors.avsEntityId) &&
         Objects.equals(this.avsResultMode, echeckConfigFeaturesAccountValidationServiceProcessors.avsResultMode) &&
-        Objects.equals(this.enableAvsTokenCreation, echeckConfigFeaturesAccountValidationServiceProcessors.enableAvsTokenCreation);
+        Objects.equals(this.enableAvsTokenCreation, echeckConfigFeaturesAccountValidationServiceProcessors.enableAvsTokenCreation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(avsAccountOwnershipService, avsAccountStatusService, avsSignedAgreement, avsCalculatedResponseBehavior, avsAdditionalId, enableAvs, avsEntityId, avsResultMode, enableAvsTokenCreation);
+    int hashCode = Objects.hash(avsAccountOwnershipService, avsAccountStatusService, avsSignedAgreement, avsCalculatedResponseBehavior, avsAdditionalId, enableAvs, avsEntityId, avsResultMode, enableAvsTokenCreation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class ECheckConfigFeaturesAccountValidationServiceProcessors {
     if (avsEntityId != null) sb.append("    avsEntityId: ").append(SENSITIVE_FIELD_PATTERN.matcher("avsEntityId").matches() ? "[REDACTED]" : toIndentedString(avsEntityId)).append("\n");
     if (avsResultMode != null) sb.append("    avsResultMode: ").append(SENSITIVE_FIELD_PATTERN.matcher("avsResultMode").matches() ? "[REDACTED]" : toIndentedString(avsResultMode)).append("\n");
     if (enableAvsTokenCreation != null) sb.append("    enableAvsTokenCreation: ").append(SENSITIVE_FIELD_PATTERN.matcher("enableAvsTokenCreation").matches() ? "[REDACTED]" : toIndentedString(enableAvsTokenCreation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class ECheckConfigFeaturesAccountValidationServiceProcessors {
     if (avsEntityId != null) sb.append("    avsEntityId: ").append(toIndentedString(avsEntityId)).append("\n");
     if (avsResultMode != null) sb.append("    avsResultMode: ").append(toIndentedString(avsResultMode)).append("\n");
     if (enableAvsTokenCreation != null) sb.append("    enableAvsTokenCreation: ").append(toIndentedString(enableAvsTokenCreation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

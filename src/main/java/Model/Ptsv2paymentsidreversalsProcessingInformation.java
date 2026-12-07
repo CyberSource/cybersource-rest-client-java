@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidreversalsProcessingInformation
  */
 
-public class Ptsv2paymentsidreversalsProcessingInformation {
+public class Ptsv2paymentsidreversalsProcessingInformation extends ModelExtensions {
   @SerializedName("paymentSolution")
   private String paymentSolution = null;
 
@@ -225,12 +226,15 @@ public class Ptsv2paymentsidreversalsProcessingInformation {
         Objects.equals(this.visaCheckoutId, ptsv2paymentsidreversalsProcessingInformation.visaCheckoutId) &&
         Objects.equals(this.issuer, ptsv2paymentsidreversalsProcessingInformation.issuer) &&
         Objects.equals(this.actionList, ptsv2paymentsidreversalsProcessingInformation.actionList) &&
-        Objects.equals(this.transactionTypeIndicator, ptsv2paymentsidreversalsProcessingInformation.transactionTypeIndicator);
+        Objects.equals(this.transactionTypeIndicator, ptsv2paymentsidreversalsProcessingInformation.transactionTypeIndicator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentSolution, reconciliationId, linkId, reportGroup, visaCheckoutId, issuer, actionList, transactionTypeIndicator);
+    int hashCode = Objects.hash(paymentSolution, reconciliationId, linkId, reportGroup, visaCheckoutId, issuer, actionList, transactionTypeIndicator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -265,6 +269,7 @@ public class Ptsv2paymentsidreversalsProcessingInformation {
     if (issuer != null) sb.append("    issuer: ").append(SENSITIVE_FIELD_PATTERN.matcher("issuer").matches() ? "[REDACTED]" : toIndentedString(issuer)).append("\n");
     if (actionList != null) sb.append("    actionList: ").append(SENSITIVE_FIELD_PATTERN.matcher("actionList").matches() ? "[REDACTED]" : toIndentedString(actionList)).append("\n");
     if (transactionTypeIndicator != null) sb.append("    transactionTypeIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("transactionTypeIndicator").matches() ? "[REDACTED]" : toIndentedString(transactionTypeIndicator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -291,6 +296,7 @@ public class Ptsv2paymentsidreversalsProcessingInformation {
     if (issuer != null) sb.append("    issuer: ").append(toIndentedString(issuer)).append("\n");
     if (actionList != null) sb.append("    actionList: ").append(toIndentedString(actionList)).append("\n");
     if (transactionTypeIndicator != null) sb.append("    transactionTypeIndicator: ").append(toIndentedString(transactionTypeIndicator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

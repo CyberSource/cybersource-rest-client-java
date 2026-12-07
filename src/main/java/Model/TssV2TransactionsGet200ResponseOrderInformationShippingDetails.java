@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseOrderInformationShippingDetails
  */
 
-public class TssV2TransactionsGet200ResponseOrderInformationShippingDetails {
+public class TssV2TransactionsGet200ResponseOrderInformationShippingDetails extends ModelExtensions {
   @SerializedName("giftWrap")
   private Boolean giftWrap = null;
 
@@ -82,12 +83,15 @@ public class TssV2TransactionsGet200ResponseOrderInformationShippingDetails {
     }
     TssV2TransactionsGet200ResponseOrderInformationShippingDetails tssV2TransactionsGet200ResponseOrderInformationShippingDetails = (TssV2TransactionsGet200ResponseOrderInformationShippingDetails) o;
     return Objects.equals(this.giftWrap, tssV2TransactionsGet200ResponseOrderInformationShippingDetails.giftWrap) &&
-        Objects.equals(this.shippingMethod, tssV2TransactionsGet200ResponseOrderInformationShippingDetails.shippingMethod);
+        Objects.equals(this.shippingMethod, tssV2TransactionsGet200ResponseOrderInformationShippingDetails.shippingMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(giftWrap, shippingMethod);
+    int hashCode = Objects.hash(giftWrap, shippingMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class TssV2TransactionsGet200ResponseOrderInformationShippingDetails {
     
     if (giftWrap != null) sb.append("    giftWrap: ").append(SENSITIVE_FIELD_PATTERN.matcher("giftWrap").matches() ? "[REDACTED]" : toIndentedString(giftWrap)).append("\n");
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("shippingMethod").matches() ? "[REDACTED]" : toIndentedString(shippingMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class TssV2TransactionsGet200ResponseOrderInformationShippingDetails {
     
     if (giftWrap != null) sb.append("    giftWrap: ").append(toIndentedString(giftWrap)).append("\n");
     if (shippingMethod != null) sb.append("    shippingMethod: ").append(toIndentedString(shippingMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

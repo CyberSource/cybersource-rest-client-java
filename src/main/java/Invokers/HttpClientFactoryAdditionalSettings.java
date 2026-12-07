@@ -2,7 +2,6 @@ package Invokers;
 
 import okhttp3.Authenticator;
 import okhttp3.logging.HttpLoggingInterceptor;
-import utilities.listeners.NetworkEventListener;
 
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.SSLSocketFactory;
@@ -15,7 +14,6 @@ public class HttpClientFactoryAdditionalSettings {
     private X509TrustManager customX509TrustManager;
     private HostnameVerifier customHostnameVerifier;
     private Boolean customRetryOnConnectionFailure;
-    private NetworkEventListener customNetworkEventListener;
     private Proxy customProxy;
     private Authenticator customProxyAuthenticator;
 
@@ -59,14 +57,6 @@ public class HttpClientFactoryAdditionalSettings {
         this.customRetryOnConnectionFailure = customRetryOnConnectionFailure;
     }
 
-    public NetworkEventListener getCustomNetworkEventListener() {
-        return customNetworkEventListener;
-    }
-
-    public void setCustomNetworkEventListener(NetworkEventListener customNetworkEventListener) {
-        this.customNetworkEventListener = customNetworkEventListener;
-    }
-
     public Proxy getCustomProxy() {
         return customProxy;
     }
@@ -94,7 +84,6 @@ public class HttpClientFactoryAdditionalSettings {
         copy.customX509TrustManager = this.customX509TrustManager;
         copy.customHostnameVerifier = this.customHostnameVerifier;
         copy.customRetryOnConnectionFailure = this.customRetryOnConnectionFailure;
-        copy.customNetworkEventListener = this.customNetworkEventListener;
         copy.customProxy = this.customProxy;
         copy.customProxyAuthenticator = this.customProxyAuthenticator;
         return copy;

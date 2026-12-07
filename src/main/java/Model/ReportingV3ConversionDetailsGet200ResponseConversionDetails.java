@@ -27,12 +27,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * ReportingV3ConversionDetailsGet200ResponseConversionDetails
  */
 
-public class ReportingV3ConversionDetailsGet200ResponseConversionDetails {
+public class ReportingV3ConversionDetailsGet200ResponseConversionDetails extends ModelExtensions {
   @SerializedName("merchantReferenceNumber")
   private String merchantReferenceNumber = null;
 
@@ -270,12 +271,15 @@ public class ReportingV3ConversionDetailsGet200ResponseConversionDetails {
         Objects.equals(this.reviewerComments, reportingV3ConversionDetailsGet200ResponseConversionDetails.reviewerComments) &&
         Objects.equals(this.queue, reportingV3ConversionDetailsGet200ResponseConversionDetails.queue) &&
         Objects.equals(this.profile, reportingV3ConversionDetailsGet200ResponseConversionDetails.profile) &&
-        Objects.equals(this.notes, reportingV3ConversionDetailsGet200ResponseConversionDetails.notes);
+        Objects.equals(this.notes, reportingV3ConversionDetailsGet200ResponseConversionDetails.notes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantReferenceNumber, conversionTime, requestId, originalDecision, newDecision, reviewer, reviewerComments, queue, profile, notes);
+    int hashCode = Objects.hash(merchantReferenceNumber, conversionTime, requestId, originalDecision, newDecision, reviewer, reviewerComments, queue, profile, notes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -312,6 +316,7 @@ public class ReportingV3ConversionDetailsGet200ResponseConversionDetails {
     if (queue != null) sb.append("    queue: ").append(SENSITIVE_FIELD_PATTERN.matcher("queue").matches() ? "[REDACTED]" : toIndentedString(queue)).append("\n");
     if (profile != null) sb.append("    profile: ").append(SENSITIVE_FIELD_PATTERN.matcher("profile").matches() ? "[REDACTED]" : toIndentedString(profile)).append("\n");
     if (notes != null) sb.append("    notes: ").append(SENSITIVE_FIELD_PATTERN.matcher("notes").matches() ? "[REDACTED]" : toIndentedString(notes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -340,6 +345,7 @@ public class ReportingV3ConversionDetailsGet200ResponseConversionDetails {
     if (queue != null) sb.append("    queue: ").append(toIndentedString(queue)).append("\n");
     if (profile != null) sb.append("    profile: ").append(toIndentedString(profile)).append("\n");
     if (notes != null) sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

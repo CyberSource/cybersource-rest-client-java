@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationDeviceInformation
  */
 
-public class UnderwritingConfigurationDeviceInformation {
+public class UnderwritingConfigurationDeviceInformation extends ModelExtensions {
   @SerializedName("ipAddress")
   private String ipAddress = null;
 
@@ -104,12 +105,15 @@ public class UnderwritingConfigurationDeviceInformation {
     UnderwritingConfigurationDeviceInformation underwritingConfigurationDeviceInformation = (UnderwritingConfigurationDeviceInformation) o;
     return Objects.equals(this.ipAddress, underwritingConfigurationDeviceInformation.ipAddress) &&
         Objects.equals(this.fingerprintSessionId, underwritingConfigurationDeviceInformation.fingerprintSessionId) &&
-        Objects.equals(this.userAgent, underwritingConfigurationDeviceInformation.userAgent);
+        Objects.equals(this.userAgent, underwritingConfigurationDeviceInformation.userAgent) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipAddress, fingerprintSessionId, userAgent);
+    int hashCode = Objects.hash(ipAddress, fingerprintSessionId, userAgent);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class UnderwritingConfigurationDeviceInformation {
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
     if (fingerprintSessionId != null) sb.append("    fingerprintSessionId: ").append(SENSITIVE_FIELD_PATTERN.matcher("fingerprintSessionId").matches() ? "[REDACTED]" : toIndentedString(fingerprintSessionId)).append("\n");
     if (userAgent != null) sb.append("    userAgent: ").append(SENSITIVE_FIELD_PATTERN.matcher("userAgent").matches() ? "[REDACTED]" : toIndentedString(userAgent)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class UnderwritingConfigurationDeviceInformation {
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     if (fingerprintSessionId != null) sb.append("    fingerprintSessionId: ").append(toIndentedString(fingerprintSessionId)).append("\n");
     if (userAgent != null) sb.append("    userAgent: ").append(toIndentedString(userAgent)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

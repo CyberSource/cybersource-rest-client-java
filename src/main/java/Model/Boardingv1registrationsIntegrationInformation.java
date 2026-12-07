@@ -28,12 +28,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Boardingv1registrationsIntegrationInformation
  */
 
-public class Boardingv1registrationsIntegrationInformation {
+public class Boardingv1registrationsIntegrationInformation extends ModelExtensions {
   @SerializedName("oauth2")
   private List<Boardingv1registrationsIntegrationInformationOauth2> oauth2 = null;
 
@@ -125,12 +126,15 @@ public class Boardingv1registrationsIntegrationInformation {
     Boardingv1registrationsIntegrationInformation boardingv1registrationsIntegrationInformation = (Boardingv1registrationsIntegrationInformation) o;
     return Objects.equals(this.oauth2, boardingv1registrationsIntegrationInformation.oauth2) &&
         Objects.equals(this.tenantConfigurations, boardingv1registrationsIntegrationInformation.tenantConfigurations) &&
-        Objects.equals(this.msd, boardingv1registrationsIntegrationInformation.msd);
+        Objects.equals(this.msd, boardingv1registrationsIntegrationInformation.msd) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(oauth2, tenantConfigurations, msd);
+    int hashCode = Objects.hash(oauth2, tenantConfigurations, msd);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -160,6 +164,7 @@ public class Boardingv1registrationsIntegrationInformation {
     if (oauth2 != null) sb.append("    oauth2: ").append(SENSITIVE_FIELD_PATTERN.matcher("oauth2").matches() ? "[REDACTED]" : toIndentedString(oauth2)).append("\n");
     if (tenantConfigurations != null) sb.append("    tenantConfigurations: ").append(SENSITIVE_FIELD_PATTERN.matcher("tenantConfigurations").matches() ? "[REDACTED]" : toIndentedString(tenantConfigurations)).append("\n");
     if (msd != null) sb.append("    msd: ").append(SENSITIVE_FIELD_PATTERN.matcher("msd").matches() ? "[REDACTED]" : toIndentedString(msd)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -181,6 +186,7 @@ public class Boardingv1registrationsIntegrationInformation {
     if (oauth2 != null) sb.append("    oauth2: ").append(toIndentedString(oauth2)).append("\n");
     if (tenantConfigurations != null) sb.append("    tenantConfigurations: ").append(toIndentedString(tenantConfigurations)).append("\n");
     if (msd != null) sb.append("    msd: ").append(toIndentedString(msd)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

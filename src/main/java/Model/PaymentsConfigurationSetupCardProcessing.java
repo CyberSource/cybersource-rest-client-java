@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsConfigurationSetupCardProcessing
  */
 
-public class PaymentsConfigurationSetupCardProcessing {
+public class PaymentsConfigurationSetupCardProcessing extends ModelExtensions {
   @SerializedName("subscriptionStatus")
   private PaymentsConfigurationSetupCardProcessingSubscriptionStatus subscriptionStatus = null;
 
@@ -84,12 +85,15 @@ public class PaymentsConfigurationSetupCardProcessing {
     }
     PaymentsConfigurationSetupCardProcessing paymentsConfigurationSetupCardProcessing = (PaymentsConfigurationSetupCardProcessing) o;
     return Objects.equals(this.subscriptionStatus, paymentsConfigurationSetupCardProcessing.subscriptionStatus) &&
-        Objects.equals(this.configurationStatus, paymentsConfigurationSetupCardProcessing.configurationStatus);
+        Objects.equals(this.configurationStatus, paymentsConfigurationSetupCardProcessing.configurationStatus) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(subscriptionStatus, configurationStatus);
+    int hashCode = Objects.hash(subscriptionStatus, configurationStatus);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -118,6 +122,7 @@ public class PaymentsConfigurationSetupCardProcessing {
     
     if (subscriptionStatus != null) sb.append("    subscriptionStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionStatus").matches() ? "[REDACTED]" : toIndentedString(subscriptionStatus)).append("\n");
     if (configurationStatus != null) sb.append("    configurationStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("configurationStatus").matches() ? "[REDACTED]" : toIndentedString(configurationStatus)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -138,6 +143,7 @@ public class PaymentsConfigurationSetupCardProcessing {
     
     if (subscriptionStatus != null) sb.append("    subscriptionStatus: ").append(toIndentedString(subscriptionStatus)).append("\n");
     if (configurationStatus != null) sb.append("    configurationStatus: ").append(toIndentedString(configurationStatus)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

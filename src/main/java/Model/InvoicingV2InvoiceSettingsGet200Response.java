@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * InvoicingV2InvoiceSettingsGet200Response
  */
 
-public class InvoicingV2InvoiceSettingsGet200Response {
+public class InvoicingV2InvoiceSettingsGet200Response extends ModelExtensions {
   @SerializedName("submitTimeUtc")
   private String submitTimeUtc = null;
 
@@ -106,12 +107,15 @@ public class InvoicingV2InvoiceSettingsGet200Response {
     InvoicingV2InvoiceSettingsGet200Response invoicingV2InvoiceSettingsGet200Response = (InvoicingV2InvoiceSettingsGet200Response) o;
     return Objects.equals(this.submitTimeUtc, invoicingV2InvoiceSettingsGet200Response.submitTimeUtc) &&
         Objects.equals(this.invoiceSettingsInformation, invoicingV2InvoiceSettingsGet200Response.invoiceSettingsInformation) &&
-        Objects.equals(this.merchantInformation, invoicingV2InvoiceSettingsGet200Response.merchantInformation);
+        Objects.equals(this.merchantInformation, invoicingV2InvoiceSettingsGet200Response.merchantInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(submitTimeUtc, invoiceSettingsInformation, merchantInformation);
+    int hashCode = Objects.hash(submitTimeUtc, invoiceSettingsInformation, merchantInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -141,6 +145,7 @@ public class InvoicingV2InvoiceSettingsGet200Response {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
     if (invoiceSettingsInformation != null) sb.append("    invoiceSettingsInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("invoiceSettingsInformation").matches() ? "[REDACTED]" : toIndentedString(invoiceSettingsInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantInformation").matches() ? "[REDACTED]" : toIndentedString(merchantInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -162,6 +167,7 @@ public class InvoicingV2InvoiceSettingsGet200Response {
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
     if (invoiceSettingsInformation != null) sb.append("    invoiceSettingsInformation: ").append(toIndentedString(invoiceSettingsInformation)).append("\n");
     if (merchantInformation != null) sb.append("    merchantInformation: ").append(toIndentedString(merchantInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

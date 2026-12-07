@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * An available fulfillment method returned in the session response.
  */
 @ApiModel(description = "An available fulfillment method returned in the session response.")
 
-public class CheckoutSessionResponseFulfillmentOptions {
+public class CheckoutSessionResponseFulfillmentOptions extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -260,12 +261,15 @@ public class CheckoutSessionResponseFulfillmentOptions {
         Objects.equals(this.latestDeliveryTime, checkoutSessionResponseFulfillmentOptions.latestDeliveryTime) &&
         Objects.equals(this.subtotal, checkoutSessionResponseFulfillmentOptions.subtotal) &&
         Objects.equals(this.tax, checkoutSessionResponseFulfillmentOptions.tax) &&
-        Objects.equals(this.total, checkoutSessionResponseFulfillmentOptions.total);
+        Objects.equals(this.total, checkoutSessionResponseFulfillmentOptions.total) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, title, subtitle, carrier, earliestDeliveryTime, latestDeliveryTime, subtotal, tax, total);
+    int hashCode = Objects.hash(id, type, title, subtitle, carrier, earliestDeliveryTime, latestDeliveryTime, subtotal, tax, total);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -302,6 +306,7 @@ public class CheckoutSessionResponseFulfillmentOptions {
     if (subtotal != null) sb.append("    subtotal: ").append(SENSITIVE_FIELD_PATTERN.matcher("subtotal").matches() ? "[REDACTED]" : toIndentedString(subtotal)).append("\n");
     if (tax != null) sb.append("    tax: ").append(SENSITIVE_FIELD_PATTERN.matcher("tax").matches() ? "[REDACTED]" : toIndentedString(tax)).append("\n");
     if (total != null) sb.append("    total: ").append(SENSITIVE_FIELD_PATTERN.matcher("total").matches() ? "[REDACTED]" : toIndentedString(total)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -330,6 +335,7 @@ public class CheckoutSessionResponseFulfillmentOptions {
     if (subtotal != null) sb.append("    subtotal: ").append(toIndentedString(subtotal)).append("\n");
     if (tax != null) sb.append("    tax: ").append(toIndentedString(tax)).append("\n");
     if (total != null) sb.append("    total: ").append(toIndentedString(total)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

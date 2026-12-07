@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * AccountUpdaterConfigurationsVisa
  */
 
-public class AccountUpdaterConfigurationsVisa {
+public class AccountUpdaterConfigurationsVisa extends ModelExtensions {
   @SerializedName("merchantId")
   private String merchantId = null;
 
@@ -104,12 +105,15 @@ public class AccountUpdaterConfigurationsVisa {
     AccountUpdaterConfigurationsVisa accountUpdaterConfigurationsVisa = (AccountUpdaterConfigurationsVisa) o;
     return Objects.equals(this.merchantId, accountUpdaterConfigurationsVisa.merchantId) &&
         Objects.equals(this.segmentId, accountUpdaterConfigurationsVisa.segmentId) &&
-        Objects.equals(this.active, accountUpdaterConfigurationsVisa.active);
+        Objects.equals(this.active, accountUpdaterConfigurationsVisa.active) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantId, segmentId, active);
+    int hashCode = Objects.hash(merchantId, segmentId, active);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class AccountUpdaterConfigurationsVisa {
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (segmentId != null) sb.append("    segmentId: ").append(SENSITIVE_FIELD_PATTERN.matcher("segmentId").matches() ? "[REDACTED]" : toIndentedString(segmentId)).append("\n");
     if (active != null) sb.append("    active: ").append(SENSITIVE_FIELD_PATTERN.matcher("active").matches() ? "[REDACTED]" : toIndentedString(active)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class AccountUpdaterConfigurationsVisa {
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (segmentId != null) sb.append("    segmentId: ").append(toIndentedString(segmentId)).append("\n");
     if (active != null) sb.append("    active: ").append(toIndentedString(active)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

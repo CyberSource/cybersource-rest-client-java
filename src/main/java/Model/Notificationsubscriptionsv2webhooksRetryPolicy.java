@@ -26,13 +26,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Retry policy for the individual webhooks that are a part of your subscription. If a message fails to deliver, it will execute through this retry policy.  Automatic suspend and resume:  If you experience downtime and have &#x60;deactivateFlag &#x3D; true&#x60; any new messages will be held in a \&quot;SUSPENDED\&quot; status. When your healthCheckUrl returns healthy again, the subscription will automatically be re-enabled and your messages will be sent. We will ping your healthCheckUrl routinely using a POST call with an empty payload to check availability. If your endpoint returns an unhealthy status of !&#x3D; 200, we will check the healthCheckUrl at a more frequent rate until it is healthy again.  If you experience downtime and have &#x60;deactivateFlag &#x3D; false&#x60; and your message exhausts all retry attempts the message will go to a \&quot;FAILED\&quot; status. Support will be notified and will reach out to suggest you execute the \&quot;REPLAY\&quot; endpoint at a later date when your server is healthy.   Reference the below values for formulas and calculations related to the frequency of retries depending on algorithm and configuration. 
  */
 @ApiModel(description = "Retry policy for the individual webhooks that are a part of your subscription. If a message fails to deliver, it will execute through this retry policy.  Automatic suspend and resume:  If you experience downtime and have `deactivateFlag = true` any new messages will be held in a \"SUSPENDED\" status. When your healthCheckUrl returns healthy again, the subscription will automatically be re-enabled and your messages will be sent. We will ping your healthCheckUrl routinely using a POST call with an empty payload to check availability. If your endpoint returns an unhealthy status of != 200, we will check the healthCheckUrl at a more frequent rate until it is healthy again.  If you experience downtime and have `deactivateFlag = false` and your message exhausts all retry attempts the message will go to a \"FAILED\" status. Support will be notified and will reach out to suggest you execute the \"REPLAY\" endpoint at a later date when your server is healthy.   Reference the below values for formulas and calculations related to the frequency of retries depending on algorithm and configuration. ")
 
-public class Notificationsubscriptionsv2webhooksRetryPolicy {
+public class Notificationsubscriptionsv2webhooksRetryPolicy extends ModelExtensions {
   @SerializedName("algorithm")
   private String algorithm = "ARITHMETIC";
 
@@ -226,12 +227,15 @@ public class Notificationsubscriptionsv2webhooksRetryPolicy {
         Objects.equals(this.deactivateFlag, notificationsubscriptionsv2webhooksRetryPolicy.deactivateFlag) &&
         Objects.equals(this.repeatSequenceCount, notificationsubscriptionsv2webhooksRetryPolicy.repeatSequenceCount) &&
         Objects.equals(this.repeatSequenceWaitTime, notificationsubscriptionsv2webhooksRetryPolicy.repeatSequenceWaitTime) &&
-        Objects.equals(this.additionalAttributes, notificationsubscriptionsv2webhooksRetryPolicy.additionalAttributes);
+        Objects.equals(this.additionalAttributes, notificationsubscriptionsv2webhooksRetryPolicy.additionalAttributes) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(algorithm, firstRetry, interval, numberOfRetries, deactivateFlag, repeatSequenceCount, repeatSequenceWaitTime, additionalAttributes);
+    int hashCode = Objects.hash(algorithm, firstRetry, interval, numberOfRetries, deactivateFlag, repeatSequenceCount, repeatSequenceWaitTime, additionalAttributes);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -266,6 +270,7 @@ public class Notificationsubscriptionsv2webhooksRetryPolicy {
     if (repeatSequenceCount != null) sb.append("    repeatSequenceCount: ").append(SENSITIVE_FIELD_PATTERN.matcher("repeatSequenceCount").matches() ? "[REDACTED]" : toIndentedString(repeatSequenceCount)).append("\n");
     if (repeatSequenceWaitTime != null) sb.append("    repeatSequenceWaitTime: ").append(SENSITIVE_FIELD_PATTERN.matcher("repeatSequenceWaitTime").matches() ? "[REDACTED]" : toIndentedString(repeatSequenceWaitTime)).append("\n");
     if (additionalAttributes != null) sb.append("    additionalAttributes: ").append(SENSITIVE_FIELD_PATTERN.matcher("additionalAttributes").matches() ? "[REDACTED]" : toIndentedString(additionalAttributes)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -292,6 +297,7 @@ public class Notificationsubscriptionsv2webhooksRetryPolicy {
     if (repeatSequenceCount != null) sb.append("    repeatSequenceCount: ").append(toIndentedString(repeatSequenceCount)).append("\n");
     if (repeatSequenceWaitTime != null) sb.append("    repeatSequenceWaitTime: ").append(toIndentedString(repeatSequenceWaitTime)).append("\n");
     if (additionalAttributes != null) sb.append("    additionalAttributes: ").append(toIndentedString(additionalAttributes)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

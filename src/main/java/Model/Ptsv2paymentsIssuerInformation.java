@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsIssuerInformation
  */
 
-public class Ptsv2paymentsIssuerInformation {
+public class Ptsv2paymentsIssuerInformation extends ModelExtensions {
   @SerializedName("discretionaryData")
   private String discretionaryData = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsIssuerInformation {
       return false;
     }
     Ptsv2paymentsIssuerInformation ptsv2paymentsIssuerInformation = (Ptsv2paymentsIssuerInformation) o;
-    return Objects.equals(this.discretionaryData, ptsv2paymentsIssuerInformation.discretionaryData);
+    return Objects.equals(this.discretionaryData, ptsv2paymentsIssuerInformation.discretionaryData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(discretionaryData);
+    int hashCode = Objects.hash(discretionaryData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsIssuerInformation {
     sb.append("class Ptsv2paymentsIssuerInformation {\n");
     
     if (discretionaryData != null) sb.append("    discretionaryData: ").append(SENSITIVE_FIELD_PATTERN.matcher("discretionaryData").matches() ? "[REDACTED]" : toIndentedString(discretionaryData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsIssuerInformation {
     sb.append("class Ptsv2paymentsIssuerInformation {\n");
     
     if (discretionaryData != null) sb.append("    discretionaryData: ").append(toIndentedString(discretionaryData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

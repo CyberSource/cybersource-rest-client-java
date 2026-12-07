@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFunds201ResponsePaymentInformation
  */
 
-public class PushFunds201ResponsePaymentInformation {
+public class PushFunds201ResponsePaymentInformation extends ModelExtensions {
   @SerializedName("tokenizedCard")
   private PushFunds201ResponsePaymentInformationTokenizedCard tokenizedCard = null;
 
@@ -61,12 +62,15 @@ public class PushFunds201ResponsePaymentInformation {
       return false;
     }
     PushFunds201ResponsePaymentInformation pushFunds201ResponsePaymentInformation = (PushFunds201ResponsePaymentInformation) o;
-    return Objects.equals(this.tokenizedCard, pushFunds201ResponsePaymentInformation.tokenizedCard);
+    return Objects.equals(this.tokenizedCard, pushFunds201ResponsePaymentInformation.tokenizedCard) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tokenizedCard);
+    int hashCode = Objects.hash(tokenizedCard);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PushFunds201ResponsePaymentInformation {
     sb.append("class PushFunds201ResponsePaymentInformation {\n");
     
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenizedCard").matches() ? "[REDACTED]" : toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PushFunds201ResponsePaymentInformation {
     sb.append("class PushFunds201ResponsePaymentInformation {\n");
     
     if (tokenizedCard != null) sb.append("    tokenizedCard: ").append(toIndentedString(tokenizedCard)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

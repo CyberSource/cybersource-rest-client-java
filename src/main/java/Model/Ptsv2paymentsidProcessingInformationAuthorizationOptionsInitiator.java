@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator
  */
 
-public class Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator {
+public class Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator extends ModelExtensions {
   @SerializedName("storedCredentialUsed")
   private Boolean storedCredentialUsed = null;
 
@@ -60,12 +61,15 @@ public class Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator {
       return false;
     }
     Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator = (Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator) o;
-    return Objects.equals(this.storedCredentialUsed, ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator.storedCredentialUsed);
+    return Objects.equals(this.storedCredentialUsed, ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator.storedCredentialUsed) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(storedCredentialUsed);
+    int hashCode = Objects.hash(storedCredentialUsed);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator {
     sb.append("class Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator {\n");
     
     if (storedCredentialUsed != null) sb.append("    storedCredentialUsed: ").append(SENSITIVE_FIELD_PATTERN.matcher("storedCredentialUsed").matches() ? "[REDACTED]" : toIndentedString(storedCredentialUsed)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator {
     sb.append("class Ptsv2paymentsidProcessingInformationAuthorizationOptionsInitiator {\n");
     
     if (storedCredentialUsed != null) sb.append("    storedCredentialUsed: ").append(toIndentedString(storedCredentialUsed)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PaymentsProductsTax
  */
 
-public class PaymentsProductsTax {
+public class PaymentsProductsTax extends ModelExtensions {
   @SerializedName("subscriptionInformation")
   private PaymentsProductsPayerAuthenticationSubscriptionInformation subscriptionInformation = null;
 
@@ -61,12 +62,15 @@ public class PaymentsProductsTax {
       return false;
     }
     PaymentsProductsTax paymentsProductsTax = (PaymentsProductsTax) o;
-    return Objects.equals(this.subscriptionInformation, paymentsProductsTax.subscriptionInformation);
+    return Objects.equals(this.subscriptionInformation, paymentsProductsTax.subscriptionInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(subscriptionInformation);
+    int hashCode = Objects.hash(subscriptionInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PaymentsProductsTax {
     sb.append("class PaymentsProductsTax {\n");
     
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("subscriptionInformation").matches() ? "[REDACTED]" : toIndentedString(subscriptionInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PaymentsProductsTax {
     sb.append("class PaymentsProductsTax {\n");
     
     if (subscriptionInformation != null) sb.append("    subscriptionInformation: ").append(toIndentedString(subscriptionInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

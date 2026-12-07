@@ -26,12 +26,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentInformationAccountFeatures
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeatures {
+public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeatures extends ModelExtensions {
   @SerializedName("accountType")
   private String accountType = null;
 
@@ -467,12 +468,15 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeatures {
         Objects.equals(this.signatureDebit, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeatures.signatureDebit) &&
         Objects.equals(this.prepaid, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeatures.prepaid) &&
         Objects.equals(this.regulated, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeatures.regulated) &&
-        Objects.equals(this.accountHolderType, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeatures.accountHolderType);
+        Objects.equals(this.accountHolderType, ptsV2PaymentsPost201ResponsePaymentInformationAccountFeatures.accountHolderType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountType, accountStatus, balances, balanceAmount, balanceAmountType, currency, balanceSign, affluenceIndicator, category, commercial, group, healthCare, payroll, level3Eligible, pinlessDebit, signatureDebit, prepaid, regulated, accountHolderType);
+    int hashCode = Objects.hash(accountType, accountStatus, balances, balanceAmount, balanceAmountType, currency, balanceSign, affluenceIndicator, category, commercial, group, healthCare, payroll, level3Eligible, pinlessDebit, signatureDebit, prepaid, regulated, accountHolderType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -518,6 +522,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeatures {
     if (prepaid != null) sb.append("    prepaid: ").append(SENSITIVE_FIELD_PATTERN.matcher("prepaid").matches() ? "[REDACTED]" : toIndentedString(prepaid)).append("\n");
     if (regulated != null) sb.append("    regulated: ").append(SENSITIVE_FIELD_PATTERN.matcher("regulated").matches() ? "[REDACTED]" : toIndentedString(regulated)).append("\n");
     if (accountHolderType != null) sb.append("    accountHolderType: ").append(SENSITIVE_FIELD_PATTERN.matcher("accountHolderType").matches() ? "[REDACTED]" : toIndentedString(accountHolderType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -555,6 +560,7 @@ public class PtsV2PaymentsPost201ResponsePaymentInformationAccountFeatures {
     if (prepaid != null) sb.append("    prepaid: ").append(toIndentedString(prepaid)).append("\n");
     if (regulated != null) sb.append("    regulated: ").append(toIndentedString(regulated)).append("\n");
     if (accountHolderType != null) sb.append("    accountHolderType: ").append(toIndentedString(accountHolderType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

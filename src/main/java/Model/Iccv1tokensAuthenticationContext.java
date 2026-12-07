@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Authentication Context data. Describes the authentication action performed.
  */
 @ApiModel(description = "Authentication Context data. Describes the authentication action performed.")
 
-public class Iccv1tokensAuthenticationContext {
+public class Iccv1tokensAuthenticationContext extends ModelExtensions {
   @SerializedName("action")
   private String action = null;
 
@@ -39,10 +40,10 @@ public class Iccv1tokensAuthenticationContext {
   }
 
    /**
-   * Authentication Context action.
+   * (Optional) Authentication Context action.
    * @return action
   **/
-  @ApiModelProperty(value = "Authentication Context action.")
+  @ApiModelProperty(value = "(Optional) Authentication Context action.")
   public String getAction() {
     return action;
   }
@@ -61,12 +62,15 @@ public class Iccv1tokensAuthenticationContext {
       return false;
     }
     Iccv1tokensAuthenticationContext iccv1tokensAuthenticationContext = (Iccv1tokensAuthenticationContext) o;
-    return Objects.equals(this.action, iccv1tokensAuthenticationContext.action);
+    return Objects.equals(this.action, iccv1tokensAuthenticationContext.action) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(action);
+    int hashCode = Objects.hash(action);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class Iccv1tokensAuthenticationContext {
     sb.append("class Iccv1tokensAuthenticationContext {\n");
     
     if (action != null) sb.append("    action: ").append(SENSITIVE_FIELD_PATTERN.matcher("action").matches() ? "[REDACTED]" : toIndentedString(action)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class Iccv1tokensAuthenticationContext {
     sb.append("class Iccv1tokensAuthenticationContext {\n");
     
     if (action != null) sb.append("    action: ").append(toIndentedString(action)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -27,14 +27,18 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsBuyerInformation
  */
 
-public class Ptsv2paymentsBuyerInformation {
+public class Ptsv2paymentsBuyerInformation extends ModelExtensions {
   @SerializedName("merchantCustomerId")
   private String merchantCustomerId = null;
+
+  @SerializedName("customerAccountId")
+  private String customerAccountId = null;
 
   @SerializedName("dateOfBirth")
   private String dateOfBirth = null;
@@ -85,6 +89,24 @@ public class Ptsv2paymentsBuyerInformation {
 
   public void setMerchantCustomerId(String merchantCustomerId) {
     this.merchantCustomerId = merchantCustomerId;
+  }
+
+  public Ptsv2paymentsBuyerInformation customerAccountId(String customerAccountId) {
+    this.customerAccountId = customerAccountId;
+    return this;
+  }
+
+   /**
+   * Your identifier for the customer, used to identify the customer account associated with the transaction. 
+   * @return customerAccountId
+  **/
+  @ApiModelProperty(value = "Your identifier for the customer, used to identify the customer account associated with the transaction. ")
+  public String getCustomerAccountId() {
+    return customerAccountId;
+  }
+
+  public void setCustomerAccountId(String customerAccountId) {
+    this.customerAccountId = customerAccountId;
   }
 
   public Ptsv2paymentsBuyerInformation dateOfBirth(String dateOfBirth) {
@@ -304,6 +326,7 @@ public class Ptsv2paymentsBuyerInformation {
     }
     Ptsv2paymentsBuyerInformation ptsv2paymentsBuyerInformation = (Ptsv2paymentsBuyerInformation) o;
     return Objects.equals(this.merchantCustomerId, ptsv2paymentsBuyerInformation.merchantCustomerId) &&
+        Objects.equals(this.customerAccountId, ptsv2paymentsBuyerInformation.customerAccountId) &&
         Objects.equals(this.dateOfBirth, ptsv2paymentsBuyerInformation.dateOfBirth) &&
         Objects.equals(this.vatRegistrationNumber, ptsv2paymentsBuyerInformation.vatRegistrationNumber) &&
         Objects.equals(this.companyTaxId, ptsv2paymentsBuyerInformation.companyTaxId) &&
@@ -314,12 +337,15 @@ public class Ptsv2paymentsBuyerInformation {
         Objects.equals(this.noteToSeller, ptsv2paymentsBuyerInformation.noteToSeller) &&
         Objects.equals(this.mobilePhone, ptsv2paymentsBuyerInformation.mobilePhone) &&
         Objects.equals(this.walletId, ptsv2paymentsBuyerInformation.walletId) &&
-        Objects.equals(this.loyalty, ptsv2paymentsBuyerInformation.loyalty);
+        Objects.equals(this.loyalty, ptsv2paymentsBuyerInformation.loyalty) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantCustomerId, dateOfBirth, vatRegistrationNumber, companyTaxId, personalIdentification, hashedPassword, gender, language, noteToSeller, mobilePhone, walletId, loyalty);
+    int hashCode = Objects.hash(merchantCustomerId, customerAccountId, dateOfBirth, vatRegistrationNumber, companyTaxId, personalIdentification, hashedPassword, gender, language, noteToSeller, mobilePhone, walletId, loyalty);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -347,6 +373,7 @@ public class Ptsv2paymentsBuyerInformation {
     sb.append("class Ptsv2paymentsBuyerInformation {\n");
     
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantCustomerId").matches() ? "[REDACTED]" : toIndentedString(merchantCustomerId)).append("\n");
+    if (customerAccountId != null) sb.append("    customerAccountId: ").append(SENSITIVE_FIELD_PATTERN.matcher("customerAccountId").matches() ? "[REDACTED]" : toIndentedString(customerAccountId)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(SENSITIVE_FIELD_PATTERN.matcher("dateOfBirth").matches() ? "[REDACTED]" : toIndentedString(dateOfBirth)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("vatRegistrationNumber").matches() ? "[REDACTED]" : toIndentedString(vatRegistrationNumber)).append("\n");
     if (companyTaxId != null) sb.append("    companyTaxId: ").append(SENSITIVE_FIELD_PATTERN.matcher("companyTaxId").matches() ? "[REDACTED]" : toIndentedString(companyTaxId)).append("\n");
@@ -358,6 +385,7 @@ public class Ptsv2paymentsBuyerInformation {
     if (mobilePhone != null) sb.append("    mobilePhone: ").append(SENSITIVE_FIELD_PATTERN.matcher("mobilePhone").matches() ? "[REDACTED]" : toIndentedString(mobilePhone)).append("\n");
     if (walletId != null) sb.append("    walletId: ").append(SENSITIVE_FIELD_PATTERN.matcher("walletId").matches() ? "[REDACTED]" : toIndentedString(walletId)).append("\n");
     if (loyalty != null) sb.append("    loyalty: ").append(SENSITIVE_FIELD_PATTERN.matcher("loyalty").matches() ? "[REDACTED]" : toIndentedString(loyalty)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -377,6 +405,7 @@ public class Ptsv2paymentsBuyerInformation {
     sb.append("class Ptsv2paymentsBuyerInformation {\n");
     
     if (merchantCustomerId != null) sb.append("    merchantCustomerId: ").append(toIndentedString(merchantCustomerId)).append("\n");
+    if (customerAccountId != null) sb.append("    customerAccountId: ").append(toIndentedString(customerAccountId)).append("\n");
     if (dateOfBirth != null) sb.append("    dateOfBirth: ").append(toIndentedString(dateOfBirth)).append("\n");
     if (vatRegistrationNumber != null) sb.append("    vatRegistrationNumber: ").append(toIndentedString(vatRegistrationNumber)).append("\n");
     if (companyTaxId != null) sb.append("    companyTaxId: ").append(toIndentedString(companyTaxId)).append("\n");
@@ -388,6 +417,7 @@ public class Ptsv2paymentsBuyerInformation {
     if (mobilePhone != null) sb.append("    mobilePhone: ").append(toIndentedString(mobilePhone)).append("\n");
     if (walletId != null) sb.append("    walletId: ").append(toIndentedString(walletId)).append("\n");
     if (loyalty != null) sb.append("    loyalty: ").append(toIndentedString(loyalty)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

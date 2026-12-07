@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Invoicingv2invoicesCustomerInformationCompany
  */
 
-public class Invoicingv2invoicesCustomerInformationCompany {
+public class Invoicingv2invoicesCustomerInformationCompany extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -60,12 +61,15 @@ public class Invoicingv2invoicesCustomerInformationCompany {
       return false;
     }
     Invoicingv2invoicesCustomerInformationCompany invoicingv2invoicesCustomerInformationCompany = (Invoicingv2invoicesCustomerInformationCompany) o;
-    return Objects.equals(this.name, invoicingv2invoicesCustomerInformationCompany.name);
+    return Objects.equals(this.name, invoicingv2invoicesCustomerInformationCompany.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name);
+    int hashCode = Objects.hash(name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class Invoicingv2invoicesCustomerInformationCompany {
     sb.append("class Invoicingv2invoicesCustomerInformationCompany {\n");
     
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class Invoicingv2invoicesCustomerInformationCompany {
     sb.append("class Invoicingv2invoicesCustomerInformationCompany {\n");
     
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

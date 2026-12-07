@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskCustomerPersonalIdentification
  */
 
-public class UnifiedriskCustomerPersonalIdentification {
+public class UnifiedriskCustomerPersonalIdentification extends ModelExtensions {
   @SerializedName("dateOfBirth")
   private String dateOfBirth = null;
 
@@ -214,12 +215,15 @@ public class UnifiedriskCustomerPersonalIdentification {
         Objects.equals(this.phone, unifiedriskCustomerPersonalIdentification.phone) &&
         Objects.equals(this.phoneNumber, unifiedriskCustomerPersonalIdentification.phoneNumber) &&
         Objects.equals(this.workPhoneNumber, unifiedriskCustomerPersonalIdentification.workPhoneNumber) &&
-        Objects.equals(this.taxId, unifiedriskCustomerPersonalIdentification.taxId);
+        Objects.equals(this.taxId, unifiedriskCustomerPersonalIdentification.taxId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(dateOfBirth, firstName, lastName, email, phone, phoneNumber, workPhoneNumber, taxId);
+    int hashCode = Objects.hash(dateOfBirth, firstName, lastName, email, phone, phoneNumber, workPhoneNumber, taxId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class UnifiedriskCustomerPersonalIdentification {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (workPhoneNumber != null) sb.append("    workPhoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("workPhoneNumber").matches() ? "[REDACTED]" : toIndentedString(workPhoneNumber)).append("\n");
     if (taxId != null) sb.append("    taxId: ").append(SENSITIVE_FIELD_PATTERN.matcher("taxId").matches() ? "[REDACTED]" : toIndentedString(taxId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class UnifiedriskCustomerPersonalIdentification {
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (workPhoneNumber != null) sb.append("    workPhoneNumber: ").append(toIndentedString(workPhoneNumber)).append("\n");
     if (taxId != null) sb.append("    taxId: ").append(toIndentedString(taxId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

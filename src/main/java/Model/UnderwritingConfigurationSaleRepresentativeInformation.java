@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationSaleRepresentativeInformation
  */
 
-public class UnderwritingConfigurationSaleRepresentativeInformation {
+public class UnderwritingConfigurationSaleRepresentativeInformation extends ModelExtensions {
   @SerializedName("salesRepId")
   private String salesRepId = null;
 
@@ -170,12 +171,15 @@ public class UnderwritingConfigurationSaleRepresentativeInformation {
         Objects.equals(this.salesRepLastName, underwritingConfigurationSaleRepresentativeInformation.salesRepLastName) &&
         Objects.equals(this.salesRepEmail, underwritingConfigurationSaleRepresentativeInformation.salesRepEmail) &&
         Objects.equals(this.salesRepNumericPhoneNumberCountryCode, underwritingConfigurationSaleRepresentativeInformation.salesRepNumericPhoneNumberCountryCode) &&
-        Objects.equals(this.salesRepPhoneNumber, underwritingConfigurationSaleRepresentativeInformation.salesRepPhoneNumber);
+        Objects.equals(this.salesRepPhoneNumber, underwritingConfigurationSaleRepresentativeInformation.salesRepPhoneNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(salesRepId, salesRepFirstName, salesRepLastName, salesRepEmail, salesRepNumericPhoneNumberCountryCode, salesRepPhoneNumber);
+    int hashCode = Objects.hash(salesRepId, salesRepFirstName, salesRepLastName, salesRepEmail, salesRepNumericPhoneNumberCountryCode, salesRepPhoneNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -208,6 +212,7 @@ public class UnderwritingConfigurationSaleRepresentativeInformation {
     if (salesRepEmail != null) sb.append("    salesRepEmail: ").append(SENSITIVE_FIELD_PATTERN.matcher("salesRepEmail").matches() ? "[REDACTED]" : toIndentedString(salesRepEmail)).append("\n");
     if (salesRepNumericPhoneNumberCountryCode != null) sb.append("    salesRepNumericPhoneNumberCountryCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("salesRepNumericPhoneNumberCountryCode").matches() ? "[REDACTED]" : toIndentedString(salesRepNumericPhoneNumberCountryCode)).append("\n");
     if (salesRepPhoneNumber != null) sb.append("    salesRepPhoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("salesRepPhoneNumber").matches() ? "[REDACTED]" : toIndentedString(salesRepPhoneNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +237,7 @@ public class UnderwritingConfigurationSaleRepresentativeInformation {
     if (salesRepEmail != null) sb.append("    salesRepEmail: ").append(toIndentedString(salesRepEmail)).append("\n");
     if (salesRepNumericPhoneNumberCountryCode != null) sb.append("    salesRepNumericPhoneNumberCountryCode: ").append(toIndentedString(salesRepNumericPhoneNumberCountryCode)).append("\n");
     if (salesRepPhoneNumber != null) sb.append("    salesRepPhoneNumber: ").append(toIndentedString(salesRepPhoneNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

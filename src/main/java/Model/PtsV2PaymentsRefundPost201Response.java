@@ -16,11 +16,11 @@ package Model;
 import java.util.Objects;
 import java.util.Arrays;
 import Model.PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation;
-import Model.PtsV2PaymentsCapturesPost201ResponseProcessingInformation;
 import Model.PtsV2PaymentsRefundPost201ResponseClientReferenceInformation;
 import Model.PtsV2PaymentsRefundPost201ResponseErrorInformation;
 import Model.PtsV2PaymentsRefundPost201ResponseLinks;
 import Model.PtsV2PaymentsRefundPost201ResponseOrderInformation;
+import Model.PtsV2PaymentsRefundPost201ResponseProcessingInformation;
 import Model.PtsV2PaymentsRefundPost201ResponseProcessorInformation;
 import Model.PtsV2PaymentsRefundPost201ResponseRefundAmountDetails;
 import com.google.gson.TypeAdapter;
@@ -31,12 +31,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsRefundPost201Response
  */
 
-public class PtsV2PaymentsRefundPost201Response {
+public class PtsV2PaymentsRefundPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2PaymentsRefundPost201ResponseLinks links = null;
 
@@ -59,7 +60,7 @@ public class PtsV2PaymentsRefundPost201Response {
   private PtsV2PaymentsRefundPost201ResponseRefundAmountDetails refundAmountDetails = null;
 
   @SerializedName("processingInformation")
-  private PtsV2PaymentsCapturesPost201ResponseProcessingInformation processingInformation = null;
+  private PtsV2PaymentsRefundPost201ResponseProcessingInformation processingInformation = null;
 
   @SerializedName("processorInformation")
   private PtsV2PaymentsRefundPost201ResponseProcessorInformation processorInformation = null;
@@ -199,7 +200,7 @@ public class PtsV2PaymentsRefundPost201Response {
     this.refundAmountDetails = refundAmountDetails;
   }
 
-  public PtsV2PaymentsRefundPost201Response processingInformation(PtsV2PaymentsCapturesPost201ResponseProcessingInformation processingInformation) {
+  public PtsV2PaymentsRefundPost201Response processingInformation(PtsV2PaymentsRefundPost201ResponseProcessingInformation processingInformation) {
     this.processingInformation = processingInformation;
     return this;
   }
@@ -209,11 +210,11 @@ public class PtsV2PaymentsRefundPost201Response {
    * @return processingInformation
   **/
   @ApiModelProperty(value = "")
-  public PtsV2PaymentsCapturesPost201ResponseProcessingInformation getProcessingInformation() {
+  public PtsV2PaymentsRefundPost201ResponseProcessingInformation getProcessingInformation() {
     return processingInformation;
   }
 
-  public void setProcessingInformation(PtsV2PaymentsCapturesPost201ResponseProcessingInformation processingInformation) {
+  public void setProcessingInformation(PtsV2PaymentsRefundPost201ResponseProcessingInformation processingInformation) {
     this.processingInformation = processingInformation;
   }
 
@@ -310,12 +311,15 @@ public class PtsV2PaymentsRefundPost201Response {
         Objects.equals(this.processorInformation, ptsV2PaymentsRefundPost201Response.processorInformation) &&
         Objects.equals(this.orderInformation, ptsV2PaymentsRefundPost201Response.orderInformation) &&
         Objects.equals(this.pointOfSaleInformation, ptsV2PaymentsRefundPost201Response.pointOfSaleInformation) &&
-        Objects.equals(this.errorInformation, ptsV2PaymentsRefundPost201Response.errorInformation);
+        Objects.equals(this.errorInformation, ptsV2PaymentsRefundPost201Response.errorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, reconciliationId, clientReferenceInformation, refundAmountDetails, processingInformation, processorInformation, orderInformation, pointOfSaleInformation, errorInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, reconciliationId, clientReferenceInformation, refundAmountDetails, processingInformation, processorInformation, orderInformation, pointOfSaleInformation, errorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -354,6 +358,7 @@ public class PtsV2PaymentsRefundPost201Response {
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("pointOfSaleInformation").matches() ? "[REDACTED]" : toIndentedString(pointOfSaleInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -384,6 +389,7 @@ public class PtsV2PaymentsRefundPost201Response {
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (pointOfSaleInformation != null) sb.append("    pointOfSaleInformation: ").append(toIndentedString(pointOfSaleInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

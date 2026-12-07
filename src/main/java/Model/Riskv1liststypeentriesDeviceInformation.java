@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1liststypeentriesDeviceInformation
  */
 
-public class Riskv1liststypeentriesDeviceInformation {
+public class Riskv1liststypeentriesDeviceInformation extends ModelExtensions {
   @SerializedName("ipAddress")
   private String ipAddress = null;
 
@@ -82,12 +83,15 @@ public class Riskv1liststypeentriesDeviceInformation {
     }
     Riskv1liststypeentriesDeviceInformation riskv1liststypeentriesDeviceInformation = (Riskv1liststypeentriesDeviceInformation) o;
     return Objects.equals(this.ipAddress, riskv1liststypeentriesDeviceInformation.ipAddress) &&
-        Objects.equals(this.networkIpAddress, riskv1liststypeentriesDeviceInformation.networkIpAddress);
+        Objects.equals(this.networkIpAddress, riskv1liststypeentriesDeviceInformation.networkIpAddress) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipAddress, networkIpAddress);
+    int hashCode = Objects.hash(ipAddress, networkIpAddress);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Riskv1liststypeentriesDeviceInformation {
     
     if (ipAddress != null) sb.append("    ipAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("ipAddress").matches() ? "[REDACTED]" : toIndentedString(ipAddress)).append("\n");
     if (networkIpAddress != null) sb.append("    networkIpAddress: ").append(SENSITIVE_FIELD_PATTERN.matcher("networkIpAddress").matches() ? "[REDACTED]" : toIndentedString(networkIpAddress)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Riskv1liststypeentriesDeviceInformation {
     
     if (ipAddress != null) sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     if (networkIpAddress != null) sb.append("    networkIpAddress: ").append(toIndentedString(networkIpAddress)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

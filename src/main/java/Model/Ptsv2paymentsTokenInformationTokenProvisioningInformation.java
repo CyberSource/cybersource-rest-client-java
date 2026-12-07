@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTokenInformationTokenProvisioningInformation
  */
 
-public class Ptsv2paymentsTokenInformationTokenProvisioningInformation {
+public class Ptsv2paymentsTokenInformationTokenProvisioningInformation extends ModelExtensions {
   @SerializedName("consumerConsentObtained")
   private Boolean consumerConsentObtained = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsTokenInformationTokenProvisioningInformation {
     }
     Ptsv2paymentsTokenInformationTokenProvisioningInformation ptsv2paymentsTokenInformationTokenProvisioningInformation = (Ptsv2paymentsTokenInformationTokenProvisioningInformation) o;
     return Objects.equals(this.consumerConsentObtained, ptsv2paymentsTokenInformationTokenProvisioningInformation.consumerConsentObtained) &&
-        Objects.equals(this.multiFactorAuthenticated, ptsv2paymentsTokenInformationTokenProvisioningInformation.multiFactorAuthenticated);
+        Objects.equals(this.multiFactorAuthenticated, ptsv2paymentsTokenInformationTokenProvisioningInformation.multiFactorAuthenticated) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(consumerConsentObtained, multiFactorAuthenticated);
+    int hashCode = Objects.hash(consumerConsentObtained, multiFactorAuthenticated);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsTokenInformationTokenProvisioningInformation {
     
     if (consumerConsentObtained != null) sb.append("    consumerConsentObtained: ").append(SENSITIVE_FIELD_PATTERN.matcher("consumerConsentObtained").matches() ? "[REDACTED]" : toIndentedString(consumerConsentObtained)).append("\n");
     if (multiFactorAuthenticated != null) sb.append("    multiFactorAuthenticated: ").append(SENSITIVE_FIELD_PATTERN.matcher("multiFactorAuthenticated").matches() ? "[REDACTED]" : toIndentedString(multiFactorAuthenticated)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsTokenInformationTokenProvisioningInformation {
     
     if (consumerConsentObtained != null) sb.append("    consumerConsentObtained: ").append(toIndentedString(consumerConsentObtained)).append("\n");
     if (multiFactorAuthenticated != null) sb.append("    multiFactorAuthenticated: ").append(toIndentedString(multiFactorAuthenticated)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

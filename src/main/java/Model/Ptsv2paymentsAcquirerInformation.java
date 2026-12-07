@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsAcquirerInformation
  */
 
-public class Ptsv2paymentsAcquirerInformation {
+public class Ptsv2paymentsAcquirerInformation extends ModelExtensions {
   @SerializedName("acquirerBin")
   private String acquirerBin = null;
 
@@ -148,12 +149,15 @@ public class Ptsv2paymentsAcquirerInformation {
         Objects.equals(this.country, ptsv2paymentsAcquirerInformation.country) &&
         Objects.equals(this.password, ptsv2paymentsAcquirerInformation.password) &&
         Objects.equals(this.merchantId, ptsv2paymentsAcquirerInformation.merchantId) &&
-        Objects.equals(this.acquirerMerchantId, ptsv2paymentsAcquirerInformation.acquirerMerchantId);
+        Objects.equals(this.acquirerMerchantId, ptsv2paymentsAcquirerInformation.acquirerMerchantId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acquirerBin, country, password, merchantId, acquirerMerchantId);
+    int hashCode = Objects.hash(acquirerBin, country, password, merchantId, acquirerMerchantId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -185,6 +189,7 @@ public class Ptsv2paymentsAcquirerInformation {
     if (password != null) sb.append("    password: ").append(SENSITIVE_FIELD_PATTERN.matcher("password").matches() ? "[REDACTED]" : toIndentedString(password)).append("\n");
     if (merchantId != null) sb.append("    merchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("merchantId").matches() ? "[REDACTED]" : toIndentedString(merchantId)).append("\n");
     if (acquirerMerchantId != null) sb.append("    acquirerMerchantId: ").append(SENSITIVE_FIELD_PATTERN.matcher("acquirerMerchantId").matches() ? "[REDACTED]" : toIndentedString(acquirerMerchantId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +213,7 @@ public class Ptsv2paymentsAcquirerInformation {
     if (password != null) sb.append("    password: ").append(toIndentedString(password)).append("\n");
     if (merchantId != null) sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     if (acquirerMerchantId != null) sb.append("    acquirerMerchantId: ").append(toIndentedString(acquirerMerchantId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

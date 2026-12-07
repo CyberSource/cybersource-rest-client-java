@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Optional contact information to be associated with the Secure Acceptance profile - for example the developer of the integration to the Hosted Checkout.
  */
 @ApiModel(description = "Optional contact information to be associated with the Secure Acceptance profile - for example the developer of the integration to the Hosted Checkout.")
 
-public class SAConfigContactInformation {
+public class SAConfigContactInformation extends ModelExtensions {
   @SerializedName("phone")
   private String phone = null;
 
@@ -127,12 +128,15 @@ public class SAConfigContactInformation {
     return Objects.equals(this.phone, saConfigContactInformation.phone) &&
         Objects.equals(this.companyName, saConfigContactInformation.companyName) &&
         Objects.equals(this.email, saConfigContactInformation.email) &&
-        Objects.equals(this.name, saConfigContactInformation.name);
+        Objects.equals(this.name, saConfigContactInformation.name) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(phone, companyName, email, name);
+    int hashCode = Objects.hash(phone, companyName, email, name);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class SAConfigContactInformation {
     if (companyName != null) sb.append("    companyName: ").append(SENSITIVE_FIELD_PATTERN.matcher("companyName").matches() ? "[REDACTED]" : toIndentedString(companyName)).append("\n");
     if (email != null) sb.append("    email: ").append(SENSITIVE_FIELD_PATTERN.matcher("email").matches() ? "[REDACTED]" : toIndentedString(email)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class SAConfigContactInformation {
     if (companyName != null) sb.append("    companyName: ").append(toIndentedString(companyName)).append("\n");
     if (email != null) sb.append("    email: ").append(toIndentedString(email)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

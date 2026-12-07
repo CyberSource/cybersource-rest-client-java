@@ -25,12 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesProcessingInformation
  */
 
-public class Ptsv2paymentreferencesProcessingInformation {
+public class Ptsv2paymentreferencesProcessingInformation extends ModelExtensions {
   @SerializedName("sessionType")
   private String sessionType = null;
 
@@ -114,12 +115,15 @@ public class Ptsv2paymentreferencesProcessingInformation {
     Ptsv2paymentreferencesProcessingInformation ptsv2paymentreferencesProcessingInformation = (Ptsv2paymentreferencesProcessingInformation) o;
     return Objects.equals(this.sessionType, ptsv2paymentreferencesProcessingInformation.sessionType) &&
         Objects.equals(this.paymentFlowMode, ptsv2paymentreferencesProcessingInformation.paymentFlowMode) &&
-        Objects.equals(this.actionList, ptsv2paymentreferencesProcessingInformation.actionList);
+        Objects.equals(this.actionList, ptsv2paymentreferencesProcessingInformation.actionList) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sessionType, paymentFlowMode, actionList);
+    int hashCode = Objects.hash(sessionType, paymentFlowMode, actionList);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -149,6 +153,7 @@ public class Ptsv2paymentreferencesProcessingInformation {
     if (sessionType != null) sb.append("    sessionType: ").append(SENSITIVE_FIELD_PATTERN.matcher("sessionType").matches() ? "[REDACTED]" : toIndentedString(sessionType)).append("\n");
     if (paymentFlowMode != null) sb.append("    paymentFlowMode: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentFlowMode").matches() ? "[REDACTED]" : toIndentedString(paymentFlowMode)).append("\n");
     if (actionList != null) sb.append("    actionList: ").append(SENSITIVE_FIELD_PATTERN.matcher("actionList").matches() ? "[REDACTED]" : toIndentedString(actionList)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -170,6 +175,7 @@ public class Ptsv2paymentreferencesProcessingInformation {
     if (sessionType != null) sb.append("    sessionType: ").append(toIndentedString(sessionType)).append("\n");
     if (paymentFlowMode != null) sb.append("    paymentFlowMode: ").append(toIndentedString(paymentFlowMode)).append("\n");
     if (actionList != null) sb.append("    actionList: ").append(toIndentedString(actionList)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

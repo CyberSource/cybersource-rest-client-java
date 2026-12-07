@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseOrderInformationInvoiceDetails
  */
 
-public class PtsV2PaymentsPost201ResponseOrderInformationInvoiceDetails {
+public class PtsV2PaymentsPost201ResponseOrderInformationInvoiceDetails extends ModelExtensions {
   @SerializedName("level3TransmissionStatus")
   private String level3TransmissionStatus = null;
 
@@ -83,12 +84,15 @@ public class PtsV2PaymentsPost201ResponseOrderInformationInvoiceDetails {
     }
     PtsV2PaymentsPost201ResponseOrderInformationInvoiceDetails ptsV2PaymentsPost201ResponseOrderInformationInvoiceDetails = (PtsV2PaymentsPost201ResponseOrderInformationInvoiceDetails) o;
     return Objects.equals(this.level3TransmissionStatus, ptsV2PaymentsPost201ResponseOrderInformationInvoiceDetails.level3TransmissionStatus) &&
-        Objects.equals(this.salesSlipNumber, ptsV2PaymentsPost201ResponseOrderInformationInvoiceDetails.salesSlipNumber);
+        Objects.equals(this.salesSlipNumber, ptsV2PaymentsPost201ResponseOrderInformationInvoiceDetails.salesSlipNumber) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(level3TransmissionStatus, salesSlipNumber);
+    int hashCode = Objects.hash(level3TransmissionStatus, salesSlipNumber);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class PtsV2PaymentsPost201ResponseOrderInformationInvoiceDetails {
     
     if (level3TransmissionStatus != null) sb.append("    level3TransmissionStatus: ").append(SENSITIVE_FIELD_PATTERN.matcher("level3TransmissionStatus").matches() ? "[REDACTED]" : toIndentedString(level3TransmissionStatus)).append("\n");
     if (salesSlipNumber != null) sb.append("    salesSlipNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("salesSlipNumber").matches() ? "[REDACTED]" : toIndentedString(salesSlipNumber)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class PtsV2PaymentsPost201ResponseOrderInformationInvoiceDetails {
     
     if (level3TransmissionStatus != null) sb.append("    level3TransmissionStatus: ").append(toIndentedString(level3TransmissionStatus)).append("\n");
     if (salesSlipNumber != null) sb.append("    salesSlipNumber: ").append(toIndentedString(salesSlipNumber)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

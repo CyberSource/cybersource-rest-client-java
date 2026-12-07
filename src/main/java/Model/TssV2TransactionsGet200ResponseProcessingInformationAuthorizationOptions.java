@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsGet200ResponseProcessingInformationAuthorizationOptions
  */
 
-public class TssV2TransactionsGet200ResponseProcessingInformationAuthorizationOptions {
+public class TssV2TransactionsGet200ResponseProcessingInformationAuthorizationOptions extends ModelExtensions {
   @SerializedName("authType")
   private String authType = null;
 
@@ -171,12 +172,15 @@ public class TssV2TransactionsGet200ResponseProcessingInformationAuthorizationOp
         Objects.equals(this.extendAuthIndicator, tssV2TransactionsGet200ResponseProcessingInformationAuthorizationOptions.extendAuthIndicator) &&
         Objects.equals(this.cardVerificationIndicator, tssV2TransactionsGet200ResponseProcessingInformationAuthorizationOptions.cardVerificationIndicator) &&
         Objects.equals(this.aftIndicator, tssV2TransactionsGet200ResponseProcessingInformationAuthorizationOptions.aftIndicator) &&
-        Objects.equals(this.initiator, tssV2TransactionsGet200ResponseProcessingInformationAuthorizationOptions.initiator);
+        Objects.equals(this.initiator, tssV2TransactionsGet200ResponseProcessingInformationAuthorizationOptions.initiator) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(authType, authIndicator, extendAuthIndicator, cardVerificationIndicator, aftIndicator, initiator);
+    int hashCode = Objects.hash(authType, authIndicator, extendAuthIndicator, cardVerificationIndicator, aftIndicator, initiator);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -209,6 +213,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformationAuthorizationOp
     if (cardVerificationIndicator != null) sb.append("    cardVerificationIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("cardVerificationIndicator").matches() ? "[REDACTED]" : toIndentedString(cardVerificationIndicator)).append("\n");
     if (aftIndicator != null) sb.append("    aftIndicator: ").append(SENSITIVE_FIELD_PATTERN.matcher("aftIndicator").matches() ? "[REDACTED]" : toIndentedString(aftIndicator)).append("\n");
     if (initiator != null) sb.append("    initiator: ").append(SENSITIVE_FIELD_PATTERN.matcher("initiator").matches() ? "[REDACTED]" : toIndentedString(initiator)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -233,6 +238,7 @@ public class TssV2TransactionsGet200ResponseProcessingInformationAuthorizationOp
     if (cardVerificationIndicator != null) sb.append("    cardVerificationIndicator: ").append(toIndentedString(cardVerificationIndicator)).append("\n");
     if (aftIndicator != null) sb.append("    aftIndicator: ").append(toIndentedString(aftIndicator)).append("\n");
     if (initiator != null) sb.append("    initiator: ").append(toIndentedString(initiator)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

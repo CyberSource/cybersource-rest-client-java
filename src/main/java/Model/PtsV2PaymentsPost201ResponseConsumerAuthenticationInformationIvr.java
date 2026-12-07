@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr
  */
 
-public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr {
+public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr extends ModelExtensions {
   @SerializedName("enabledMessage")
   private Boolean enabledMessage = null;
 
@@ -192,12 +193,15 @@ public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr {
         Objects.equals(this.encryptionType, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr.encryptionType) &&
         Objects.equals(this.label, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr.label) &&
         Objects.equals(this.prompt, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr.prompt) &&
-        Objects.equals(this.statusMessage, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr.statusMessage);
+        Objects.equals(this.statusMessage, ptsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr.statusMessage) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabledMessage, encryptionKey, encryptionMandatory, encryptionType, label, prompt, statusMessage);
+    int hashCode = Objects.hash(enabledMessage, encryptionKey, encryptionMandatory, encryptionType, label, prompt, statusMessage);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -231,6 +235,7 @@ public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr {
     if (label != null) sb.append("    label: ").append(SENSITIVE_FIELD_PATTERN.matcher("label").matches() ? "[REDACTED]" : toIndentedString(label)).append("\n");
     if (prompt != null) sb.append("    prompt: ").append(SENSITIVE_FIELD_PATTERN.matcher("prompt").matches() ? "[REDACTED]" : toIndentedString(prompt)).append("\n");
     if (statusMessage != null) sb.append("    statusMessage: ").append(SENSITIVE_FIELD_PATTERN.matcher("statusMessage").matches() ? "[REDACTED]" : toIndentedString(statusMessage)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -256,6 +261,7 @@ public class PtsV2PaymentsPost201ResponseConsumerAuthenticationInformationIvr {
     if (label != null) sb.append("    label: ").append(toIndentedString(label)).append("\n");
     if (prompt != null) sb.append("    prompt: ").append(toIndentedString(prompt)).append("\n");
     if (statusMessage != null) sb.append("    statusMessage: ").append(toIndentedString(statusMessage)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

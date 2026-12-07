@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Attachment data.
  */
 @ApiModel(description = "Attachment data.")
 
-public class Iccv1instructionsinstructionIdcredentialsAttachments {
+public class Iccv1instructionsinstructionIdcredentialsAttachments extends ModelExtensions {
   @SerializedName("name")
   private String name = null;
 
@@ -45,10 +46,10 @@ public class Iccv1instructionsinstructionIdcredentialsAttachments {
   }
 
    /**
-   * Type/Name of the image. For example - product, payment confirmation, cart etc.
+   * (Required when an attachment is sent) Type/Name of the image. For example - product, payment confirmation, cart etc.
    * @return name
   **/
-  @ApiModelProperty(value = "Type/Name of the image. For example - product, payment confirmation, cart etc.")
+  @ApiModelProperty(required = true, value = "(Required when an attachment is sent) Type/Name of the image. For example - product, payment confirmation, cart etc.")
   public String getName() {
     return name;
   }
@@ -63,10 +64,10 @@ public class Iccv1instructionsinstructionIdcredentialsAttachments {
   }
 
    /**
-   * Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.
+   * (Required when an attachment is sent) Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.
    * @return contentType
   **/
-  @ApiModelProperty(value = "Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.")
+  @ApiModelProperty(required = true, value = "(Required when an attachment is sent) Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.")
   public String getContentType() {
     return contentType;
   }
@@ -81,10 +82,10 @@ public class Iccv1instructionsinstructionIdcredentialsAttachments {
   }
 
    /**
-   * Image(Binary) in Base64 encoded with no padding.
+   * (Required when an attachment is sent) Image(Binary) in Base64 encoded with no padding.
    * @return content
   **/
-  @ApiModelProperty(value = "Image(Binary) in Base64 encoded with no padding.")
+  @ApiModelProperty(required = true, value = "(Required when an attachment is sent) Image(Binary) in Base64 encoded with no padding.")
   public String getContent() {
     return content;
   }
@@ -105,12 +106,15 @@ public class Iccv1instructionsinstructionIdcredentialsAttachments {
     Iccv1instructionsinstructionIdcredentialsAttachments iccv1instructionsinstructionIdcredentialsAttachments = (Iccv1instructionsinstructionIdcredentialsAttachments) o;
     return Objects.equals(this.name, iccv1instructionsinstructionIdcredentialsAttachments.name) &&
         Objects.equals(this.contentType, iccv1instructionsinstructionIdcredentialsAttachments.contentType) &&
-        Objects.equals(this.content, iccv1instructionsinstructionIdcredentialsAttachments.content);
+        Objects.equals(this.content, iccv1instructionsinstructionIdcredentialsAttachments.content) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, contentType, content);
+    int hashCode = Objects.hash(name, contentType, content);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -140,6 +144,7 @@ public class Iccv1instructionsinstructionIdcredentialsAttachments {
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (contentType != null) sb.append("    contentType: ").append(SENSITIVE_FIELD_PATTERN.matcher("contentType").matches() ? "[REDACTED]" : toIndentedString(contentType)).append("\n");
     if (content != null) sb.append("    content: ").append(SENSITIVE_FIELD_PATTERN.matcher("content").matches() ? "[REDACTED]" : toIndentedString(content)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -161,6 +166,7 @@ public class Iccv1instructionsinstructionIdcredentialsAttachments {
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (contentType != null) sb.append("    contentType: ").append(toIndentedString(contentType)).append("\n");
     if (content != null) sb.append("    content: ").append(toIndentedString(content)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

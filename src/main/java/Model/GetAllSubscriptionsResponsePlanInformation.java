@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAllSubscriptionsResponsePlanInformation
  */
 
-public class GetAllSubscriptionsResponsePlanInformation {
+public class GetAllSubscriptionsResponsePlanInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -128,12 +129,15 @@ public class GetAllSubscriptionsResponsePlanInformation {
     return Objects.equals(this.code, getAllSubscriptionsResponsePlanInformation.code) &&
         Objects.equals(this.name, getAllSubscriptionsResponsePlanInformation.name) &&
         Objects.equals(this.billingPeriod, getAllSubscriptionsResponsePlanInformation.billingPeriod) &&
-        Objects.equals(this.billingCycles, getAllSubscriptionsResponsePlanInformation.billingCycles);
+        Objects.equals(this.billingCycles, getAllSubscriptionsResponsePlanInformation.billingCycles) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, name, billingPeriod, billingCycles);
+    int hashCode = Objects.hash(code, name, billingPeriod, billingCycles);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -164,6 +168,7 @@ public class GetAllSubscriptionsResponsePlanInformation {
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (billingPeriod != null) sb.append("    billingPeriod: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingPeriod").matches() ? "[REDACTED]" : toIndentedString(billingPeriod)).append("\n");
     if (billingCycles != null) sb.append("    billingCycles: ").append(SENSITIVE_FIELD_PATTERN.matcher("billingCycles").matches() ? "[REDACTED]" : toIndentedString(billingCycles)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -186,6 +191,7 @@ public class GetAllSubscriptionsResponsePlanInformation {
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (billingPeriod != null) sb.append("    billingPeriod: ").append(toIndentedString(billingPeriod)).append("\n");
     if (billingCycles != null) sb.append("    billingCycles: ").append(toIndentedString(billingCycles)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

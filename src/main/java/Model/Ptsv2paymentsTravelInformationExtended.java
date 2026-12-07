@@ -31,12 +31,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsTravelInformationExtended
  */
 
-public class Ptsv2paymentsTravelInformationExtended {
+public class Ptsv2paymentsTravelInformationExtended extends ModelExtensions {
   @SerializedName("duration")
   private String duration = null;
 
@@ -208,12 +209,15 @@ public class Ptsv2paymentsTravelInformationExtended {
         Objects.equals(this.lodging, ptsv2paymentsTravelInformationExtended.lodging) &&
         Objects.equals(this.transit, ptsv2paymentsTravelInformationExtended.transit) &&
         Objects.equals(this.vehicleData, ptsv2paymentsTravelInformationExtended.vehicleData) &&
-        Objects.equals(this.legs, ptsv2paymentsTravelInformationExtended.legs);
+        Objects.equals(this.legs, ptsv2paymentsTravelInformationExtended.legs) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(duration, agency, autoRental, lodging, transit, vehicleData, legs);
+    int hashCode = Objects.hash(duration, agency, autoRental, lodging, transit, vehicleData, legs);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -247,6 +251,7 @@ public class Ptsv2paymentsTravelInformationExtended {
     if (transit != null) sb.append("    transit: ").append(SENSITIVE_FIELD_PATTERN.matcher("transit").matches() ? "[REDACTED]" : toIndentedString(transit)).append("\n");
     if (vehicleData != null) sb.append("    vehicleData: ").append(SENSITIVE_FIELD_PATTERN.matcher("vehicleData").matches() ? "[REDACTED]" : toIndentedString(vehicleData)).append("\n");
     if (legs != null) sb.append("    legs: ").append(SENSITIVE_FIELD_PATTERN.matcher("legs").matches() ? "[REDACTED]" : toIndentedString(legs)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -272,6 +277,7 @@ public class Ptsv2paymentsTravelInformationExtended {
     if (transit != null) sb.append("    transit: ").append(toIndentedString(transit)).append("\n");
     if (vehicleData != null) sb.append("    vehicleData: ").append(toIndentedString(vehicleData)).append("\n");
     if (legs != null) sb.append("    legs: ").append(toIndentedString(legs)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

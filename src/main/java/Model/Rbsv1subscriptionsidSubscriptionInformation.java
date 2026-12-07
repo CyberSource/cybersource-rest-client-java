@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Rbsv1subscriptionsidSubscriptionInformation
  */
 
-public class Rbsv1subscriptionsidSubscriptionInformation {
+public class Rbsv1subscriptionsidSubscriptionInformation extends ModelExtensions {
   @SerializedName("code")
   private String code = null;
 
@@ -126,12 +127,15 @@ public class Rbsv1subscriptionsidSubscriptionInformation {
     return Objects.equals(this.code, rbsv1subscriptionsidSubscriptionInformation.code) &&
         Objects.equals(this.planId, rbsv1subscriptionsidSubscriptionInformation.planId) &&
         Objects.equals(this.name, rbsv1subscriptionsidSubscriptionInformation.name) &&
-        Objects.equals(this.startDate, rbsv1subscriptionsidSubscriptionInformation.startDate);
+        Objects.equals(this.startDate, rbsv1subscriptionsidSubscriptionInformation.startDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, planId, name, startDate);
+    int hashCode = Objects.hash(code, planId, name, startDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Rbsv1subscriptionsidSubscriptionInformation {
     if (planId != null) sb.append("    planId: ").append(SENSITIVE_FIELD_PATTERN.matcher("planId").matches() ? "[REDACTED]" : toIndentedString(planId)).append("\n");
     if (name != null) sb.append("    name: ").append(SENSITIVE_FIELD_PATTERN.matcher("name").matches() ? "[REDACTED]" : toIndentedString(name)).append("\n");
     if (startDate != null) sb.append("    startDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("startDate").matches() ? "[REDACTED]" : toIndentedString(startDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Rbsv1subscriptionsidSubscriptionInformation {
     if (planId != null) sb.append("    planId: ").append(toIndentedString(planId)).append("\n");
     if (name != null) sb.append("    name: ").append(toIndentedString(name)).append("\n");
     if (startDate != null) sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

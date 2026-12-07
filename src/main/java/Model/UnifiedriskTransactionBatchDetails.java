@@ -27,13 +27,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Batch-level financial control totals for ACH/BACS files, including credit and debit aggregates at both batch and file scope
  */
 @ApiModel(description = "Batch-level financial control totals for ACH/BACS files, including credit and debit aggregates at both batch and file scope")
 
-public class UnifiedriskTransactionBatchDetails {
+public class UnifiedriskTransactionBatchDetails extends ModelExtensions {
   @SerializedName("batchCreditsAmount")
   private UnifiedriskTransactionBatchDetailsBatchCreditsAmount batchCreditsAmount = null;
 
@@ -131,12 +132,15 @@ public class UnifiedriskTransactionBatchDetails {
     return Objects.equals(this.batchCreditsAmount, unifiedriskTransactionBatchDetails.batchCreditsAmount) &&
         Objects.equals(this.batchDebitsAmount, unifiedriskTransactionBatchDetails.batchDebitsAmount) &&
         Objects.equals(this.fileCredits, unifiedriskTransactionBatchDetails.fileCredits) &&
-        Objects.equals(this.fileDebits, unifiedriskTransactionBatchDetails.fileDebits);
+        Objects.equals(this.fileDebits, unifiedriskTransactionBatchDetails.fileDebits) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(batchCreditsAmount, batchDebitsAmount, fileCredits, fileDebits);
+    int hashCode = Objects.hash(batchCreditsAmount, batchDebitsAmount, fileCredits, fileDebits);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -167,6 +171,7 @@ public class UnifiedriskTransactionBatchDetails {
     if (batchDebitsAmount != null) sb.append("    batchDebitsAmount: ").append(SENSITIVE_FIELD_PATTERN.matcher("batchDebitsAmount").matches() ? "[REDACTED]" : toIndentedString(batchDebitsAmount)).append("\n");
     if (fileCredits != null) sb.append("    fileCredits: ").append(SENSITIVE_FIELD_PATTERN.matcher("fileCredits").matches() ? "[REDACTED]" : toIndentedString(fileCredits)).append("\n");
     if (fileDebits != null) sb.append("    fileDebits: ").append(SENSITIVE_FIELD_PATTERN.matcher("fileDebits").matches() ? "[REDACTED]" : toIndentedString(fileDebits)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -189,6 +194,7 @@ public class UnifiedriskTransactionBatchDetails {
     if (batchDebitsAmount != null) sb.append("    batchDebitsAmount: ").append(toIndentedString(batchDebitsAmount)).append("\n");
     if (fileCredits != null) sb.append("    fileCredits: ").append(toIndentedString(fileCredits)).append("\n");
     if (fileDebits != null) sb.append("    fileDebits: ").append(toIndentedString(fileDebits)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -25,13 +25,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * A payment processor or handler configured for the merchant (e.g. Visa, Google Pay). Defines which instrument types the handler can process. 
  */
 @ApiModel(description = "A payment processor or handler configured for the merchant (e.g. Visa, Google Pay). Defines which instrument types the handler can process. ")
 
-public class Iccv1checkoutsessionsPaymentHandlers {
+public class Iccv1checkoutsessionsPaymentHandlers extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -203,12 +204,15 @@ public class Iccv1checkoutsessionsPaymentHandlers {
         Objects.equals(this.spec, iccv1checkoutsessionsPaymentHandlers.spec) &&
         Objects.equals(this.configSchema, iccv1checkoutsessionsPaymentHandlers.configSchema) &&
         Objects.equals(this.instrumentSchemas, iccv1checkoutsessionsPaymentHandlers.instrumentSchemas) &&
-        Objects.equals(this.config, iccv1checkoutsessionsPaymentHandlers.config);
+        Objects.equals(this.config, iccv1checkoutsessionsPaymentHandlers.config) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, version, spec, configSchema, instrumentSchemas, config);
+    int hashCode = Objects.hash(id, name, version, spec, configSchema, instrumentSchemas, config);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -242,6 +246,7 @@ public class Iccv1checkoutsessionsPaymentHandlers {
     if (configSchema != null) sb.append("    configSchema: ").append(SENSITIVE_FIELD_PATTERN.matcher("configSchema").matches() ? "[REDACTED]" : toIndentedString(configSchema)).append("\n");
     if (instrumentSchemas != null) sb.append("    instrumentSchemas: ").append(SENSITIVE_FIELD_PATTERN.matcher("instrumentSchemas").matches() ? "[REDACTED]" : toIndentedString(instrumentSchemas)).append("\n");
     if (config != null) sb.append("    config: ").append(SENSITIVE_FIELD_PATTERN.matcher("config").matches() ? "[REDACTED]" : toIndentedString(config)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -267,6 +272,7 @@ public class Iccv1checkoutsessionsPaymentHandlers {
     if (configSchema != null) sb.append("    configSchema: ").append(toIndentedString(configSchema)).append("\n");
     if (instrumentSchemas != null) sb.append("    instrumentSchemas: ").append(toIndentedString(instrumentSchemas)).append("\n");
     if (config != null) sb.append("    config: ").append(toIndentedString(config)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

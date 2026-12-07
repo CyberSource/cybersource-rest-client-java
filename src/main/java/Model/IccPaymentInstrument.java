@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
- * Details of the PAN associated with the enrolled card. Contains processor verification results.
+ * (Optional) Ignored for purchase intents created with Credentials for instruction.
  */
-@ApiModel(description = "Details of the PAN associated with the enrolled card. Contains processor verification results.")
+@ApiModel(description = "(Optional) Ignored for purchase intents created with Credentials for instruction.")
 
-public class IccPaymentInstrument {
+public class IccPaymentInstrument extends ModelExtensions {
   @SerializedName("verificationResults")
   private IccPaymentInstrumentVerificationResults verificationResults = null;
 
@@ -62,12 +63,15 @@ public class IccPaymentInstrument {
       return false;
     }
     IccPaymentInstrument iccPaymentInstrument = (IccPaymentInstrument) o;
-    return Objects.equals(this.verificationResults, iccPaymentInstrument.verificationResults);
+    return Objects.equals(this.verificationResults, iccPaymentInstrument.verificationResults) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(verificationResults);
+    int hashCode = Objects.hash(verificationResults);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -95,6 +99,7 @@ public class IccPaymentInstrument {
     sb.append("class IccPaymentInstrument {\n");
     
     if (verificationResults != null) sb.append("    verificationResults: ").append(SENSITIVE_FIELD_PATTERN.matcher("verificationResults").matches() ? "[REDACTED]" : toIndentedString(verificationResults)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -114,6 +119,7 @@ public class IccPaymentInstrument {
     sb.append("class IccPaymentInstrument {\n");
     
     if (verificationResults != null) sb.append("    verificationResults: ").append(toIndentedString(verificationResults)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

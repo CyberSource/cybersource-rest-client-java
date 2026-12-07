@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Address of the customer
  */
 @ApiModel(description = "Address of the customer")
 
-public class UnifiedriskCustomerAddress {
+public class UnifiedriskCustomerAddress extends ModelExtensions {
   @SerializedName("addressLine1")
   private String addressLine1 = null;
 
@@ -237,12 +238,15 @@ public class UnifiedriskCustomerAddress {
         Objects.equals(this.latitude, unifiedriskCustomerAddress.latitude) &&
         Objects.equals(this.longitude, unifiedriskCustomerAddress.longitude) &&
         Objects.equals(this.postalCode, unifiedriskCustomerAddress.postalCode) &&
-        Objects.equals(this.locality, unifiedriskCustomerAddress.locality);
+        Objects.equals(this.locality, unifiedriskCustomerAddress.locality) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(addressLine1, addressLine2, addressLine3, country, administrativeArea, latitude, longitude, postalCode, locality);
+    int hashCode = Objects.hash(addressLine1, addressLine2, addressLine3, country, administrativeArea, latitude, longitude, postalCode, locality);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -278,6 +282,7 @@ public class UnifiedriskCustomerAddress {
     if (longitude != null) sb.append("    longitude: ").append(SENSITIVE_FIELD_PATTERN.matcher("longitude").matches() ? "[REDACTED]" : toIndentedString(longitude)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("postalCode").matches() ? "[REDACTED]" : toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(SENSITIVE_FIELD_PATTERN.matcher("locality").matches() ? "[REDACTED]" : toIndentedString(locality)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -305,6 +310,7 @@ public class UnifiedriskCustomerAddress {
     if (longitude != null) sb.append("    longitude: ").append(toIndentedString(longitude)).append("\n");
     if (postalCode != null) sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     if (locality != null) sb.append("    locality: ").append(toIndentedString(locality)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

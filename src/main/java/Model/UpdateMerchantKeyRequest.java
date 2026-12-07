@@ -24,13 +24,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import org.joda.time.DateTime;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * All fields are optional; only provided fields are updated.
  */
 @ApiModel(description = "All fields are optional; only provided fields are updated.")
 
-public class UpdateMerchantKeyRequest {
+public class UpdateMerchantKeyRequest extends ModelExtensions {
   @SerializedName("keyName")
   private String keyName = null;
 
@@ -150,12 +151,15 @@ public class UpdateMerchantKeyRequest {
         Objects.equals(this.encryptionKey, updateMerchantKeyRequest.encryptionKey) &&
         Objects.equals(this.algorithm, updateMerchantKeyRequest.algorithm) &&
         Objects.equals(this.encryptionType, updateMerchantKeyRequest.encryptionType) &&
-        Objects.equals(this.expirationDate, updateMerchantKeyRequest.expirationDate);
+        Objects.equals(this.expirationDate, updateMerchantKeyRequest.expirationDate) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(keyName, encryptionKey, algorithm, encryptionType, expirationDate);
+    int hashCode = Objects.hash(keyName, encryptionKey, algorithm, encryptionType, expirationDate);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class UpdateMerchantKeyRequest {
     if (algorithm != null) sb.append("    algorithm: ").append(SENSITIVE_FIELD_PATTERN.matcher("algorithm").matches() ? "[REDACTED]" : toIndentedString(algorithm)).append("\n");
     if (encryptionType != null) sb.append("    encryptionType: ").append(SENSITIVE_FIELD_PATTERN.matcher("encryptionType").matches() ? "[REDACTED]" : toIndentedString(encryptionType)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationDate").matches() ? "[REDACTED]" : toIndentedString(expirationDate)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class UpdateMerchantKeyRequest {
     if (algorithm != null) sb.append("    algorithm: ").append(toIndentedString(algorithm)).append("\n");
     if (encryptionType != null) sb.append("    encryptionType: ").append(toIndentedString(encryptionType)).append("\n");
     if (expirationDate != null) sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

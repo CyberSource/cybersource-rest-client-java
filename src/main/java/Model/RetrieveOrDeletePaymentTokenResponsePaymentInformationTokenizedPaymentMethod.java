@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * RetrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod
  */
 
-public class RetrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod {
+public class RetrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -82,12 +83,15 @@ public class RetrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaym
     }
     RetrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod retrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod = (RetrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod) o;
     return Objects.equals(this.id, retrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod.id) &&
-        Objects.equals(this.usageType, retrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod.usageType);
+        Objects.equals(this.usageType, retrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaymentMethod.usageType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, usageType);
+    int hashCode = Objects.hash(id, usageType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class RetrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaym
     
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (usageType != null) sb.append("    usageType: ").append(SENSITIVE_FIELD_PATTERN.matcher("usageType").matches() ? "[REDACTED]" : toIndentedString(usageType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class RetrieveOrDeletePaymentTokenResponsePaymentInformationTokenizedPaym
     
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (usageType != null) sb.append("    usageType: ").append(toIndentedString(usageType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

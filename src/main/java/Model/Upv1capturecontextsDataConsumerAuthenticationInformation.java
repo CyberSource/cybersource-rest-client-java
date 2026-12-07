@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Upv1capturecontextsDataConsumerAuthenticationInformation
  */
 
-public class Upv1capturecontextsDataConsumerAuthenticationInformation {
+public class Upv1capturecontextsDataConsumerAuthenticationInformation extends ModelExtensions {
   @SerializedName("challengeCode")
   private String challengeCode = null;
 
@@ -104,12 +105,15 @@ public class Upv1capturecontextsDataConsumerAuthenticationInformation {
     Upv1capturecontextsDataConsumerAuthenticationInformation upv1capturecontextsDataConsumerAuthenticationInformation = (Upv1capturecontextsDataConsumerAuthenticationInformation) o;
     return Objects.equals(this.challengeCode, upv1capturecontextsDataConsumerAuthenticationInformation.challengeCode) &&
         Objects.equals(this.messageCategory, upv1capturecontextsDataConsumerAuthenticationInformation.messageCategory) &&
-        Objects.equals(this.acsWindowSize, upv1capturecontextsDataConsumerAuthenticationInformation.acsWindowSize);
+        Objects.equals(this.acsWindowSize, upv1capturecontextsDataConsumerAuthenticationInformation.acsWindowSize) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(challengeCode, messageCategory, acsWindowSize);
+    int hashCode = Objects.hash(challengeCode, messageCategory, acsWindowSize);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -139,6 +143,7 @@ public class Upv1capturecontextsDataConsumerAuthenticationInformation {
     if (challengeCode != null) sb.append("    challengeCode: ").append(SENSITIVE_FIELD_PATTERN.matcher("challengeCode").matches() ? "[REDACTED]" : toIndentedString(challengeCode)).append("\n");
     if (messageCategory != null) sb.append("    messageCategory: ").append(SENSITIVE_FIELD_PATTERN.matcher("messageCategory").matches() ? "[REDACTED]" : toIndentedString(messageCategory)).append("\n");
     if (acsWindowSize != null) sb.append("    acsWindowSize: ").append(SENSITIVE_FIELD_PATTERN.matcher("acsWindowSize").matches() ? "[REDACTED]" : toIndentedString(acsWindowSize)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -160,6 +165,7 @@ public class Upv1capturecontextsDataConsumerAuthenticationInformation {
     if (challengeCode != null) sb.append("    challengeCode: ").append(toIndentedString(challengeCode)).append("\n");
     if (messageCategory != null) sb.append("    messageCategory: ").append(toIndentedString(messageCategory)).append("\n");
     if (acsWindowSize != null) sb.append("    acsWindowSize: ").append(toIndentedString(acsWindowSize)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

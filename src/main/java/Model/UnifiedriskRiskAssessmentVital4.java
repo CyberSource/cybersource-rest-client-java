@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Vital4 third-party screening configuration, indicating whether sanctions, PEP, or adverse media checks should be performed for this transaction&#39;s parties
  */
 @ApiModel(description = "Vital4 third-party screening configuration, indicating whether sanctions, PEP, or adverse media checks should be performed for this transaction's parties")
 
-public class UnifiedriskRiskAssessmentVital4 {
+public class UnifiedriskRiskAssessmentVital4 extends ModelExtensions {
   @SerializedName("screeningRequired")
   private Boolean screeningRequired = null;
 
@@ -61,12 +62,15 @@ public class UnifiedriskRiskAssessmentVital4 {
       return false;
     }
     UnifiedriskRiskAssessmentVital4 unifiedriskRiskAssessmentVital4 = (UnifiedriskRiskAssessmentVital4) o;
-    return Objects.equals(this.screeningRequired, unifiedriskRiskAssessmentVital4.screeningRequired);
+    return Objects.equals(this.screeningRequired, unifiedriskRiskAssessmentVital4.screeningRequired) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(screeningRequired);
+    int hashCode = Objects.hash(screeningRequired);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class UnifiedriskRiskAssessmentVital4 {
     sb.append("class UnifiedriskRiskAssessmentVital4 {\n");
     
     if (screeningRequired != null) sb.append("    screeningRequired: ").append(SENSITIVE_FIELD_PATTERN.matcher("screeningRequired").matches() ? "[REDACTED]" : toIndentedString(screeningRequired)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class UnifiedriskRiskAssessmentVital4 {
     sb.append("class UnifiedriskRiskAssessmentVital4 {\n");
     
     if (screeningRequired != null) sb.append("    screeningRequired: ").append(toIndentedString(screeningRequired)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

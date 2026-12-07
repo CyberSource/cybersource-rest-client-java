@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnderwritingConfigurationOrganizationInformation
  */
 
-public class UnderwritingConfigurationOrganizationInformation {
+public class UnderwritingConfigurationOrganizationInformation extends ModelExtensions {
   @SerializedName("parentOrganizationId")
   private String parentOrganizationId = null;
 
@@ -127,12 +128,15 @@ public class UnderwritingConfigurationOrganizationInformation {
     return Objects.equals(this.parentOrganizationId, underwritingConfigurationOrganizationInformation.parentOrganizationId) &&
         Objects.equals(this.organizationId, underwritingConfigurationOrganizationInformation.organizationId) &&
         Objects.equals(this.boardingPackageId, underwritingConfigurationOrganizationInformation.boardingPackageId) &&
-        Objects.equals(this.businessInformation, underwritingConfigurationOrganizationInformation.businessInformation);
+        Objects.equals(this.businessInformation, underwritingConfigurationOrganizationInformation.businessInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(parentOrganizationId, organizationId, boardingPackageId, businessInformation);
+    int hashCode = Objects.hash(parentOrganizationId, organizationId, boardingPackageId, businessInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -163,6 +167,7 @@ public class UnderwritingConfigurationOrganizationInformation {
     if (organizationId != null) sb.append("    organizationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("organizationId").matches() ? "[REDACTED]" : toIndentedString(organizationId)).append("\n");
     if (boardingPackageId != null) sb.append("    boardingPackageId: ").append(SENSITIVE_FIELD_PATTERN.matcher("boardingPackageId").matches() ? "[REDACTED]" : toIndentedString(boardingPackageId)).append("\n");
     if (businessInformation != null) sb.append("    businessInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("businessInformation").matches() ? "[REDACTED]" : toIndentedString(businessInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -185,6 +190,7 @@ public class UnderwritingConfigurationOrganizationInformation {
     if (organizationId != null) sb.append("    organizationId: ").append(toIndentedString(organizationId)).append("\n");
     if (boardingPackageId != null) sb.append("    boardingPackageId: ").append(toIndentedString(boardingPackageId)).append("\n");
     if (businessInformation != null) sb.append("    businessInformation: ").append(toIndentedString(businessInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

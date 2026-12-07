@@ -24,13 +24,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Contains all of the order-related fields, such as the amount and line item details.
  */
 @ApiModel(description = "Contains all of the order-related fields, such as the amount and line item details.")
 
-public class InvoicingV2InvoicesAllGet200ResponseOrderInformation {
+public class InvoicingV2InvoicesAllGet200ResponseOrderInformation extends ModelExtensions {
   @SerializedName("amountDetails")
   private InvoicingV2InvoicesAllGet200ResponseOrderInformationAmountDetails amountDetails = null;
 
@@ -62,12 +63,15 @@ public class InvoicingV2InvoicesAllGet200ResponseOrderInformation {
       return false;
     }
     InvoicingV2InvoicesAllGet200ResponseOrderInformation invoicingV2InvoicesAllGet200ResponseOrderInformation = (InvoicingV2InvoicesAllGet200ResponseOrderInformation) o;
-    return Objects.equals(this.amountDetails, invoicingV2InvoicesAllGet200ResponseOrderInformation.amountDetails);
+    return Objects.equals(this.amountDetails, invoicingV2InvoicesAllGet200ResponseOrderInformation.amountDetails) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amountDetails);
+    int hashCode = Objects.hash(amountDetails);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -95,6 +99,7 @@ public class InvoicingV2InvoicesAllGet200ResponseOrderInformation {
     sb.append("class InvoicingV2InvoicesAllGet200ResponseOrderInformation {\n");
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(SENSITIVE_FIELD_PATTERN.matcher("amountDetails").matches() ? "[REDACTED]" : toIndentedString(amountDetails)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -114,6 +119,7 @@ public class InvoicingV2InvoicesAllGet200ResponseOrderInformation {
     sb.append("class InvoicingV2InvoicesAllGet200ResponseOrderInformation {\n");
     
     if (amountDetails != null) sb.append("    amountDetails: ").append(toIndentedString(amountDetails)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

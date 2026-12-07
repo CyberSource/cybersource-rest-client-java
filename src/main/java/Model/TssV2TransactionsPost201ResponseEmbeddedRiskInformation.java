@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * TssV2TransactionsPost201ResponseEmbeddedRiskInformation
  */
 
-public class TssV2TransactionsPost201ResponseEmbeddedRiskInformation {
+public class TssV2TransactionsPost201ResponseEmbeddedRiskInformation extends ModelExtensions {
   @SerializedName("providers")
   private TssV2TransactionsPost201ResponseEmbeddedRiskInformationProviders providers = null;
 
@@ -61,12 +62,15 @@ public class TssV2TransactionsPost201ResponseEmbeddedRiskInformation {
       return false;
     }
     TssV2TransactionsPost201ResponseEmbeddedRiskInformation tssV2TransactionsPost201ResponseEmbeddedRiskInformation = (TssV2TransactionsPost201ResponseEmbeddedRiskInformation) o;
-    return Objects.equals(this.providers, tssV2TransactionsPost201ResponseEmbeddedRiskInformation.providers);
+    return Objects.equals(this.providers, tssV2TransactionsPost201ResponseEmbeddedRiskInformation.providers) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(providers);
+    int hashCode = Objects.hash(providers);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedRiskInformation {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedRiskInformation {\n");
     
     if (providers != null) sb.append("    providers: ").append(SENSITIVE_FIELD_PATTERN.matcher("providers").matches() ? "[REDACTED]" : toIndentedString(providers)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class TssV2TransactionsPost201ResponseEmbeddedRiskInformation {
     sb.append("class TssV2TransactionsPost201ResponseEmbeddedRiskInformation {\n");
     
     if (providers != null) sb.append("    providers: ").append(toIndentedString(providers)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

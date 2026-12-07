@@ -25,12 +25,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * IntimateBillingAgreementResponse
  */
 
-public class IntimateBillingAgreementResponse {
+public class IntimateBillingAgreementResponse extends ModelExtensions {
   @SerializedName("id")
   private String id = null;
 
@@ -150,12 +151,15 @@ public class IntimateBillingAgreementResponse {
         Objects.equals(this.submitTimeUtc, intimateBillingAgreementResponse.submitTimeUtc) &&
         Objects.equals(this.status, intimateBillingAgreementResponse.status) &&
         Objects.equals(this.processorInformation, intimateBillingAgreementResponse.processorInformation) &&
-        Objects.equals(this.installmentInformation, intimateBillingAgreementResponse.installmentInformation);
+        Objects.equals(this.installmentInformation, intimateBillingAgreementResponse.installmentInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submitTimeUtc, status, processorInformation, installmentInformation);
+    int hashCode = Objects.hash(id, submitTimeUtc, status, processorInformation, installmentInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -187,6 +191,7 @@ public class IntimateBillingAgreementResponse {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("processorInformation").matches() ? "[REDACTED]" : toIndentedString(processorInformation)).append("\n");
     if (installmentInformation != null) sb.append("    installmentInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("installmentInformation").matches() ? "[REDACTED]" : toIndentedString(installmentInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +215,7 @@ public class IntimateBillingAgreementResponse {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (processorInformation != null) sb.append("    processorInformation: ").append(toIndentedString(processorInformation)).append("\n");
     if (installmentInformation != null) sb.append("    installmentInformation: ").append(toIndentedString(installmentInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

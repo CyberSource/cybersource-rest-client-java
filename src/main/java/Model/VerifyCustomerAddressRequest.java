@@ -26,12 +26,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * VerifyCustomerAddressRequest
  */
 
-public class VerifyCustomerAddressRequest {
+public class VerifyCustomerAddressRequest extends ModelExtensions {
   @SerializedName("clientReferenceInformation")
   private RiskV1DecisionsPost201ResponseClientReferenceInformation clientReferenceInformation = null;
 
@@ -107,12 +108,15 @@ public class VerifyCustomerAddressRequest {
     VerifyCustomerAddressRequest verifyCustomerAddressRequest = (VerifyCustomerAddressRequest) o;
     return Objects.equals(this.clientReferenceInformation, verifyCustomerAddressRequest.clientReferenceInformation) &&
         Objects.equals(this.orderInformation, verifyCustomerAddressRequest.orderInformation) &&
-        Objects.equals(this.buyerInformation, verifyCustomerAddressRequest.buyerInformation);
+        Objects.equals(this.buyerInformation, verifyCustomerAddressRequest.buyerInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientReferenceInformation, orderInformation, buyerInformation);
+    int hashCode = Objects.hash(clientReferenceInformation, orderInformation, buyerInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -142,6 +146,7 @@ public class VerifyCustomerAddressRequest {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("clientReferenceInformation").matches() ? "[REDACTED]" : toIndentedString(clientReferenceInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("orderInformation").matches() ? "[REDACTED]" : toIndentedString(orderInformation)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("buyerInformation").matches() ? "[REDACTED]" : toIndentedString(buyerInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +168,7 @@ public class VerifyCustomerAddressRequest {
     if (clientReferenceInformation != null) sb.append("    clientReferenceInformation: ").append(toIndentedString(clientReferenceInformation)).append("\n");
     if (orderInformation != null) sb.append("    orderInformation: ").append(toIndentedString(orderInformation)).append("\n");
     if (buyerInformation != null) sb.append("    buyerInformation: ").append(toIndentedString(buyerInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

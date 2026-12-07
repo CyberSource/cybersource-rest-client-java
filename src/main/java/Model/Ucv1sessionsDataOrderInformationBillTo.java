@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ucv1sessionsDataOrderInformationBillTo
  */
 
-public class Ucv1sessionsDataOrderInformationBillTo {
+public class Ucv1sessionsDataOrderInformationBillTo extends ModelExtensions {
   @SerializedName("address1")
   private String address1 = null;
 
@@ -457,12 +458,15 @@ public class Ucv1sessionsDataOrderInformationBillTo {
         Objects.equals(this.nameSuffix, ucv1sessionsDataOrderInformationBillTo.nameSuffix) &&
         Objects.equals(this.title, ucv1sessionsDataOrderInformationBillTo.title) &&
         Objects.equals(this.phoneNumber, ucv1sessionsDataOrderInformationBillTo.phoneNumber) &&
-        Objects.equals(this.phoneType, ucv1sessionsDataOrderInformationBillTo.phoneType);
+        Objects.equals(this.phoneType, ucv1sessionsDataOrderInformationBillTo.phoneType) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(address1, address2, address3, address4, administrativeArea, buildingNumber, country, district, locality, postalCode, company, email, firstName, lastName, middleName, nameSuffix, title, phoneNumber, phoneType);
+    int hashCode = Objects.hash(address1, address2, address3, address4, administrativeArea, buildingNumber, country, district, locality, postalCode, company, email, firstName, lastName, middleName, nameSuffix, title, phoneNumber, phoneType);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -508,6 +512,7 @@ public class Ucv1sessionsDataOrderInformationBillTo {
     if (title != null) sb.append("    title: ").append(SENSITIVE_FIELD_PATTERN.matcher("title").matches() ? "[REDACTED]" : toIndentedString(title)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneNumber").matches() ? "[REDACTED]" : toIndentedString(phoneNumber)).append("\n");
     if (phoneType != null) sb.append("    phoneType: ").append(SENSITIVE_FIELD_PATTERN.matcher("phoneType").matches() ? "[REDACTED]" : toIndentedString(phoneType)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -545,6 +550,7 @@ public class Ucv1sessionsDataOrderInformationBillTo {
     if (title != null) sb.append("    title: ").append(toIndentedString(title)).append("\n");
     if (phoneNumber != null) sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     if (phoneType != null) sb.append("    phoneType: ").append(toIndentedString(phoneType)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard
  */
 
-public class PtsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard {
+public class PtsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard extends ModelExtensions {
   @SerializedName("prefix")
   private String prefix = null;
 
@@ -214,12 +215,15 @@ public class PtsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard 
         Objects.equals(this.expirationMonth, ptsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard.expirationMonth) &&
         Objects.equals(this.expirationYear, ptsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard.expirationYear) &&
         Objects.equals(this.requestorId, ptsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard.requestorId) &&
-        Objects.equals(this.assuranceMethod, ptsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard.assuranceMethod);
+        Objects.equals(this.assuranceMethod, ptsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard.assuranceMethod) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(prefix, suffix, type, assuranceLevel, expirationMonth, expirationYear, requestorId, assuranceMethod);
+    int hashCode = Objects.hash(prefix, suffix, type, assuranceLevel, expirationMonth, expirationYear, requestorId, assuranceMethod);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -254,6 +258,7 @@ public class PtsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard 
     if (expirationYear != null) sb.append("    expirationYear: ").append(SENSITIVE_FIELD_PATTERN.matcher("expirationYear").matches() ? "[REDACTED]" : toIndentedString(expirationYear)).append("\n");
     if (requestorId != null) sb.append("    requestorId: ").append(SENSITIVE_FIELD_PATTERN.matcher("requestorId").matches() ? "[REDACTED]" : toIndentedString(requestorId)).append("\n");
     if (assuranceMethod != null) sb.append("    assuranceMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("assuranceMethod").matches() ? "[REDACTED]" : toIndentedString(assuranceMethod)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +285,7 @@ public class PtsV2PaymentsPost201ResponsePaymentAccountInformationTokenizedCard 
     if (expirationYear != null) sb.append("    expirationYear: ").append(toIndentedString(expirationYear)).append("\n");
     if (requestorId != null) sb.append("    requestorId: ").append(toIndentedString(requestorId)).append("\n");
     if (assuranceMethod != null) sb.append("    assuranceMethod: ").append(toIndentedString(assuranceMethod)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

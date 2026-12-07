@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentreferencesDeviceInformation
  */
 
-public class Ptsv2paymentreferencesDeviceInformation {
+public class Ptsv2paymentreferencesDeviceInformation extends ModelExtensions {
   @SerializedName("ipAddress")
   private String ipAddress = null;
 
@@ -126,12 +127,15 @@ public class Ptsv2paymentreferencesDeviceInformation {
     return Objects.equals(this.ipAddress, ptsv2paymentreferencesDeviceInformation.ipAddress) &&
         Objects.equals(this.deviceType, ptsv2paymentreferencesDeviceInformation.deviceType) &&
         Objects.equals(this.id, ptsv2paymentreferencesDeviceInformation.id) &&
-        Objects.equals(this.userAgent, ptsv2paymentreferencesDeviceInformation.userAgent);
+        Objects.equals(this.userAgent, ptsv2paymentreferencesDeviceInformation.userAgent) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipAddress, deviceType, id, userAgent);
+    int hashCode = Objects.hash(ipAddress, deviceType, id, userAgent);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -162,6 +166,7 @@ public class Ptsv2paymentreferencesDeviceInformation {
     if (deviceType != null) sb.append("    deviceType: ").append(SENSITIVE_FIELD_PATTERN.matcher("deviceType").matches() ? "[REDACTED]" : toIndentedString(deviceType)).append("\n");
     if (id != null) sb.append("    id: ").append(SENSITIVE_FIELD_PATTERN.matcher("id").matches() ? "[REDACTED]" : toIndentedString(id)).append("\n");
     if (userAgent != null) sb.append("    userAgent: ").append(SENSITIVE_FIELD_PATTERN.matcher("userAgent").matches() ? "[REDACTED]" : toIndentedString(userAgent)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -184,6 +189,7 @@ public class Ptsv2paymentreferencesDeviceInformation {
     if (deviceType != null) sb.append("    deviceType: ").append(toIndentedString(deviceType)).append("\n");
     if (id != null) sb.append("    id: ").append(toIndentedString(id)).append("\n");
     if (userAgent != null) sb.append("    userAgent: ").append(toIndentedString(userAgent)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

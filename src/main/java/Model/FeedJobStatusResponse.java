@@ -28,13 +28,14 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Processing and syndication status of a product feed job.
  */
 @ApiModel(description = "Processing and syndication status of a product feed job.")
 
-public class FeedJobStatusResponse {
+public class FeedJobStatusResponse extends ModelExtensions {
   @SerializedName("jobId")
   private String jobId = null;
 
@@ -140,12 +141,15 @@ public class FeedJobStatusResponse {
     return Objects.equals(this.jobId, feedJobStatusResponse.jobId) &&
         Objects.equals(this.status, feedJobStatusResponse.status) &&
         Objects.equals(this.processing, feedJobStatusResponse.processing) &&
-        Objects.equals(this.syndication, feedJobStatusResponse.syndication);
+        Objects.equals(this.syndication, feedJobStatusResponse.syndication) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(jobId, status, processing, syndication);
+    int hashCode = Objects.hash(jobId, status, processing, syndication);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -176,6 +180,7 @@ public class FeedJobStatusResponse {
     if (status != null) sb.append("    status: ").append(SENSITIVE_FIELD_PATTERN.matcher("status").matches() ? "[REDACTED]" : toIndentedString(status)).append("\n");
     if (processing != null) sb.append("    processing: ").append(SENSITIVE_FIELD_PATTERN.matcher("processing").matches() ? "[REDACTED]" : toIndentedString(processing)).append("\n");
     if (syndication != null) sb.append("    syndication: ").append(SENSITIVE_FIELD_PATTERN.matcher("syndication").matches() ? "[REDACTED]" : toIndentedString(syndication)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -198,6 +203,7 @@ public class FeedJobStatusResponse {
     if (status != null) sb.append("    status: ").append(toIndentedString(status)).append("\n");
     if (processing != null) sb.append("    processing: ").append(toIndentedString(processing)).append("\n");
     if (syndication != null) sb.append("    syndication: ").append(toIndentedString(syndication)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Riskv1decisionsidactionsDecisionInformation
  */
 
-public class Riskv1decisionsidactionsDecisionInformation {
+public class Riskv1decisionsidactionsDecisionInformation extends ModelExtensions {
   @SerializedName("decision")
   private String decision = null;
 
@@ -82,12 +83,15 @@ public class Riskv1decisionsidactionsDecisionInformation {
     }
     Riskv1decisionsidactionsDecisionInformation riskv1decisionsidactionsDecisionInformation = (Riskv1decisionsidactionsDecisionInformation) o;
     return Objects.equals(this.decision, riskv1decisionsidactionsDecisionInformation.decision) &&
-        Objects.equals(this.comments, riskv1decisionsidactionsDecisionInformation.comments);
+        Objects.equals(this.comments, riskv1decisionsidactionsDecisionInformation.comments) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(decision, comments);
+    int hashCode = Objects.hash(decision, comments);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Riskv1decisionsidactionsDecisionInformation {
     
     if (decision != null) sb.append("    decision: ").append(SENSITIVE_FIELD_PATTERN.matcher("decision").matches() ? "[REDACTED]" : toIndentedString(decision)).append("\n");
     if (comments != null) sb.append("    comments: ").append(SENSITIVE_FIELD_PATTERN.matcher("comments").matches() ? "[REDACTED]" : toIndentedString(comments)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Riskv1decisionsidactionsDecisionInformation {
     
     if (decision != null) sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
     if (comments != null) sb.append("    comments: ").append(toIndentedString(comments)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

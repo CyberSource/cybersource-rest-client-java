@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UnifiedriskPaymentCardTokenDetails
  */
 
-public class UnifiedriskPaymentCardTokenDetails {
+public class UnifiedriskPaymentCardTokenDetails extends ModelExtensions {
   @SerializedName("providerType")
   private String providerType = null;
 
@@ -368,12 +369,15 @@ public class UnifiedriskPaymentCardTokenDetails {
         Objects.equals(this.status, unifiedriskPaymentCardTokenDetails.status) &&
         Objects.equals(this.cryptograValidity, unifiedriskPaymentCardTokenDetails.cryptograValidity) &&
         Objects.equals(this.assuranceMethod, unifiedriskPaymentCardTokenDetails.assuranceMethod) &&
-        Objects.equals(this.additionalData, unifiedriskPaymentCardTokenDetails.additionalData);
+        Objects.equals(this.additionalData, unifiedriskPaymentCardTokenDetails.additionalData) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(providerType, type, jti, number, expirationMonth, expirationYear, bin, last4, expirationDate, requestorId, cryptogram, status, cryptograValidity, assuranceMethod, additionalData);
+    int hashCode = Objects.hash(providerType, type, jti, number, expirationMonth, expirationYear, bin, last4, expirationDate, requestorId, cryptogram, status, cryptograValidity, assuranceMethod, additionalData);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -415,6 +419,7 @@ public class UnifiedriskPaymentCardTokenDetails {
     if (cryptograValidity != null) sb.append("    cryptograValidity: ").append(SENSITIVE_FIELD_PATTERN.matcher("cryptograValidity").matches() ? "[REDACTED]" : toIndentedString(cryptograValidity)).append("\n");
     if (assuranceMethod != null) sb.append("    assuranceMethod: ").append(SENSITIVE_FIELD_PATTERN.matcher("assuranceMethod").matches() ? "[REDACTED]" : toIndentedString(assuranceMethod)).append("\n");
     if (additionalData != null) sb.append("    additionalData: ").append(SENSITIVE_FIELD_PATTERN.matcher("additionalData").matches() ? "[REDACTED]" : toIndentedString(additionalData)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -448,6 +453,7 @@ public class UnifiedriskPaymentCardTokenDetails {
     if (cryptograValidity != null) sb.append("    cryptograValidity: ").append(toIndentedString(cryptograValidity)).append("\n");
     if (assuranceMethod != null) sb.append("    assuranceMethod: ").append(toIndentedString(assuranceMethod)).append("\n");
     if (additionalData != null) sb.append("    additionalData: ").append(toIndentedString(additionalData)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

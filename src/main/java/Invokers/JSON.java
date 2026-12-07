@@ -26,6 +26,8 @@ import com.google.gson.JsonSerializer;
 import com.google.gson.TypeAdapter;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import utilities.Extensibility.ModelExtensions;
+import utilities.Extensibility.ModelExtensionsTypeAdapterFactory;
 
 import java.io.IOException;
 import java.io.StringReader;
@@ -52,7 +54,10 @@ public class JSON {
             .registerTypeAdapter(Date.class, new DateAdapter(apiClient))
             .registerTypeAdapter(DateTime.class, new DateTimeTypeAdapter())
             .registerTypeAdapter(LocalDate.class, new LocalDateTypeAdapter())
+            .registerTypeAdapterFactory(new ModelExtensionsTypeAdapterFactory())
             .create();
+        ModelExtensions.setSerializerGson(gson);
+        ModelExtensions.setDeserializerGson(gson);
     }
 
     /**
@@ -70,7 +75,14 @@ public class JSON {
      * @param gson Gson
      */
     public void setGson(Gson gson) {
-        this.gson = gson;
+        if (gson == null) {
+            throw new IllegalArgumentException("gson must not be null");
+        }
+        this.gson = gson == this.gson ? gson : gson.newBuilder()
+            .registerTypeAdapterFactory(new ModelExtensionsTypeAdapterFactory())
+            .create();
+        ModelExtensions.setSerializerGson(this.gson);
+        ModelExtensions.setDeserializerGson(this.gson);
     }
 
     /**

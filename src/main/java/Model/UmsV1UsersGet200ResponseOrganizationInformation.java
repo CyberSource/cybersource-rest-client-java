@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * UmsV1UsersGet200ResponseOrganizationInformation
  */
 
-public class UmsV1UsersGet200ResponseOrganizationInformation {
+public class UmsV1UsersGet200ResponseOrganizationInformation extends ModelExtensions {
   @SerializedName("organizationId")
   private String organizationId = null;
 
@@ -60,12 +61,15 @@ public class UmsV1UsersGet200ResponseOrganizationInformation {
       return false;
     }
     UmsV1UsersGet200ResponseOrganizationInformation umsV1UsersGet200ResponseOrganizationInformation = (UmsV1UsersGet200ResponseOrganizationInformation) o;
-    return Objects.equals(this.organizationId, umsV1UsersGet200ResponseOrganizationInformation.organizationId);
+    return Objects.equals(this.organizationId, umsV1UsersGet200ResponseOrganizationInformation.organizationId) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(organizationId);
+    int hashCode = Objects.hash(organizationId);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class UmsV1UsersGet200ResponseOrganizationInformation {
     sb.append("class UmsV1UsersGet200ResponseOrganizationInformation {\n");
     
     if (organizationId != null) sb.append("    organizationId: ").append(SENSITIVE_FIELD_PATTERN.matcher("organizationId").matches() ? "[REDACTED]" : toIndentedString(organizationId)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class UmsV1UsersGet200ResponseOrganizationInformation {
     sb.append("class UmsV1UsersGet200ResponseOrganizationInformation {\n");
     
     if (organizationId != null) sb.append("    organizationId: ").append(toIndentedString(organizationId)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

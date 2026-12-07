@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PushFunds201ResponseProcessingInformation
  */
 
-public class PushFunds201ResponseProcessingInformation {
+public class PushFunds201ResponseProcessingInformation extends ModelExtensions {
   @SerializedName("domesticNationalNet")
   private PushFunds201ResponseProcessingInformationDomesticNationalNet domesticNationalNet = null;
 
@@ -61,12 +62,15 @@ public class PushFunds201ResponseProcessingInformation {
       return false;
     }
     PushFunds201ResponseProcessingInformation pushFunds201ResponseProcessingInformation = (PushFunds201ResponseProcessingInformation) o;
-    return Objects.equals(this.domesticNationalNet, pushFunds201ResponseProcessingInformation.domesticNationalNet);
+    return Objects.equals(this.domesticNationalNet, pushFunds201ResponseProcessingInformation.domesticNationalNet) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(domesticNationalNet);
+    int hashCode = Objects.hash(domesticNationalNet);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -94,6 +98,7 @@ public class PushFunds201ResponseProcessingInformation {
     sb.append("class PushFunds201ResponseProcessingInformation {\n");
     
     if (domesticNationalNet != null) sb.append("    domesticNationalNet: ").append(SENSITIVE_FIELD_PATTERN.matcher("domesticNationalNet").matches() ? "[REDACTED]" : toIndentedString(domesticNationalNet)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -113,6 +118,7 @@ public class PushFunds201ResponseProcessingInformation {
     sb.append("class PushFunds201ResponseProcessingInformation {\n");
     
     if (domesticNationalNet != null) sb.append("    domesticNationalNet: ").append(toIndentedString(domesticNationalNet)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

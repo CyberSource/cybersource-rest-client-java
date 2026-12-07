@@ -24,12 +24,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV1TransactionBatchesGet400Response
  */
 
-public class PtsV1TransactionBatchesGet400Response {
+public class PtsV1TransactionBatchesGet400Response extends ModelExtensions {
   @SerializedName("errorInformation")
   private PtsV1TransactionBatchesGet400ResponseErrorInformation errorInformation = null;
 
@@ -83,12 +84,15 @@ public class PtsV1TransactionBatchesGet400Response {
     }
     PtsV1TransactionBatchesGet400Response ptsV1TransactionBatchesGet400Response = (PtsV1TransactionBatchesGet400Response) o;
     return Objects.equals(this.errorInformation, ptsV1TransactionBatchesGet400Response.errorInformation) &&
-        Objects.equals(this.submitTimeUtc, ptsV1TransactionBatchesGet400Response.submitTimeUtc);
+        Objects.equals(this.submitTimeUtc, ptsV1TransactionBatchesGet400Response.submitTimeUtc) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(errorInformation, submitTimeUtc);
+    int hashCode = Objects.hash(errorInformation, submitTimeUtc);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -117,6 +121,7 @@ public class PtsV1TransactionBatchesGet400Response {
     
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(SENSITIVE_FIELD_PATTERN.matcher("submitTimeUtc").matches() ? "[REDACTED]" : toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +142,7 @@ public class PtsV1TransactionBatchesGet400Response {
     
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
     if (submitTimeUtc != null) sb.append("    submitTimeUtc: ").append(toIndentedString(submitTimeUtc)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

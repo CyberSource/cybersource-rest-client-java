@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Ptsv2paymentsidrefundsPointOfSaleInformationEmv
  */
 
-public class Ptsv2paymentsidrefundsPointOfSaleInformationEmv {
+public class Ptsv2paymentsidrefundsPointOfSaleInformationEmv extends ModelExtensions {
   @SerializedName("tags")
   private String tags = null;
 
@@ -82,12 +83,15 @@ public class Ptsv2paymentsidrefundsPointOfSaleInformationEmv {
     }
     Ptsv2paymentsidrefundsPointOfSaleInformationEmv ptsv2paymentsidrefundsPointOfSaleInformationEmv = (Ptsv2paymentsidrefundsPointOfSaleInformationEmv) o;
     return Objects.equals(this.tags, ptsv2paymentsidrefundsPointOfSaleInformationEmv.tags) &&
-        Objects.equals(this.fallback, ptsv2paymentsidrefundsPointOfSaleInformationEmv.fallback);
+        Objects.equals(this.fallback, ptsv2paymentsidrefundsPointOfSaleInformationEmv.fallback) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tags, fallback);
+    int hashCode = Objects.hash(tags, fallback);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -116,6 +120,7 @@ public class Ptsv2paymentsidrefundsPointOfSaleInformationEmv {
     
     if (tags != null) sb.append("    tags: ").append(SENSITIVE_FIELD_PATTERN.matcher("tags").matches() ? "[REDACTED]" : toIndentedString(tags)).append("\n");
     if (fallback != null) sb.append("    fallback: ").append(SENSITIVE_FIELD_PATTERN.matcher("fallback").matches() ? "[REDACTED]" : toIndentedString(fallback)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -136,6 +141,7 @@ public class Ptsv2paymentsidrefundsPointOfSaleInformationEmv {
     
     if (tags != null) sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     if (fallback != null) sb.append("    fallback: ").append(toIndentedString(fallback)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

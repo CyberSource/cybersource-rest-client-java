@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * GetAllPlansResponsePlanInformationBillingCycles
  */
 
-public class GetAllPlansResponsePlanInformationBillingCycles {
+public class GetAllPlansResponsePlanInformationBillingCycles extends ModelExtensions {
   @SerializedName("total")
   private String total = null;
 
@@ -60,12 +61,15 @@ public class GetAllPlansResponsePlanInformationBillingCycles {
       return false;
     }
     GetAllPlansResponsePlanInformationBillingCycles getAllPlansResponsePlanInformationBillingCycles = (GetAllPlansResponsePlanInformationBillingCycles) o;
-    return Objects.equals(this.total, getAllPlansResponsePlanInformationBillingCycles.total);
+    return Objects.equals(this.total, getAllPlansResponsePlanInformationBillingCycles.total) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(total);
+    int hashCode = Objects.hash(total);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -93,6 +97,7 @@ public class GetAllPlansResponsePlanInformationBillingCycles {
     sb.append("class GetAllPlansResponsePlanInformationBillingCycles {\n");
     
     if (total != null) sb.append("    total: ").append(SENSITIVE_FIELD_PATTERN.matcher("total").matches() ? "[REDACTED]" : toIndentedString(total)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -112,6 +117,7 @@ public class GetAllPlansResponsePlanInformationBillingCycles {
     sb.append("class GetAllPlansResponsePlanInformationBillingCycles {\n");
     
     if (total != null) sb.append("    total: ").append(toIndentedString(total)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

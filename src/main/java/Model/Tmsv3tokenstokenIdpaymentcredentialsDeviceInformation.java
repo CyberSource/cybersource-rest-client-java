@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * Tmsv3tokenstokenIdpaymentcredentialsDeviceInformation
  */
 
-public class Tmsv3tokenstokenIdpaymentcredentialsDeviceInformation {
+public class Tmsv3tokenstokenIdpaymentcredentialsDeviceInformation extends ModelExtensions {
   @SerializedName("platformType")
   private String platformType = null;
 
@@ -280,12 +281,15 @@ public class Tmsv3tokenstokenIdpaymentcredentialsDeviceInformation {
         Objects.equals(this.httpBrowserScreenHeight, tmsv3tokenstokenIdpaymentcredentialsDeviceInformation.httpBrowserScreenHeight) &&
         Objects.equals(this.httpBrowserScreenWidth, tmsv3tokenstokenIdpaymentcredentialsDeviceInformation.httpBrowserScreenWidth) &&
         Objects.equals(this.httpBrowserTimeDifference, tmsv3tokenstokenIdpaymentcredentialsDeviceInformation.httpBrowserTimeDifference) &&
-        Objects.equals(this.userAgentBrowserValue, tmsv3tokenstokenIdpaymentcredentialsDeviceInformation.userAgentBrowserValue);
+        Objects.equals(this.userAgentBrowserValue, tmsv3tokenstokenIdpaymentcredentialsDeviceInformation.userAgentBrowserValue) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(platformType, ipAddress, httpAcceptContent, httpBrowserLanguage, httpBrowserJavaEnabled, httpBrowserJavaScriptEnabled, httpBrowserColorDepth, httpBrowserScreenHeight, httpBrowserScreenWidth, httpBrowserTimeDifference, userAgentBrowserValue);
+    int hashCode = Objects.hash(platformType, ipAddress, httpAcceptContent, httpBrowserLanguage, httpBrowserJavaEnabled, httpBrowserJavaScriptEnabled, httpBrowserColorDepth, httpBrowserScreenHeight, httpBrowserScreenWidth, httpBrowserTimeDifference, userAgentBrowserValue);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -323,6 +327,7 @@ public class Tmsv3tokenstokenIdpaymentcredentialsDeviceInformation {
     if (httpBrowserScreenWidth != null) sb.append("    httpBrowserScreenWidth: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpBrowserScreenWidth").matches() ? "[REDACTED]" : toIndentedString(httpBrowserScreenWidth)).append("\n");
     if (httpBrowserTimeDifference != null) sb.append("    httpBrowserTimeDifference: ").append(SENSITIVE_FIELD_PATTERN.matcher("httpBrowserTimeDifference").matches() ? "[REDACTED]" : toIndentedString(httpBrowserTimeDifference)).append("\n");
     if (userAgentBrowserValue != null) sb.append("    userAgentBrowserValue: ").append(SENSITIVE_FIELD_PATTERN.matcher("userAgentBrowserValue").matches() ? "[REDACTED]" : toIndentedString(userAgentBrowserValue)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -352,6 +357,7 @@ public class Tmsv3tokenstokenIdpaymentcredentialsDeviceInformation {
     if (httpBrowserScreenWidth != null) sb.append("    httpBrowserScreenWidth: ").append(toIndentedString(httpBrowserScreenWidth)).append("\n");
     if (httpBrowserTimeDifference != null) sb.append("    httpBrowserTimeDifference: ").append(toIndentedString(httpBrowserTimeDifference)).append("\n");
     if (userAgentBrowserValue != null) sb.append("    userAgentBrowserValue: ").append(toIndentedString(userAgentBrowserValue)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }

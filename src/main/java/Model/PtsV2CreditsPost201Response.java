@@ -36,12 +36,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import utilities.Extensibility.ModelExtensions;
 
 /**
  * PtsV2CreditsPost201Response
  */
 
-public class PtsV2CreditsPost201Response {
+public class PtsV2CreditsPost201Response extends ModelExtensions {
   @SerializedName("_links")
   private PtsV2PaymentsRefundPost201ResponseLinks links = null;
 
@@ -425,12 +426,15 @@ public class PtsV2CreditsPost201Response {
         Objects.equals(this.pointOfSaleInformation, ptsV2CreditsPost201Response.pointOfSaleInformation) &&
         Objects.equals(this.tokenInformation, ptsV2CreditsPost201Response.tokenInformation) &&
         Objects.equals(this.paymentAccountInformation, ptsV2CreditsPost201Response.paymentAccountInformation) &&
-        Objects.equals(this.errorInformation, ptsV2CreditsPost201Response.errorInformation);
+        Objects.equals(this.errorInformation, ptsV2CreditsPost201Response.errorInformation) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, submitTimeUtc, status, reconciliationId, clientReferenceInformation, creditAmountDetails, processingInformation, processorInformation, paymentInformation, orderInformation, merchantInformation, clearingInformation, pointOfSaleInformation, tokenInformation, paymentAccountInformation, errorInformation);
+    int hashCode = Objects.hash(links, id, submitTimeUtc, status, reconciliationId, clientReferenceInformation, creditAmountDetails, processingInformation, processorInformation, paymentInformation, orderInformation, merchantInformation, clearingInformation, pointOfSaleInformation, tokenInformation, paymentAccountInformation, errorInformation);
+    int extraFieldsHashCode = super.hashCode();
+    return extraFieldsHashCode == 0 ? hashCode : 31 * hashCode + extraFieldsHashCode;
   }
 
 
@@ -474,6 +478,7 @@ public class PtsV2CreditsPost201Response {
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("tokenInformation").matches() ? "[REDACTED]" : toIndentedString(tokenInformation)).append("\n");
     if (paymentAccountInformation != null) sb.append("    paymentAccountInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("paymentAccountInformation").matches() ? "[REDACTED]" : toIndentedString(paymentAccountInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(SENSITIVE_FIELD_PATTERN.matcher("errorInformation").matches() ? "[REDACTED]" : toIndentedString(errorInformation)).append("\n");
+    sb.append(toStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
@@ -509,6 +514,7 @@ public class PtsV2CreditsPost201Response {
     if (tokenInformation != null) sb.append("    tokenInformation: ").append(toIndentedString(tokenInformation)).append("\n");
     if (paymentAccountInformation != null) sb.append("    paymentAccountInformation: ").append(toIndentedString(paymentAccountInformation)).append("\n");
     if (errorInformation != null) sb.append("    errorInformation: ").append(toIndentedString(errorInformation)).append("\n");
+    sb.append(toDebugStringExtraFields());
     sb.append("}");
     return sb.toString();
   }
